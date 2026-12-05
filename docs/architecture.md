@@ -123,7 +123,7 @@ The single decision log for the system (there is no separate ADR folder). "Trace
 | A33 | **Scope: every feature in this document is in scope.** The implementation plan sets build order only (core first). The risk against the 6–8 h budget is stated in the README's limitations. | Owner's decision. | G9 (stated risk) |
 | A35 | **Demonstrability:** (a) a demo runbook with rehearsal on the development app set, never the held-out evaluation set (prompt tuning only, nothing pre-cached), a pre-demo health check and defined graceful failure; (b) reviewer-runnable setup: library pages need **zero secrets**, live generation needs **only `ANTHROPIC_API_KEY`**, and Redis is optional with an in-memory fallback labelled "not persisted"; (c) fixed contracts for the README and the "How this was built" page. | A reviewer can run it, watch it and audit it without asking. | G4, G6, G8 |
 
-**Refinements and reversals.** A32 refines A20. A30 reverses the product step 13 cut of an MCP server (recorded in the [product step 14 update](product.md#14-solution-specification)).
+**Refinements and reversals.** A32 refines A20. A30 reverses the product step 13 cut of an MCP server (recorded in the [product step 14 update](product.md#14-solution-specification)). M2 refined A22 (typed `facts`, Moderate row, unknown-value handling) and A23 (matching), and made INV-1, INV-3 and INV-8 checkable: see [§4](#4-data-model) and [§5.5](#55-derived-fields-difficulty-do-this-next-error-index).
 
 ---
 
@@ -270,6 +270,13 @@ interface StageVerdict {
   stage: Exclude<Stage, "after_approval">;
   difficulty: Difficulty;           // derived (A22), never model-written
   difficultyReason: string;         // which rule row fired
+  facts: {                          // typed rule inputs, each backed by a claim (INV-6 recomputes from these)
+    reviewRequired: boolean | "unknown"; reviewKind?: "review" | "listing";
+    securityAssessment: boolean | "unknown"; anyFee: boolean | "unknown";
+    oneOffCostUsd: number | null;   // null when unknown or not in USD
+    prerequisites: { kind: "off_console" | "legal_entity" | "partner_programme"; claimId: string }[];
+    endUserWarning: boolean; ineligibleAccountTypes: AccountType[]; claimIds: string[];
+  };
   blockedWayOut?: Claim;            // required when difficulty = "blocked"
   trigger: Claim;                   // "the moment a non-test user connects…" (A34)
   reviewRequired: Claim;
@@ -315,13 +322,13 @@ interface Guide {
     needOwnApp: { managedAvailable: boolean | "unknown"; snapshotDate: string; claims: Claim[] };
     scopes: { tiers: { scope: string; tier: "basic" | "sensitive" | "restricted" | "admin" | "unknown"; claim: Claim }[];
               options: { title: string; tradeoff: string; claims: Claim[] }[] };
-    startNow: { item: string; owner: Owner; leadTime?: Claim; claims: Claim[] }[];
+    startNow: { id: string; item: string; owner: Owner; leadTime?: Claim; claims: Claim[] }[];  // id: for marking done
     steps: Step[];
     afterApproval: { obligation: string; recurrence?: string; claims: Claim[] }[];
     usersSee: { byStage: { stage: Stage; claims: Claim[] }[]; briefingNote: string };
     blockers: { title: string; journeyState: JourneyState; cause: Claim; recovery: Claim[] }[];
     adminKit: { when: Claim[]; note: string };
-    composio: { claims: Claim[]; callbackUri: Claim };
+    composio: { claims: Claim[]; callbackUri?: Claim };  // required for OAuth guides unless an explicit unknown (INV-8)
     evidence: { conflicts: { topic: string; claims: string[] }[]; corrections: { claimId: string; before: string; after: string; reason: string }[]; unknowns: { topic: string; howToFindOut: string }[] };
   };
   probes: { url: string; at: string; status: number | "error"; summary: string }[];
@@ -339,14 +346,14 @@ interface Guide {
 
 | # | Invariant |
 |---|---|
-| INV-1 | Every factual sentence rendered from `sections` is a `Claim`; free text is limited to `briefingNote`, `adminKit.note`, titles and `doThisNext` strings, which are assembled from claims. |
+| INV-1 | Every factual sentence rendered from `sections` is a `Claim`; free text is limited to `briefingNote`, `adminKit.note`, titles and `doThisNext` strings, which are assembled from claims. Checked as: claim IDs are unique, every claim reference resolves, and titles, items and trade-offs state no quantity (duration, money, percentage, count of users or things). |
 | INV-2 | `T`, `T-probe`, `S` and `R` claims have ≥ 1 source with a non-empty quote. |
-| INV-3 | A claim whose `text` contains a number has `basis`, or is tagged `?`. |
+| INV-3 | A claim whose `text` states a quantity has `basis`, or is tagged `?`. Bare numbers in names and codes ("OAuth 2.0", "Error 403", "AADSTS16000") are not quantities (`lib/rules/quantities.ts`). |
 | INV-4 | Every live-generated source URL appears in that run's `web_search`/`web_fetch` results or probe log (no invented URLs). |
 | INV-5 | Every non-`NOT_OAUTH2` guide has a `StageVerdict` for each of testing, private and public, each with `reviewRequired` and `trigger`. |
 | INV-6 | `difficulty` equals the output of the A22 rule for the stage's inputs (recomputed and compared). |
 | INV-7 | `blocked` implies `blockedWayOut`. |
-| INV-8 | Each of the 10 guide sections is present (possibly with an explicit "unknown" entry). |
+| INV-8 | Each of the 10 guide sections is present. In OAuth guides, Do you need your own app, Scopes, Steps, What users see, Blockers and Composio (including its callback URI) have content or an explicit `evidence.unknowns` entry for that section; Start now, After approval and the admin kit may be empty (nothing applies). |
 | INV-9 | Persisted versions are immutable; edits create a new `version`. |
 
 ---
@@ -448,18 +455,20 @@ sequenceDiagram
 | **Blocked for your account type** | A prerequisite claim marks the stated `accountType` as ineligible (e.g. a personal Microsoft account cannot register apps, M1; publisher verification needs a legal entity, DR10). A merely missing option (e.g. no Internal audience for personal Google accounts, GC7) is not Blocked. |
 | **Very hard** | Review required **and** (security assessment required · wait upper bound > 8 weeks · one-off cost > $1,000 · legal-entity or partner-programme prerequisite). |
 | **Hard** | Review required **and** (wait upper bound > 1 week · wait unknown · any fee · ≥ 2 off-console prerequisites). |
-| **Moderate** | Review or listing required with wait ≤ 1 week · exactly 1 off-console prerequisite · end users see an unverified/unreviewed warning. |
+| **Moderate** | Review or listing required with wait ≤ 1 week · **≥ 1** off-console prerequisite · a confirmed fee · end users see an unverified/unreviewed warning. |
 | **Easy** | None of the above. |
 
+Rule inputs come from `StageVerdict.facts`. Unknown review counts as **required** (conservative, and the reason says so). An unconfirmed fee or security assessment does **not** count: providers rarely state "none", so counting "unknown" would rate almost every stage Hard. Blocked applies only when the developer stated an account type. *(Refined in M2: the original table rated "no review, but two prerequisites" or "no review, but a paid developer programme" as Easy.)*
+
 **Do this next (A24)** for a journey state `s`:
-1. If the target audience requires review and a `startNow` item owned by the developer is not marked done, return the one with the longest lead time.
+1. If `s` is at or before S7, the target audience requires review, and a `startNow` item owned by the developer is not marked done, return the one with the longest lead time. (After submission, long-lead preparation no longer applies.)
 2. Otherwise, return the first not-done step with `journeyState` ≥ `s`, preferring developer-owned steps.
 3. If that step is agent-owned, phrase it as "Hand to your coding agent: …" with a link to the Markdown.
 4. With no stated state, use `S2` for unstarted developers.
 
 The precomputed `byState` map covers every state, so the client needs no model call to update it.
 
-**Error index (A23).** Each `errorStrings` entry is normalised: lower-case, whitespace collapsed, numeric IDs kept, request/trace IDs removed. Entries are stored as `err:{normalised}` → `[{slug, version, claimId}]`. Lookup tries an exact match first, then a token-overlap match across the index (small corpus; no vector database).
+**Error index (A23).** Each `errorStrings` entry is normalised: lower-case, whitespace collapsed, numeric IDs kept, request/trace IDs removed. Entries are stored as `err:{normalised}` → `[{slug, version, claimId}]`. Lookup tries an exact match first, then the overlap coefficient (shared tokens ÷ the smaller token set, threshold 0.6), which handles both a short code against a long stored message and a long pasted error against a short stored one (small corpus; no vector database).
 
 ---
 
