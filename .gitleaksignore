@@ -1,0 +1,15 @@
+# Findings in b0cd3e5 are GitHub's documented example tokens (gho_16C7…, ghr_1B4a…) quoted from
+# docs.github.com inside a recorded fixture, not credentials. Later commits scrub them
+# (scripts/lib-recording.ts scrubTokens).
+b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:generic-api-key:1661
+b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:generic-api-key:1705
+b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:generic-api-key:2119
+b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:generic-api-key:2163
+b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:github-oauth:1661
+b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:github-oauth:1705
+b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:github-oauth:2119
+b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:github-oauth:2163
+b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:github-refresh-token:1661
+b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:github-refresh-token:1705
+b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:github-refresh-token:2119
+b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:github-refresh-token:2163

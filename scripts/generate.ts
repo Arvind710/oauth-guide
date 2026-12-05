@@ -12,7 +12,7 @@ import { startRun } from "@/lib/agent/run";
 import { checkInvariants, formatViolations } from "@/lib/rules/invariants";
 import type { RunEvent } from "@/lib/schema/events";
 import { MemoryStore } from "@/lib/store/memory";
-import { recorder } from "./lib-recording";
+import { recorder, scrubTokens } from "./lib-recording";
 
 const args = process.argv.slice(2);
 const query = args.find((a) => !a.startsWith("--") && args[args.indexOf(a) - 1] !== "--record");
@@ -68,12 +68,12 @@ async function main() {
     console.log(v.length === 0 ? "Invariants: all pass" : `Invariant notes:\n${formatViolations(v)}`);
   }
   // Always keep the last run's raw responses locally (gitignored) for debugging.
-  await writeFile(path.join(process.cwd(), ".ledger", "last-run.json"), JSON.stringify(rec.recording, null, 1));
+  await writeFile(path.join(process.cwd(), ".ledger", "last-run.json"), scrubTokens(JSON.stringify(rec.recording, null, 1)));
   if (recordName) {
     const file = path.join(process.cwd(), "tests", "fixtures", "runs", `${recordName}.json`);
     await writeFile(
       file,
-      `${JSON.stringify({ query, recordedAt: new Date().toISOString(), ...rec.recording, guide: outcome.guide }, null, 1)}\n`,
+      `${scrubTokens(JSON.stringify({ query, recordedAt: new Date().toISOString(), ...rec.recording, guide: outcome.guide }, null, 1))}\n`,
     );
     console.log(`Recorded ${file}`);
   }
