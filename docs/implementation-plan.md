@@ -42,7 +42,7 @@ These decisions apply to the build process; product and system decisions are in 
 | IP13 | **Doc order:** `edge-cases.md` and `eval.md` are written **before** building (M0), so tests and the evaluation harness are built against them. |
 | IP14 | **Evidence:** published screenshots have GitHub handles, emails and account names redacted; originals stay outside the repository. The maintainer approves the redacted set. |
 | IP15 | **Model tests in CI:** responses from 2–3 real runs are recorded as fixtures; CI replays them, with no network and no spend. |
-| IP16 | **URL:** `oauth-path.vercel.app` (a suffixed name if taken). |
+| IP16 | **URL:** `oauth-path.vercel.app` (a suffixed name if taken). *M1 outcome:* `oauth-path.vercel.app` belongs to another account; Vercel assigned `oauth-path-seven.vercel.app`, and `oauth-path-guides.vercel.app` was free as a cleaner alias (maintainer's choice). |
 | IP17 | **Library content:** Microsoft guide = **Outlook** (mail + calendar; Teams and OneDrive share the provider path). Shopify guide defaults to a **public app**, with the per-store custom app as the private branch. |
 
 ---
@@ -149,7 +149,7 @@ Each milestone lists **tasks** (with paths), **acceptance criteria** (AC, all mu
 8. Repository hygiene: `LICENSE` (MIT), `SECURITY.md`, `.env.example`, `.gitignore` (includes `.env*` except `.env.example`, and `.ledger/`), `.github/pull_request_template.md`, `.github/dependabot.yml`.
 9. `.github/workflows/ci.yml`: install (pnpm cache) → typecheck → lint → format check → test → `validate-guides` (no-op until M2) → build → gitleaks.
 10. Vercel: link the project (`vercel link`), set the project name `oauth-path`, confirm Node 24, Git integration on. Upstash added by the maintainer; environment variables pulled with `vercel env pull` for local development.
-11. Branch protection on `main` (`gh api`): pull request required, `ci` check required, linear history.
+11. Branch protection on `main` (`gh api`): pull request required, `ci` check required, linear history. *M1 outcome:* GitHub's free plan doesn't offer branch protection for private repositories, so it is applied in M9 when the repository becomes public. Until then: merge commits are disabled (squash/rebase only, linear history), branches are deleted after merge, and nothing merges without green CI by working agreement.
 
 **AC**
 - `pnpm install && pnpm dev` serves a placeholder home page with **no** `.env.local`.
@@ -358,7 +358,7 @@ Each milestone lists **tasks** (with paths), **acceptance criteria** (AC, all mu
    - headers (`X-Content-Type-Options`, `Referrer-Policy`).
 5. Quality pass: Lighthouse (performance, accessibility ≥ 90/95) on home and guide pages; a cold-read check of one guide by someone not involved (product §15).
 6. Final docs sync: architecture §18 open questions updated with their outcomes; docs index statuses; CLAUDE.md (workspace) status.
-7. Make the repository public (maintainer); verify the production link; submit.
+7. Make the repository public (maintainer); apply branch protection on `main` (deferred from M1); verify the production link; submit.
 
 **AC**
 - A fresh clone runs in read-only mode with two commands, and in local-generation mode with one key.
