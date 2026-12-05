@@ -12,6 +12,8 @@ export const keys = {
   guideLatest: (slug: string) => `guide:${slug}:latest`,
   guideVersion: (slug: string, version: string) => `guide:${slug}:${version}`,
   guideVersions: (slug: string) => `guide:${slug}:versions`,
+  /** Set of slugs with at least one live guide (home page list, llms.txt). */
+  guideIndex: "guides:index",
   runEvents: (runId: string) => `run:${runId}:events`,
   runMeta: (runId: string) => `run:${runId}:meta`,
   runLock: (slug: string, inputsHash: string) => `lock:${slug}:${inputsHash}`,
@@ -20,4 +22,6 @@ export const keys = {
   dailyCap: (date: string) => `cap:${date}`,
   feedback: (slug: string, version: string) => `fb:${slug}:${version}`,
   errorIndex: (normalisedError: string) => `err:${normalisedError}`,
+  /** Set of JSON {error, slug, version, claimId}: the corpus for fuzzy error lookup (A23). */
+  errorCorpus: "err:all",
 } as const;

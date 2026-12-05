@@ -6,7 +6,7 @@ exports[`renderMarkdown > P1 matches its snapshot 1`] = `
 Provider: Example Notes Inc. (developers.example.com) · Pattern P1 · Reviewed library guide · Generated 2026-12-05 · Version 01KBQ8Z5V2J9W4XG7T3M6N0PRS
 Permalink: https://oauth-path-guides.vercel.app/guides/fixture-notes/v/01KBQ8Z5V2J9W4XG7T3M6N0PRS
 
-Tailored for: audience public, account not stated, restricted data on your servers not stated. Defaults assumed: audience: public, use case: typical agent use.
+Tailored for: audience all stages, account not stated, restricted data on your servers not stated. Defaults assumed: audience: public; use case: typical agent use.
 
 Evidence tags: \`[T]\` tested hands-on · \`[T-probe]\` observed by an automated check · \`[S]\` official source · \`[R]\` reported source · \`[I]\` inferred · \`[?]\` unverified or conflicting.
 

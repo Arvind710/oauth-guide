@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Guide JSON is read at request time; make sure it ships with every server route.
+  outputFileTracingIncludes: {
+    "/*": ["./data/library/*.json", "./data/samples/*.json"],
+    "/**/*": ["./data/library/*.json", "./data/samples/*.json"],
+  },
+  async rewrites() {
+    return [{ source: "/guides/:slug.md", destination: "/guides/:slug/md" }];
+  },
   turbopack: {
     rules: {
       "*.css": {

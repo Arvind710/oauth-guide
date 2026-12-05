@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -101,8 +102,15 @@ export function RunView({ runId }: { runId: string }) {
       )}
       {view.done?.type === "run.done" && (
         <p className="text-sm">
-          Guide saved: <code>{view.done.slug}</code> version <code>{view.done.version}</code>
-          {view.done.partial && " (partial: some sections were not researched in time)"}.
+          Guide ready
+          {view.done.partial && " (partial: some sections were not researched in time)"}:{" "}
+          <Link
+            href={`/guides/${view.done.slug}/v/${view.done.version}`}
+            className="font-medium underline underline-offset-2"
+          >
+            open the guide
+          </Link>
+          .
         </p>
       )}
       {view.error?.type === "run.error" && <p className="text-sm text-destructive">{view.error.message}</p>}
