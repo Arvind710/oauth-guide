@@ -73,7 +73,7 @@ export class ClaimFactory {
       id,
       text: d.text.trim() || "Not stated.",
       tag: tagFor(d.tag, cited),
-      sources: cited.map((n) => ({ url: n.url, title: n.title, quote: n.quote, retrievedAt: this.today })),
+      sources: cited.map((n) => ({ url: n.url, title: n.title, quote: clampQuote(n.quote), retrievedAt: this.today })),
       ...(d.basis ? { basis: d.basis } : {}),
       ...(d.errorStrings.length > 0 ? { errorStrings: d.errorStrings } : {}),
       lastChecked: this.today,
@@ -99,6 +99,13 @@ export class ClaimFactory {
 }
 
 /** The tag a claim may carry given its cited notes (A12): the model's tag is advisory. */
+/** Source quotes are capped at 300 characters by the schema; cut at a word and mark the cut. */
+export function clampQuote(q: string, max = 300): string {
+  if (q.length <= max) return q;
+  const cut = q.slice(0, max - 1);
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), max / 2))}…`;
+}
+
 export function tagFor(requested: DraftClaim["tag"], cited: EvidenceNote[]): Tag {
   if (requested === "?" || cited.length === 0) return "?";
   if (requested === "I") return "I";

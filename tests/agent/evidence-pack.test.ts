@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { tagFor } from "@/lib/agent/draft";
+import { clampQuote, tagFor } from "@/lib/agent/draft";
 import { libraryInputs, parseEvidencePack, packNotes, REPO_BLOB } from "@/lib/agent/evidence-pack";
 import type { EvidenceNote } from "@/lib/agent/types";
 
@@ -73,5 +73,15 @@ describe("tagFor", () => {
   it("keeps official over probe and reported", () => {
     expect(tagFor("S", [note("official"), note("probe")])).toBe("S");
     expect(tagFor("S", [note("reported")])).toBe("R");
+  });
+});
+
+describe("clampQuote", () => {
+  it("keeps short quotes and cuts long ones at a word, within 300 characters", () => {
+    expect(clampQuote("short")).toBe("short");
+    const long = "word ".repeat(100);
+    const c = clampQuote(long);
+    expect(c.length).toBeLessThanOrEqual(300);
+    expect(c.endsWith("…")).toBe(true);
   });
 });
