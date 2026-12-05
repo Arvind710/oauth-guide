@@ -38,7 +38,16 @@ class SourceList {
   }
 }
 
-export function renderMarkdown(guide: Guide, options: { baseUrl?: string } = {}): string {
+const ORIGIN_LABEL = {
+  library: "Reviewed library guide",
+  live: "Live guide",
+  sample: "Sample guide (not yet reviewed)",
+};
+
+export function renderMarkdown(
+  guide: Guide,
+  options: { baseUrl?: string; source?: "library" | "live" | "sample" } = {},
+): string {
   const sources = new SourceList();
   const s = guide.sections;
   const out: string[] = [];
@@ -63,18 +72,24 @@ export function renderMarkdown(guide: Guide, options: { baseUrl?: string } = {})
   line();
   line(
     `Provider: ${escapeMarkdown(guide.resolved.provider)} (${escapeMarkdown(guide.resolved.devDomain)}) · Pattern ${guide.pattern} · ` +
-      `${guide.origin === "library" ? "Reviewed library guide" : "Live guide"} · Generated ${guide.meta.generatedAt.slice(0, 10)} · Version ${guide.version}`,
+      `${ORIGIN_LABEL[options.source ?? guide.origin]} · Generated ${guide.meta.generatedAt.slice(0, 10)} · Version ${guide.version}`,
   );
   if (options.baseUrl) line(`Permalink: ${options.baseUrl}/guides/${guide.slug}/v/${guide.version}`);
   line();
-  if (guide.meta.partial) (line(`> **Incomplete.** ${PARTIAL_BANNER}`), line());
-  if (guide.resolved.assumption) (line(`> **Assumed:** ${escapeMarkdown(guide.resolved.assumption)}`), line());
+  if (guide.meta.partial) {
+    line(`> **Incomplete.** ${PARTIAL_BANNER}`);
+    line();
+  }
+  if (guide.resolved.assumption) {
+    line(`> **Assumed:** ${escapeMarkdown(guide.resolved.assumption)}`);
+    line();
+  }
   const i = guide.inputs;
   line(
-    `Tailored for: audience ${i.audience ?? "public"}, account ${i.accountType ?? "not stated"}, ` +
+    `Tailored for: audience ${i.audience ?? "all stages"}, account ${i.accountType ?? "not stated"}, ` +
       `restricted data on your servers ${i.dataOnServers === undefined ? "not stated" : i.dataOnServers ? "yes" : "no"}` +
       `${i.useCase ? `, use case "${escapeMarkdown(i.useCase)}"` : ""}.` +
-      `${i.assumedDefaults.length ? ` Defaults assumed: ${i.assumedDefaults.map(escapeMarkdown).join(", ")}.` : ""}`,
+      `${i.assumedDefaults.length ? ` Defaults assumed: ${i.assumedDefaults.map((d) => escapeMarkdown(d.replace(/\.$/, ""))).join("; ")}.` : ""}`,
   );
   line();
   line(
@@ -195,7 +210,10 @@ export function renderMarkdown(guide: Guide, options: { baseUrl?: string } = {})
     line("## Customer-admin kit");
     line();
     bullets(s.adminKit.when);
-    if (s.adminKit.note.trim()) (line(), line(`> ${escapeMarkdown(s.adminKit.note)}`));
+    if (s.adminKit.note.trim()) {
+      line();
+      line(`> ${escapeMarkdown(s.adminKit.note)}`);
+    }
     line();
   }
 

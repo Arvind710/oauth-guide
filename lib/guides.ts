@@ -1,0 +1,125 @@
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+import { Guide } from "@/lib/schema/guide";
+import { store as defaultStore, type Store } from "@/lib/store";
+import { keys } from "@/lib/store/keys";
+
+/**
+ * Where guides come from, in precedence order (architecture §8):
+ *   1. library: human-reviewed JSON in data/library (A6)
+ *   2. live: the latest generated guide in the store
+ *   3. sample: unreviewed pipeline output in data/samples, so the site works
+ *      with no secrets (A35). Samples are replaced by library guides in M5.
+ */
+export type GuideSource = "library" | "live" | "sample";
+
+export interface LoadedGuide {
+  guide: Guide;
+  source: GuideSource;
+}
+
+export interface GuideSummary {
+  slug: string;
+  product: string;
+  provider: string;
+  version: string;
+  generatedAt: string;
+  source: GuideSource;
+}
+
+const DATA = path.join(process.cwd(), "data");
+const SLUG = /^[a-z0-9][a-z0-9_-]*(~[0-9a-f]{8,12})?$/;
+const VERSION = /^[0-9A-HJKMNP-TV-Z]{26}$/;
+
+export const isSlug = (s: string) => SLUG.test(s) && s.length <= 80;
+export const isVersion = (v: string) => VERSION.test(v);
+
+async function readFileGuide(dir: "library" | "samples", slug: string): Promise<Guide | null> {
+  if (!isSlug(slug)) return null;
+  const raw = await readFile(path.join(DATA, dir, `${slug}.json`), "utf8").catch(() => null);
+  if (raw === null) return null;
+  const parsed = Guide.safeParse(JSON.parse(raw));
+  return parsed.success ? parsed.data : null;
+}
+
+async function listFileGuides(dir: "library" | "samples"): Promise<Guide[]> {
+  const names = await readdir(path.join(DATA, dir)).catch(() => [] as string[]);
+  const guides = await Promise.all(
+    names.filter((n) => n.endsWith(".json")).map((n) => readFileGuide(dir, n.replace(/\.json$/, ""))),
+  );
+  return guides.filter((g): g is Guide => g !== null);
+}
+
+async function fromStore(s: Store, slug: string, version?: string): Promise<Guide | null> {
+  try {
+    const v = version ?? (await s.get<string>(keys.guideLatest(slug)));
+    if (!v) return null;
+    const parsed = Guide.safeParse(await s.get(keys.guideVersion(slug, v)));
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null; // storage down: fall through to files (EC-H01)
+  }
+}
+
+/** The current guide for a slug, by precedence. */
+export async function loadGuide(slug: string, s: Store = defaultStore()): Promise<LoadedGuide | null> {
+  if (!isSlug(slug)) return null;
+  const library = await readFileGuide("library", slug);
+  if (library) return { guide: library, source: "library" };
+  const live = await fromStore(s, slug);
+  if (live) return { guide: live, source: "live" };
+  const sample = await readFileGuide("samples", slug);
+  return sample ? { guide: sample, source: "sample" } : null;
+}
+
+/** A specific version (permalink). Versions never change once written (A5). */
+export async function loadGuideVersion(
+  slug: string,
+  version: string,
+  s: Store = defaultStore(),
+): Promise<LoadedGuide | null> {
+  if (!isSlug(slug) || !isVersion(version)) return null;
+  for (const dir of ["library", "samples"] as const) {
+    const g = await readFileGuide(dir, slug);
+    if (g?.version === version) return { guide: g, source: dir === "library" ? "library" : "sample" };
+  }
+  const live = await fromStore(s, slug, version);
+  return live ? { guide: live, source: "live" } : null;
+}
+
+const summary = (g: Guide, source: GuideSource): GuideSummary => ({
+  slug: g.slug,
+  product: g.resolved.product,
+  provider: g.resolved.provider,
+  version: g.version,
+  generatedAt: g.meta.generatedAt,
+  source,
+});
+
+/** Every guide the site can serve, one per slug, by precedence. Tailored variants (slug~hash) are excluded. */
+export async function listGuides(s: Store = defaultStore()): Promise<GuideSummary[]> {
+  const bySlug = new Map<string, GuideSummary>();
+  for (const g of await listFileGuides("library")) bySlug.set(g.slug, summary(g, "library"));
+  let liveSlugs: string[] = [];
+  try {
+    liveSlugs = await s.smembers(keys.guideIndex);
+  } catch {
+    liveSlugs = [];
+  }
+  for (const slug of liveSlugs) {
+    if (bySlug.has(slug) || slug.includes("~")) continue;
+    const g = await fromStore(s, slug);
+    if (g) bySlug.set(slug, summary(g, "live"));
+  }
+  for (const g of await listFileGuides("samples")) if (!bySlug.has(g.slug)) bySlug.set(g.slug, summary(g, "sample"));
+  return [...bySlug.values()].sort((a, b) => a.product.localeCompare(b.product));
+}
+
+/** Guides from files only (library + samples): used where the store must not be read. */
+export async function fileGuides(): Promise<LoadedGuide[]> {
+  const library = (await listFileGuides("library")).map((guide) => ({ guide, source: "library" as const }));
+  const samples = (await listFileGuides("samples"))
+    .filter((g) => !library.some((l) => l.guide.slug === g.slug))
+    .map((guide) => ({ guide, source: "sample" as const }));
+  return [...library, ...samples];
+}

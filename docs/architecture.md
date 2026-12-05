@@ -572,11 +572,14 @@ Every event is also appended to `run:{id}:events`, so `/runs/[id]` can be reload
 | `lock:{slug}:{inputsHash}` | run ID of an in-flight run; a concurrent identical request attaches to it (EC-G02) | 300 s |
 | `fb:{slug}:{version}` | hash: `{stage}:{matched}` → count | none |
 | `err:{normalised}` | set of `{slug, version, claimId}` | none |
+| `err:all` | set of `{error, slug, version, claimId}`: the corpus scanned for fuzzy error matches | none |
+| `guides:index` | set of slugs with a live guide (home list, `/llms.txt`) | none |
 
 **Rules.**
 - `iphash` is a salted SHA-256 of the client IP; raw IPs are not stored.
 - **Slugs:** the Composio toolkit slug (A28). A tailored guide appends `~` and the first 8 characters of a hash of its non-default inputs (e.g. `gmail~3f9a2c1e`).
-- **Library precedence:** `/guides/{slug}` serves `data/library/{slug}.json` when it exists. A live run for the same slug is stored and labelled "Live, generated {date}", reachable from a "Live versions" list on the library page.
+- **Library precedence:** `/guides/{slug}` serves `data/library/{slug}.json` when it exists, then the latest live guide, then `data/samples/{slug}.json`. A live run for the same slug is still stored and reachable at its permalink.
+- **Samples:** `data/samples/` holds unreviewed pipeline output built by replaying recorded runs (`pnpm build-samples`, no spend). They let the site work with no secrets (A35) and are labelled "Sample" wherever they appear; reviewed library guides (M5) take precedence.
 - **Freshness (A5):** a live request with a `latest` version younger than 7 days and identical inputs returns that version. "Regenerate" bypasses the check.
 - **Fallback (A35):** without Redis credentials, `lib/store/memory.ts` provides the same interface in process memory. The UI shows "Not persisted (local mode)".
 

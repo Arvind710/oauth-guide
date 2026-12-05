@@ -7,7 +7,7 @@ export default defineConfig({
     environment: "node",
     // Tests never write to the real spend ledger (.ledger/usage.jsonl).
     env: { LEDGER: "off" },
-    include: ["tests/**/*.test.ts"],
+    include: ["tests/**/*.test.ts", "tests/**/*.test.tsx"],
     coverage: { provider: "v8", include: ["lib/**/*.ts"], reporter: ["text", "html"] },
   },
 });

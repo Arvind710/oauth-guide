@@ -1,0 +1,2409 @@
+{
+  "schemaVersion": 1,
+  "slug": "gmail",
+  "version": "01M93SB5QVNY18ZY9ZF84VH6VN",
+  "origin": "live",
+  "resolved": {
+    "product": "Gmail",
+    "provider": "Google",
+    "devDomain": "developers.google.com",
+    "authType": "oauth2",
+    "assumption": "Assumed the Gmail API (read, send and manage a user's mailbox). I did not assume the Gmail Postmaster Tools API or IMAP/SMTP access.",
+    "alternatives": [
+      { "label": "Gmail Postmaster Tools API (sender reputation data)", "query": "Gmail Postmaster Tools" },
+      { "label": "Google Workspace (Drive, Calendar and other Google products)", "query": "Google Drive" }
+    ]
+  },
+  "inputs": {
+    "assumedDefaults": [
+      "Audience not stated: all three stages (testing, private, public) are shown.",
+      "Account type not stated: the Blocked rating is not applied.",
+      "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+    ]
+  },
+  "pattern": "P3",
+  "sections": {
+    "verdict": {
+      "byStage": [
+        {
+          "stage": "testing",
+          "difficulty": "moderate",
+          "difficultyReason": "Moderate: no review, but end users see an unverified-app warning.",
+          "facts": {
+            "reviewRequired": false,
+            "securityAssessment": false,
+            "anyFee": false,
+            "oneOffCostUsd": null,
+            "prerequisites": [],
+            "endUserWarning": true,
+            "ineligibleAccountTypes": [],
+            "claimIds": [
+              "v-testing-trigger",
+              "v-testing-review",
+              "v-testing-effort",
+              "v-testing-wait",
+              "v-testing-cost-oneoff"
+            ]
+          },
+          "trigger": {
+            "id": "v-testing-trigger",
+            "text": "Every app that uses OAuth 2.0 needs a consent screen. For an External app in testing, you add test users under Audience > Test users > Add users, then Save.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "All apps using OAuth 2.0 require a consent screen configuration, but you only need to list scopes for apps used by people outside your Google Workspace organization."
+              },
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "Under **Test users**, click **Add users**."
+              },
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you selected **External** for user type, add test users:"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "reviewRequired": {
+            "id": "v-testing-review",
+            "text": "No Google review is described for the testing stage. An 'unverified app' screen can appear while testing, and a verification request removes it.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you see **unverified app** on the screen when testing your application, you must submit a verification request to remove it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "effort": {
+            "id": "v-testing-effort",
+            "text": "Use the setup tool to create a project and enable the Gmail API. Then choose Create credentials > OAuth client ID. Then configure Google Auth platform > Branding. The setup wizard asks for App name, User support email, Audience and a contact Email address, and you must agree to the API Services User Data Policy. Placeholder consent screen information is allowed before release.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                "title": "Implement server-side authorization | Gmail | Google for Developers",
+                "retrievedAt": "2026-12-05",
+                "quote": "use the setup tool, which guides you through creating a project in the Google API Console and enabling the API."
+              },
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                "title": "Implement server-side authorization | Gmail | Google for Developers",
+                "retrievedAt": "2026-12-05",
+                "quote": "click **Create credentials > OAuth client ID** to create your OAuth 2.0 credentials"
+              },
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "go to Menu menu > **Google Auth platform** > **Branding**."
+              },
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "select **I agree to the Google API Services: User Data Policy**."
+              },
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you don't know required consent screen information, you can use placeholder information prior to release."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "wait": {
+            "claim": {
+              "id": "v-testing-wait",
+              "text": "No wait is described for the testing stage. It is unknown, but likely none, since no review is involved.",
+              "tag": "I",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                  "title": "Configure the OAuth consent screen and choose scopes",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "All apps using OAuth 2.0 require a consent screen configuration, but you only need to list scopes for apps used by people outside your Google Workspace organization."
+                },
+                {
+                  "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                  "title": "Configure the OAuth consent screen and choose scopes",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Under **Test users**, click **Add users**."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            "unknown": true
+          },
+          "cost": {
+            "oneOff": {
+              "id": "v-testing-cost-oneoff",
+              "text": "No fee for testing is stated in the notes. Google does not charge for verification itself.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://groups.google.com/g/google-apps-script-community/c/XgsHT2Fr7u8",
+                  "title": "Casa verification",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "$540 for Tier 2 (per year)"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          }
+        },
+        {
+          "stage": "private",
+          "difficulty": "easy",
+          "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+          "facts": {
+            "reviewRequired": false,
+            "securityAssessment": false,
+            "anyFee": false,
+            "oneOffCostUsd": null,
+            "prerequisites": [],
+            "endUserWarning": false,
+            "ineligibleAccountTypes": [],
+            "claimIds": [
+              "v-private-trigger",
+              "v-private-review",
+              "v-private-effort",
+              "v-private-wait",
+              "v-private-cost-oneoff"
+            ]
+          },
+          "trigger": {
+            "id": "v-private-trigger",
+            "text": "This stage applies to an app used only inside your own Google Workspace organization (Internal user type).",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "For apps used only internally by your Google Workspace organization, scopes aren't listed on the consent screen and use of restricted or sensitive scopes doesn't require further review by Google."
+              },
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you selected **External** for user type, add test users:"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "reviewRequired": {
+            "id": "v-private-review",
+            "text": "For apps used only internally by your Workspace organization, scopes are not listed on the consent screen. Sensitive or restricted scopes need no further Google review.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "For apps used only internally by your Google Workspace organization, scopes aren't listed on the consent screen and use of restricted or sensitive scopes doesn't require further review by Google."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "effort": {
+            "id": "v-private-effort",
+            "text": "Choose Internal as the user type during consent setup and register the OAuth client. Users must belong to your Workspace organization.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you selected **External** for user type, add test users:"
+              },
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "For apps used only internally by your Google Workspace organization, scopes aren't listed on the consent screen and use of restricted or sensitive scopes doesn't require further review by Google."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "wait": {
+            "claim": {
+              "id": "v-private-wait",
+              "text": "No review wait is described for internal apps.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                  "title": "Configure the OAuth consent screen and choose scopes",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "For apps used only internally by your Google Workspace organization, scopes aren't listed on the consent screen and use of restricted or sensitive scopes doesn't require further review by Google."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            "unknown": true
+          },
+          "cost": {
+            "oneOff": {
+              "id": "v-private-cost-oneoff",
+              "text": "No cost is stated for internal-only apps in the notes.",
+              "tag": "?",
+              "sources": [],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "unknown" }
+            }
+          }
+        },
+        {
+          "stage": "public",
+          "difficulty": "very_hard",
+          "difficultyReason": "Very hard: review required and security assessment required, wait may exceed 8 weeks.",
+          "facts": {
+            "reviewRequired": true,
+            "reviewKind": "review",
+            "securityAssessment": true,
+            "anyFee": true,
+            "oneOffCostUsd": 540,
+            "prerequisites": [{ "kind": "off_console", "claimId": "v-prereq-casa" }],
+            "endUserWarning": true,
+            "ineligibleAccountTypes": [],
+            "claimIds": [
+              "v-public-trigger",
+              "v-public-review",
+              "v-public-effort",
+              "v-public-wait",
+              "v-public-cost-oneoff",
+              "v-prereq-casa"
+            ]
+          },
+          "trigger": {
+            "id": "v-public-trigger",
+            "text": "A public app that uses sensitive or restricted scopes must complete verification before it gets access. Adding users outside your organisation, or going past 100 users while unverified, runs into the unverified-app limits.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "If your public application uses scopes that permit access to certain user data, it must complete a verification process."
+              },
+              {
+                "url": "https://support.google.com/cloud/answer/9110914",
+                "title": "OAuth App Verification Help Center",
+                "retrievedAt": "2026-12-05",
+                "quote": "Apps that request access to scopes categorized as ***sensitive* or *restricted*** must complete Google's OAuth app verification before being granted access."
+              },
+              {
+                "url": "https://knowledge.workspace.google.com/admin/apps/authorize-unverified-third-party-apps",
+                "title": "Authorize unverified third-party apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Unverified third-party apps that access Gmail data and have more than 100 users worldwide are subject to restrictions"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "downgraded", "note": "States a number without saying where it comes from." }
+          },
+          "reviewRequired": {
+            "id": "v-public-review",
+            "text": "Sensitive scopes need basic and additional verification. Restricted scopes also need a security assessment. Apps with only non-sensitive scopes need not be verified, but showing an app name and logo needs lighter brand verification. Unverified apps show 'Google hasn't verified this app' and can fail with access_denied. Testing status caps users at 100, and authorizations expire after 7 days with invalid_grant.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://support.google.com/cloud/answer/9110914",
+                "title": "OAuth App Verification Help Center",
+                "retrievedAt": "2026-12-05",
+                "quote": "if you want your app to display an app name and logo on the OAuth consent screen, you will need to complete a lighter-weight verification process"
+              },
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "Sensitive and restricted scopes require additional verification and security assessments due to their access levels to user data"
+              },
+              {
+                "url": "https://www.unipile.com/google-oauth-gmail-api-errors/",
+                "title": "Google OAuth Errors: Fix invalid_grant and 6 More",
+                "retrievedAt": "2026-12-05",
+                "quote": "App uses sensitive/restricted scopes but has not completed Google verification; Testing mode caps at 100 users"
+              },
+              {
+                "url": "https://ssojet.com/blog/google-oauth-consent-screen-issues-verification-requirements",
+                "title": "Google OAuth Consent Screen Errors and App Verification",
+                "retrievedAt": "2026-12-05",
+                "quote": "test-user authorizations and their refresh tokens expire 7 days after consent, and the token endpoint returns invalid_grant"
+              },
+              {
+                "url": "https://www.unipile.com/google-oauth-100-user-limit/",
+                "title": "Google OAuth 100 User Limit: How to Scale Past the Cap",
+                "retrievedAt": "2026-12-05",
+                "quote": "When approved, the 100-user cap is removed for your verified scopes, and authorizations no longer expire after 7 days"
+              }
+            ],
+            "basis": "Reports describe the 100-user cap and 7-day expiry for Testing status",
+            "errorStrings": ["access_denied", "invalid_grant"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "effort": {
+            "id": "v-public-effort",
+            "text": "Submit the verification request, then complete the security assessment for restricted scopes. Restricted-scope apps must be re-verified every year. Some config changes to a verified app also need re-verification.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "Sensitive and restricted scopes require additional verification and security assessments due to their access levels to user data"
+              },
+              {
+                "url": "https://support.google.com/cloud/answer/9110914",
+                "title": "OAuth App Verification Help Center",
+                "retrievedAt": "2026-12-05",
+                "quote": "Apps requesting restricted scopes data need to complete “re-verification” annually."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "wait": {
+            "claim": {
+              "id": "v-public-wait",
+              "text": "Google says restricted-scope verification can take several weeks. Reports say 6 weeks for restricted scopes, 4-6 weeks for the CASA Tier 2 step, and 6-12 weeks for the full first cycle. These are rough, secondhand figures.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+                  "title": "Restricted scope verification | Google for Developers",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "the restricted scopes verification process can potentially take several weeks to complete"
+                },
+                {
+                  "url": "https://imisofts.com/blog/google-oauth-verification-restricted-scopes/",
+                  "title": "Google OAuth Verification: One Setting Skips the Security Audit",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "brand verification two to three business days, sensitive scope verification ten business days, and restricted scope verification six weeks"
+                },
+                {
+                  "url": "https://note.com/fair_badger8042/n/n87d94041ea6e?hl=en",
+                  "title": "How I was charged $540 for Google OAuth verification as an indie developer and switched to IMAP implementation",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "CASA Tier 2 details: • Security assessment • Vulnerability assessment • Report creation Duration: 4 to 6 weeks"
+                },
+                {
+                  "url": "https://www.explosion.com/210203/gmail-api-integration-guide-oauth-scopes-and-casa/",
+                  "title": "Gmail API Integration Guide: OAuth, Scopes, and CASA",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "commonly runs six to twelve weeks end to end"
+                }
+              ],
+              "basis": "a blog quoting Google's FAQ, a developer report and a vendor guide",
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            "lowDays": 42,
+            "highDays": 84,
+            "unknown": false
+          },
+          "cost": {
+            "oneOff": {
+              "id": "v-public-cost-oneoff",
+              "text": "Google does not charge for verification itself. The cost is the CASA Tier 2 lab fee, which one developer reports as $540 per year. Another author gives a range of $540 to $1,800 per year.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://groups.google.com/g/google-apps-script-community/c/XgsHT2Fr7u8",
+                  "title": "Casa verification",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "$540 for Tier 2 (per year)"
+                },
+                {
+                  "url": "https://bright-softwares.com/blog/en/google-workspace/the-50000-gmail-add-on-myth-what-google-s-casa-certification-really-costs",
+                  "title": "The $50,000 Gmail Add-on Myth: What Google's CASA Certification Really Costs",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "the actual pricing range for Tier 2 certification is $540 to $1,800 per year"
+                }
+              ],
+              "basis": "a Google community post and one blog author",
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            "recurring": {
+              "id": "v-public-cost-recurring",
+              "text": "The assessment must be redone every 12 months, so the cost recurs. Restricted-scope apps also need annual re-verification.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+                  "title": "Google OAuth Verification and CASA for AI Apps",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "the assessment has to be redone every 12 months"
+                },
+                {
+                  "url": "https://support.google.com/cloud/answer/9110914",
+                  "title": "OAuth App Verification Help Center",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Apps requesting restricted scopes data need to complete “re-verification” annually."
+                }
+              ],
+              "basis": "a vendor blog and Google's verification help page",
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          }
+        }
+      ],
+      "doThisNext": {
+        "byState": {
+          "S0": "Start now: Decide the minimum scopes before submitting.",
+          "S1": "Start now: Decide the minimum scopes before submitting.",
+          "S1a": "Start now: Decide the minimum scopes before submitting.",
+          "S1b": "Start now: Decide the minimum scopes before submitting.",
+          "S2": "Start now: Decide the minimum scopes before submitting.",
+          "S3": "Start now: Decide the minimum scopes before submitting.",
+          "S4": "Start now: Decide the minimum scopes before submitting.",
+          "S5": "Start now: Decide the minimum scopes before submitting.",
+          "S6": "Start now: Decide the minimum scopes before submitting.",
+          "S7": "Start now: Decide the minimum scopes before submitting.",
+          "S8": "Submit for verification and wait.",
+          "S9": "Answer reviewer questions and fix findings.",
+          "S10": "Confirm approval and publish.",
+          "S11": "Hand to your coding agent: Onboard production users (guide as Markdown: /guides/gmail.md).",
+          "S12": "Keep the app compliant."
+        },
+        "default": "Start now: Decide the minimum scopes before submitting."
+      }
+    },
+    "needOwnApp": {
+      "managedAvailable": true,
+      "snapshotDate": "2026-12-05",
+      "claims": [
+        {
+          "id": "composio.managed",
+          "text": "Composio offers a managed OAuth app for Gmail, so you can connect users without your own app while prototyping; production branding, scopes or quota may still need your own app.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/managed-auth",
+              "title": "Composio managed-auth directory",
+              "retrievedAt": "2026-12-05",
+              "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "v-ownapp-composio",
+          "text": "Composio offers a managed OAuth app for Gmail, so you can prototype without your own app. Production branding, scopes or quota may still need your own app.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/managed-auth",
+              "title": "Composio managed-auth directory",
+              "retrievedAt": "2026-12-05",
+              "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "v-ownapp-redirect",
+          "text": "If you create your own app, register the redirect URI from your Composio auth config (the oauth_redirect_uri field) in the Google console. The two must match exactly.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+              "title": "Composio: custom app vs managed app",
+              "retrievedAt": "2026-12-05",
+              "quote": "For OAuth toolkits, register an app in the provider's developer portal and add the redirect URI from the dashboard."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "v-ownapp-verification",
+          "text": "With your own app you carry the verification burden for sensitive and restricted scopes. It is unknown whether Composio's managed app covers production use for restricted Gmail scopes.",
+          "tag": "?",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/9110914",
+              "title": "OAuth App Verification Help Center",
+              "retrievedAt": "2026-12-05",
+              "quote": "Apps that request access to scopes categorized as ***sensitive* or *restricted*** must complete Google's OAuth app verification before being granted access."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        }
+      ]
+    },
+    "scopes": {
+      "tiers": [
+        {
+          "scope": "https://www.googleapis.com/auth/gmail.labels",
+          "tier": "basic",
+          "claim": {
+            "id": "v-scope-labels",
+            "text": "gmail.labels is non-sensitive.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "`https://www.googleapis.com/auth/gmail.labels` | See and edit your email labels."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        },
+        {
+          "scope": "https://www.googleapis.com/auth/gmail.send",
+          "tier": "sensitive",
+          "claim": {
+            "id": "v-scope-send",
+            "text": "gmail.send is a sensitive scope.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "`https://www.googleapis.com/auth/gmail.send` | Send email on your behalf."
+              },
+              {
+                "url": "https://developer.nylas.com/docs/provider-guides/google/google-verification-security-assessment-guide/",
+                "title": "Gmail restricted scopes: verification and CASA",
+                "retrievedAt": "2026-12-05",
+                "quote": "The Google verification and security assessment processes can take several weeks or longer"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        },
+        {
+          "scope": "https://www.googleapis.com/auth/gmail.readonly",
+          "tier": "restricted",
+          "claim": {
+            "id": "v-scope-readonly",
+            "text": "gmail.readonly is listed under Restricted scopes.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "`https://www.googleapis.com/auth/gmail.readonly` | View your email messages and settings."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        },
+        {
+          "scope": "https://www.googleapis.com/auth/gmail.modify",
+          "tier": "restricted",
+          "claim": {
+            "id": "v-scope-modify",
+            "text": "gmail.modify is listed under Restricted scopes.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "`https://www.googleapis.com/auth/gmail.readonly` | View your email messages and settings."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        },
+        {
+          "scope": "https://www.googleapis.com/auth/gmail.metadata",
+          "tier": "restricted",
+          "claim": {
+            "id": "v-scope-metadata",
+            "text": "gmail.metadata is listed under Restricted scopes.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "`https://www.googleapis.com/auth/gmail.readonly` | View your email messages and settings."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        }
+      ],
+      "options": [
+        {
+          "title": "Use the narrowest scopes",
+          "tradeoff": "Fewer features, but a lighter review path and possibly no security assessment.",
+          "claims": [
+            {
+              "id": "v-opt-narrow",
+              "text": "Google advises non-sensitive scopes where possible. Developers report that narrow scopes and passing review before exceeding 100 users avoid most access_denied cases.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                  "title": "Choose Gmail API scopes",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Whenever possible, use non-sensitive scopes to narrow access to only the specific features needed by an app."
+                },
+                {
+                  "url": "https://developer.nylas.com/docs/cookbook/use-cases/build/fix-google-access-denied/",
+                  "title": "Fix Google access_denied OAuth errors",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "request the narrowest scopes your features actually use, set the app to In production and pass review before you exceed 100 users"
+                }
+              ],
+              "basis": "Google's scopes page and a developer cookbook",
+              "errorStrings": ["access_denied"],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "title": "Keep the app internal",
+          "tradeoff": "Only works for users inside your own Workspace organization.",
+          "claims": [
+            {
+              "id": "v-opt-internal",
+              "text": "Internal apps using sensitive or restricted scopes need no further Google review.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                  "title": "Configure the OAuth consent screen and choose scopes",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "For apps used only internally by your Google Workspace organization, scopes aren't listed on the consent screen and use of restricted or sensitive scopes doesn't require further review by Google."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "title": "Use Composio's managed app while prototyping",
+          "tradeoff": "Fast start, but production branding, scopes or quota may need your own app.",
+          "claims": [
+            {
+              "id": "v-opt-managed",
+              "text": "Composio's managed Gmail app lets you connect users without your own app while prototyping.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/managed-auth",
+                  "title": "Composio managed-auth directory",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "title": "Switch to another access method",
+          "tradeoff": "Avoids the Gmail API fee but loses its user experience.",
+          "claims": [
+            {
+              "id": "v-opt-imap",
+              "text": "One indie developer dropped the Gmail API for IMAP because the $540 fee was too much with no revenue.",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://note.com/fair_badger8042/n/n87d94041ea6e?hl=en",
+                  "title": "How I was charged $540 for Google OAuth verification as an indie developer and switched to IMAP implementation",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Can use Gmail API (best UX) Cons: Too expensive, cannot recover investment with zero revenue"
+                }
+              ],
+              "basis": "one developer's report",
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        }
+      ]
+    },
+    "startNow": [
+      {
+        "id": "v-start-casa",
+        "item": "Plan the security assessment if you need restricted scopes",
+        "owner": "developer",
+        "leadTime": {
+          "id": "v-start-casa-lead",
+          "text": "Reports put the CASA Tier 2 step at 4-6 weeks, and the full first cycle at 6-12 weeks.",
+          "tag": "R",
+          "sources": [
+            {
+              "url": "https://note.com/fair_badger8042/n/n87d94041ea6e?hl=en",
+              "title": "How I was charged $540 for Google OAuth verification as an indie developer and switched to IMAP implementation",
+              "retrievedAt": "2026-12-05",
+              "quote": "CASA Tier 2 details: • Security assessment • Vulnerability assessment • Report creation Duration: 4 to 6 weeks"
+            },
+            {
+              "url": "https://www.explosion.com/210203/gmail-api-integration-guide-oauth-scopes-and-casa/",
+              "title": "Gmail API Integration Guide: OAuth, Scopes, and CASA",
+              "retrievedAt": "2026-12-05",
+              "quote": "commonly runs six to twelve weeks end to end"
+            }
+          ],
+          "basis": "a developer report and a vendor guide",
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "claims": [
+          {
+            "id": "v-start-casa-claim",
+            "text": "Restricted scopes need a security assessment on top of verification.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "Sensitive and restricted scopes require additional verification and security assessments due to their access levels to user data"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "v-start-scopes",
+        "item": "Decide the minimum scopes before submitting",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-start-scopes-claim",
+            "text": "Changing the requested scopes later can need re-verification and shows users the permission dialog again.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://support.google.com/cloud/answer/9110914",
+                "title": "OAuth App Verification Help Center",
+                "retrievedAt": "2026-12-05",
+                "quote": "Apps requesting restricted scopes data need to complete “re-verification” annually."
+              },
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                "title": "Implement server-side authorization | Gmail | Google for Developers",
+                "retrievedAt": "2026-12-05",
+                "quote": "the user only sees the permission dialog if your app's client ID changes or the requested scopes change."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The cited re-verification quote is about annual re-verification for restricted scopes and does not say that changing requested scopes triggers re-verification; only the repeat permission dialog is established."
+            }
+          }
+        ]
+      },
+      {
+        "id": "v-start-consent",
+        "item": "Configure the consent screen",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-start-consent-claim",
+            "text": "Consent screen setup in Google Auth platform > Branding is required, and the screen cannot be removed once configured.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "go to Menu menu > **Google Auth platform** > **Branding**."
+              },
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "you can't remove the OAuth 2.0 consent screen after you've configured it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "prereq-v-prereq-casa",
+        "item": "Complete the CASA security assessment",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-prereq-casa",
+            "text": "Restricted scopes also need a security assessment in addition to verification. Reports name it CASA Tier 2.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "Sensitive and restricted scopes require additional verification and security assessments due to their access levels to user data"
+              },
+              {
+                "url": "https://note.com/fair_badger8042/n/n87d94041ea6e?hl=en",
+                "title": "How I was charged $540 for Google OAuth verification as an indie developer and switched to IMAP implementation",
+                "retrievedAt": "2026-12-05",
+                "quote": "CASA Tier 2 details: • Security assessment • Vulnerability assessment • Report creation Duration: 4 to 6 weeks"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "s-create-project",
+        "stage": "testing",
+        "journeyState": "S2",
+        "title": "Create a Google API Console project and enable Gmail API",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-setup-tool",
+            "text": "Start with Google's setup tool, which guides you through creating a project in the Google API Console and enabling the Gmail API.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                "title": "Implement server-side authorization | Gmail | Google for Developers",
+                "retrievedAt": "2026-12-05",
+                "quote": "use the setup tool, which guides you through creating a project in the Google API Console and enabling the API."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://developers.google.com/workspace/gmail/api/auth/web-server"
+      },
+      {
+        "id": "s-create-client",
+        "stage": "testing",
+        "journeyState": "S3",
+        "title": "Create an OAuth client ID",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-create-client-click",
+            "text": "On the Credentials page click Create credentials > OAuth client ID, then pick an application type.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                "title": "Implement server-side authorization | Gmail | Google for Developers",
+                "retrievedAt": "2026-12-05",
+                "quote": "click **Create credentials > OAuth client ID** to create your OAuth 2.0 credentials"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-client-fields",
+            "text": "Depending on the client type, the client ID page can show a client secret, JavaScript origins and redirect URIs.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                "title": "Implement server-side authorization | Gmail | Google for Developers",
+                "retrievedAt": "2026-12-05",
+                "quote": "parameters vary depending on the ID type, but might include email address, client secret, JavaScript origins, or redirect URIs."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://developers.google.com/workspace/gmail/api/auth/web-server"
+      },
+      {
+        "id": "s-register-composio-redirect",
+        "stage": "testing",
+        "journeyState": "S3",
+        "title": "Register the Composio redirect URI in the Google console",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-composio-redirect",
+            "text": "Register the redirect URI shown in your Composio auth config (its oauth_redirect_uri field) in the Google console as an authorized redirect URI on your OAuth client. The two must match exactly.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+                "title": "Composio: custom app vs managed app",
+                "retrievedAt": "2026-12-05",
+                "quote": "For OAuth toolkits, register an app in the provider's developer portal and add the redirect URI from the dashboard."
+              },
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                "title": "Implement server-side authorization | Gmail | Google for Developers",
+                "retrievedAt": "2026-12-05",
+                "quote": "parameters vary depending on the ID type, but might include email address, client secret, JavaScript origins, or redirect URIs."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-composio-managed",
+            "text": "Composio offers a managed OAuth app for Gmail for prototyping. Production branding, scopes or quota may still need your own app.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://docs.composio.dev/toolkits/managed-auth",
+                "title": "Composio managed-auth directory",
+                "retrievedAt": "2026-12-05",
+                "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The quote only defines when a toolkit shows as Composio-managed; it does not say Gmail is managed, mention prototyping, or say production needs your own app."
+            }
+          }
+        ],
+        "officialLink": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app"
+      },
+      {
+        "id": "s-configure-consent",
+        "stage": "testing",
+        "journeyState": "S4",
+        "title": "Configure the consent screen and branding",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-consent-required",
+            "text": "Every app that uses OAuth 2.0 needs a consent screen configuration.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "All apps using OAuth 2.0 require a consent screen configuration, but you only need to list scopes for apps used by people outside your Google Workspace organization."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-consent-path",
+            "text": "Go to Google Auth platform > Branding. If the platform is not set up, click Get Started.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "go to Menu menu > **Google Auth platform** > **Branding**."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-consent-wizard",
+            "text": "The wizard asks for App name, User support email, Audience (user type) and a contact Email address. You must agree to the Google API Services User Data Policy.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "select **I agree to the Google API Services: User Data Policy**."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-consent-placeholder",
+            "text": "You can use placeholder consent screen information before release. Once configured, the consent screen cannot be removed.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you don't know required consent screen information, you can use placeholder information prior to release."
+              },
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "you can't remove the OAuth 2.0 consent screen after you've configured it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://developers.google.com/workspace/guides/configure-oauth-consent"
+      },
+      {
+        "id": "s-choose-scopes",
+        "stage": "testing",
+        "journeyState": "S5",
+        "title": "Choose the narrowest Gmail scopes",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-scopes-console",
+            "text": "Add scopes under Data Access > Add or Remove Scopes. The page lists non-sensitive, sensitive and restricted sections.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "click **Data Access** **>** **Add or Remove Scopes**."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-scope-classes",
+            "text": "gmail.labels is non-sensitive, gmail.send is sensitive, and gmail.readonly, gmail.metadata and gmail.modify are restricted.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "`https://www.googleapis.com/auth/gmail.labels` | See and edit your email labels."
+              },
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "`https://www.googleapis.com/auth/gmail.send` | Send email on your behalf."
+              },
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "`https://www.googleapis.com/auth/gmail.readonly` | View your email messages and settings."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-scope-narrow",
+            "text": "Google advises using non-sensitive scopes where possible and only what the app needs.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "Whenever possible, use non-sensitive scopes to narrow access to only the specific features needed by an app."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://developers.google.com/workspace/guides/configure-oauth-consent"
+      },
+      {
+        "id": "s-test-own",
+        "stage": "testing",
+        "journeyState": "S6",
+        "title": "Test with your own account as a test user",
+        "owner": "developer",
+        "environment": "dev",
+        "claims": [
+          {
+            "id": "s-test-users",
+            "text": "For External apps, add test users under Audience > Test users > Add users, then Save.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "Under **Test users**, click **Add users**."
+              },
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you selected **External** for user type, add test users:"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-test-unverified",
+            "text": "An unverified app screen can appear while testing. Submitting a verification request removes it.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you see **unverified app** on the screen when testing your application, you must submit a verification request to remove it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-test-expiry",
+            "text": "Reported: in Testing status, test-user authorizations and refresh tokens expire after 7 days, and the token endpoint returns invalid_grant.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://ssojet.com/blog/google-oauth-consent-screen-issues-verification-requirements",
+                "title": "Google OAuth Consent Screen Errors and App Verification",
+                "retrievedAt": "2026-12-05",
+                "quote": "test-user authorizations and their refresh tokens expire 7 days after consent, and the token endpoint returns invalid_grant"
+              }
+            ],
+            "basis": "one 2026 blog report",
+            "errorStrings": ["invalid_grant"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-test-cap",
+            "text": "Reported: unverified apps in Testing status are limited to 100 test users.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://www.unipile.com/google-oauth-100-user-limit/",
+                "title": "Google OAuth 100 User Limit: How to Scale Past the Cap",
+                "retrievedAt": "2026-12-05",
+                "quote": "When approved, the 100-user cap is removed for your verified scopes, and authorizations no longer expire after 7 days"
+              },
+              {
+                "url": "https://www.unipile.com/google-oauth-gmail-api-errors/",
+                "title": "Google OAuth Errors: Fix invalid_grant and 6 More",
+                "retrievedAt": "2026-12-05",
+                "quote": "App uses sensitive/restricted scopes but has not completed Google verification; Testing mode caps at 100 users"
+              }
+            ],
+            "basis": "two vendor reports",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://developers.google.com/workspace/guides/configure-oauth-consent"
+      },
+      {
+        "id": "s-private-internal",
+        "stage": "private",
+        "journeyState": "S6",
+        "title": "Use the app inside your own Workspace organization",
+        "owner": "customer_admin",
+        "claims": [
+          {
+            "id": "s-internal-no-review",
+            "text": "For apps used only inside your own Google Workspace organization, scopes are not listed on the consent screen and restricted or sensitive scopes need no further Google review.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "For apps used only internally by your Google Workspace organization, scopes aren't listed on the consent screen and use of restricted or sensitive scopes doesn't require further review by Google."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-internal-composio",
+            "text": "Using Composio's managed app instead of your own is an option while prototyping.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://docs.composio.dev/toolkits/managed-auth",
+                "title": "Composio managed-auth directory",
+                "retrievedAt": "2026-12-05",
+                "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The cited quote is generic about Composio-managed toolkits and does not show that a managed Gmail app exists or suits prototyping."
+            }
+          }
+        ],
+        "officialLink": "https://developers.google.com/workspace/guides/configure-oauth-consent"
+      },
+      {
+        "id": "s-prepare-submission",
+        "stage": "public",
+        "journeyState": "S7",
+        "title": "Prepare the verification submission",
+        "owner": "developer",
+        "environment": "prod",
+        "checklist": [
+          {
+            "item": "Homepage",
+            "claim": {
+              "id": "s-ck-homepage",
+              "text": "The notes do not state homepage requirements; check Google's verification help page.",
+              "tag": "?",
+              "sources": [],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "unknown" }
+            }
+          },
+          {
+            "item": "Privacy policy",
+            "claim": {
+              "id": "s-ck-privacy",
+              "text": "The notes do not state privacy policy requirements; check Google's verification help page.",
+              "tag": "?",
+              "sources": [],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "unknown" }
+            }
+          },
+          {
+            "item": "Demo video",
+            "claim": {
+              "id": "s-ck-video",
+              "text": "The notes do not state demo video requirements; check Google's verification help page.",
+              "tag": "?",
+              "sources": [],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "unknown" }
+            }
+          },
+          {
+            "item": "Scope justification",
+            "claim": {
+              "id": "s-ck-justify",
+              "text": "Google advises requesting only the scopes the app needs; the notes do not describe the justification format.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                  "title": "Choose Gmail API scopes",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Whenever possible, use non-sensitive scopes to narrow access to only the specific features needed by an app."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          },
+          {
+            "item": "Security assessment for restricted scopes",
+            "claim": {
+              "id": "s-ck-assess",
+              "text": "Restricted scopes also need a security assessment, on top of basic and additional verification for sensitive scopes.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                  "title": "Configure the OAuth consent screen and choose scopes",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Sensitive and restricted scopes require additional verification and security assessments due to their access levels to user data"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          }
+        ],
+        "claims": [
+          {
+            "id": "s-review-needed",
+            "text": "A public app that uses sensitive or restricted scopes must complete Google's OAuth app verification before being granted access.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "If your public application uses scopes that permit access to certain user data, it must complete a verification process."
+              },
+              {
+                "url": "https://support.google.com/cloud/answer/9110914",
+                "title": "OAuth App Verification Help Center",
+                "retrievedAt": "2026-12-05",
+                "quote": "Apps that request access to scopes categorized as ***sensitive* or *restricted*** must complete Google's OAuth app verification before being granted access."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-review-nonsensitive",
+            "text": "Apps using only non-sensitive scopes need no verification. Showing an app name and logo needs a lighter brand verification.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://support.google.com/cloud/answer/9110914",
+                "title": "OAuth App Verification Help Center",
+                "retrievedAt": "2026-12-05",
+                "quote": "if you want your app to display an app name and logo on the OAuth consent screen, you will need to complete a lighter-weight verification process"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-cost",
+            "text": "Google does not charge for verification itself. One developer reports the CASA Tier 2 lab fee as $540 per year; another author says $540 to $1,800 per year.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://groups.google.com/g/google-apps-script-community/c/XgsHT2Fr7u8",
+                "title": "Casa verification",
+                "retrievedAt": "2026-12-05",
+                "quote": "$540 for Tier 2 (per year)"
+              },
+              {
+                "url": "https://bright-softwares.com/blog/en/google-workspace/the-50000-gmail-add-on-myth-what-google-s-casa-certification-really-costs",
+                "title": "The $50,000 Gmail Add-on Myth: What Google's CASA Certification Really Costs",
+                "retrievedAt": "2026-12-05",
+                "quote": "the actual pricing range for Tier 2 certification is $540 to $1,800 per year"
+              }
+            ],
+            "basis": "a Google group post and one blog",
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "Neither cited quote says Google charges nothing for verification itself; they only give Tier 2 assessment prices."
+            }
+          },
+          {
+            "id": "s-cost-barrier",
+            "text": "One indie developer reported the fee was too much with no revenue and switched to IMAP.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://note.com/fair_badger8042/n/n87d94041ea6e?hl=en",
+                "title": "How I was charged $540 for Google OAuth verification as an indie developer and switched to IMAP implementation",
+                "retrievedAt": "2026-12-05",
+                "quote": "Can use Gmail API (best UX) Cons: Too expensive, cannot recover investment with zero revenue"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://support.google.com/cloud/answer/9110914"
+      },
+      {
+        "id": "s-submit-wait",
+        "stage": "public",
+        "journeyState": "S8",
+        "title": "Submit for verification and wait",
+        "owner": "provider",
+        "estTime": {
+          "id": "s-wait-est",
+          "text": "Google says restricted-scope verification can take several weeks. A blog citing Google's FAQ lists 2-3 business days for brand verification, 10 business days for sensitive scopes and 6 weeks for restricted scopes; check the FAQ.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+              "title": "Restricted scope verification | Google for Developers",
+              "retrievedAt": "2026-12-05",
+              "quote": "the restricted scopes verification process can potentially take several weeks to complete"
+            },
+            {
+              "url": "https://imisofts.com/blog/google-oauth-verification-restricted-scopes/",
+              "title": "Google OAuth Verification: One Setting Skips the Security Audit",
+              "retrievedAt": "2026-12-05",
+              "quote": "brand verification two to three business days, sensitive scope verification ten business days, and restricted scope verification six weeks"
+            }
+          ],
+          "basis": "Google's restricted scope page and a secondhand blog",
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "environment": "prod",
+        "claims": [
+          {
+            "id": "s-wait-casa",
+            "text": "One developer reports the CASA Tier 2 step alone takes 4-6 weeks.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://note.com/fair_badger8042/n/n87d94041ea6e?hl=en",
+                "title": "How I was charged $540 for Google OAuth verification as an indie developer and switched to IMAP implementation",
+                "retrievedAt": "2026-12-05",
+                "quote": "CASA Tier 2 details: • Security assessment • Vulnerability assessment • Report creation Duration: 4 to 6 weeks"
+              }
+            ],
+            "basis": "one developer's account",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-wait-cycle",
+            "text": "A vendor guide estimates the full first-time cycle at 6-12 weeks and another vendor says 2-6 months. Treat both as rough.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://www.explosion.com/210203/gmail-api-integration-guide-oauth-scopes-and-casa/",
+                "title": "Gmail API Integration Guide: OAuth, Scopes, and CASA",
+                "retrievedAt": "2026-12-05",
+                "quote": "commonly runs six to twelve weeks end to end"
+              }
+            ],
+            "basis": "two vendor guides",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+      },
+      {
+        "id": "s-reviewer-questions",
+        "stage": "public",
+        "journeyState": "S9",
+        "title": "Answer reviewer questions and fix findings",
+        "owner": "developer",
+        "environment": "prod",
+        "claims": [
+          {
+            "id": "s-reviewer-unknown",
+            "text": "The notes do not say what questions Google reviewers ask. The unknown is typical rejection reasons.",
+            "tag": "?",
+            "sources": [],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "unknown" }
+          },
+          {
+            "id": "s-reviewer-narrow",
+            "text": "Developers report that requesting the narrowest scopes and passing review before exceeding 100 users avoids most access_denied cases.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://developer.nylas.com/docs/cookbook/use-cases/build/fix-google-access-denied/",
+                "title": "Fix Google access_denied OAuth errors",
+                "retrievedAt": "2026-12-05",
+                "quote": "request the narrowest scopes your features actually use, set the app to In production and pass review before you exceed 100 users"
+              }
+            ],
+            "basis": "one vendor cookbook",
+            "errorStrings": ["access_denied"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "s-approved",
+        "stage": "public",
+        "journeyState": "S10",
+        "title": "Confirm approval and publish",
+        "owner": "provider",
+        "environment": "prod",
+        "claims": [
+          {
+            "id": "s-approved-cap",
+            "text": "Reported: once approved, the 100-user cap is removed for your verified scopes and authorizations no longer expire after 7 days.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://www.unipile.com/google-oauth-100-user-limit/",
+                "title": "Google OAuth 100 User Limit: How to Scale Past the Cap",
+                "retrievedAt": "2026-12-05",
+                "quote": "When approved, the 100-user cap is removed for your verified scopes, and authorizations no longer expire after 7 days"
+              }
+            ],
+            "basis": "one vendor report",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "s-production-users",
+        "stage": "public",
+        "journeyState": "S11",
+        "title": "Onboard production users",
+        "owner": "agent",
+        "environment": "prod",
+        "claims": [
+          {
+            "id": "s-prod-tokens",
+            "text": "The authorization code is one-time and is exchanged for a short-lived access token. With offline access you also get a refresh token.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                "title": "Implement server-side authorization | Gmail | Google for Developers",
+                "retrievedAt": "2026-12-05",
+                "quote": "it also receives a *refresh token* that it uses to receive a new access token after a previous token has expired."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-prod-store",
+            "text": "Store refresh tokens. Getting a new one needs approval_prompt=force, which shows the consent dialog again.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                "title": "Implement server-side authorization | Gmail | Google for Developers",
+                "retrievedAt": "2026-12-05",
+                "quote": "it must send a request with the `approval_prompt` query parameter set to `force`."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-prod-401",
+            "text": "Handle an HTTP 401 by redirecting the user to the authorization URL.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                "title": "Implement server-side authorization | Gmail | Google for Developers",
+                "retrievedAt": "2026-12-05",
+                "quote": "the code checks for an HTTP `401` status code, which you should handle by redirecting the user to the authorization URL."
+              }
+            ],
+            "errorStrings": ["401"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://developers.google.com/workspace/gmail/api/auth/web-server"
+      },
+      {
+        "id": "s-ongoing-compliance",
+        "stage": "after_approval",
+        "journeyState": "S12",
+        "title": "Keep the app compliant",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-ongoing-reverify",
+            "text": "Apps with restricted scopes must complete re-verification annually.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://support.google.com/cloud/answer/9110914",
+                "title": "OAuth App Verification Help Center",
+                "retrievedAt": "2026-12-05",
+                "quote": "Apps requesting restricted scopes data need to complete “re-verification” annually."
+              }
+            ],
+            "basis": "Google's verification help page",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://support.google.com/cloud/answer/9110914"
+      }
+    ],
+    "afterApproval": [
+      {
+        "obligation": "Re-verify the app",
+        "recurrence": "annually",
+        "claims": [
+          {
+            "id": "s-aa-reverify",
+            "text": "Apps requesting restricted scopes need to complete re-verification annually.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://support.google.com/cloud/answer/9110914",
+                "title": "OAuth App Verification Help Center",
+                "retrievedAt": "2026-12-05",
+                "quote": "Apps requesting restricted scopes data need to complete “re-verification” annually."
+              }
+            ],
+            "basis": "Google's verification help page",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "obligation": "Repeat the security assessment",
+        "recurrence": "every year",
+        "claims": [
+          {
+            "id": "s-aa-assess",
+            "text": "Reported: the assessment has to be redone every 12 months, so the cost recurs.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+                "title": "Google OAuth Verification and CASA for AI Apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "the assessment has to be redone every 12 months"
+              }
+            ],
+            "basis": "one vendor blog",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "obligation": "Re-verify after configuration changes",
+        "recurrence": "when config changes",
+        "claims": [
+          {
+            "id": "s-aa-config",
+            "text": "Some configuration changes to a verified app also need re-verification.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://support.google.com/cloud/answer/9110914",
+                "title": "OAuth App Verification Help Center",
+                "retrievedAt": "2026-12-05",
+                "quote": "Apps requesting restricted scopes data need to complete “re-verification” annually."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "obligation": "Handle revoked or invalid refresh tokens",
+        "recurrence": "ongoing",
+        "claims": [
+          {
+            "id": "s-aa-token",
+            "text": "Catch revoked or invalid refresh tokens and send the user back to the authorization URL.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                "title": "Implement server-side authorization | Gmail | Google for Developers",
+                "retrievedAt": "2026-12-05",
+                "quote": "the code checks for an HTTP `401` status code, which you should handle by redirecting the user to the authorization URL."
+              }
+            ],
+            "errorStrings": ["401"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      }
+    ],
+    "usersSee": {
+      "byStage": [
+        {
+          "stage": "testing",
+          "claims": [
+            {
+              "id": "s-us-test-unverified",
+              "text": "Users may see an unverified app screen while the app is being tested.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                  "title": "Choose Gmail API scopes",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "If you see **unverified app** on the screen when testing your application, you must submit a verification request to remove it."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            {
+              "id": "s-us-test-expire",
+              "text": "Reported: test users must re-authorize after 7 days.",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://ssojet.com/blog/google-oauth-consent-screen-issues-verification-requirements",
+                  "title": "Google OAuth Consent Screen Errors and App Verification",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "test-user authorizations and their refresh tokens expire 7 days after consent, and the token endpoint returns invalid_grant"
+                }
+              ],
+              "basis": "one blog report",
+              "errorStrings": ["invalid_grant"],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "stage": "private",
+          "claims": [
+            {
+              "id": "s-us-private",
+              "text": "For an internal Workspace app, scopes are not listed on the consent screen.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                  "title": "Configure the OAuth consent screen and choose scopes",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "For apps used only internally by your Google Workspace organization, scopes aren't listed on the consent screen and use of restricted or sensitive scopes doesn't require further review by Google."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            {
+              "id": "s-us-admin",
+              "text": "Workspace admins can restrict unverified apps, and unverified apps that access Gmail data with more than 100 users worldwide are subject to restrictions.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://knowledge.workspace.google.com/admin/apps/authorize-unverified-third-party-apps",
+                  "title": "Authorize unverified third-party apps",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Unverified third-party apps that access Gmail data and have more than 100 users worldwide are subject to restrictions"
+                }
+              ],
+              "basis": "Google Workspace admin help",
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "stage": "public",
+          "claims": [
+            {
+              "id": "s-us-public-warn",
+              "text": "Reported: sensitive or restricted scopes without verification show the Google hasn't verified this app screen and can end in access_denied.",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://www.unipile.com/google-oauth-gmail-api-errors/",
+                  "title": "Google OAuth Errors: Fix invalid_grant and 6 More",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "App uses sensitive/restricted scopes but has not completed Google verification; Testing mode caps at 100 users"
+                }
+              ],
+              "basis": "one vendor guide",
+              "errorStrings": ["access_denied"],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "stage": "after_approval",
+          "claims": [
+            {
+              "id": "s-us-after",
+              "text": "After the first grant, users see the permission dialog again only if the client ID or the requested scopes change.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                  "title": "Implement server-side authorization | Gmail | Google for Developers",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "the user only sees the permission dialog if your app's client ID changes or the requested scopes change."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        }
+      ],
+      "briefingNote": "You will be asked to sign in with Google and approve access to your Gmail. While the app is still being tested or reviewed, Google may show a warning that the app is unverified, and you may need to sign in again later. If you see the warning, tell the developer. After review you should only see the approval screen again if the app asks for new permissions."
+    },
+    "blockers": [
+      {
+        "title": "Unverified app screen or access_denied with sensitive or restricted scopes",
+        "journeyState": "S5",
+        "cause": {
+          "id": "b-unverified-access-denied",
+          "text": "The 'Google hasn't verified this app' screen and access_denied appear when an app uses sensitive or restricted scopes without completing Google verification. Testing mode also caps users at 100.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://www.unipile.com/google-oauth-gmail-api-errors/",
+              "title": "Google OAuth Errors: Fix invalid_grant and 6 More",
+              "retrievedAt": "2026-12-05",
+              "quote": "App uses sensitive/restricted scopes but has not completed Google verification; Testing mode caps at 100 users"
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/9110914",
+              "title": "OAuth App Verification Help Center",
+              "retrievedAt": "2026-12-05",
+              "quote": "Apps that request access to scopes categorized as ***sensitive* or *restricted*** must complete Google's OAuth app verification before being granted access."
+            }
+          ],
+          "basis": "one vendor guide (Unipile) for the 100-user cap",
+          "errorStrings": ["access_denied", "Google hasn't verified this app"],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-unverified-narrow-scopes",
+            "text": "Request the narrowest scopes your features use. Google advises non-sensitive scopes where possible.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "Whenever possible, use non-sensitive scopes to narrow access to only the specific features needed by an app."
+              },
+              {
+                "url": "https://developer.nylas.com/docs/cookbook/use-cases/build/fix-google-access-denied/",
+                "title": "Fix Google access_denied OAuth errors",
+                "retrievedAt": "2026-12-05",
+                "quote": "request the narrowest scopes your features actually use, set the app to In production and pass review before you exceed 100 users"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-unverified-submit",
+            "text": "Submit a verification request to remove the unverified app screen.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+                "title": "Choose Gmail API scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you see **unverified app** on the screen when testing your application, you must submit a verification request to remove it."
+              },
+              {
+                "url": "https://support.google.com/cloud/answer/9110914",
+                "title": "OAuth App Verification Help Center",
+                "retrievedAt": "2026-12-05",
+                "quote": "Apps that request access to scopes categorized as ***sensitive* or *restricted*** must complete Google's OAuth app verification before being granted access."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-unverified-test-users",
+            "text": "While testing, add test users under Audience > Test users > Add users, then Save.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "Under **Test users**, click **Add users**."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Restricted scope verification and security assessment",
+        "journeyState": "S8",
+        "cause": {
+          "id": "b-restricted-review",
+          "text": "Sensitive scopes need basic and additional verification. Restricted scopes also need a security assessment. Google says restricted scope verification can take several weeks.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+              "title": "Configure the OAuth consent screen and choose scopes",
+              "retrievedAt": "2026-12-05",
+              "quote": "Sensitive and restricted scopes require additional verification and security assessments due to their access levels to user data"
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+              "title": "Restricted scope verification | Google for Developers",
+              "retrievedAt": "2026-12-05",
+              "quote": "the restricted scopes verification process can potentially take several weeks to complete"
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-review-timing-reported",
+            "text": "A blog reports that Google's FAQ lists 2-3 business days for brand verification, 10 business days for sensitive scopes and 6 weeks for restricted scopes. This is secondhand, so check the Google FAQ.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://imisofts.com/blog/google-oauth-verification-restricted-scopes/",
+                "title": "Google OAuth Verification: One Setting Skips the Security Audit",
+                "retrievedAt": "2026-12-05",
+                "quote": "brand verification two to three business days, sensitive scope verification ten business days, and restricted scope verification six weeks"
+              }
+            ],
+            "basis": "one blog citing Google's OAuth App Verification FAQ",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-review-casa-time",
+            "text": "One developer reports the CASA Tier 2 step alone takes 4-6 weeks. A vendor guide estimates the full first-time cycle at 6-12 weeks.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://note.com/fair_badger8042/n/n87d94041ea6e?hl=en",
+                "title": "How I was charged $540 for Google OAuth verification as an indie developer and switched to IMAP implementation",
+                "retrievedAt": "2026-12-05",
+                "quote": "CASA Tier 2 details: • Security assessment • Vulnerability assessment • Report creation Duration: 4 to 6 weeks"
+              },
+              {
+                "url": "https://www.explosion.com/210203/gmail-api-integration-guide-oauth-scopes-and-casa/",
+                "title": "Gmail API Integration Guide: OAuth, Scopes, and CASA",
+                "retrievedAt": "2026-12-05",
+                "quote": "commonly runs six to twelve weeks end to end"
+              }
+            ],
+            "basis": "one developer report and one vendor guide",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-review-cost",
+            "text": "Google does not charge for verification itself. One developer reports the CASA Tier 2 lab fee as $540 per year. Another author gives a range of $540 to $1,800 per year.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://groups.google.com/g/google-apps-script-community/c/XgsHT2Fr7u8",
+                "title": "Casa verification",
+                "retrievedAt": "2026-12-05",
+                "quote": "$540 for Tier 2 (per year)"
+              },
+              {
+                "url": "https://bright-softwares.com/blog/en/google-workspace/the-50000-gmail-add-on-myth-what-google-s-casa-certification-really-costs",
+                "title": "The $50,000 Gmail Add-on Myth: What Google's CASA Certification Really Costs",
+                "retrievedAt": "2026-12-05",
+                "quote": "the actual pricing range for Tier 2 certification is $540 to $1,800 per year"
+              }
+            ],
+            "basis": "a developer forum post and one blog",
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The cited quotes only give Tier 2 fee figures from a forum post and a blog; neither quote states that Google charges nothing for verification itself, so that part is not established."
+            }
+          },
+          {
+            "id": "b-review-recurs",
+            "text": "Apps with restricted scopes must be re-verified every year. A report says the assessment must be redone every 12 months, so the cost recurs.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://support.google.com/cloud/answer/9110914",
+                "title": "OAuth App Verification Help Center",
+                "retrievedAt": "2026-12-05",
+                "quote": "Apps requesting restricted scopes data need to complete “re-verification” annually."
+              },
+              {
+                "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+                "title": "Google OAuth Verification and CASA for AI Apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "the assessment has to be redone every 12 months"
+              }
+            ],
+            "basis": "Google's verification help page",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-review-internal",
+            "text": "An app used only inside your own Workspace organization does not need further Google review to use restricted or sensitive scopes.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                "title": "Configure the OAuth consent screen and choose scopes",
+                "retrievedAt": "2026-12-05",
+                "quote": "For apps used only internally by your Google Workspace organization, scopes aren't listed on the consent screen and use of restricted or sensitive scopes doesn't require further review by Google."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-review-cost-dropout",
+            "text": "One indie developer dropped the Gmail API and used IMAP because the fee was too much with no revenue.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://note.com/fair_badger8042/n/n87d94041ea6e?hl=en",
+                "title": "How I was charged $540 for Google OAuth verification as an indie developer and switched to IMAP implementation",
+                "retrievedAt": "2026-12-05",
+                "quote": "Can use Gmail API (best UX) Cons: Too expensive, cannot recover investment with zero revenue"
+              }
+            ],
+            "basis": "one developer report",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Testing-mode refresh tokens expire",
+        "journeyState": "S10",
+        "cause": {
+          "id": "b-invalid-grant-7day",
+          "text": "In Testing status, test-user authorizations and refresh tokens expire 7 days after consent. The token endpoint then returns invalid_grant.",
+          "tag": "R",
+          "sources": [
+            {
+              "url": "https://ssojet.com/blog/google-oauth-consent-screen-issues-verification-requirements",
+              "title": "Google OAuth Consent Screen Errors and App Verification",
+              "retrievedAt": "2026-12-05",
+              "quote": "test-user authorizations and their refresh tokens expire 7 days after consent, and the token endpoint returns invalid_grant"
+            }
+          ],
+          "basis": "one vendor blog (SSOJet)",
+          "errorStrings": ["invalid_grant", "Token has been expired or revoked"],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-invalid-grant-reauth",
+            "text": "Send the user back to the authorization URL when a revoked or invalid token returns HTTP 401.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                "title": "Implement server-side authorization | Gmail | Google for Developers",
+                "retrievedAt": "2026-12-05",
+                "quote": "the code checks for an HTTP `401` status code, which you should handle by redirecting the user to the authorization URL."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-invalid-grant-approval",
+            "text": "Getting a new refresh token requires sending approval_prompt=force, which shows the consent dialog again.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+                "title": "Implement server-side authorization | Gmail | Google for Developers",
+                "retrievedAt": "2026-12-05",
+                "quote": "it must send a request with the `approval_prompt` query parameter set to `force`."
+              }
+            ],
+            "errorStrings": ["approval_prompt=force"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-invalid-grant-approved",
+            "text": "Once the app is approved, authorizations no longer expire after 7 days for verified scopes.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://www.unipile.com/google-oauth-100-user-limit/",
+                "title": "Google OAuth 100 User Limit: How to Scale Past the Cap",
+                "retrievedAt": "2026-12-05",
+                "quote": "When approved, the 100-user cap is removed for your verified scopes, and authorizations no longer expire after 7 days"
+              }
+            ],
+            "basis": "one vendor guide (Unipile)",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Unverified app over the user limit blocked by admin",
+        "journeyState": "S11",
+        "cause": {
+          "id": "b-admin-restrict-unverified",
+          "text": "Workspace admins can restrict unverified apps. Unverified apps that access Gmail data and have over 100 users worldwide are subject to restrictions.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://knowledge.workspace.google.com/admin/apps/authorize-unverified-third-party-apps",
+              "title": "Authorize unverified third-party apps",
+              "retrievedAt": "2026-12-05",
+              "quote": "Unverified third-party apps that access Gmail data and have more than 100 users worldwide are subject to restrictions"
+            }
+          ],
+          "basis": "Google Workspace admin help page",
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-admin-restrict-verify",
+            "text": "Likely fix: complete verification before exceeding 100 users.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://knowledge.workspace.google.com/admin/apps/authorize-unverified-third-party-apps",
+                "title": "Authorize unverified third-party apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Unverified third-party apps that access Gmail data and have more than 100 users worldwide are subject to restrictions"
+              },
+              {
+                "url": "https://developer.nylas.com/docs/cookbook/use-cases/build/fix-google-access-denied/",
+                "title": "Fix Google access_denied OAuth errors",
+                "retrievedAt": "2026-12-05",
+                "quote": "request the narrowest scopes your features actually use, set the app to In production and pass review before you exceed 100 users"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "downgraded", "note": "States a number without saying where it comes from." }
+          }
+        ]
+      }
+    ],
+    "adminKit": {
+      "when": [
+        {
+          "id": "b-admin-unverified",
+          "text": "A Workspace admin can restrict unverified third-party apps, so an admin may need to allow an unverified app that accesses Gmail data.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://knowledge.workspace.google.com/admin/apps/authorize-unverified-third-party-apps",
+              "title": "Authorize unverified third-party apps",
+              "retrievedAt": "2026-12-05",
+              "quote": "Unverified third-party apps that access Gmail data and have more than 100 users worldwide are subject to restrictions"
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-admin-internal",
+          "text": "For apps used only inside one Workspace organization, scopes are not listed on the consent screen and restricted or sensitive scopes need no further Google review.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+              "title": "Configure the OAuth consent screen and choose scopes",
+              "retrievedAt": "2026-12-05",
+              "quote": "For apps used only internally by your Google Workspace organization, scopes aren't listed on the consent screen and use of restricted or sensitive scopes doesn't require further review by Google."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        }
+      ],
+      "note": "Our app connects to Gmail through Google OAuth. If it is not yet verified by Google, your Workspace settings may block it. Please review the app's client ID and requested Gmail scopes, and allow it in the Admin console if you approve."
+    },
+    "composio": {
+      "claims": [
+        {
+          "id": "b-composio-managed",
+          "text": "Composio offers a managed OAuth app for Gmail, so you can prototype without your own app. Production branding, scopes or quota may still need your own app.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/managed-auth",
+              "title": "Composio managed-auth directory",
+              "retrievedAt": "2026-12-05",
+              "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-composio-redirect",
+          "text": "Register the redirect URI shown in your Composio auth config (oauth_redirect_uri field) in the Google console. The two must match exactly.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+              "title": "Composio: custom app vs managed app",
+              "retrievedAt": "2026-12-05",
+              "quote": "For OAuth toolkits, register an app in the provider's developer portal and add the redirect URI from the dashboard."
+            },
+            {
+              "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+              "title": "Implement server-side authorization | Gmail | Google for Developers",
+              "retrievedAt": "2026-12-05",
+              "quote": "parameters vary depending on the ID type, but might include email address, client secret, JavaScript origins, or redirect URIs."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-composio-creds",
+          "text": "Create the OAuth client under Create credentials > OAuth client ID. Use its client ID and secret in your Composio auth config.",
+          "tag": "I",
+          "sources": [
+            {
+              "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+              "title": "Implement server-side authorization | Gmail | Google for Developers",
+              "retrievedAt": "2026-12-05",
+              "quote": "click **Create credentials > OAuth client ID** to create your OAuth 2.0 credentials"
+            },
+            {
+              "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+              "title": "Implement server-side authorization | Gmail | Google for Developers",
+              "retrievedAt": "2026-12-05",
+              "quote": "parameters vary depending on the ID type, but might include email address, client secret, JavaScript origins, or redirect URIs."
+            },
+            {
+              "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+              "title": "Composio: custom app vs managed app",
+              "retrievedAt": "2026-12-05",
+              "quote": "For OAuth toolkits, register an app in the provider's developer portal and add the redirect URI from the dashboard."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        }
+      ],
+      "callbackUri": {
+        "id": "composio.redirect-uri",
+        "text": "Register the redirect URI shown in your Composio auth config (its oauth_redirect_uri field) in the provider's developer console; the two must match exactly.",
+        "tag": "S",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+            "title": "Composio: custom app vs managed app",
+            "retrievedAt": "2026-12-05",
+            "quote": "For OAuth toolkits, register an app in the provider's developer portal and add the redirect URI from the dashboard."
+          }
+        ],
+        "lastChecked": "2026-12-05",
+        "check": { "status": "confirmed" }
+      }
+    },
+    "evidence": {
+      "conflicts": [
+        { "topic": "Cost of the CASA Tier 2 assessment", "claims": ["b-review-cost"] },
+        {
+          "topic": "Length of the first-time verification cycle",
+          "claims": ["b-review-timing-reported", "b-review-casa-time"]
+        }
+      ],
+      "corrections": [],
+      "unknowns": [
+        {
+          "topic": "Official verification wait times",
+          "howToFindOut": "Read Google's OAuth App Verification FAQ at support.google.com/cloud/answer/13463817 or ask Google support after submitting."
+        },
+        {
+          "topic": "Exact CASA Tier 2 cost for your app",
+          "howToFindOut": "Request a quote from an authorized assessor."
+        },
+        {
+          "topic": "Whether Composio's managed app covers your needed scopes and quota",
+          "howToFindOut": "Check the Composio dashboard and docs for the Gmail toolkit."
+        },
+        {
+          "topic": "test_mode",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        { "topic": "review", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
+        {
+          "topic": "admin_gate",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        { "topic": "errors", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
+        { "topic": "tokens", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
+        { "topic": "wait", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
+        { "topic": "cost", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." }
+      ]
+    }
+  },
+  "probes": [
+    {
+      "url": "https://accounts.google.com/.well-known/openid-configuration",
+      "at": "2026-12-05T19:01:55.579Z",
+      "status": 200,
+      "summary": "Discovery document found: authorization endpoint https://accounts.google.com/o/oauth2/v2/auth; 3 scopes listed; PKCE methods: plain, S256; grant types: authorization_code, refresh_token, urn:ietf:params:oauth:grant-type:device_code, urn:ietf:params:oauth:grant-type:jwt-bearer."
+    },
+    {
+      "url": "https://developers.google.com/.well-known/openid-configuration",
+      "at": "2026-12-05T19:01:55.579Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://developers.google.com/.well-known/oauth-authorization-server",
+      "at": "2026-12-05T19:01:55.588Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://support.google.com/.well-known/openid-configuration",
+      "at": "2026-12-05T19:01:55.588Z",
+      "status": 200,
+      "summary": "No discovery document (HTTP 200)."
+    },
+    {
+      "url": "https://support.google.com/.well-known/oauth-authorization-server",
+      "at": "2026-12-05T19:01:55.588Z",
+      "status": 200,
+      "summary": "No discovery document (HTTP 200)."
+    },
+    {
+      "url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
+      "at": "2026-12-05T19:01:55.588Z",
+      "status": 200,
+      "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
+    }
+  ],
+  "meta": {
+    "generatedAt": "2026-12-05T19:01:55.596Z",
+    "models": {
+      "resolve": "claude-sonnet-5-5",
+      "research": "claude-sonnet-5-5",
+      "draft": "claude-sonnet-5-5",
+      "selfcheck": "claude-opus-5-5"
+    },
+    "stageTimingsMs": { "resolve": 0, "research": 9, "probes": 9, "draft": 3, "selfcheck": 0 },
+    "tokens": { "input": 294452, "output": 34251 },
+    "sourcesRead": 52,
+    "partial": false
+  }
+}
