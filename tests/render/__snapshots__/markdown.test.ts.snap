@@ -1,0 +1,299 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderMarkdown > P1 matches its snapshot 1`] = `
+"# Fixture Notes: the path to an approved OAuth app
+
+Provider: Example Notes Inc. (developers.example.com) · Pattern P1 · Reviewed library guide · Generated 2026-12-05 · Version 01KBQ8Z5V2J9W4XG7T3M6N0PRS
+Permalink: https://oauth-path-guides.vercel.app/guides/fixture-notes/v/01KBQ8Z5V2J9W4XG7T3M6N0PRS
+
+Tailored for: audience public, account not stated, restricted data on your servers not stated. Defaults assumed: audience: public, use case: typical agent use.
+
+Evidence tags: \`[T]\` tested hands-on · \`[T-probe]\` observed by an automated check · \`[S]\` official source · \`[R]\` reported source · \`[I]\` inferred · \`[?]\` unverified or conflicting.
+
+## Verdict
+
+**Do this next:** Register the integration.
+
+### Testing (you and listed testers): Easy
+
+- Why this rating: Easy: no review, fee, prerequisite or end-user warning.
+- Review: No review is required before other users can authorise the app. \`[S]\` [1]
+- When it applies: Applies as soon as the app is registered. \`[I]\`
+- Effort: Registration takes about 5 minutes in the console. Basis: Fixture hands-on log. \`[T]\` [1]
+- Wait: There is no wait: credentials are issued immediately. \`[S]\` [1]
+- Cost: Registering an app is free. \`[S]\` [1]
+
+### Private (your own organisation or store): Easy
+
+- Why this rating: Easy: no review, fee, prerequisite or end-user warning.
+- Review: No review is required before other users can authorise the app. \`[S]\` [2]
+- When it applies: Applies as soon as the app is registered. \`[I]\`
+- Effort: Registration takes about 5 minutes in the console. Basis: Fixture hands-on log. \`[T]\` [2]
+- Wait: There is no wait: credentials are issued immediately. \`[S]\` [2]
+- Cost: Registering an app is free. \`[S]\` [2]
+
+### Public (any user): Moderate
+
+- Why this rating: Moderate: no review, but 1 off-console prerequisite.
+- Review: No review is required before other users can authorise the app. \`[S]\` [3]
+- When it applies: Applies as soon as the app is registered. \`[I]\`
+- Effort: Registration takes about 5 minutes in the console. Basis: Fixture hands-on log. \`[T]\` [3]
+- Wait: There is no wait: credentials are issued immediately. \`[S]\` [3]
+- Cost: Registering an app is free. \`[S]\` [3]
+
+## Do you need your own OAuth app?
+
+Composio managed app: not available (as of 2026-12-05).
+- No managed app is available, so you register your own. \`[I]\`
+
+## Scopes
+
+- \`notes.read\`: basic. Read access needs no extra approval. \`[S]\` [4]
+
+## Steps
+
+### Testing (you and listed testers)
+
+1. **Register the integration** (who: you · journey S4)
+   - Create the integration in the developer console and set it to public. \`[S]\` [5]
+   - Official page: https://developers.example.com/docs/steps
+2. **Add the redirect URI to the auth config** (who: your coding agent · journey S4)
+   - Paste the redirect URI into the integration's OAuth settings. \`[S]\` [5]
+
+### Public (any user)
+
+1. **Publish a homepage** (who: you · journey S7)
+   - A public homepage URL is required before distribution. \`[S]\` [3]
+
+## What your users will see
+
+- Testing (you and listed testers):
+  - Users see a consent screen listing the pages they share. \`[S]\` [6]
+
+**Briefing note for pilot users:**
+
+> You'll be asked which pages to share. Pick only the pages the assistant needs.
+
+## Blockers
+
+- **Redirect URI mismatch** (journey S5): The authorisation fails when the redirect URI differs from the registered one. \`[S]\` [7]
+  - Error text: \`redirect_uri_mismatch\`
+  - Register the exact redirect URI shown in the auth config. \`[S]\` [7]
+
+## Composio
+
+- Create an auth config with your client ID and secret. \`[S]\` [8]
+- Callback URI: Use the callback URI shown in your auth config. \`[S]\` [8]
+
+## Evidence
+
+No conflicts, corrections or unknowns recorded.
+
+## Sources
+
+1. [Example developer docs](https://developers.example.com/docs/testing) (retrieved 2026-12-05)
+   > No review is required before other users can authorise the app.
+   > Registration takes about 5 minutes in the console.
+   > There is no wait: credentials are issued immediately.
+   > Registering an app is free.
+2. [Example developer docs](https://developers.example.com/docs/private) (retrieved 2026-12-05)
+   > No review is required before other users can authorise the app.
+   > Registration takes about 5 minutes in the console.
+   > There is no wait: credentials are issued immediately.
+   > Registering an app is free.
+3. [Example developer docs](https://developers.example.com/docs/public) (retrieved 2026-12-05)
+   > No review is required before other users can authorise the app.
+   > Registration takes about 5 minutes in the console.
+   > There is no wait: credentials are issued immediately.
+   > Registering an app is free.
+   > A public homepage URL is required before distribution.
+4. [Example developer docs](https://developers.example.com/docs/scopes) (retrieved 2026-12-05)
+   > Read access needs no extra approval.
+5. [Example developer docs](https://developers.example.com/docs/steps) (retrieved 2026-12-05)
+   > Create the integration in the developer console and set it to public.
+   > Paste the redirect URI into the integration's OAuth settings.
+6. [Example developer docs](https://developers.example.com/docs/users) (retrieved 2026-12-05)
+   > Users see a consent screen listing the pages they share.
+7. [Example developer docs](https://developers.example.com/docs/blockers) (retrieved 2026-12-05)
+   > The authorisation fails when the redirect URI differs from the registered one.
+   > Register the exact redirect URI shown in the auth config.
+8. [Example developer docs](https://developers.example.com/docs/composio) (retrieved 2026-12-05)
+   > Create an auth config with your client ID and secret.
+   > Use the callback URI shown in your auth config.
+"
+`;
+
+exports[`renderMarkdown > P3 matches its snapshot 1`] = `
+"# Fixture Mail: the path to an approved OAuth app
+
+Provider: Example Cloud (developers.example.com) · Pattern P3 · Live guide · Generated 2026-12-05 · Version 01KBQ8Z5V2J9W4XG7T3M6N0PRT
+Permalink: https://oauth-path-guides.vercel.app/guides/fixture-mail/v/01KBQ8Z5V2J9W4XG7T3M6N0PRT
+
+> **Assumed:** Fixture Mail API (developers.example.com)
+
+Tailored for: audience public, account personal, restricted data on your servers yes.
+
+Evidence tags: \`[T]\` tested hands-on · \`[T-probe]\` observed by an automated check · \`[S]\` official source · \`[R]\` reported source · \`[I]\` inferred · \`[?]\` unverified or conflicting.
+
+## Verdict
+
+**Do this next:** Start now: Contact a security assessor.
+
+### Testing (you and listed testers): Moderate
+
+- Why this rating: Moderate: no review, but end users see an unverified-app warning.
+- Review: No verification is required while only listed test users connect. \`[S]\` [1]
+- When it applies: Applies while every user is on the test-user list. \`[T]\` [1]
+- Effort: Setup takes about 30 minutes. Basis: Fixture hands-on log. \`[T]\` [1]
+- Wait: There is no wait for testing. \`[S]\` [1]
+- Cost: Testing is free. \`[S]\` [1]
+
+### Private (your own organisation or store): Blocked for your account type
+
+- Why this rating: Blocked: a prerequisite excludes personal accounts.
+- Review: No verification is required for users inside your organisation. \`[S]\` [2]
+- When it applies: Internal apps are only available to organisation accounts. \`[S]\` [2]
+- Effort: Creating an organisation takes about an hour. Basis: Fixture hands-on log. \`[T]\` [2]
+- Wait: No wait once the organisation exists. \`[S]\` [2]
+- Cost: Organisation accounts are paid; the price is not published. \`[?]\`
+- Way out: Create an organisation account, then register the app under it. \`[S]\` [2]
+
+### Public (any user): Very hard
+
+- Why this rating: Very hard: review required and security assessment required.
+- Review: Verification is required before users outside the test list can connect. \`[S]\` [3]
+- When it applies: Starts the moment a user outside the test list tries to connect. \`[T]\` [3]
+- Effort: Preparing the submission takes 1 to 2 days. Basis: Developer reports. \`[R]\` [3]
+- Wait: Verification takes several weeks; no exact duration is published. \`[?]\`
+- Cost: Restricted scopes stored on your servers require a paid security assessment. \`[S]\` [3]
+- Recurring cost: The assessment is repeated every 12 months. Basis: Provider policy page. \`[S]\` [3]
+
+## Do you need your own OAuth app?
+
+Composio managed app: available (as of 2026-12-05).
+- A managed app exists for prototypes; production use needs your own app. \`[I]\`
+
+## Scopes
+
+- \`mail.send\`: sensitive. Sending mail is a sensitive scope. \`[T]\` [4]
+- \`mail.read\`: restricted. Reading mail is a restricted scope. \`[T]\` [4]
+
+### Your options
+
+- **Send-only**: Drops reading mail, which avoids the security assessment.
+  - Apps without restricted scopes skip the security assessment. \`[S]\` [5]
+
+## Start now (long lead time)
+
+- **Publish a privacy policy on your own domain** (you): Usually takes 1 to 2 days to draft and publish. Basis: Typical effort. \`[I]\`
+- **Contact a security assessor** (you): Booking an assessor can take 3 to 6 weeks. Basis: Developer reports. \`[R]\` [6]
+
+## Steps
+
+### Testing (you and listed testers)
+
+1. **Create the cloud project and enable the mail API** (who: your coding agent · environment: dev · journey S4)
+   - The mail API must be enabled before the first request. \`[T]\` [7]
+2. **Add test users** (who: you · journey S5)
+   - Only listed test users can connect while the app is in testing. \`[T]\` [7]
+
+### Public (any user)
+
+1. **Submit for verification** (who: you · environment: prod · journey S8)
+   - [ ] Homepage on a verified domain: The homepage must be on a domain you verified. \`[S]\` [8]
+   - [ ] Privacy policy on the same domain: The privacy policy must be on the same domain. \`[S]\` [3]
+   - [ ] Demo video: A demo video showing each scope in use is required. \`[S]\` [8]
+
+## After approval
+
+- **Renew the security assessment** (yearly)
+  - Renewal is required to keep restricted scopes. \`[S]\` [9]
+
+## What your users will see
+
+- Testing (you and listed testers):
+  - Test users see an unverified-app warning and must choose to continue. \`[T]\` [10]
+  - Test users' tokens expire after 7 days. Basis: Provider testing-mode page. \`[S]\` [10]
+
+**Briefing note for pilot users:**
+
+> You'll see a warning that the app isn't verified yet. That's expected during our pilot.
+
+## Blockers
+
+- **Non-test user blocked** (journey S5): Users outside the test list are refused while the app is in testing. \`[T]\` [11]
+  - Error text: \`Error 403: access_denied\`
+  - Add the user to the test list, or complete verification. \`[T]\` [11]
+- **Personal account signs in to an organisation-only app** (journey S11): The sign-in fails when a personal account is used. \`[T]\` [11]
+  - Error text: \`AADSTS16000: SelectUserAccount - This is a test error message\`
+  - Sign in with an organisation account. \`[I]\`
+
+## Customer-admin kit
+
+- Organisation admins can block apps that have not been verified. \`[S]\` [12]
+
+> Please allow the app so our team can connect their mailboxes.
+
+## Composio
+
+- Create an auth config with your client ID and secret. \`[S]\` [13]
+- Callback URI: The callback URI depends on the auth config version. \`[?]\`
+
+## Evidence
+
+- Sources disagree on verification wait (claims public.wait, public.effort).
+- Corrected scopes.read: "Reading mail is a sensitive scope." → "Reading mail is a restricted scope." (Console shows restricted).
+- Unknown: verification wait. How to find out: Ask in the provider's developer forum.
+
+Automated checks:
+- https://developers.example.com/.well-known/openid-configuration (2026-12-05, 200): Discovery document lists S256 PKCE.
+
+## Sources
+
+1. [Example developer docs](https://developers.example.com/docs/testing) (retrieved 2026-12-05)
+   > No verification is required while only listed test users connect.
+   > Applies while every user is on the test-user list.
+   > Setup takes about 30 minutes.
+   > There is no wait for testing.
+   > Testing is free.
+2. [Example developer docs](https://developers.example.com/docs/private) (retrieved 2026-12-05)
+   > No verification is required for users inside your organisation.
+   > Internal apps are only available to organisation accounts.
+   > Creating an organisation takes about an hour.
+   > No wait once the organisation exists.
+   > Create an organisation account, then register the app under it.
+3. [Example developer docs](https://developers.example.com/docs/public) (retrieved 2026-12-05)
+   > Verification is required before users outside the test list can connect.
+   > Starts the moment a user outside the test list tries to connect.
+   > Preparing the submission takes 1 to 2 days.
+   > Restricted scopes stored on your servers require a paid security assessment.
+   > The assessment is repeated every 12 months.
+   > The privacy policy must be on the same domain.
+4. [Example developer docs](https://developers.example.com/docs/scopes) (retrieved 2026-12-05)
+   > Sending mail is a sensitive scope.
+   > Reading mail is a restricted scope.
+5. [Example developer docs](https://developers.example.com/docs/options) (retrieved 2026-12-05)
+   > Apps without restricted scopes skip the security assessment.
+6. [Example developer docs](https://developers.example.com/docs/startnow) (retrieved 2026-12-05)
+   > Booking an assessor can take 3 to 6 weeks.
+7. [Example developer docs](https://developers.example.com/docs/steps) (retrieved 2026-12-05)
+   > The mail API must be enabled before the first request.
+   > Only listed test users can connect while the app is in testing.
+8. [Example developer docs](https://developers.example.com/docs/check) (retrieved 2026-12-05)
+   > The homepage must be on a domain you verified.
+   > A demo video showing each scope in use is required.
+9. [Example developer docs](https://developers.example.com/docs/after) (retrieved 2026-12-05)
+   > Renewal is required to keep restricted scopes.
+10. [Example developer docs](https://developers.example.com/docs/users) (retrieved 2026-12-05)
+   > Test users see an unverified-app warning and must choose to continue.
+   > Test users' tokens expire after 7 days.
+11. [Example developer docs](https://developers.example.com/docs/blockers) (retrieved 2026-12-05)
+   > Users outside the test list are refused while the app is in testing.
+   > Add the user to the test list, or complete verification.
+   > The sign-in fails when a personal account is used.
+12. [Example developer docs](https://developers.example.com/docs/admin) (retrieved 2026-12-05)
+   > Organisation admins can block apps that have not been verified.
+13. [Example developer docs](https://developers.example.com/docs/composio) (retrieved 2026-12-05)
+   > Create an auth config with your client ID and secret.
+"
+`;
