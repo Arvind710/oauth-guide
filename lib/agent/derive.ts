@@ -22,15 +22,18 @@ export function derive(guide: Guide): Guide {
 }
 
 export interface ErrorIndexEntry {
+  /** Normalised error text: the exact-match key. */
   key: string;
+  /** The error as written in the guide: shown to users and used for fuzzy matching. */
+  error: string;
   ref: { slug: string; version: string; claimId: string };
 }
 
 export function errorIndexEntries(guide: Guide): ErrorIndexEntry[] {
   return collectClaims(guide).flatMap(({ claim }) =>
     (claim.errorStrings ?? [])
-      .map((e) => normaliseError(e))
-      .filter(Boolean)
-      .map((key) => ({ key, ref: { slug: guide.slug, version: guide.version, claimId: claim.id } })),
+      .map((error) => ({ error, key: normaliseError(error) }))
+      .filter((e) => e.key)
+      .map((e) => ({ ...e, ref: { slug: guide.slug, version: guide.version, claimId: claim.id } })),
   );
 }
