@@ -64,7 +64,7 @@ The single decision log for the system (there is no separate ADR folder). "Trace
 |---|---|---|---|
 | A1 | **Next.js (App Router) + TypeScript on Vercel**, Node.js runtime (no Edge). The Hobby plan is assumed, so the function duration cap is **300 s**. | One codebase for UI, API and agent; zero-config streaming; a public link in minutes. Node is Vercel's recommended runtime and has no 25 s first-byte limit. | G1, G4, G8 |
 | A2 | **Messages API workflow**: fixed, code-orchestrated stages; the model uses Anthropic's **server-side tools** `web_search_20260318` and `web_fetch_20260318` inside stages. No Managed Agents, no external search vendor. | Fixed stages make streaming per section possible and guarantee the self-check always runs. Server tools need no extra vendor or key, and every result carries a URL we can cite. | product step 13 (O3), G4 |
-| A3 | **Models:** `claude-sonnet-5-5` for resolve, research, draft and copilot; `claude-opus-5-5` at effort `high` for the **self-check only**. Server-side refusal fallback (`fallbacks: "default"`) on both. The client handles `stop_reason` values `refusal`, `pause_turn` and `max_tokens`. | Sonnet for speed and cost (~$0.40 per guide); Opus where judgement decides what is stated confidently. | Accuracy guardrail (KPI tree), G4 |
+| A3 | **Models:** `claude-sonnet-5-5` for resolve, research, draft and copilot; `claude-opus-5-5` at effort `medium` for the **self-check only** (lowered from `high` after M3 cost measurements; see implementation-plan §6). Server-side refusal fallback (`fallbacks: "default"`) on both. The client handles `stop_reason` values `refusal`, `pause_turn` and `max_tokens`. | Sonnet for speed and cost (~$0.40 per guide); Opus where judgement decides what is stated confidently. | Accuracy guardrail (KPI tree), G4 |
 | A31 | **Sources for unfamiliar apps:** policy from official docs (A12); mechanics from credential-free probes (A21); exact toolkit scopes and auth scheme from **Composio's toolkit metadata**, if that endpoint is confirmed during implementation, otherwise dropped and logged. **No provider login, ever.** Provider MCP servers and management APIs were considered and rejected: they expose product data rather than review policy, and they need an existing OAuth app and credentials. | Policy only exists in documentation; probes are the safe form of "attempt". | G7, product step 13 (O5 cut) |
 
 ### 1.2 Data, storage, freshness
@@ -370,7 +370,7 @@ interface Guide {
 | **P2 research** | `resolved`, inputs, ProviderPath, evidence pack (library runs) | **evidence notes**: `{fact, url, quote, kind: official\|reported}[]` | Sonnet 5.5, `medium` | `web_search` (8), `web_fetch` (10) | 50 s |
 | **P2b probes** (parallel with P2) | `devDomain` and discovered endpoints | probe records → `T-probe` notes | code | SSRF-safe fetch | 10 s |
 | **P3 draft** | evidence notes only | three section groups, in parallel: (verdict facts, needOwnApp, scopes, startNow) · (steps, afterApproval, usersSee) · (blockers, adminKit, composio) | Sonnet 5.5, `medium`, structured output | none | 30 s |
-| **P4 self-check** | draft + evidence notes | checked claims, corrections, unknowns | rules (code) + Opus 5.5, `high` | none | 25 s |
+| **P4 self-check** | draft + evidence notes | checked claims, corrections, unknowns | rules (code) + Opus 5.5, `medium` | none | 25 s |
 | **P4b derive** | checked guide | difficulty, Do this next, error index entries | code | — | < 0.5 s |
 | **P5 persist + render** | final guide | stored version, `run.done` event | code | — | < 1 s |
 
@@ -433,7 +433,7 @@ sequenceDiagram
 |---|---|---|
 | SDK | `@anthropic-ai/sdk`, streaming for every call | Avoids HTTP timeouts on long calls |
 | Thinking | adaptive (default on both models) | Effort is the only depth control on these models |
-| Effort | resolve `low`; research and draft `medium`; self-check `high` (Opus) | Set explicitly; defaults differ by model |
+| Effort | resolve `low`; research and draft `medium`; self-check `medium` (Opus; was `high` until M3) | Set explicitly; defaults differ by model |
 | Structured output | `output_config.format` with the JSON schema for P1, P3, P4 verdicts | Forced `tool_choice` is not available on these models |
 | Refusals | `betas: ["server-side-fallback-2026-07-01"]`, `fallbacks: "default"`; check `stop_reason` before reading content | A residual refusal → that stage fails gracefully ([§13](#13-failure-modes)) |
 | `pause_turn` | Re-send the conversation to let the server-tool turn continue, at most 3 times | Server tools may pause long turns |

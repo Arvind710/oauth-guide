@@ -395,7 +395,7 @@ Each milestone lists **tasks** (with paths), **acceptance criteria** (AC, all mu
 - Each pull request reports the milestone's spend.
 - If actual cost per run deviates by > 30 % from $0.45 after M3, this table is re-planned in the M3 pull request.
 
-**M3 outcome and re-plan (proposed; pending the maintainer's decision).** Measured on four live runs (ledger, 2026-12-05):
+**M3 outcome and re-plan (decided 2026-12-05: self-check effort lowered to `medium`).** Measured on four live runs (ledger, 2026-12-05):
 
 | Run | Time | Cost | Note |
 |---|---|---|---|
@@ -404,7 +404,7 @@ Each milestone lists **tasks** (with paths), **acceptance criteria** (AC, all mu
 | Gmail | 137 s | $0.74 | After the fix |
 | OpenWeatherMap (not OAuth 2.0) | 15 s | $0.04 | Resolve only |
 
-A full guide costs **~$0.70**, not $0.45: about 55 % more, mostly the Opus self-check (~$0.20–0.30) and research with fetched pages (~$0.25). M3 spent **$3.52** of its $3.60, including $0.24 for a call the first ledger version missed. That left **$21.48**, against ~$27 if the remaining runs keep their planned counts at $0.70. Proposed:
+A full guide costs **~$0.70**, not $0.45: about 55 % more, mostly the Opus self-check (~$0.20–0.30) and research with fetched pages (~$0.25). M3 spent **$3.52** of its $3.60, including $0.24 for a call the first ledger version missed. That left **$21.48**, against ~$27 if the remaining runs keep their planned counts at $0.70. Option considered and **not** chosen (cut run counts, keep `high`):
 
 | Item | Was | Proposed | Est. total |
 |---|---|---|---|
@@ -419,7 +419,7 @@ A full guide costs **~$0.70**, not $0.45: about 55 % more, mostly the Opus self-
 | Reserve | | | $1.48 |
 | **Total from here** | | | **$21.48** |
 
-Alternative: lower the self-check effort from `high` to `medium` (A3), which would bring a run to about $0.55 and keep the original counts. It trades check depth for budget, so it needs the maintainer's decision; it is not applied.
+**Decision:** lower the self-check effort from `high` to `medium` (A3 updated) and keep the original run counts, at an estimated ~$0.55 per guide. Trade-off accepted: a shallower check per claim. The rule pass, the claim-level verdicts and the A13 application are unchanged, and the held-out evaluation (M8) measures whether accuracy holds; if confident-wrong claims appear there, `high` is restored for the library and evaluation runs. The new per-run figure is re-measured on the first M4/M5 runs.
 
 ---
 
