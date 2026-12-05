@@ -1,3 +1,4 @@
+import { collectClaims } from "@/lib/rules/claims";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -18,10 +19,29 @@ const write = (dir: string, name: string, value: unknown) =>
   writeFile(path.join(root, dir, name), typeof value === "string" ? value : JSON.stringify(value, null, 2));
 const errorsOf = async () => (await validateGuideFiles(root)).flatMap((r) => r.errors);
 
+/** Library guides cite a hands-on log section for every T claim (M5). */
+const LOG = "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/fixture.md#fx1";
+function libraryGuide(g = p1Guide()) {
+  for (const { claim: c } of collectClaims(g))
+    if (c.tag === "T") c.sources = [{ url: LOG, title: "Hands-on", retrievedAt: "2026-12-05", quote: c.text }];
+  return g;
+}
+
 describe("validateGuideFiles (EC-L01)", () => {
   it("passes a valid library guide", async () => {
-    await write("library", "fixture-notes.json", p1Guide());
+    await write("library", "fixture-notes.json", libraryGuide());
     expect(await errorsOf()).toEqual([]);
+  });
+
+  it("requires every T claim to cite a hands-on log section (M5)", async () => {
+    const g = libraryGuide();
+    g.sections.verdict.byStage[0].effort = claim("testing.effort", "Takes 5 minutes.", {
+      tag: "T",
+      basis: "Hands-on",
+      sources: [{ url: "https://example.test/blog", title: "Blog", retrievedAt: "2026-12-05", quote: "5 minutes" }],
+    });
+    await write("library", "fixture-notes.json", g);
+    expect((await errorsOf()).some((e) => e.includes("must cite a hands-on log section"))).toBe(true);
   });
 
   it("fails on invalid JSON, schema errors and invariant violations", async () => {
@@ -52,7 +72,7 @@ describe("validateGuideFiles (EC-L01)", () => {
       claims: [],
       sections: {},
     });
-    await write("library", "fixture-notes.json", { ...p1Guide(), providerPathRef: "example-notes@2026-12-05" });
+    await write("library", "fixture-notes.json", { ...libraryGuide(), providerPathRef: "example-notes@2026-12-05" });
     const reports = await validateGuideFiles(root);
     expect(reports.flatMap((r) => r.errors)).toEqual([]);
     expect(reports.flatMap((r) => r.warnings)[0]).toMatch(/current provider path is example-notes@2026-12-06/);

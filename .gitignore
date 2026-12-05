@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local usage ledger (API spend tracking)
 /.ledger/
+
+# library drafts awaiting human review
+/data/library/drafts/

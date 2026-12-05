@@ -1,0 +1,21 @@
+# Evidence
+
+Status: current · Last updated 2026-12-06
+
+The evidence behind the product decisions ([product.md](../product.md)) and behind every `T` claim in the library guides. All of it was gathered on 2026-12-05, read-only, except the four hands-on attempts, which created and then deleted test apps.
+
+| File | What it holds | IDs |
+|---|---|---|
+| [sources.md](sources.md) | Official and reported sources, with links | S1–S14, R1–R5 |
+| [developer-reports.md](developer-reports.md) | First-hand developer reports: short quotes, dates, links | DR1–DR13, R3 |
+| [hands-on/google.md](hands-on/google.md) | Google Cloud console: Gmail OAuth client, consent screens | GC1–GC11 |
+| [hands-on/github.md](hands-on/github.md) | GitHub OAuth app | GH1–GH5 |
+| [hands-on/notion.md](hands-on/notion.md) | Notion public connection | N1–N4 |
+| [hands-on/microsoft.md](hands-on/microsoft.md) | Microsoft Entra app registration (blocked) | M1 |
+| [library-corrections.md](library-corrections.md) | Every correction made while reviewing the library guides | LC# |
+
+**Tags.** `T` = tested hands-on (a finding below), `S` = official source, `R` = reported, `I` = inferred, `?` = unverified or conflicting. A library claim tagged `T` links to the finding's anchor, e.g. `hands-on/google.md#gc4`.
+
+**Rules for hands-on work.** Nothing was submitted for review, no billing or trial was enabled, no consent screen was allowed (Cancel or Back to safety every time), and no client secret was revealed or stored. A person did every sign-in, terms acceptance and account choice. Account names and emails are removed from the logs and screenshots.
+
+**Known gaps.** Reddit could not be read. Pages were not archived; links may change. Hands-on attempts cover creation and the end-user screens, not a completed review.

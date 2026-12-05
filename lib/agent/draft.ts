@@ -102,6 +102,7 @@ export class ClaimFactory {
 export function tagFor(requested: DraftClaim["tag"], cited: EvidenceNote[]): Tag {
   if (requested === "?" || cited.length === 0) return "?";
   if (requested === "I") return "I";
+  if (cited.some((n) => n.kind === "hands_on")) return "T";
   if (cited.some((n) => n.kind === "official" || n.kind === "composio")) return "S";
   if (cited.some((n) => n.kind === "probe")) return "T-probe";
   return "R";

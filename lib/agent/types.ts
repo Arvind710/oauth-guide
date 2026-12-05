@@ -10,10 +10,13 @@ export const RESEARCH_TOPICS = [
   "consent_screen", "admin_gate", "tokens", "errors", "after_approval",
 ] as const; // prettier-ignore
 
-/** A sourced fact from research (P2), a probe (P2b) or the Composio snapshot. */
+/**
+ * A sourced fact from research (P2), a probe (P2b), the Composio snapshot,
+ * or a hands-on evidence pack (library runs only, A6).
+ */
 export interface EvidenceNote {
   id: string;
-  kind: "official" | "reported" | "probe" | "composio";
+  kind: "official" | "reported" | "probe" | "composio" | "hands_on";
   topic: string;
   fact: string;
   url: string;

@@ -3,6 +3,11 @@ import path from "node:path";
 import { Guide } from "@/lib/schema/guide";
 import { ProviderPath, providerPathRef } from "@/lib/schema/provider-path";
 import { checkInvariants, formatViolations } from "@/lib/rules/invariants";
+import { collectClaims } from "@/lib/rules/claims";
+
+/** Hands-on log sections a library T claim may cite (M5 acceptance). */
+const HANDS_ON =
+  /^https:\/\/github\.com\/Arvind710\/oauth-path\/blob\/main\/docs\/evidence\/hands-on\/[a-z]+\.md#[a-z]+\d+$/;
 
 /**
  * Validates committed guide data (A16, EC-L01): schema + invariants for
@@ -66,6 +71,9 @@ export async function validateGuideFiles(root: string): Promise<FileReport[]> {
           report.errors.push('Library guides must be human-reviewed (meta.reviewedBy = "human").');
         const violations = checkInvariants(guide);
         if (violations.length) report.errors.push(...formatViolations(violations).split("\n"));
+        for (const { claim, path: at } of collectClaims(guide))
+          if (claim.tag === "T" && !claim.sources.some((src) => HANDS_ON.test(src.url)))
+            report.errors.push(`${at} (${claim.id}): a T claim must cite a hands-on log section.`);
         if (guide.providerPathRef) {
           const current = providerVersions.get(guide.providerPathRef.split("@")[0]);
           if (current && current !== guide.providerPathRef)

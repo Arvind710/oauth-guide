@@ -466,7 +466,7 @@ A milestone is done when all of the following hold:
 | Q (architecture §18) | Resolved in | Outcome recorded in |
 |---|---|---|
 | Q1 Composio toolkit metadata API | M5 | architecture §18; `lib/composio/metadata.ts` or fallback note |
-| Q2 v1 vs. v3 callback per library toolkit | M5 | each library guide's Composio section |
+| Q2 v1 vs. v3 callback per library toolkit | M5 | Resolved: v3 recommended, v1 legacy and shown on all five toolkit pages (architecture §15) |
 | Q3 Google brand verification with a forwarder | Not resolved (needs an owned domain) | stays `?` in the Gmail guide |
 | Q4 MCP route-handler library | M7 | architecture §18 |
 | Q5 Security assessment for agents running through Composio's backend | M5 (official sources); else stays `I`/`?` | Gmail guide; architecture §18 |
