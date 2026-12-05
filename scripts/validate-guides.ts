@@ -1,34 +1,23 @@
 /**
- * CI gate (A16): validates every guide in data/library and data/providers.
- *
- * Until the guide schema lands (milestone M2), this only checks that every file
- * is well-formed JSON, so the CI step and its wiring exist from the start.
+ * CI gate (A16, EC-L01): schema and invariants for every committed guide.
+ * Usage: pnpm validate-guides [dataDir]   (default: data)
  */
-import { readdir, readFile } from "node:fs/promises";
-import path from "node:path";
-
-const roots = ["data/library", "data/providers"];
+import { validateGuideFiles } from "@/lib/validate/guide-files";
 
 async function main() {
-  const failures: string[] = [];
-  let checked = 0;
-  for (const root of roots) {
-    const files = (await readdir(root).catch(() => [] as string[])).filter((f) => f.endsWith(".json"));
-    for (const file of files) {
-      const full = path.join(root, file);
-      checked += 1;
-      try {
-        JSON.parse(await readFile(full, "utf8"));
-      } catch (error) {
-        failures.push(`${full}: ${(error as Error).message}`);
-      }
-    }
+  const root = process.argv[2] ?? "data";
+  const reports = await validateGuideFiles(root);
+  let errors = 0;
+  for (const r of reports) {
+    for (const w of r.warnings) console.warn(`warning ${r.file}: ${w}`);
+    for (const e of r.errors) console.error(`error   ${r.file}: ${e}`);
+    errors += r.errors.length;
   }
-  if (failures.length > 0) {
-    console.error(`validate-guides: ${failures.length} invalid file(s)\n${failures.join("\n")}`);
+  if (errors > 0) {
+    console.error(`validate-guides: ${errors} error(s) in ${reports.filter((r) => r.errors.length).length} file(s)`);
     process.exit(1);
   }
-  console.log(`validate-guides: ${checked} file(s) checked, all valid`);
+  console.log(`validate-guides: ${reports.length} file(s) checked, all valid`);
 }
 
 void main();
