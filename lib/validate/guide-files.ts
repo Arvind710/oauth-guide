@@ -77,5 +77,25 @@ export async function validateGuideFiles(root: string): Promise<FileReport[]> {
     }
     reports.push(report);
   }
+
+  // Samples: unreviewed pipeline output (data/samples). Schema errors fail;
+  // remaining rule notes are warnings, as they are on a live guide.
+  for (const file of await jsonFiles(path.join(root, "samples"))) {
+    const report: FileReport = { file, errors: [], warnings: [] };
+    const { value, error } = await readJson(file);
+    if (error) report.errors.push(error);
+    else {
+      const parsed = Guide.safeParse(value);
+      if (!parsed.success) report.errors.push(...zodErrors(parsed.error.issues));
+      else {
+        if (path.basename(file, ".json") !== parsed.data.slug)
+          report.errors.push(`File name must be "${parsed.data.slug}.json".`);
+        if (parsed.data.origin !== "live") report.errors.push('Samples must have origin "live".');
+        const violations = checkInvariants(parsed.data);
+        if (violations.length) report.warnings.push(...formatViolations(violations).split("\n"));
+      }
+    }
+    reports.push(report);
+  }
   return reports;
 }
