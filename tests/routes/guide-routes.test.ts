@@ -1,0 +1,60 @@
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("next/server", async (original) => ({
+  ...(await original<typeof import("next/server")>()),
+  connection: async () => undefined,
+}));
+
+const { GET: markdown } = await import("@/app/guides/[slug]/md/route");
+const { GET: llms } = await import("@/app/llms.txt/route");
+const { GET: errors } = await import("@/app/api/errors/route");
+const { fileGuides } = await import("@/lib/guides");
+const { renderMarkdown } = await import("@/lib/render/markdown");
+const { siteUrl } = await import("@/lib/site");
+const { NextRequest } = await import("next/server");
+
+const ctx = (slug: string) => ({ params: Promise.resolve({ slug }) });
+
+describe("/guides/{slug}.md", () => {
+  it("serves the renderer's Markdown for the guide", async () => {
+    const res = await markdown(new Request("http://x/guides/github/md"), ctx("github"));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
+    const sample = (await fileGuides()).find((f) => f.guide.slug === "github")!;
+    expect(await res.text()).toBe(renderMarkdown(sample.guide, { baseUrl: siteUrl(), source: "sample" }));
+  });
+
+  it("serves a version with ?v=", async () => {
+    const sample = (await fileGuides()).find((f) => f.guide.slug === "gmail")!;
+    const res = await markdown(new Request(`http://x/guides/gmail/md?v=${sample.guide.version}`), ctx("gmail"));
+    expect(await res.text()).toContain(`Version ${sample.guide.version}`);
+  });
+
+  it("404s for an unknown guide", async () => {
+    const res = await markdown(new Request("http://x/guides/nope/md"), ctx("nope"));
+    expect(res.status).toBe(404);
+  });
+});
+
+describe("/llms.txt", () => {
+  it("lists every guide as a Markdown link", async () => {
+    const res = await llms();
+    const text = await res.text();
+    expect(text.startsWith("# oauth-path\n\n> ")).toBe(true);
+    expect(text).toContain(`(${siteUrl()}/guides/github.md)`);
+    expect(text).toContain(`(${siteUrl()}/guides/gmail.md)`);
+  });
+});
+
+describe("/api/errors", () => {
+  it("requires a query", async () => {
+    const res = await errors(new NextRequest("http://x/api/errors"));
+    expect(res.status).toBe(400);
+  });
+
+  it("returns hits for a known error", async () => {
+    const res = await errors(new NextRequest("http://x/api/errors?q=access_denied"));
+    const body = (await res.json()) as { hits: unknown[] };
+    expect(body.hits.length).toBeGreaterThan(0);
+  });
+});

@@ -15,7 +15,8 @@
     "validate-guides": "tsx scripts/validate-guides.ts",
     "generate": "tsx --env-file-if-exists=.env.local scripts/generate.ts",
     "record-fixtures": "tsx scripts/record-fixtures.ts",
-    "ledger": "tsx scripts/ledger.ts"
+    "ledger": "tsx scripts/ledger.ts",
+    "build-samples": "tsx scripts/build-samples.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

@@ -524,8 +524,11 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
       await deps.store.set(keys.guideVersion(g.slug, g.version), parsed.data);
       await deps.store.set(keys.guideLatest(g.slug), g.version);
       await deps.store.append(keys.guideVersions(g.slug), { version: g.version, at: g.meta.generatedAt });
-      for (const e of errorIndexEntries(parsed.data))
+      await deps.store.sadd(keys.guideIndex, g.slug);
+      for (const e of errorIndexEntries(parsed.data)) {
         await deps.store.sadd(keys.errorIndex(e.key), JSON.stringify(e.ref));
+        await deps.store.sadd(keys.errorCorpus, JSON.stringify({ error: e.error, ...e.ref }));
+      }
       await deps.store.set(
         keys.runMeta(req.runId),
         { status: "done", slug: g.slug, version: g.version, startedAt: new Date(started).toISOString() },

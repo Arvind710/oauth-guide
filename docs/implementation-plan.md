@@ -256,6 +256,12 @@ Each milestone lists **tasks** (with paths), **acceptance criteria** (AC, all mu
 
 **Tests:** component tests for `VerdictCard` and `ClaimText` (tag and status rendering); route tests for `.md` and `llms.txt`.
 
+**Outcome (2026-12-06).** Done with no paid runs: rendering was checked on recorded fixtures and on two sample guides replayed from the M3 recordings. Lighthouse accessibility 100 on the home page and both sample guides, light and dark. Deviations:
+- **Sample guides** (`data/samples/`, `pnpm build-samples`): the home list and read-only mode need real guides before the M5 library exists. They are labelled "Sample" and lose to library and live guides.
+- **Error-lookup corpus** (`err:all`) and **guide index** (`guides:index`) keys added: fuzzy matching needs the whole corpus, and the home list and `llms.txt` need the set of live slugs (architecture §8).
+- `/guides/{slug}.md` is a rewrite to `/guides/{slug}/md` (a route segment can't carry an extension); `?v=` selects a version.
+- The status code of an unknown guide page is 200 with a not-found page and `noindex`: the page shell streams before the lookup (Cache Components). `.md` and the APIs return 404.
+
 ### M5 · Evidence and library (2.5 h, ~$3.60)
 
 **Tasks**
@@ -420,6 +426,8 @@ A full guide costs **~$0.70**, not $0.45: about 55 % more, mostly the Opus self-
 | **Total from here** | | | **$21.48** |
 
 **Decision:** lower the self-check effort from `high` to `medium` (A3 updated) and keep the original run counts, at an estimated ~$0.55 per guide. Trade-off accepted: a shallower check per claim. The rule pass, the claim-level verdicts and the A13 application are unchanged, and the held-out evaluation (M8) measures whether accuracy holds; if confident-wrong claims appear there, `high` is restored for the library and evaluation runs. The new per-run figure is re-measured on the first M4/M5 runs.
+
+**Deployed-run metering (2026-12-06).** Runs on Vercel are not in the local ledger. Each run now logs one `run.summary` JSON line (cost, tokens, calls, stage timings) to the function logs; deployed spend is added to the ledger from those lines. The first deployed run (Calendly, dev set, preview verification) predates the log and is entered as a $0.55 estimate.
 
 ---
 

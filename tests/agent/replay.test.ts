@@ -8,6 +8,8 @@ import { checkInvariants, normaliseUrl } from "@/lib/rules/invariants";
 import type { RunEvent } from "@/lib/schema/events";
 import { Guide } from "@/lib/schema/guide";
 import { MemoryStore } from "@/lib/store/memory";
+import { keys } from "@/lib/store/keys";
+import { errorIndexEntries } from "@/lib/agent/derive";
 import { replayer, type Recording } from "../../scripts/lib-recording";
 
 /**
@@ -33,6 +35,18 @@ describe.each(fixtures)("replay: $name", (fx) => {
     );
     return { outcome, events };
   }
+
+  it("indexes the guide and its error strings when it persists (A23)", async () => {
+    const { model, probe } = replayer(fx);
+    const s = new MemoryStore();
+    const outcome = await runPipeline(
+      { runId: "01JREPLAY00000000000000000", query: fx.query, inputs: {}, regenerate: true },
+      { model, probeGet: probe, store: s },
+    );
+    expect(await s.smembers(keys.guideIndex)).toContain(outcome.guide!.slug);
+    const expected = errorIndexEntries(outcome.guide!).map((e) => JSON.stringify({ error: e.error, ...e.ref }));
+    expect((await s.smembers(keys.errorCorpus)).sort()).toEqual([...new Set(expected)].sort());
+  });
 
   it("produces a valid guide with events in order", async () => {
     const { outcome, events } = await replay();
