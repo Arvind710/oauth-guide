@@ -37,9 +37,7 @@
             "securityAssessment": false,
             "anyFee": false,
             "oneOffCostUsd": null,
-            "prerequisites": [
-              { "kind": "off_console", "claimId": "v-prereq-partner" }
-            ],
+            "prerequisites": [{ "kind": "off_console", "claimId": "v-prereq-partner" }],
             "endUserWarning": false,
             "ineligibleAccountTypes": [],
             "claimIds": [
@@ -151,9 +149,7 @@
             "securityAssessment": false,
             "anyFee": false,
             "oneOffCostUsd": null,
-            "prerequisites": [
-              { "kind": "off_console", "claimId": "v-prereq-partner" }
-            ],
+            "prerequisites": [{ "kind": "off_console", "claimId": "v-prereq-partner" }],
             "endUserWarning": false,
             "ineligibleAccountTypes": [],
             "claimIds": [

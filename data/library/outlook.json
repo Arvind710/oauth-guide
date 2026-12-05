@@ -35,9 +35,7 @@
             "securityAssessment": false,
             "anyFee": false,
             "oneOffCostUsd": null,
-            "prerequisites": [
-              { "kind": "off_console", "claimId": "v-prereq-tenant" }
-            ],
+            "prerequisites": [{ "kind": "off_console", "claimId": "v-prereq-tenant" }],
             "endUserWarning": false,
             "ineligibleAccountTypes": ["personal"],
             "claimIds": [
@@ -191,9 +189,7 @@
             "securityAssessment": false,
             "anyFee": false,
             "oneOffCostUsd": null,
-            "prerequisites": [
-              { "kind": "off_console", "claimId": "v-prereq-tenant" }
-            ],
+            "prerequisites": [{ "kind": "off_console", "claimId": "v-prereq-tenant" }],
             "endUserWarning": false,
             "ineligibleAccountTypes": ["personal"],
             "claimIds": [
@@ -1661,9 +1657,7 @@
                 "quote": "A verified publisher cannot be added to this application"
               }
             ],
-            "errorStrings": [
-              "A verified publisher cannot be added to this application"
-            ],
+            "errorStrings": ["A verified publisher cannot be added to this application"],
             "lastChecked": "2026-12-05",
             "check": { "status": "confirmed" }
           }

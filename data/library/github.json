@@ -244,13 +244,7 @@
             "prerequisites": [],
             "endUserWarning": true,
             "ineligibleAccountTypes": [],
-            "claimIds": [
-              "v-public-trigger",
-              "v-public-review",
-              "v-public-effort",
-              "v-public-wait",
-              "v-public-cost"
-            ]
+            "claimIds": ["v-public-trigger", "v-public-review", "v-public-effort", "v-public-wait", "v-public-cost"]
           },
           "trigger": {
             "id": "v-public-trigger",
@@ -1183,9 +1177,7 @@
                 "quote": "the '<org>' organization has enabled OAuth App access restrictions, meaning that data access to third-parties is limited."
               }
             ],
-            "errorStrings": [
-              "the '<org>' organization has enabled OAuth App access restrictions"
-            ],
+            "errorStrings": ["the '<org>' organization has enabled OAuth App access restrictions"],
             "lastChecked": "2026-12-05",
             "check": { "status": "confirmed" }
           },

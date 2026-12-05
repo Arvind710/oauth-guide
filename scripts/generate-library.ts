@@ -9,7 +9,7 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { format } from "prettier";
+import { format, resolveConfig } from "prettier";
 import { anthropicClient } from "@/lib/agent/anthropic";
 import { libraryInputs } from "@/lib/agent/evidence-pack";
 import { safeGet } from "@/lib/agent/probes";
@@ -18,6 +18,9 @@ import { LIBRARY_TOOLKITS } from "@/lib/composio/directory";
 import { toolkitStatus } from "@/lib/composio/snapshot";
 import { checkInvariants, formatViolations } from "@/lib/rules/invariants";
 import { MemoryStore } from "@/lib/store/memory";
+
+/** Any repo path: resolveConfig finds the repo's Prettier config from it. */
+const ROOT_FILE = `${process.cwd()}/package.json`;
 
 const DRAFTS = path.join(process.cwd(), "data", "library", "drafts");
 const args = process.argv.slice(2);
@@ -69,7 +72,7 @@ async function draft(slug: string) {
   );
   await mkdir(DRAFTS, { recursive: true });
   const file = path.join(DRAFTS, `${slug}.json`);
-  await writeFile(file, await format(JSON.stringify(guide), { parser: "json" }));
+  await writeFile(file, await format(JSON.stringify(guide), { ...(await resolveConfig(ROOT_FILE)), parser: "json" }));
   console.log(`  wrote ${path.relative(process.cwd(), file)}`);
 }
 

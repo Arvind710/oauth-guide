@@ -5,7 +5,7 @@
  */
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { format } from "prettier";
+import { format, resolveConfig } from "prettier";
 import {
   DIRECTORY_MD,
   documentedCallbacks,
@@ -13,6 +13,9 @@ import {
   parseDirectory,
   toolkitPageMd,
 } from "@/lib/composio/directory";
+
+/** Any repo path: resolveConfig finds the repo's Prettier config from it. */
+const ROOT_FILE = `${process.cwd()}/package.json`;
 
 const FILE = path.join(process.cwd(), "data", "composio-managed.json");
 
@@ -50,7 +53,7 @@ async function main() {
     toolkitPages,
     toolkits: Object.fromEntries(Object.entries(parsed.toolkits).sort(([a], [b]) => a.localeCompare(b))),
   };
-  await writeFile(FILE, await format(JSON.stringify(next), { parser: "json" }));
+  await writeFile(FILE, await format(JSON.stringify(next), { ...(await resolveConfig(ROOT_FILE)), parser: "json" }));
   console.log(`Wrote ${path.relative(process.cwd(), FILE)}.`);
 }
 

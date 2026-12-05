@@ -10,12 +10,15 @@
  */
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { format } from "prettier";
+import { format, resolveConfig } from "prettier";
 import { z } from "zod";
 import { composioClaims, toolkitStatus } from "@/lib/composio/snapshot";
 import { collectClaims } from "@/lib/rules/claims";
 import { checkInvariants, formatViolations } from "@/lib/rules/invariants";
 import { Claim, Guide } from "@/lib/schema/guide";
+
+/** Any repo path: resolveConfig finds the repo's Prettier config from it. */
+const ROOT_FILE = `${process.cwd()}/package.json`;
 
 const ROOT = process.cwd();
 const Correction = z.object({
@@ -88,10 +91,16 @@ async function main() {
     );
   }
 
-  await writeFile(correctionsFile, await format(JSON.stringify(list), { parser: "json" }));
+  await writeFile(
+    correctionsFile,
+    await format(JSON.stringify(list), { ...(await resolveConfig(ROOT_FILE)), parser: "json" }),
+  );
   const v = checkInvariants(guide);
   if (v.length) console.log(`Invariant notes:\n${formatViolations(v)}`);
-  await writeFile(draftFile, await format(JSON.stringify(guide), { parser: "json" }));
+  await writeFile(
+    draftFile,
+    await format(JSON.stringify(guide), { ...(await resolveConfig(ROOT_FILE)), parser: "json" }),
+  );
 
   const log = path.join(ROOT, "docs", "evidence", "library-corrections.md");
   const kept = (await readFile(log, "utf8")).split("\n").filter((l) => !l.startsWith(`| ${slug.toUpperCase()}-`));
@@ -102,7 +111,10 @@ async function main() {
     if (v.length) throw new Error("Fix the invariant notes before approving.");
     const out = { ...guide, meta: { ...guide.meta, reviewedBy: "human" as const } };
     const file = path.join(ROOT, "data", "library", `${slug}.json`);
-    await writeFile(file, await format(JSON.stringify(Guide.parse(out)), { parser: "json" }));
+    await writeFile(
+      file,
+      await format(JSON.stringify(Guide.parse(out)), { ...(await resolveConfig(ROOT_FILE)), parser: "json" }),
+    );
     console.log(`Approved: wrote ${path.relative(ROOT, file)}.`);
   }
 }
