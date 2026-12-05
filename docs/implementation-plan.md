@@ -42,7 +42,7 @@ These decisions apply to the build process; product and system decisions are in 
 | IP13 | **Doc order:** `edge-cases.md` and `eval.md` are written **before** building (M0), so tests and the evaluation harness are built against them. |
 | IP14 | **Evidence:** published screenshots have GitHub handles, emails and account names redacted; originals stay outside the repository. The maintainer approves the redacted set. |
 | IP15 | **Model tests in CI:** responses from 2–3 real runs are recorded as fixtures; CI replays them, with no network and no spend. |
-| IP16 | **URL:** `oauth-path.vercel.app` (a suffixed name if taken). *M1 outcome:* `oauth-path.vercel.app` belongs to another account; Vercel assigned `oauth-path-seven.vercel.app`, and `oauth-path-guides.vercel.app` was free as a cleaner alias (maintainer's choice). |
+| IP16 | **URL:** `oauth-path.vercel.app` (a suffixed name if taken). *M1 outcome:* `oauth-path.vercel.app` belongs to another account; Vercel assigned `oauth-path-seven.vercel.app`, so the production domain is **`oauth-path-guides.vercel.app`** (maintainer's choice). |
 | IP17 | **Library content:** Microsoft guide = **Outlook** (mail + calendar; Teams and OneDrive share the provider path). Shopify guide defaults to a **public app**, with the per-store custom app as the private branch. |
 
 ---
