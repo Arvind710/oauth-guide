@@ -16,7 +16,8 @@ export const STAGE_MODEL = {
   resolve: { model: MODELS.sonnet, effort: "low", maxTokens: 4_000 },
   research: { model: MODELS.sonnet, effort: "medium", maxTokens: 16_000 },
   draft: { model: MODELS.sonnet, effort: "medium", maxTokens: 16_000 },
-  selfcheck: { model: MODELS.opus, effort: "high", maxTokens: 16_000 },
+  // Effort lowered from "high" to "medium" after M3 measurements (maintainer decision, 2026-12-05).
+  selfcheck: { model: MODELS.opus, effort: "medium", maxTokens: 16_000 },
   repair: { model: MODELS.sonnet, effort: "low", maxTokens: 16_000 },
   copilot: { model: MODELS.sonnet, effort: "low", maxTokens: 4_000 },
 } as const satisfies Record<string, { model: ModelId; effort: Effort; maxTokens: number }>;
