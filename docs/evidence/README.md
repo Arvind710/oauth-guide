@@ -16,6 +16,6 @@ The evidence behind the product decisions ([product.md](../product.md)) and behi
 
 **Tags.** `T` = tested hands-on (a finding below), `S` = official source, `R` = reported, `I` = inferred, `?` = unverified or conflicting. A library claim tagged `T` links to the finding's anchor, e.g. `hands-on/google.md#gc4`.
 
-**Rules for hands-on work.** Nothing was submitted for review, no billing or trial was enabled, no consent screen was allowed (Cancel or Back to safety every time), and no client secret was revealed or stored. A person did every sign-in, terms acceptance and account choice. Account names and emails are removed from the logs and screenshots.
+**Rules for hands-on work.** Nothing was submitted for review, no billing or trial was enabled, no consent screen was allowed (Cancel or Back to safety every time), and no client secret was revealed or stored. A person did every sign-in, terms acceptance and account choice. Account names, emails, avatars and IDs are removed from the logs and covered in the screenshots (`screenshots/`, one per finding).
 
 **Known gaps.** Reddit could not be read. Pages were not archived; links may change. Hands-on attempts cover creation and the end-user screens, not a completed review.

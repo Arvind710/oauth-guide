@@ -22,13 +22,23 @@ Status: complete · Tested 2026-12-05 · IDs N1–N4
 
 ## Findings
 
+Screenshots are cropped; account names, emails, avatars and IDs are covered.
+
 <a id="n1"></a>**N1 · Pick OAuth, not an API token, for an agent with many users.** An API token is workspace-scoped (one workspace) and not eligible for the Marketplace. OAuth is user-scoped, works across workspaces and is eligible. The development workspace cannot be changed later.
+
+![N1: Pick OAuth, not an API token, for an agent with many users](../screenshots/n1.png)
 
 <a id="n2"></a>**N2 · Usable at once, with capabilities instead of scopes.** The connection is installable in any workspace immediately; a Marketplace listing is optional (status "Unpublished"). The page gives a ready-made authorization URL. Permissions are capabilities (read, update or insert content; comments; user information with or without email), not scope strings.
 
+![N2: Usable at once, with capabilities instead of scopes](../screenshots/n2.png)
+
 <a id="n3"></a>**N3 · Users pick the pages the agent can see.** The consent screen reads "Connect with {connection name}" and has a workspace switcher. Its primary button is "Select pages", not "Allow". The footer says "Make sure you trust {name} (backend.composio.dev)… Notion does not review third party connections." If users select no pages, the agent connects but finds nothing, so tell users what to share.
 
+![N3: Users pick the pages the agent can see](../screenshots/n3.png)
+
 <a id="n4"></a>**N4 · Cancelling returns to Composio with "Invalid state".** This is expected when the flow was not started by Composio.
+
+![N4: Cancelling returns to Composio with "Invalid state"](../screenshots/n4.png)
 
 ## Not tested
 

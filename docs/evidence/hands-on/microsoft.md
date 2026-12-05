@@ -19,10 +19,14 @@ Status: blocked before an app could be created · Tested 2026-12-05 · ID M1
 
 ## Findings
 
+Screenshots are cropped; account names, emails, avatars and IDs are covered.
+
 <a id="m1"></a>**M1 · A personal Microsoft account cannot register an OAuth app.**
 - **The error:** AADSTS16000, saying the account from identity provider 'live.com' "does not exist in tenant 'Microsoft Services'… needs to be added as an external user in the tenant first".
 - **What it means:** the developer needs a directory (tenant) first. That can come from a work or school account, the Microsoft 365 Developer Program, or an Azure sign-up. Azure sign-up typically asks for a card; that is reported, not tested.
 - **Why it matters:** the error is opaque, and only a banner, partly hidden behind the dialog, explains it. This is a "Start now" prerequisite that comes before publisher verification and admin consent.
+
+![M1: A personal Microsoft account cannot register an OAuth app](../screenshots/m1.png)
 
 ## Not tested
 
