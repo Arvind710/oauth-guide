@@ -73,3 +73,21 @@ export function replayer(rec: Recording): { model: ModelClient; probe: ProbeFetc
     },
   };
 }
+
+/**
+ * Replace token-shaped strings (e.g. documentation example tokens quoted from
+ * provider pages) so fixtures never carry anything a secret scanner, or a
+ * reader, could mistake for a credential.
+ */
+const TOKEN_PATTERNS = [
+  /\bgh[opsur]_[A-Za-z0-9]{20,}\b/g,
+  /\bgithub_pat_[A-Za-z0-9_]{20,}\b/g,
+  /\bsk-ant-[A-Za-z0-9_-]{10,}\b/g,
+  /\bxox[abpr]-[A-Za-z0-9-]{10,}\b/g,
+  /\bya29\.[A-Za-z0-9_-]{20,}\b/g,
+  /\bAKIA[0-9A-Z]{16}\b/g,
+];
+
+export function scrubTokens(json: string): string {
+  return TOKEN_PATTERNS.reduce((s, re) => s.replace(re, "[example-token-removed]"), json);
+}
