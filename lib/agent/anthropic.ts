@@ -45,6 +45,8 @@ export class ModelStopError extends Error {
   constructor(
     readonly code: "refusal" | "max_tokens" | "paused" | "invalid_output",
     message: string,
+    /** Usage of the failed call, so spend is still recorded. */
+    readonly spent?: { model: ModelId; usage: Usage },
   ) {
     super(message);
   }
@@ -115,12 +117,19 @@ export async function runCall(send: Send, c: ModelCall): Promise<ModelResult> {
       throw new ModelStopError(
         "refusal",
         `The model declined this step${response.stop_details?.category ? ` (${response.stop_details.category})` : ""}.`,
+        { model: cfg.model, usage },
       );
     if (response.stop_reason === "max_tokens")
-      throw new ModelStopError("max_tokens", "The model's answer was cut off at the output limit.");
+      throw new ModelStopError("max_tokens", "The model's answer was cut off at the output limit.", {
+        model: cfg.model,
+        usage,
+      });
     return { responses, final: response, model: cfg.model, usage };
   }
-  throw new ModelStopError("paused", `Still paused after ${MAX_PAUSE_CONTINUATIONS} continuations.`);
+  throw new ModelStopError("paused", `Still paused after ${MAX_PAUSE_CONTINUATIONS} continuations.`, {
+    model: cfg.model,
+    usage,
+  });
 }
 
 export function anthropicClient(send: Send = streamingSend()): ModelClient {

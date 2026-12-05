@@ -17,6 +17,7 @@ export const STAGE_MODEL = {
   research: { model: MODELS.sonnet, effort: "medium", maxTokens: 16_000 },
   draft: { model: MODELS.sonnet, effort: "medium", maxTokens: 16_000 },
   selfcheck: { model: MODELS.opus, effort: "high", maxTokens: 16_000 },
+  repair: { model: MODELS.sonnet, effort: "low", maxTokens: 16_000 },
   copilot: { model: MODELS.sonnet, effort: "low", maxTokens: 4_000 },
 } as const satisfies Record<string, { model: ModelId; effort: Effort; maxTokens: number }>;
 

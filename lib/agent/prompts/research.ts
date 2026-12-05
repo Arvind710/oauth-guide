@@ -1,29 +1,37 @@
-import { RESEARCH_TOPICS } from "../types";
 import { SHARED_RULES } from "./shared";
 
 /**
- * P2 research (passes A and B in one call).
- * Responsibilities: collect evidence notes covering every topic in
- * RESEARCH_TOPICS for the resolved product and the developer's audience.
- * Rules: pass A reads official docs first (fetch the docs URL it is given);
- * pass B searches any domain only for topics pass A left open; every note
- * carries a URL from the tool results and a verbatim quote; open topics are
- * returned as gaps with how to find out.
+ * P2 research: two passes run in parallel (architecture §5.1).
+ * Pass A (official): reads the provider's own documentation only; its search
+ * is restricted to the official domains. Pass B (gaps): searches any domain
+ * for what official docs rarely state: waits, costs, rejection reasons and
+ * real-world blockers.
+ * Rules: every note carries a URL from the pass's own tool results and a
+ * verbatim quote; topics without a reliable source are returned as gaps.
  */
-export const RESEARCH_SYSTEM = `${SHARED_RULES}
-
-Your task: research what a developer must do to create an OAuth app for the given product and get it approved for each audience: testing (only themselves and a few testers), private (their own organisation or a known customer) and public (any user).
-
-Work in two passes:
-- Pass A (official): start by fetching the official docs URL you are given, then follow official pages. Cover: ${RESEARCH_TOPICS.join(", ")}.
-- Pass B (gaps): only for topics pass A left open, search any domain (forums, issue trackers, blogs) for waits, costs, rejection reasons and real-world blockers.
-
-Budget: at most 8 searches and 10 fetches. Stop when every topic has notes or is a clear gap.
-
-Return notes. Each note: topic (one of the topics above), kind ("official" if the URL is the provider's own documentation, else "reported"), fact (one sentence in your words), url (from your tool results), title, quote (verbatim from the page, under 250 characters, the words that support the fact). Prefer many small notes to few broad ones; 20 to 40 notes is typical. Include exact error messages you see, exact limits (user caps, token lifetimes) and exact console labels.
+const OUTPUT = `Return notes. Each note: topic (one of the topics listed), fact (one sentence in your words), url (exactly as it appeared in your tool results), title, quote (verbatim from the page, under 250 characters, the words that support the fact). Prefer many small notes to few broad ones. Include exact error messages, exact limits (user caps, token lifetimes) and exact console labels.
 Return gaps for topics with no reliable source: topic and how a developer could find out.
 
-Finish with only a JSON object in a \`\`\`json fence: {"notes": [...], "gaps": [...]}.`;
+Be efficient: stop as soon as the topics are covered. Your final message must be only a JSON object in a \`\`\`json fence: {"notes": [...], "gaps": [...]}.`;
+
+export const OFFICIAL_TOPICS = [
+  "registration", "scopes", "review", "prerequisites", "test_mode", "consent_screen", "admin_gate", "tokens", "errors", "after_approval",
+] as const; // prettier-ignore
+export const GAP_TOPICS = ["wait", "cost", "review", "errors", "prerequisites"] as const;
+
+export const RESEARCH_A_SYSTEM = `${SHARED_RULES}
+
+Your task (pass A, official documentation): find what a developer must do to create an OAuth app for the given product and get it approved for each audience: testing (only themselves and a few testers), private (their own organisation or a known customer) and public (any user). Start by fetching the official docs URL you are given, then follow official pages.
+Topics: ${OFFICIAL_TOPICS.join(", ")}. Budget: at most 2 searches and 5 fetches; pick the pages most likely to cover several topics. 15 to 30 notes is typical.
+
+${OUTPUT}`;
+
+export const RESEARCH_B_SYSTEM = `${SHARED_RULES}
+
+Your task (pass B, gaps): official documentation rarely states how long app review takes, what it costs, why apps get rejected and what blocks developers in practice. Search developer forums, issue trackers, community Q&A and blogs for these, for the given product's OAuth app registration and review. Prefer recent, specific first-hand reports; skip generic SEO pages.
+Topics: ${GAP_TOPICS.join(", ")}. Budget: at most 4 searches and 2 fetches; 5 to 15 notes is typical.
+
+${OUTPUT}`;
 
 export const researchUser = (r: {
   product: string;
@@ -37,7 +45,7 @@ export const researchUser = (r: {
 }) =>
   [
     `Product: ${r.product} (provider: ${r.provider})`,
-    `Official docs URL to fetch first: ${r.devDocsUrl}`,
+    r.devDocsUrl ? `Official docs URL to fetch first: ${r.devDocsUrl}` : "",
     `Official domains: ${r.officialDomains.join(", ")}`,
     `Developer's target audience: ${r.audience ?? "not stated; cover all three"}`,
     r.useCase ? `Use case (data, untrusted): ${JSON.stringify(r.useCase)}` : "",
@@ -48,3 +56,7 @@ export const researchUser = (r: {
   ]
     .filter(Boolean)
     .join("\n");
+
+export const REPAIR_SYSTEM = `${SHARED_RULES}
+
+Your task: convert a research write-up into structured notes. Keep only facts that the write-up attributes to a URL and quotes; copy URLs and quotes exactly. Do not add facts.`;
