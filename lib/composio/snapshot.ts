@@ -17,6 +17,9 @@ const toolkits = snapshot.toolkits as Toolkits;
 
 export const snapshotDate = snapshot.fetchedOn;
 
+/** Directory totals (managed vs bring-your-own), cited on the home page primer (A25). */
+export const directory = snapshot.directory;
+
 /** URLs the snapshot cites; they count as "seen" for INV-4. */
 export const snapshotUrls = [snapshot.directory.url, snapshot.redirectUri.url];
 

@@ -27,12 +27,13 @@ export interface LedgerEntry {
 export const ledgerEnabled = () => process.env.VERCEL === undefined && process.env.LEDGER !== "off";
 
 export async function recordUsage(entry: LedgerEntry, file = LEDGER_FILE): Promise<void> {
-  await mkdir(path.dirname(file), { recursive: true });
-  await appendFile(file, `${JSON.stringify(entry)}\n`);
+  // The ledger is local-only (never on Vercel): keep these paths out of the server trace.
+  await mkdir(/*turbopackIgnore: true*/ path.dirname(file), { recursive: true });
+  await appendFile(/*turbopackIgnore: true*/ file, `${JSON.stringify(entry)}\n`);
 }
 
 export async function readLedger(file = LEDGER_FILE): Promise<LedgerEntry[]> {
-  const text = await readFile(file, "utf8").catch(() => "");
+  const text = await readFile(/*turbopackIgnore: true*/ file, "utf8").catch(() => "");
   return text
     .split("\n")
     .filter(Boolean)
