@@ -1,0 +1,25 @@
+import { z } from "zod";
+import { Inputs } from "./guide";
+
+/** Server-sent events of a live run (architecture §7). */
+export const RunEvent = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("run.started"), runId: z.string(), query: z.string(), inputs: Inputs }),
+  z.object({ type: z.literal("activity"), stage: z.string(), message: z.string(), detail: z.string().optional() }),
+  z.object({ type: z.literal("section.ready"), section: z.string(), data: z.unknown() }),
+  z.object({
+    type: z.literal("claim.checked"),
+    claimId: z.string(),
+    status: z.enum(["confirmed", "downgraded", "corrected", "unknown"]),
+    note: z.string().optional(),
+  }),
+  z.object({ type: z.literal("run.done"), slug: z.string(), version: z.string(), partial: z.boolean() }),
+  z.object({
+    type: z.literal("run.error"),
+    stage: z.string(),
+    code: z.string(),
+    message: z.string(),
+    recoverable: z.boolean(),
+  }),
+]);
+
+export type RunEvent = z.infer<typeof RunEvent>;
