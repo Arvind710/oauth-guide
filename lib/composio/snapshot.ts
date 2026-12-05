@@ -4,7 +4,7 @@ import type { Claim } from "@/lib/schema/guide";
 /**
  * Composio managed-auth snapshot (A11). Answers "is there a Composio-managed
  * OAuth app for this toolkit?" without a network call, citing the snapshot
- * date. The M3 file is a temporary five-toolkit subset (replaced in M5).
+ * date. Refreshed by `pnpm refresh-composio`.
  */
 export interface ToolkitStatus {
   slug: string;
@@ -21,7 +21,14 @@ export const snapshotDate = snapshot.fetchedOn;
 export const directory = snapshot.directory;
 
 /** URLs the snapshot cites; they count as "seen" for INV-4. */
-export const snapshotUrls = [snapshot.directory.url, snapshot.redirectUri.url];
+export const snapshotUrls = [
+  snapshot.directory.url,
+  snapshot.redirectUri.url,
+  snapshot.callback.url,
+  ...Object.values(snapshot.toolkitPages as Record<string, { url: string }>).map((p) => p.url),
+];
+
+const pages = snapshot.toolkitPages as Record<string, { url: string; callbacks: string[] }>;
 
 export function toolkitStatus(slug: string): ToolkitStatus {
   const t = toolkits[slug];
@@ -58,17 +65,36 @@ export function composioClaims(status: ToolkitStatus): { needOwnApp: Claim; redi
           ...base,
           id: "composio.managed",
           text: status.managed
-            ? `Composio offers a managed OAuth app for ${status.name}, so you can connect users without your own app while prototyping; production branding, scopes or quota may still need your own app.`
+            ? `Composio lists ${status.name} under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.`
             : `Composio has no managed OAuth app for ${status.name}: you must create your own OAuth app and add its credentials to a Composio auth config.`,
           tag: "S",
           sources: [source(snapshot.directory)],
         };
+  const { uri, legacyUri } = snapshot.callback;
+  const page = pages[status.slug];
+  const pageLegacy = page?.callbacks.includes(legacyUri) && !page.callbacks.includes(uri);
   const redirect: Claim = {
     ...base,
     id: "composio.redirect-uri",
-    text: "Register the redirect URI shown in your Composio auth config (its oauth_redirect_uri field) in the provider's developer console; the two must match exactly.",
+    text:
+      `Register ${uri} as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly.` +
+      (pageLegacy
+        ? ` Composio's ${status.name ?? status.slug} toolkit page shows the legacy callback ${legacyUri}, which still works if you use it in both places.`
+        : ` Some toolkit defaults use the legacy callback ${legacyUri}; don't rely on a default that differs from what you registered.`),
     tag: "S",
-    sources: [source(snapshot.redirectUri)],
+    sources: [
+      source(snapshot.callback),
+      ...(pageLegacy && page
+        ? [
+            {
+              url: page.url,
+              title: `Composio ${status.name ?? status.slug} toolkit page`,
+              quote: legacyUri,
+              retrievedAt: snapshot.fetchedOn,
+            },
+          ]
+        : []),
+    ],
   };
   return { needOwnApp, redirect };
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "github",
-  "version": "01M93SB5HZ2W9YFXXHFVW9S81P",
+  "version": "01M93VFKHPB6EBBFBG97NG9SWJ",
   "origin": "live",
   "resolved": {
     "product": "GitHub",
@@ -398,10 +398,10 @@
           "tag": "S",
           "sources": [
             {
-              "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
-              "title": "Composio: custom app vs managed app",
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+              "title": "Composio: white-labeling authentication",
               "retrievedAt": "2026-12-05",
-              "quote": "For OAuth toolkits, register an app in the provider's developer portal and add the redirect URI from the dashboard."
+              "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
             }
           ],
           "lastChecked": "2026-12-05",
@@ -745,10 +745,10 @@
             "tag": "S",
             "sources": [
               {
-                "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
-                "title": "Composio: custom app vs managed app",
+                "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+                "title": "Composio: white-labeling authentication",
                 "retrievedAt": "2026-12-05",
-                "quote": "For OAuth toolkits, register an app in the provider's developer portal and add the redirect URI from the dashboard."
+                "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
               }
             ],
             "lastChecked": "2026-12-05",
@@ -1645,10 +1645,10 @@
           "tag": "?",
           "sources": [
             {
-              "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
-              "title": "Composio: custom app vs managed app",
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+              "title": "Composio: white-labeling authentication",
               "retrievedAt": "2026-12-05",
-              "quote": "For OAuth toolkits, register an app in the provider's developer portal and add the redirect URI from the dashboard."
+              "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
             },
             {
               "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
@@ -1675,10 +1675,10 @@
               "quote": "The client ID you received from GitHub when you registered."
             },
             {
-              "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
-              "title": "Composio: custom app vs managed app",
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+              "title": "Composio: white-labeling authentication",
               "retrievedAt": "2026-12-05",
-              "quote": "For OAuth toolkits, register an app in the provider's developer portal and add the redirect URI from the dashboard."
+              "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
             }
           ],
           "lastChecked": "2026-12-05",
@@ -1698,14 +1698,20 @@
       ],
       "callbackUri": {
         "id": "composio.redirect-uri",
-        "text": "Register the redirect URI shown in your Composio auth config (its oauth_redirect_uri field) in the provider's developer console; the two must match exactly.",
+        "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Composio's GitHub toolkit page shows the legacy callback https://backend.composio.dev/api/v1/auth-apps/add, which still works if you use it in both places.",
         "tag": "S",
         "sources": [
           {
-            "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
-            "title": "Composio: custom app vs managed app",
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+            "title": "Composio: white-labeling authentication",
             "retrievedAt": "2026-12-05",
-            "quote": "For OAuth toolkits, register an app in the provider's developer portal and add the redirect URI from the dashboard."
+            "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/github",
+            "title": "Composio GitHub toolkit page",
+            "retrievedAt": "2026-12-05",
+            "quote": "https://backend.composio.dev/api/v1/auth-apps/add"
           }
         ],
         "lastChecked": "2026-12-05",
@@ -1759,58 +1765,58 @@
   "probes": [
     {
       "url": "https://github.com/.well-known/openid-configuration",
-      "at": "2026-12-05T19:01:55.392Z",
+      "at": "2026-12-05T19:39:17.943Z",
       "status": 404,
       "summary": "No discovery document (HTTP 404)."
     },
     {
       "url": "https://github.com/.well-known/oauth-authorization-server",
-      "at": "2026-12-05T19:01:55.396Z",
+      "at": "2026-12-05T19:39:17.948Z",
       "status": 404,
       "summary": "No discovery document (HTTP 404)."
     },
     {
       "url": "https://docs.github.com/.well-known/openid-configuration",
-      "at": "2026-12-05T19:01:55.408Z",
+      "at": "2026-12-05T19:39:17.962Z",
       "status": 404,
       "summary": "No discovery document (HTTP 404)."
     },
     {
       "url": "https://docs.github.com/.well-known/oauth-authorization-server",
-      "at": "2026-12-05T19:01:55.409Z",
+      "at": "2026-12-05T19:39:17.962Z",
       "status": 404,
       "summary": "No discovery document (HTTP 404)."
     },
     {
       "url": "https://api.github.com/.well-known/openid-configuration",
-      "at": "2026-12-05T19:01:55.409Z",
+      "at": "2026-12-05T19:39:17.962Z",
       "status": 404,
       "summary": "No discovery document (HTTP 404)."
     },
     {
       "url": "https://api.github.com/.well-known/oauth-authorization-server",
-      "at": "2026-12-05T19:01:55.409Z",
+      "at": "2026-12-05T19:39:17.962Z",
       "status": 404,
       "summary": "No discovery document (HTTP 404)."
     },
     {
       "url": "https://github.com/login/oauth/authorize?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
-      "at": "2026-12-05T19:01:55.409Z",
+      "at": "2026-12-05T19:39:17.962Z",
       "status": 200,
       "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
     }
   ],
   "meta": {
-    "generatedAt": "2026-12-05T19:01:55.425Z",
+    "generatedAt": "2026-12-05T19:39:17.984Z",
     "models": {
       "resolve": "claude-sonnet-5-5",
       "research": "claude-sonnet-5-5",
       "draft": "claude-sonnet-5-5",
       "selfcheck": "claude-opus-5-5"
     },
-    "stageTimingsMs": { "resolve": 4, "research": 17, "probes": 13, "draft": 8, "selfcheck": 1 },
+    "stageTimingsMs": { "resolve": 5, "research": 19, "probes": 14, "draft": 11, "selfcheck": 2 },
     "tokens": { "input": 280428, "output": 25922 },
-    "sourcesRead": 54,
+    "sourcesRead": 60,
     "partial": false
   }
 }

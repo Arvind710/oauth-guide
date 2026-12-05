@@ -3,7 +3,7 @@ import { collectClaims } from "@/lib/rules/claims";
 import { normaliseUrl } from "@/lib/rules/invariants";
 import { findQuantities } from "@/lib/rules/quantities";
 import { parseStructured, type ModelClient } from "./anthropic";
-import { tagFor } from "./draft";
+import { clampQuote, tagFor } from "./draft";
 import { notesBlock } from "./prompts/draft";
 import { SELFCHECK_SYSTEM } from "./prompts/selfcheck";
 import { SelfCheckOutput, type EvidenceNote } from "./types";
@@ -123,7 +123,7 @@ export async function selfCheck(
         const note = notesById.get(v.noteId)!;
         report.corrections.push({ claimId: c.id, before: c.text, after: v.correctedText.trim(), reason });
         c.text = v.correctedText.trim();
-        c.sources = [{ url: note.url, title: note.title, quote: note.quote, retrievedAt: options.today }];
+        c.sources = [{ url: note.url, title: note.title, quote: clampQuote(note.quote), retrievedAt: options.today }];
         c.tag = tagFor("S", [note]);
         if (findQuantities(c.text).length > 0) c.basis = `Quoted from ${note.title}`;
         c.check = { status: "corrected", note: reason };

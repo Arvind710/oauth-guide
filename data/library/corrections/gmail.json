@@ -1,0 +1,240 @@
+[
+  {
+    "claim": "v-testing-trigger",
+    "set": {
+      "tag": "T",
+      "sources": [
+        {
+          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc1",
+          "title": "Hands-on test GC1 (2026-12-05)",
+          "retrievedAt": "2026-12-06",
+          "quote": "Your app will start in testing mode and will only be available to users you add to the list of test users."
+        }
+      ]
+    },
+    "was": "[?] An External app starts in Testing status. Only users you add under Audience > Test users can connect.",
+    "reason": "The Audience step's External option says this verbatim (screenshot GC1).",
+    "evidence": "hands-on GC1 screenshot",
+    "kind": "citation"
+  },
+  {
+    "claim": "v-testing-wait",
+    "set": { "tag": "T" },
+    "addSources": [
+      {
+        "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc5",
+        "title": "Hands-on test GC5 (2026-12-05)",
+        "retrievedAt": "2026-12-06",
+        "quote": "Verification is not required since your app is configured with a Testing publishing status."
+      }
+    ],
+    "was": "[?] No review wait applies in Testing. Access is limited: refresh tokens expire after 7 days, test users count toward a cap of 100 over the app's lifetime, and users not on the list are blocked.",
+    "reason": "The Verification Center states no verification applies in Testing (GC5); the 7-day expiry and 100-user cap were already cited.",
+    "evidence": "hands-on GC5; Google OAuth 2.0 docs",
+    "kind": "citation"
+  },
+  {
+    "claim": "v-public-review",
+    "set": {
+      "text": "A public app that uses sensitive or restricted Gmail scopes must complete Google's verification. Restricted scopes also need a security assessment and re-verification every year. Publishing is disabled until Branding is complete.",
+      "tag": "S"
+    },
+    "addSources": [
+      {
+        "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+        "title": "Choose Gmail API scopes",
+        "retrievedAt": "2026-12-06",
+        "quote": "If your public application uses scopes that permit access to certain user data, it must complete a verification process."
+      }
+    ],
+    "was": "[?] Sensitive scopes need basic and additional verification. Restricted scopes also need a security assessment. Restricted-scope apps must be re-verified every year. Publishing is disabled until Branding is complete.",
+    "reason": "\"Basic and additional verification\" was not in any quote; reworded to what Google's scopes page says.",
+    "evidence": "Gmail API scopes page",
+    "kind": "wording"
+  },
+  {
+    "claim": "v-public-effort",
+    "set": {
+      "text": "Complete Branding (home page, privacy policy, authorized domains), publish the app from the Audience page, then submit verification with scope justifications and a demo video. Reported reasons for a returned submission: privacy policy on a different domain, scope justification too general, a demo video that does not show the scopes in use, authorized domains that don't cover every domain used.",
+      "tag": "R"
+    },
+    "was": "[?] Complete Branding with home page, privacy policy and authorized domains, set the app to In production, then submit verification with scope justifications and a demo video. Common returns: privacy policy on a different domain, vague scope justification, a demo video that does not show scope use, brand mismatch.",
+    "reason": "\"Set the app to In production\" is the Audience page's Publish app button (GC6); \"brand mismatch\" was not what the cited page says.",
+    "evidence": "hands-on GC6; cited vendor and forum pages",
+    "kind": "fact"
+  },
+  {
+    "claim": "v-public-recurring",
+    "set": {
+      "text": "Apps with restricted scopes must complete re-verification every year, so the assessor's fee likely recurs.",
+      "tag": "I"
+    },
+    "was": "[?] Restricted scopes must be re-verified every year and the assessment repeated at least every 12 months, so the assessor fee likely recurs.",
+    "reason": "No source said the assessment repeats every 12 months; kept the sourced annual re-verification and marked the fee as inferred.",
+    "evidence": "Google Cloud help 9110914",
+    "kind": "fact"
+  },
+  {
+    "claim": "v-scope-labels",
+    "set": {
+      "tag": "S",
+      "sources": [
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "title": "Choose Gmail API scopes",
+          "retrievedAt": "2026-12-06",
+          "quote": "https://www.googleapis.com/auth/gmail.labels See and edit your email labels."
+        }
+      ]
+    },
+    "was": "[?] gmail.labels is non-sensitive.",
+    "reason": "Listed in the page's Non-sensitive scopes table; the draft cited the gmail.readonly row.",
+    "evidence": "Gmail API scopes page, Non-sensitive table",
+    "kind": "citation"
+  },
+  {
+    "claim": "v-scope-modify",
+    "set": {
+      "tag": "S",
+      "sources": [
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "title": "Choose Gmail API scopes",
+          "retrievedAt": "2026-12-06",
+          "quote": "https://www.googleapis.com/auth/gmail.modify Read, compose, and send emails from your Gmail account."
+        }
+      ]
+    },
+    "was": "[?] gmail.modify is restricted.",
+    "reason": "Listed in the page's Restricted scopes table; the draft cited the gmail.readonly row.",
+    "evidence": "Gmail API scopes page, Restricted table",
+    "kind": "citation"
+  },
+  {
+    "claim": "v-scope-compose",
+    "set": {
+      "tag": "S",
+      "sources": [
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "title": "Choose Gmail API scopes",
+          "retrievedAt": "2026-12-06",
+          "quote": "https://www.googleapis.com/auth/gmail.compose Manage drafts and send emails."
+        }
+      ]
+    },
+    "was": "[?] gmail.compose is restricted.",
+    "reason": "Listed in the page's Restricted scopes table; the draft cited the gmail.readonly row.",
+    "evidence": "Gmail API scopes page, Restricted table",
+    "kind": "citation"
+  },
+  {
+    "claim": "v-scope-full",
+    "set": {
+      "tag": "S",
+      "sources": [
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "title": "Choose Gmail API scopes",
+          "retrievedAt": "2026-12-06",
+          "quote": "Restricted scopes Scope code Description https://mail.google.com/ Read, compose, send, and permanently delete all your email from Gmail."
+        }
+      ]
+    },
+    "was": "[?] mail.google.com is restricted and is only for immediate permanent deletion that bypasses the trash.",
+    "reason": "First row of the page's Restricted scopes table.",
+    "evidence": "Gmail API scopes page, Restricted table",
+    "kind": "citation"
+  },
+  {
+    "claim": "v-opt-narrow",
+    "set": {
+      "tag": "S",
+      "sources": [
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "title": "Choose Gmail API scopes",
+          "retrievedAt": "2026-12-06",
+          "quote": "Generally, you should choose the most narrowly focused scope possible and avoid requesting scopes that your app doesn't require."
+        }
+      ]
+    },
+    "was": "[?] Google says to request the narrowest scope possible.",
+    "reason": "Stated on the scopes page; the draft cited a different sentence.",
+    "evidence": "Gmail API scopes page",
+    "kind": "citation"
+  },
+  {
+    "claim": "v-own-composio-brand",
+    "set": {
+      "text": "By default Google's consent screen shows Composio's OAuth app. To show your own app name and logo, create your own OAuth app and set a custom redirect URL.",
+      "tag": "S",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/gmail",
+          "title": "Composio Gmail toolkit page",
+          "retrievedAt": "2026-12-06",
+          "quote": "By default, the consent screen uses Composio's OAuth app. To show your own app name and logo, create your own OAuth app and set a custom redirect URL."
+        }
+      ]
+    },
+    "was": "[?] Composio offers a managed Gmail OAuth app for prototyping, but production branding, scopes or quota may still need your own app.",
+    "reason": "\"Prototyping\" and \"quota\" were not in any source; replaced with what the Composio Gmail page says.",
+    "evidence": "Composio Gmail toolkit page",
+    "kind": "fact"
+  },
+  {
+    "claim": "v-own-redirect",
+    "set": {
+      "tag": "S",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+          "title": "Composio: white-labeling authentication",
+          "retrievedAt": "2026-12-06",
+          "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+        }
+      ]
+    },
+    "was": "[?] If you use your own app with Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config.",
+    "reason": "The cited quote omitted the URL; the full sentence gives it.",
+    "evidence": "Composio white-labelling page",
+    "kind": "citation"
+  },
+  {
+    "claim": "v-own-composio-unverifiable",
+    "set": {
+      "text": "With Composio's callback registered, composio.dev becomes an authorized domain that a Composio customer cannot prove ownership of, so brand verification cannot pass with that callback alone. Composio documents a callback forwarder on your own domain; whether it clears this for Google is untested. The account chooser also says users continue to composio.dev."
+    },
+    "was": "[T] With Composio's callback registered, composio.dev becomes an authorized domain that a Composio customer cannot prove ownership of, so brand verification is blocked. The account chooser also says users continue to composio.dev.",
+    "reason": "\"Brand verification is blocked\" overstated GC3: the forwarder route exists and is untested.",
+    "evidence": "hands-on GC3, GC8; Composio white-labelling page",
+    "kind": "fact"
+  },
+  {
+    "claim": "b-unverified-warning",
+    "set": {
+      "text": "Invited test users see a 'Google hasn't verified this app' interstitial. Its default button is 'Back to safety'. Only completing verification removes the warning."
+    },
+    "was": "[T] Invited test users see a 'Google hasn't verified this app' interstitial. Its default button is 'Back to safety'. The warning stays until a verification request is submitted.",
+    "reason": "Submitting a request does not remove the warning; Google's page says verification is what removes it.",
+    "evidence": "hands-on GC11; Gmail API scopes page",
+    "kind": "fact"
+  },
+  {
+    "claim": "b-verification-required",
+    "set": {},
+    "addSources": [
+      {
+        "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+        "title": "Choose Gmail API scopes",
+        "retrievedAt": "2026-12-06",
+        "quote": "https://www.googleapis.com/auth/gmail.metadata View your email message metadata such as labels and headers, but not the email body."
+      }
+    ],
+    "was": "[T] Sensitive and restricted scopes must complete OAuth app verification before access is granted. gmail.send is sensitive, and gmail.readonly, gmail.modify, gmail.compose, gmail.metadata and mail.google.com are restricted.",
+    "reason": "GC4 covers gmail.send and gmail.readonly only; the other tiers come from the page's Restricted scopes table.",
+    "evidence": "hands-on GC4; Gmail API scopes page, Restricted table",
+    "kind": "citation"
+  }
+]

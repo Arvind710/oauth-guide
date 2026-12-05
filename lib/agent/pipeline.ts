@@ -36,6 +36,11 @@ export interface RunRequest {
   inputs: RunInputs;
   /** Bypass the 7-day cache (the "Regenerate" button, A5). */
   regenerate?: boolean;
+  /**
+   * Library runs only (A6): first-hand notes from the app's evidence pack and
+   * provider path, added to the research notes as `hands_on` evidence.
+   */
+  library?: { notes: EvidenceNote[]; providerPathRef?: string };
 }
 
 export interface PipelineDeps {
@@ -256,6 +261,7 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     slug,
     version: ulid(),
     origin: "live" as const,
+    ...(req.library?.providerPathRef ? { providerPathRef: req.library.providerPathRef } : {}),
     resolved: {
       product: resolved.product || req.query,
       provider: resolved.provider || resolved.product || req.query,
@@ -355,6 +361,10 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
       quote: composio.redirect.sources[0].quote,
     },
   ];
+  if (req.library) {
+    notes.push(...req.library.notes);
+    req.library.notes.forEach((n) => allowed.add(normaliseUrl(n.url)));
+  }
   researchResult?.seen.forEach((s) => allowed.add(normaliseUrl(s.url)));
   probes.forEach((p) => allowed.add(normaliseUrl(p.url)));
   const official = notes.filter((n) => n.kind === "official").length;

@@ -1,0 +1,71 @@
+[
+  {
+    "claim": "composio.own-app-branding",
+    "set": {},
+    "addTo": "composio.claims",
+    "new": {
+      "id": "composio.own-app-branding",
+      "text": "Composio's GitHub page recommends your own GitHub OAuth app when you want users to see your app's name on the consent screen and to control scopes and credential rotation yourself.",
+      "tag": "S",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/github",
+          "title": "Composio GitHub toolkit page",
+          "retrievedAt": "2026-12-06",
+          "quote": "Use your own GitHub OAuth App when you want users to see your app's name on the consent screen and control scopes and credential rotation yourself."
+        }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": { "status": "confirmed" }
+    },
+    "was": "(missing)",
+    "reason": "The Composio section had no claims (INV-8); added what Composio's GitHub page says about using your own app.",
+    "evidence": "Composio GitHub toolkit page",
+    "kind": "fact"
+  },
+  {
+    "claim": "v-own-app-fast",
+    "set": {
+      "text": "Registering your own OAuth app took about 2 minutes with no review, and the authorise screen then shows your app's name and owner.",
+      "tag": "T",
+      "sources": [
+        {
+          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+          "title": "Hands-on test GH2 (2026-12-05)",
+          "retrievedAt": "2026-12-06",
+          "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt."
+        },
+        {
+          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh3",
+          "title": "Hands-on test GH3 (2026-12-05)",
+          "retrievedAt": "2026-12-06",
+          "quote": "Observed first-hand: The authorise screen shows the developer's app name and owner."
+        }
+      ],
+      "basis": "Hands-on test GH2, 2026-12-05: one registration, timed"
+    },
+    "was": "[?] Registering your own OAuth app is quick and needs no review, so own branding is cheap to get.",
+    "reason": "\"Cheap\" was a cost judgement no source makes; restated as observed.",
+    "evidence": "hands-on GH2, GH3",
+    "kind": "fact"
+  },
+  {
+    "claim": "v-scope-empty",
+    "set": {
+      "text": "If you omit scope, it defaults to an empty list for users who have not authorized any scopes for the app.",
+      "tag": "S",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+          "title": "Authorizing OAuth apps",
+          "retrievedAt": "2026-12-06",
+          "quote": "If not provided, `scope` defaults to an empty list for users that have not authorized any scopes for the application."
+        }
+      ]
+    },
+    "was": "[?] If you omit scope, it defaults to an empty list for users who have not authorized any scopes. The authorise screen then shows read-only profile information.",
+    "reason": "The hands-on test requested read:user, so its profile-only screen does not show what an omitted scope looks like; dropped that sentence.",
+    "evidence": "hands-on GH3 (scope=read:user); GitHub docs",
+    "kind": "fact"
+  }
+]

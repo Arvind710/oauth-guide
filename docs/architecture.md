@@ -815,8 +815,8 @@ Setup is two commands (`pnpm install`, `pnpm dev`) plus an optional `.env.local`
 
 | # | Question | Plan |
 |---|---|---|
-| Q1 | Does Composio expose toolkit metadata (scopes, auth scheme) through a public API or MCP? | Check docs and API reference; if absent, drop per A31 and record. |
-| Q2 | Which Composio callback, v1 or v3, does each library toolkit expect? | Re-read toolkit pages; flag in each guide's Composio section either way. |
+| Q1 | Does Composio expose toolkit metadata (scopes, auth scheme) through a public API or MCP? | **Settled 2026-12-06, not used.** The docs show `GET /api/v3.1/toolkits/{slug}` (field `composio_managed_auth_schemes`), but it needs an API key. The guides need only managed or bring-your-own, plus the callback, and both come key-free from the docs' Markdown pages (`pnpm refresh-composio`). Per-toolkit scope lists are dropped per A31; scopes come from provider docs. |
+| Q2 | Which Composio callback, v1 or v3, does each library toolkit expect? | **Resolved 2026-12-06.** Composio's white-labelling page says to register `/api/v3/toolkits/auth/callback` and set the same URL as `oauth_redirect_uri`; some toolkit defaults use the supported legacy `/api/v1/auth-apps/add`. All five library toolkit pages still show v1. The callback claim recommends v3, names v1 where the toolkit page shows it, and insists the two values match. `pnpm refresh-composio` re-reads the pages. |
 | Q3 | With a custom redirect forwarder on the developer's domain, can Google brand verification pass? | Needs an owned domain; stays `?` in the Gmail guide unless tested. |
 | Q4 | Which MCP route-handler library fits Next.js on Vercel? | Chosen in the implementation plan; the tool contract here is fixed. |
 | Q5 | Do the restricted-data-on-servers rules imply that agents running through Composio's backend always need a security assessment for Gmail restricted scopes? | Stated as `I`/`?` in the Gmail guide until confirmed by an official source. |
