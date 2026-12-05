@@ -25,6 +25,8 @@ const Correction = z.object({
   /** Add `claim` as a new claim in this list instead of editing an existing one. */
   addTo: z.enum(["composio.claims"]).optional(),
   new: Claim.optional(),
+  /** Add an entry to evidence.unknowns instead of changing a claim (claim is then a label). */
+  unknown: z.object({ topic: z.string(), howToFindOut: z.string() }).optional(),
   /** Sources added to the claim's existing ones. */
   addSources: Claim.shape.sources.optional(),
   /** The draft's claim before review, recorded on first apply so re-runs log the original. */
@@ -57,6 +59,15 @@ async function main() {
 
   const rows: string[] = [];
   for (const [i, k] of list.entries()) {
+    if (k.unknown) {
+      const u = guide.sections.evidence.unknowns;
+      if (!u.some((x) => x.topic === k.unknown!.topic)) u.unshift(k.unknown);
+      const cell = (t: string) => t.replace(/\|/g, "\\|");
+      rows.push(
+        `| ${slug.toUpperCase()}-${i + 1} | ${slug} | unknowns | (missing) | ${cell(`${k.unknown.topic}: ${k.unknown.howToFindOut}`)} | ${cell(k.evidence)} | ${k.kind} |`,
+      );
+      continue;
+    }
     if (k.addTo && k.new && !byId.has(k.claim)) {
       const added = { ...k.new, id: k.claim };
       guide.sections.composio.claims.push(added);

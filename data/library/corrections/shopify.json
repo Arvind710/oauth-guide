@@ -1,0 +1,68 @@
+[
+  {
+    "claim": "_no-hands-on",
+    "set": {},
+    "unknown": {
+      "topic": "No first-hand evidence for Shopify",
+      "howToFindOut": "This guide is built from official docs and reports only: no Shopify app was created hands-on. Expect console labels and timings to differ; check them in the Dev Dashboard."
+    },
+    "reason": "Shopify has no evidence pack; the guide must say so (M5 acceptance).",
+    "evidence": "data/evidence-packs (no shopify pack)",
+    "kind": "fact"
+  },
+  {
+    "claim": "v-cost1-public",
+    "set": {
+      "tag": "S",
+      "sources": [
+        {
+          "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share",
+          "title": "Shopify: revenue share",
+          "retrievedAt": "2026-12-06",
+          "quote": "To access the revenue share plan, you need to register with the Shopify App Store for a one-time fee of $19 USD per Partner account."
+        }
+      ]
+    },
+    "reason": "The cited glossary tied $19 to the revenue-share programme; Shopify's revenue-share page says it is the App Store registration fee, per Partner account.",
+    "evidence": "Shopify revenue-share page",
+    "kind": "citation",
+    "was": "[S] The one-time App Store registration fee is $19 USD."
+  },
+  {
+    "claim": "s-app-store-fee",
+    "set": {
+      "tag": "S",
+      "sources": [
+        {
+          "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share",
+          "title": "Shopify: revenue share",
+          "retrievedAt": "2026-12-06",
+          "quote": "To access the revenue share plan, you need to register with the Shopify App Store for a one-time fee of $19 USD per Partner account."
+        }
+      ]
+    },
+    "reason": "Same as SHOPIFY-2.",
+    "evidence": "Shopify revenue-share page",
+    "kind": "citation",
+    "was": "[?] Public distribution requires registering for the Shopify App Store, with a one-time fee of $19 USD."
+  },
+  {
+    "claim": "b-composio-creds",
+    "set": {
+      "text": "In the Composio auth config, choose OAuth2 and your own credentials, paste the Client ID and Client Secret from the Dev Dashboard's Settings page, and keep the redirect URI as the value you registered in Shopify.",
+      "tag": "S",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/shopify",
+          "title": "Composio Shopify toolkit page",
+          "retrievedAt": "2026-12-06",
+          "quote": "Choose **OAuth2** and your own credentials, then paste the Client ID and Client Secret. Keep the redirect URI as the value you registered in Shopify."
+        }
+      ]
+    },
+    "reason": "\"The exact field labels are not in the notes\": Composio's Shopify page gives them.",
+    "evidence": "Composio Shopify toolkit page",
+    "kind": "fact",
+    "was": "[?] Put the app's client ID and client secret into the Composio auth config. The exact field labels are not in the notes."
+  }
+]

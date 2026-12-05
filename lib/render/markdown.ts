@@ -18,8 +18,9 @@ export function escapeMarkdown(text: string): string {
 class SourceList {
   private readonly urls = new Map<string, { n: number; title: string; retrievedAt: string; quotes: Set<string> }>();
 
+  /** Source numbers for a claim, once each: several quotes from one page share its number. */
   refs(claim: Claim): number[] {
-    return claim.sources.map((src) => {
+    const ns = claim.sources.map((src) => {
       let entry = this.urls.get(src.url);
       if (!entry) {
         entry = { n: this.urls.size + 1, title: src.title, retrievedAt: src.retrievedAt, quotes: new Set() };
@@ -28,6 +29,7 @@ class SourceList {
       if (src.quote.trim()) entry.quotes.add(src.quote.trim());
       return entry.n;
     });
+    return [...new Set(ns)];
   }
 
   render(): string[] {

@@ -1,6 +1,6 @@
 # Library corrections
 
-Status: in progress · Last updated 2026-12-06
+Status: awaiting human spot-check · Last updated 2026-12-06
 
 Every change made to a generated library draft before it was committed (A6). Each row says what the pipeline wrote, what the guide says now, and the evidence for the change. These rows feed the verification sample: a correction to a claim the pipeline marked confident counts as a confident-wrong miss.
 
@@ -8,6 +8,20 @@ Every change made to a generated library draft before it was committed (A6). Eac
 1. Generate a draft with `pnpm generate-library {slug}`. Each app's evidence pack and provider path are included as first-hand notes.
 2. Check every `T` claim against its hands-on finding, every number against its cited quote, and the verdict against the hands-on log.
 3. A person spot-checks the draft. Only then is `meta.reviewedBy` set to `"human"` and the guide committed to `data/library/`.
+
+**Summary (drafts of 2026-12-05/06).** 39 corrections across five guides:
+
+| Guide | Citation | Wording | Fact | Confident claims that were wrong |
+|---|---|---|---|---|
+| Gmail | 9 | 1 | 5 | 2: GMAIL-13, GMAIL-14 |
+| GitHub | 0 | 0 | 3 | 0 |
+| Notion | 10 | 0 | 4 | 0 |
+| Outlook | 2 | 0 | 1 | 0 |
+| Shopify | 2 | 0 | 2 | 0 |
+
+- **Citation:** the claim was right but cited the wrong or a too-short quote. **Wording:** narrowed to what the source says. **Fact:** the claim itself changed.
+- **Confident claims that were wrong:** a claim tagged T, S or R and confirmed by the self-check, which still needed a factual fix. Both were Gmail `T` claims that went further than the hands-on finding: "brand verification is blocked" (GC3 does not test the forwarder route) and "the warning stays until a request is submitted" (verification removes it, not submission). Every other fact correction was on a claim the self-check had already downgraded to `?`.
+- **Left as `?`:** claims the review could not settle from a source stay unverified, with the self-check's reason shown in the guide (for example Notion's Marketplace listing steps and Shopify's review-time upper bound).
 
 | ID | Guide | Claim | Draft said | Now says | Evidence | Kind |
 |---|---|---|---|---|---|---|
@@ -43,3 +57,10 @@ Every change made to a generated library draft before it was committed (A6). Eac
 | NOTION-12 | notion | `s-token-exchange` | [?] Exchange the code with a POST to https://api.notion.com/v1/oauth/token using HTTP Basic auth of CLIENT_ID:CLIENT_SECRET, with grant_type authorization_code. | [S] Exchange the code with a POST to https://api.notion.com/v1/oauth/token using HTTP Basic auth of CLIENT_ID:CLIENT_SECRET, with grant_type authorization_code. | Notion authorization guide | citation |
 | NOTION-13 | notion | `s-store` | [?] Store the access_token, refresh_token and bot_id from each authorization. Re-authorization may return a new token pair. | [S] Store the access_token, refresh_token and bot_id from each authorization. Re-authorization may return a new token pair. | Notion authorization guide | citation |
 | NOTION-14 | notion | `s-refresh` | [?] To refresh, POST to the same token endpoint with grant_type refresh_token and the refresh_token. Refreshing returns a new access token and a new refresh token. | [S] To refresh, POST to the same token endpoint with grant_type refresh_token and the refresh_token. Refreshing returns a new access token and a new refresh token. | Notion authorization guide | citation |
+| OUTLOOK-1 | outlook | `b-composio-managed` | [?] Composio offers a managed OAuth app for Outlook (snapshot 2026-12-05), so you can prototype without your own app. Production branding, scopes or quota may still need your own app. | [S] Composio lists Outlook under managed OAuth, so it can provide the OAuth app your users authorize: you don't need your own app to connect users. | Composio managed-auth directory | fact |
+| OUTLOOK-2 | outlook | `b-composio-creds` | [?] Your Application (client) ID and client secret go into your Composio auth config. The secret is required for web apps. | [S] Your Application (client) ID and client secret go into your Composio auth config. The secret is required for web apps. | Composio Outlook toolkit page | citation |
+| OUTLOOK-3 | outlook | `b-add-offline-access` | [?] Include offline_access in the scope parameter, for example scope=offline_access%20user.read%20mail.read. Replace the old refresh token with each newly returned one. | [?] Include offline_access in the scope parameter, for example scope=offline_access%20user.read%20mail.read. Replace the old refresh token with each newly returned one. | Microsoft Graph auth-v2-user guide | citation |
+| SHOPIFY-1 | shopify | unknowns | (missing) | No first-hand evidence for Shopify: This guide is built from official docs and reports only: no Shopify app was created hands-on. Expect console labels and timings to differ; check them in the Dev Dashboard. | data/evidence-packs (no shopify pack) | fact |
+| SHOPIFY-2 | shopify | `v-cost1-public` | [S] The one-time App Store registration fee is $19 USD. | [S] The one-time App Store registration fee is $19 USD. | Shopify revenue-share page | citation |
+| SHOPIFY-3 | shopify | `s-app-store-fee` | [?] Public distribution requires registering for the Shopify App Store, with a one-time fee of $19 USD. | [S] Public distribution requires registering for the Shopify App Store, with a one-time fee of $19 USD. | Shopify revenue-share page | citation |
+| SHOPIFY-4 | shopify | `b-composio-creds` | [?] Put the app's client ID and client secret into the Composio auth config. The exact field labels are not in the notes. | [S] In the Composio auth config, choose OAuth2 and your own credentials, paste the Client ID and Client Secret from the Dev Dashboard's Settings page, and keep the redirect URI as the value you registered in Shopify. | Composio Shopify toolkit page | fact |
