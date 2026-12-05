@@ -1,0 +1,23 @@
+{
+  "fetchedOn": "2026-12-05",
+  "temporary": "Minimal M3 snapshot of five toolkits; replaced by the full refresh script in M5.",
+  "directory": {
+    "url": "https://docs.composio.dev/toolkits/managed-auth",
+    "title": "Composio managed-auth directory",
+    "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method.",
+    "managedCount": 139,
+    "byoCount": 548
+  },
+  "redirectUri": {
+    "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+    "title": "Composio: custom app vs managed app",
+    "quote": "For OAuth toolkits, register an app in the provider's developer portal and add the redirect URI from the dashboard."
+  },
+  "toolkits": {
+    "gmail": { "name": "Gmail", "managed": true },
+    "github": { "name": "GitHub", "managed": true },
+    "notion": { "name": "Notion", "managed": true },
+    "outlook": { "name": "Outlook", "managed": true },
+    "shopify": { "name": "Shopify", "managed": false }
+  }
+}
