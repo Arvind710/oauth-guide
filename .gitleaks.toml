@@ -1,0 +1,14 @@
+# Gitleaks configuration: the default rules, plus one narrow exception.
+#
+# tests/fixtures/runs/github.json is a recorded agent run. An early commit of it
+# quoted GitHub's documented example tokens (gho_16C7…, ghr_1B4a…) from
+# docs.github.com; they are not credentials, and later commits scrub them
+# (scripts/lib-recording.ts scrubTokens). .gitleaksignore pins those findings
+# by commit, which breaks when commits are rebased, so the file is excluded by
+# path instead. No other path is excluded.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Recorded GitHub run quoting documented example tokens"
+paths = ['''^tests/fixtures/runs/github\.json$''']
