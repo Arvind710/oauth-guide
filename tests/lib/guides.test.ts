@@ -6,7 +6,7 @@ import { fileGuides, listGuides, loadGuide, loadGuideVersion } from "@/lib/guide
 import type { Guide } from "@/lib/schema/guide";
 import { keys } from "@/lib/store/keys";
 import { MemoryStore } from "@/lib/store/memory";
-import { useSamplesOnly } from "../fixtures/samples-only";
+import { withSamplesOnlyData } from "../fixtures/samples-only";
 
 const V1 = "01M90000000000000000000001";
 const V2 = "01M90000000000000000000002";
@@ -24,7 +24,7 @@ async function persist(s: MemoryStore, g: Guide) {
 }
 
 describe("guide loading", () => {
-  useSamplesOnly();
+  withSamplesOnlyData();
 
   it("serves samples when nothing else exists (read-only mode)", async () => {
     const loaded = await loadGuide("github", new MemoryStore());

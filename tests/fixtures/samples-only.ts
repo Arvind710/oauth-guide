@@ -8,7 +8,7 @@ import { afterAll, beforeAll } from "vitest";
  * library), so tests of sample and live precedence don't depend on which
  * library guides are committed.
  */
-export function useSamplesOnly() {
+export function withSamplesOnlyData() {
   let dir = "";
   beforeAll(() => {
     dir = mkdtempSync(path.join(tmpdir(), "oauth-path-data-"));

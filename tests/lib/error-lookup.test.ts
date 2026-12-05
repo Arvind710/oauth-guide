@@ -4,7 +4,7 @@ import { lookupError } from "@/lib/error-lookup";
 import { keys } from "@/lib/store/keys";
 import { MemoryStore } from "@/lib/store/memory";
 import { p3Guide } from "../fixtures/guides";
-import { useSamplesOnly } from "../fixtures/samples-only";
+import { withSamplesOnlyData } from "../fixtures/samples-only";
 
 /** Persist a guide the way pipeline P5 does (guide + error index). */
 async function storeWithFixture() {
@@ -16,7 +16,7 @@ async function storeWithFixture() {
   return { s, g };
 }
 
-useSamplesOnly();
+withSamplesOnlyData();
 
 describe("error lookup (A23)", () => {
   it("finds Error 403: access_denied exactly, with recovery steps", async () => {
