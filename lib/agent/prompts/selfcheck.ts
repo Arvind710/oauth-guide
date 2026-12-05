@@ -13,4 +13,4 @@ Your task: check each claim of a draft guide against the evidence it cites. For 
 - supported: the cited quotes say what the claim says (paraphrase is fine; an "I" inference is supported when it follows directly from the quotes and is worded as likely).
 - unsupported: the quotes do not establish the claim, or the claim adds numbers, conditions or certainty the quotes lack.
 - contradicted: a cited or listed note says otherwise. Then give correctedText that says only what the note says, and that note's ID in noteId.
-Give a one-sentence reason for every verdict. Be strict about numbers, durations, costs and "always/never" wording. Return one verdict per claim ID you were given.`;
+Give a one-sentence reason for unsupported and contradicted verdicts; for supported ones use an empty string. Be strict about numbers, durations, costs and "always/never" wording. Return one verdict per claim ID you were given.`;
