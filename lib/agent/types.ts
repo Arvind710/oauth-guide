@@ -37,11 +37,11 @@ export const ResolveOutput = z.object({
 });
 export type ResolveOutput = z.infer<typeof ResolveOutput>;
 
+/** Research notes as the model returns them; `kind` is decided in code from the domain. */
 export const ResearchOutput = z.object({
   notes: z.array(
     z.object({
       topic: z.string(),
-      kind: z.enum(["official", "reported"]),
       fact: z.string(),
       url: z.string(),
       title: z.string(),
@@ -49,6 +49,28 @@ export const ResearchOutput = z.object({
     }),
   ),
   gaps: z.array(z.object({ topic: z.string(), howToFindOut: z.string() })),
+});
+
+/** Lenient reader for free-text JSON: missing fields default, bad notes are skipped. */
+export const LenientResearch = z.object({
+  notes: z
+    .array(z.unknown())
+    .catch([])
+    .transform((xs) =>
+      xs.flatMap((x) => {
+        const n = z
+          .object({
+            topic: z.string().catch("other"),
+            fact: z.string().catch(""),
+            url: z.string(),
+            title: z.string().catch(""),
+            quote: z.string(),
+          })
+          .safeParse(x);
+        return n.success ? [n.data] : [];
+      }),
+    ),
+  gaps: z.array(z.object({ topic: z.string(), howToFindOut: z.string().catch("") })).catch([]),
 });
 export type ResearchOutput = z.infer<typeof ResearchOutput>;
 

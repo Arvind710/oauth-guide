@@ -1,3 +1,4 @@
+import { StartForm } from "@/components/run/start-form";
 import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
         Know the path to an approved OAuth app before you build: whether review applies, how long it takes, what it
         costs and what blocks it, with evidence for every claim.
       </p>
+      <StartForm />
     </main>
   );
 }

@@ -395,6 +395,32 @@ Each milestone lists **tasks** (with paths), **acceptance criteria** (AC, all mu
 - Each pull request reports the milestone's spend.
 - If actual cost per run deviates by > 30 % from $0.45 after M3, this table is re-planned in the M3 pull request.
 
+**M3 outcome and re-plan (proposed; pending the maintainer's decision).** Measured on four live runs (ledger, 2026-12-05):
+
+| Run | Time | Cost | Note |
+|---|---|---|---|
+| Asana (final pipeline before the self-check fix) | 215 s | $0.88 | Self-check sent all notes to every chunk |
+| GitHub | 114 s | $0.60 | After the fix |
+| Gmail | 137 s | $0.74 | After the fix |
+| OpenWeatherMap (not OAuth 2.0) | 15 s | $0.04 | Resolve only |
+
+A full guide costs **~$0.70**, not $0.45: about 55 % more, mostly the Opus self-check (~$0.20–0.30) and research with fetched pages (~$0.25). M3 spent **$3.52** of its $3.60, including $0.24 for a call the first ledger version missed. That left **$21.48**, against ~$27 if the remaining runs keep their planned counts at $0.70. Proposed:
+
+| Item | Was | Proposed | Est. total |
+|---|---|---|---|
+| M4 rendering checks | 2 live runs | Recorded fixtures only | $0 |
+| M5 library generation | 8 runs | 8 runs | $5.60 |
+| M6 copilot | — | unchanged | $0.90 |
+| M7 MCP generate test | 1 run | 1 run | $0.70 |
+| M8 development-set runs | 8 | 6 (M5's runs also exercise tuning) | $4.20 |
+| M8 held-out evaluation | 8 | 8 (unchanged: the gate) | $5.60 |
+| M8 copilot grounding | 15 turns | unchanged | $0.20 |
+| M9 rehearsal | 10 | 4 | $2.80 |
+| Reserve | | | $1.48 |
+| **Total from here** | | | **$21.48** |
+
+Alternative: lower the self-check effort from `high` to `medium` (A3), which would bring a run to about $0.55 and keep the original counts. It trades check depth for budget, so it needs the maintainer's decision; it is not applied.
+
 ---
 
 ## 7. Definition of done
