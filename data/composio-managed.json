@@ -3,7 +3,7 @@
   "directory": {
     "url": "https://docs.composio.dev/toolkits/managed-auth",
     "title": "Composio managed-auth directory",
-    "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method.",
+    "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret.",
     "managedCount": 139,
     "byoCount": 548
   },
@@ -13,261 +13,954 @@
     "quote": "For OAuth toolkits, register an app in the provider's developer portal and add the redirect URI from the dashboard."
   },
   "toolkits": {
-    "_21risk_mcp": { "name": "21RISK MCP", "managed": false },
-    "_2chat_mcp": { "name": "2Chat MCP", "managed": false },
-    "0xarchive_mcp": { "name": "0xArchive MCP", "managed": false },
-    "21st_mcp": { "name": "21st MCP", "managed": false },
-    "activitysmith_mcp": { "name": "ActivitySmith MCP", "managed": false },
-    "acuity_scheduling": { "name": "Acuity Scheduling", "managed": false },
-    "admakeai_mcp": { "name": "AdMakeAI MCP", "managed": false },
+    "_21risk_mcp": {
+      "name": "21RISK MCP",
+      "managed": false
+    },
+    "_2chat_mcp": {
+      "name": "2Chat MCP",
+      "managed": false
+    },
+    "0xarchive_mcp": {
+      "name": "0xArchive MCP",
+      "managed": false
+    },
+    "21st_mcp": {
+      "name": "21st MCP",
+      "managed": false
+    },
+    "activitysmith_mcp": {
+      "name": "ActivitySmith MCP",
+      "managed": false
+    },
+    "acuity_scheduling": {
+      "name": "Acuity Scheduling",
+      "managed": false
+    },
+    "admakeai_mcp": {
+      "name": "AdMakeAI MCP",
+      "managed": false
+    },
     "adobe_marketing_agent_mcp": {
       "name": "Adobe Marketing Agent MCP",
       "managed": false
     },
-    "adroll": { "name": "AdRoll", "managed": false },
-    "aeroleads_mcp": { "name": "AeroLeads MCP", "managed": false },
-    "affinda_mcp": { "name": "Affinda MCP", "managed": false },
-    "affinity": { "name": "Affinity", "managed": false },
-    "agencyhandy_mcp": { "name": "Agency Handy MCP", "managed": false },
-    "agent_mail_mcp": { "name": "AgentMail MCP", "managed": false },
-    "agenty_mcp": { "name": "Agenty MCP", "managed": false },
-    "aha": { "name": "Aha!", "managed": false },
-    "ahrefs": { "name": "Ahrefs", "managed": false },
-    "ahrefs_mcp": { "name": "Ahrefs MCP", "managed": false },
-    "ai_ml_api_mcp": { "name": "AI/ML API MCP", "managed": false },
-    "aikido": { "name": "Aikido Security", "managed": false },
-    "airbridge_mcp": { "name": "Airbridge MCP", "managed": false },
-    "aircall": { "name": "Aircall", "managed": true },
-    "airops_mcp": { "name": "AirOps MCP", "managed": false },
-    "airtable": { "name": "Airtable", "managed": true },
-    "airtable_mcp": { "name": "Airtable MCP", "managed": false },
-    "algomo_mcp": { "name": "Algomo MCP", "managed": false },
-    "alpaca": { "name": "Alpaca", "managed": false },
-    "alpic_mcp": { "name": "Alpic MCP", "managed": false },
-    "alttext_ai_mcp": { "name": "AltText.ai MCP", "managed": false },
-    "amplitude_mcp": { "name": "Amplitude MCP", "managed": false },
-    "anam_mcp": { "name": "Anam MCP", "managed": false },
-    "anaplan": { "name": "Anaplan", "managed": false },
-    "anchor_browser_mcp": { "name": "Anchor Browser MCP", "managed": false },
-    "announcekit_mcp": { "name": "AnnounceKit MCP", "managed": false },
-    "apaleo": { "name": "Apaleo", "managed": true },
-    "apify_mcp": { "name": "Apify MCP", "managed": false },
-    "apiverve_mcp": { "name": "APIVerve MCP", "managed": false },
-    "apollo_mcp": { "name": "Apollo MCP", "managed": false },
-    "appwrite_mcp": { "name": "Appwrite MCP", "managed": false },
-    "arcjet_mcp": { "name": "Arcjet MCP", "managed": false },
-    "asana": { "name": "Asana", "managed": true },
-    "assemblyai_mcp": { "name": "AssemblyAI MCP", "managed": false },
-    "atlassian_mcp": { "name": "Atlassian MCP", "managed": false },
-    "attio": { "name": "Attio", "managed": true },
-    "attio_mcp": { "name": "Attio MCP", "managed": false },
-    "audd_mcp": { "name": "AudD MCP", "managed": false },
-    "audioscrape_mcp": { "name": "Audioscrape MCP", "managed": false },
-    "aweber": { "name": "AWeber", "managed": false },
-    "axiom_mcp": { "name": "Axiom MCP", "managed": false },
-    "azure_blob_storage": { "name": "Azure Blob Storage", "managed": false },
-    "azure_devops": { "name": "Azure DevOps", "managed": false },
+    "adroll": {
+      "name": "AdRoll",
+      "managed": false
+    },
+    "aeroleads_mcp": {
+      "name": "AeroLeads MCP",
+      "managed": false
+    },
+    "affinda_mcp": {
+      "name": "Affinda MCP",
+      "managed": false
+    },
+    "affinity": {
+      "name": "Affinity",
+      "managed": false
+    },
+    "agencyhandy_mcp": {
+      "name": "Agency Handy MCP",
+      "managed": false
+    },
+    "agent_mail_mcp": {
+      "name": "AgentMail MCP",
+      "managed": false
+    },
+    "agenty_mcp": {
+      "name": "Agenty MCP",
+      "managed": false
+    },
+    "aha": {
+      "name": "Aha!",
+      "managed": false
+    },
+    "ahrefs": {
+      "name": "Ahrefs",
+      "managed": false
+    },
+    "ahrefs_mcp": {
+      "name": "Ahrefs MCP",
+      "managed": false
+    },
+    "ai_ml_api_mcp": {
+      "name": "AI/ML API MCP",
+      "managed": false
+    },
+    "aikido": {
+      "name": "Aikido Security",
+      "managed": false
+    },
+    "airbridge_mcp": {
+      "name": "Airbridge MCP",
+      "managed": false
+    },
+    "aircall": {
+      "name": "Aircall",
+      "managed": true
+    },
+    "airops_mcp": {
+      "name": "AirOps MCP",
+      "managed": false
+    },
+    "airtable": {
+      "name": "Airtable",
+      "managed": true
+    },
+    "airtable_mcp": {
+      "name": "Airtable MCP",
+      "managed": false
+    },
+    "algomo_mcp": {
+      "name": "Algomo MCP",
+      "managed": false
+    },
+    "alpaca": {
+      "name": "Alpaca",
+      "managed": false
+    },
+    "alpic_mcp": {
+      "name": "Alpic MCP",
+      "managed": false
+    },
+    "alttext_ai_mcp": {
+      "name": "AltText.ai MCP",
+      "managed": false
+    },
+    "amplitude_mcp": {
+      "name": "Amplitude MCP",
+      "managed": false
+    },
+    "anam_mcp": {
+      "name": "Anam MCP",
+      "managed": false
+    },
+    "anaplan": {
+      "name": "Anaplan",
+      "managed": false
+    },
+    "anchor_browser_mcp": {
+      "name": "Anchor Browser MCP",
+      "managed": false
+    },
+    "announcekit_mcp": {
+      "name": "AnnounceKit MCP",
+      "managed": false
+    },
+    "apaleo": {
+      "name": "Apaleo",
+      "managed": true
+    },
+    "apify_mcp": {
+      "name": "Apify MCP",
+      "managed": false
+    },
+    "apiverve_mcp": {
+      "name": "APIVerve MCP",
+      "managed": false
+    },
+    "apollo_mcp": {
+      "name": "Apollo MCP",
+      "managed": false
+    },
+    "appwrite_mcp": {
+      "name": "Appwrite MCP",
+      "managed": false
+    },
+    "arcjet_mcp": {
+      "name": "Arcjet MCP",
+      "managed": false
+    },
+    "asana": {
+      "name": "Asana",
+      "managed": true
+    },
+    "assemblyai_mcp": {
+      "name": "AssemblyAI MCP",
+      "managed": false
+    },
+    "atlassian_mcp": {
+      "name": "Atlassian MCP",
+      "managed": false
+    },
+    "attio": {
+      "name": "Attio",
+      "managed": true
+    },
+    "attio_mcp": {
+      "name": "Attio MCP",
+      "managed": false
+    },
+    "audd_mcp": {
+      "name": "AudD MCP",
+      "managed": false
+    },
+    "audioscrape_mcp": {
+      "name": "Audioscrape MCP",
+      "managed": false
+    },
+    "aweber": {
+      "name": "AWeber",
+      "managed": false
+    },
+    "axiom_mcp": {
+      "name": "Axiom MCP",
+      "managed": false
+    },
+    "azure_blob_storage": {
+      "name": "Azure Blob Storage",
+      "managed": false
+    },
+    "azure_devops": {
+      "name": "Azure DevOps",
+      "managed": false
+    },
     "azure_monitor_activity_log": {
       "name": "Azure Monitor Activity Log",
       "managed": false
     },
-    "bamboohr": { "name": "BambooHR", "managed": false },
-    "bankconv_mcp": { "name": "BankConv MCP", "managed": false },
-    "basecamp": { "name": "Basecamp", "managed": true },
-    "baserow_mcp": { "name": "Baserow MCP", "managed": false },
-    "beatview_mcp": { "name": "Beatview MCP", "managed": false },
-    "beehiiv_mcp": { "name": "beehiiv MCP", "managed": false },
-    "beeminder": { "name": "Beeminder", "managed": false },
-    "better_stack_mcp": { "name": "Better Stack MCP", "managed": false },
-    "bexio": { "name": "bexio", "managed": false },
-    "bigcommerce": { "name": "BigCommerce", "managed": false },
-    "billingmart_mcp": { "name": "BillingMart MCP", "managed": false },
-    "bird_mcp": { "name": "Bird MCP", "managed": false },
-    "bitbucket": { "name": "Bitbucket", "managed": true },
-    "bitly": { "name": "Bitly", "managed": false },
-    "bitquery_mcp": { "name": "Bitquery MCP", "managed": false },
-    "bitwarden": { "name": "Bitwarden", "managed": false },
-    "blackbaud": { "name": "Blackbaud", "managed": true },
-    "blackboard": { "name": "Blackboard", "managed": false },
-    "blitz_api_mcp": { "name": "Blitz API MCP", "managed": false },
-    "bluebox_mcp": { "name": "Bluebox MCP", "managed": false },
-    "boldsign": { "name": "Boldsign", "managed": true },
-    "borneo": { "name": "Borneo", "managed": false },
-    "box": { "name": "Box", "managed": true },
-    "box_mcp": { "name": "Box MCP", "managed": false },
-    "braintrust_mcp": { "name": "Braintrust MCP", "managed": false },
-    "brevo": { "name": "Brevo", "managed": false },
-    "brex": { "name": "Brex", "managed": false },
-    "brightdata_mcp": { "name": "Bright Data MCP", "managed": false },
-    "buddy_works": { "name": "Buddy.Works", "managed": false },
-    "buffer": { "name": "Buffer", "managed": false },
-    "cal": { "name": "Cal", "managed": true },
-    "calendly": { "name": "Calendly", "managed": true },
-    "calendly_mcp": { "name": "Calendly MCP", "managed": false },
-    "candid_mcp": { "name": "Candid MCP", "managed": false },
-    "canva": { "name": "Canva", "managed": true },
-    "canva_mcp": { "name": "Canva MCP", "managed": false },
-    "canvas": { "name": "Canvas", "managed": false },
-    "capsule_crm": { "name": "Capsule CRM", "managed": true },
-    "carbon_voice_mcp": { "name": "Carbon Voice MCP", "managed": false },
-    "carbone_mcp": { "name": "Carbone MCP", "managed": false },
-    "cardboard_mcp": { "name": "Cardboard MCP", "managed": false },
-    "carta": { "name": "Carta", "managed": false },
-    "cashfree_payments_mcp": { "name": "Cashfree MCP", "managed": false },
-    "ceramic_mcp": { "name": "Ceramic MCP", "managed": false },
-    "chartmogul_mcp": { "name": "ChartMogul MCP", "managed": false },
-    "chatfuel_mcp": { "name": "Chatfuel MCP", "managed": false },
-    "circleback_mcp": { "name": "Circleback MCP", "managed": false },
-    "clarify_mcp": { "name": "Clarify MCP", "managed": false },
-    "clay_mcp": { "name": "Clay MCP", "managed": false },
-    "clerkfield_mcp": { "name": "Clerkfield MCP", "managed": false },
-    "cleverreach": { "name": "CleverReach", "managed": false },
-    "clickfunnels": { "name": "ClickFunnels 2.0", "managed": false },
-    "clickhouse_mcp": { "name": "ClickHouse MCP", "managed": false },
-    "clickup": { "name": "ClickUp", "managed": true },
-    "clickup_mcp": { "name": "ClickUp MCP", "managed": false },
-    "clientify_mcp": { "name": "Clientify MCP", "managed": false },
-    "clio_manage": { "name": "Clio Manage", "managed": false },
-    "clockify": { "name": "Clockify", "managed": false },
-    "close_mcp": { "name": "Close MCP", "managed": false },
-    "cloud_66": { "name": "Cloud 66", "managed": false },
-    "cloudflare_mcp": { "name": "Cloudflare MCP", "managed": false },
+    "bamboohr": {
+      "name": "BambooHR",
+      "managed": false
+    },
+    "bankconv_mcp": {
+      "name": "BankConv MCP",
+      "managed": false
+    },
+    "basecamp": {
+      "name": "Basecamp",
+      "managed": true
+    },
+    "baserow_mcp": {
+      "name": "Baserow MCP",
+      "managed": false
+    },
+    "beatview_mcp": {
+      "name": "Beatview MCP",
+      "managed": false
+    },
+    "beehiiv_mcp": {
+      "name": "beehiiv MCP",
+      "managed": false
+    },
+    "beeminder": {
+      "name": "Beeminder",
+      "managed": false
+    },
+    "better_stack_mcp": {
+      "name": "Better Stack MCP",
+      "managed": false
+    },
+    "bexio": {
+      "name": "bexio",
+      "managed": false
+    },
+    "bigcommerce": {
+      "name": "BigCommerce",
+      "managed": false
+    },
+    "billingmart_mcp": {
+      "name": "BillingMart MCP",
+      "managed": false
+    },
+    "bird_mcp": {
+      "name": "Bird MCP",
+      "managed": false
+    },
+    "bitbucket": {
+      "name": "Bitbucket",
+      "managed": true
+    },
+    "bitly": {
+      "name": "Bitly",
+      "managed": false
+    },
+    "bitquery_mcp": {
+      "name": "Bitquery MCP",
+      "managed": false
+    },
+    "bitwarden": {
+      "name": "Bitwarden",
+      "managed": false
+    },
+    "blackbaud": {
+      "name": "Blackbaud",
+      "managed": true
+    },
+    "blackboard": {
+      "name": "Blackboard",
+      "managed": false
+    },
+    "blitz_api_mcp": {
+      "name": "Blitz API MCP",
+      "managed": false
+    },
+    "bluebox_mcp": {
+      "name": "Bluebox MCP",
+      "managed": false
+    },
+    "boldsign": {
+      "name": "Boldsign",
+      "managed": true
+    },
+    "borneo": {
+      "name": "Borneo",
+      "managed": false
+    },
+    "box": {
+      "name": "Box",
+      "managed": true
+    },
+    "box_mcp": {
+      "name": "Box MCP",
+      "managed": false
+    },
+    "braintrust_mcp": {
+      "name": "Braintrust MCP",
+      "managed": false
+    },
+    "brevo": {
+      "name": "Brevo",
+      "managed": false
+    },
+    "brex": {
+      "name": "Brex",
+      "managed": false
+    },
+    "brightdata_mcp": {
+      "name": "Bright Data MCP",
+      "managed": false
+    },
+    "buddy_works": {
+      "name": "Buddy.Works",
+      "managed": false
+    },
+    "buffer": {
+      "name": "Buffer",
+      "managed": false
+    },
+    "cal": {
+      "name": "Cal",
+      "managed": true
+    },
+    "calendly": {
+      "name": "Calendly",
+      "managed": true
+    },
+    "calendly_mcp": {
+      "name": "Calendly MCP",
+      "managed": false
+    },
+    "candid_mcp": {
+      "name": "Candid MCP",
+      "managed": false
+    },
+    "canva": {
+      "name": "Canva",
+      "managed": true
+    },
+    "canva_mcp": {
+      "name": "Canva MCP",
+      "managed": false
+    },
+    "canvas": {
+      "name": "Canvas",
+      "managed": false
+    },
+    "capsule_crm": {
+      "name": "Capsule CRM",
+      "managed": true
+    },
+    "carbon_voice_mcp": {
+      "name": "Carbon Voice MCP",
+      "managed": false
+    },
+    "carbone_mcp": {
+      "name": "Carbone MCP",
+      "managed": false
+    },
+    "cardboard_mcp": {
+      "name": "Cardboard MCP",
+      "managed": false
+    },
+    "carta": {
+      "name": "Carta",
+      "managed": false
+    },
+    "cashfree_payments_mcp": {
+      "name": "Cashfree MCP",
+      "managed": false
+    },
+    "ceramic_mcp": {
+      "name": "Ceramic MCP",
+      "managed": false
+    },
+    "chartmogul_mcp": {
+      "name": "ChartMogul MCP",
+      "managed": false
+    },
+    "chatfuel_mcp": {
+      "name": "Chatfuel MCP",
+      "managed": false
+    },
+    "circleback_mcp": {
+      "name": "Circleback MCP",
+      "managed": false
+    },
+    "clarify_mcp": {
+      "name": "Clarify MCP",
+      "managed": false
+    },
+    "clay_mcp": {
+      "name": "Clay MCP",
+      "managed": false
+    },
+    "clerkfield_mcp": {
+      "name": "Clerkfield MCP",
+      "managed": false
+    },
+    "cleverreach": {
+      "name": "CleverReach",
+      "managed": false
+    },
+    "clickfunnels": {
+      "name": "ClickFunnels 2.0",
+      "managed": false
+    },
+    "clickhouse_mcp": {
+      "name": "ClickHouse MCP",
+      "managed": false
+    },
+    "clickup": {
+      "name": "ClickUp",
+      "managed": true
+    },
+    "clickup_mcp": {
+      "name": "ClickUp MCP",
+      "managed": false
+    },
+    "clientify_mcp": {
+      "name": "Clientify MCP",
+      "managed": false
+    },
+    "clio_manage": {
+      "name": "Clio Manage",
+      "managed": false
+    },
+    "clockify": {
+      "name": "Clockify",
+      "managed": false
+    },
+    "close_mcp": {
+      "name": "Close MCP",
+      "managed": false
+    },
+    "cloud_66": {
+      "name": "Cloud 66",
+      "managed": false
+    },
+    "cloudflare_mcp": {
+      "name": "Cloudflare MCP",
+      "managed": false
+    },
     "cloudinary_analysis_mcp": {
       "name": "Cloudinary Analysis MCP",
       "managed": false
     },
-    "clover": { "name": "Clover", "managed": false },
-    "clueso_mcp": { "name": "Clueso MCP", "managed": false },
-    "coinbase_agents_mcp": { "name": "Coinbase Agents MCP", "managed": false },
-    "coinbase_wallet_mcp": { "name": "Coinbase Wallet MCP", "managed": false },
-    "commerce_layer": { "name": "Commerce Layer", "managed": false },
-    "common_room_mcp": { "name": "Common Room MCP", "managed": false },
-    "confluence": { "name": "Confluence", "managed": true },
-    "conqueror_mcp": { "name": "Conqueror MCP", "managed": false },
-    "consensus_mcp": { "name": "Consensus MCP", "managed": false },
-    "constant_contact": { "name": "Constant Contact", "managed": false },
-    "contacts_plus": { "name": "Contacts+", "managed": false },
-    "contentful": { "name": "Contentful", "managed": true },
-    "contentful_mcp": { "name": "Contentful MCP", "managed": false },
-    "contentsquare_mcp": { "name": "Contentsquare MCP", "managed": false },
-    "coupa": { "name": "Coupa", "managed": false },
-    "cradl_ai": { "name": "Cradl AI", "managed": false },
-    "craft_mcp": { "name": "Craft MCP", "managed": false },
-    "creatify_mcp": { "name": "Creatify MCP", "managed": false },
-    "creatomate_mcp": { "name": "Creatomate MCP", "managed": false },
-    "crowdin": { "name": "Crowdin", "managed": true },
-    "crowdstrike_falcon": { "name": "CrowdStrike Falcon", "managed": false },
-    "customerio_mcp": { "name": "Customer.io MCP", "managed": false },
-    "cypress_mcp": { "name": "Cypress MCP", "managed": false },
-    "d2lbrightspace": { "name": "D2L Brightspace", "managed": false },
-    "dart": { "name": "Dart", "managed": true },
-    "databox_mcp": { "name": "Databox MCP", "managed": false },
-    "databricks": { "name": "Databricks", "managed": false },
-    "datadog": { "name": "Datadog", "managed": false },
-    "datadog_mcp": { "name": "Datadog MCP", "managed": false },
-    "dataforb2b_mcp": { "name": "DataForB2B MCP", "managed": false },
-    "datagalactica_mcp": { "name": "Data Galactica MCP", "managed": false },
-    "daytona": { "name": "Daytona", "managed": true },
-    "dbt_cloud": { "name": "dbt Cloud", "managed": false },
-    "deel": { "name": "Deel", "managed": false },
-    "deepl_mcp": { "name": "DeepL MCP", "managed": false },
-    "deputy": { "name": "Deputy", "managed": false },
-    "descope_mcp": { "name": "Descope MCP", "managed": false },
-    "descript_mcp": { "name": "Descript MCP", "managed": false },
-    "details_mcp": { "name": "Details MCP", "managed": false },
-    "deutero_mcp": { "name": "Deutero MCP", "managed": false },
-    "dev_cycle": { "name": "DevCycle", "managed": false },
-    "devcycle_mcp": { "name": "DevCycle MCP", "managed": false },
-    "dialpad": { "name": "Dialpad", "managed": true },
-    "digital_ocean": { "name": "DigitalOcean", "managed": false },
-    "digitalocean_mcp": { "name": "DigitalOcean MCP", "managed": false },
-    "discord": { "name": "Discord", "managed": true },
-    "discordbot": { "name": "Discord Bot", "managed": true },
-    "disqus": { "name": "Disqus", "managed": false },
-    "docsautomator_mcp": { "name": "DocsAutomator MCP", "managed": false },
-    "docupost_mcp": { "name": "DocuPost MCP", "managed": false },
-    "docusign": { "name": "DocuSign", "managed": false },
-    "donethat_mcp": { "name": "DoneThat MCP", "managed": false },
-    "dribbble": { "name": "Dribbble", "managed": false },
-    "dropbox": { "name": "Dropbox", "managed": true },
-    "dropbox_sign": { "name": "Dropbox Sign", "managed": false },
-    "dub": { "name": "Dub", "managed": true },
-    "dynamics365": { "name": "Dynamics 365", "managed": true },
-    "dynatrace": { "name": "Dynatrace", "managed": false },
-    "earningsfeed_mcp": { "name": "Earnings Feed MCP", "managed": false },
+    "clover": {
+      "name": "Clover",
+      "managed": false
+    },
+    "clueso_mcp": {
+      "name": "Clueso MCP",
+      "managed": false
+    },
+    "coinbase_agents_mcp": {
+      "name": "Coinbase Agents MCP",
+      "managed": false
+    },
+    "coinbase_wallet_mcp": {
+      "name": "Coinbase Wallet MCP",
+      "managed": false
+    },
+    "commerce_layer": {
+      "name": "Commerce Layer",
+      "managed": false
+    },
+    "common_room_mcp": {
+      "name": "Common Room MCP",
+      "managed": false
+    },
+    "confluence": {
+      "name": "Confluence",
+      "managed": true
+    },
+    "conqueror_mcp": {
+      "name": "Conqueror MCP",
+      "managed": false
+    },
+    "consensus_mcp": {
+      "name": "Consensus MCP",
+      "managed": false
+    },
+    "constant_contact": {
+      "name": "Constant Contact",
+      "managed": false
+    },
+    "contacts_plus": {
+      "name": "Contacts+",
+      "managed": false
+    },
+    "contentful": {
+      "name": "Contentful",
+      "managed": true
+    },
+    "contentful_mcp": {
+      "name": "Contentful MCP",
+      "managed": false
+    },
+    "contentsquare_mcp": {
+      "name": "Contentsquare MCP",
+      "managed": false
+    },
+    "coupa": {
+      "name": "Coupa",
+      "managed": false
+    },
+    "cradl_ai": {
+      "name": "Cradl AI",
+      "managed": false
+    },
+    "craft_mcp": {
+      "name": "Craft MCP",
+      "managed": false
+    },
+    "creatify_mcp": {
+      "name": "Creatify MCP",
+      "managed": false
+    },
+    "creatomate_mcp": {
+      "name": "Creatomate MCP",
+      "managed": false
+    },
+    "crowdin": {
+      "name": "Crowdin",
+      "managed": true
+    },
+    "crowdstrike_falcon": {
+      "name": "CrowdStrike Falcon",
+      "managed": false
+    },
+    "customerio_mcp": {
+      "name": "Customer.io MCP",
+      "managed": false
+    },
+    "cypress_mcp": {
+      "name": "Cypress MCP",
+      "managed": false
+    },
+    "d2lbrightspace": {
+      "name": "D2L Brightspace",
+      "managed": false
+    },
+    "dart": {
+      "name": "Dart",
+      "managed": true
+    },
+    "databox_mcp": {
+      "name": "Databox MCP",
+      "managed": false
+    },
+    "databricks": {
+      "name": "Databricks",
+      "managed": false
+    },
+    "datadog": {
+      "name": "Datadog",
+      "managed": false
+    },
+    "datadog_mcp": {
+      "name": "Datadog MCP",
+      "managed": false
+    },
+    "dataforb2b_mcp": {
+      "name": "DataForB2B MCP",
+      "managed": false
+    },
+    "datagalactica_mcp": {
+      "name": "Data Galactica MCP",
+      "managed": false
+    },
+    "daytona": {
+      "name": "Daytona",
+      "managed": true
+    },
+    "dbt_cloud": {
+      "name": "dbt Cloud",
+      "managed": false
+    },
+    "deel": {
+      "name": "Deel",
+      "managed": false
+    },
+    "deepl_mcp": {
+      "name": "DeepL MCP",
+      "managed": false
+    },
+    "deputy": {
+      "name": "Deputy",
+      "managed": false
+    },
+    "descope_mcp": {
+      "name": "Descope MCP",
+      "managed": false
+    },
+    "descript_mcp": {
+      "name": "Descript MCP",
+      "managed": false
+    },
+    "details_mcp": {
+      "name": "Details MCP",
+      "managed": false
+    },
+    "deutero_mcp": {
+      "name": "Deutero MCP",
+      "managed": false
+    },
+    "dev_cycle": {
+      "name": "DevCycle",
+      "managed": false
+    },
+    "devcycle_mcp": {
+      "name": "DevCycle MCP",
+      "managed": false
+    },
+    "dialpad": {
+      "name": "Dialpad",
+      "managed": true
+    },
+    "digital_ocean": {
+      "name": "DigitalOcean",
+      "managed": false
+    },
+    "digitalocean_mcp": {
+      "name": "DigitalOcean MCP",
+      "managed": false
+    },
+    "discord": {
+      "name": "Discord",
+      "managed": true
+    },
+    "discordbot": {
+      "name": "Discord Bot",
+      "managed": true
+    },
+    "disqus": {
+      "name": "Disqus",
+      "managed": false
+    },
+    "docsautomator_mcp": {
+      "name": "DocsAutomator MCP",
+      "managed": false
+    },
+    "docupost_mcp": {
+      "name": "DocuPost MCP",
+      "managed": false
+    },
+    "docusign": {
+      "name": "DocuSign",
+      "managed": false
+    },
+    "donethat_mcp": {
+      "name": "DoneThat MCP",
+      "managed": false
+    },
+    "dribbble": {
+      "name": "Dribbble",
+      "managed": false
+    },
+    "dropbox": {
+      "name": "Dropbox",
+      "managed": true
+    },
+    "dropbox_sign": {
+      "name": "Dropbox Sign",
+      "managed": false
+    },
+    "dub": {
+      "name": "Dub",
+      "managed": true
+    },
+    "dynamics365": {
+      "name": "Dynamics 365",
+      "managed": true
+    },
+    "dynatrace": {
+      "name": "Dynatrace",
+      "managed": false
+    },
+    "earningsfeed_mcp": {
+      "name": "Earnings Feed MCP",
+      "managed": false
+    },
     "easy_email_verification_mcp": {
       "name": "Easy Email Verification MCP",
       "managed": false
     },
-    "ebay": { "name": "eBay", "managed": false },
-    "educaplay_mcp": { "name": "Educaplay MCP", "managed": false },
-    "egnyte": { "name": "Egnyte", "managed": false },
-    "elasticemail_mcp": { "name": "Elastic Email MCP", "managed": false },
-    "elead": { "name": "Elead", "managed": false },
-    "elfsight_mcp": { "name": "Elfsight MCP", "managed": false },
-    "emelia_mcp": { "name": "Emelia MCP", "managed": false },
-    "enhancv_mcp": { "name": "Enhancv MCP", "managed": false },
-    "epic_games": { "name": "Epic Games", "managed": false },
-    "era_context_mcp": { "name": "Era Context MCP", "managed": false },
-    "eraser_mcp": { "name": "Eraser MCP", "managed": false },
-    "eventbrite": { "name": "Eventbrite", "managed": true },
-    "everhour_mcp": { "name": "Everhour MCP", "managed": false },
-    "excel": { "name": "Excel", "managed": true },
-    "exist": { "name": "Exist", "managed": true },
-    "expo_mcp": { "name": "Expo MCP", "managed": false },
-    "extend_mcp": { "name": "Extend MCP", "managed": false },
-    "facebook": { "name": "Facebook", "managed": true },
-    "fairvalid_mcp": { "name": "FairValid MCP", "managed": false },
-    "fathom": { "name": "Fathom", "managed": true },
-    "fathom_mcp": { "name": "Fathom MCP", "managed": false },
-    "fellow_ai_mcp": { "name": "Fellow.ai MCP", "managed": false },
-    "felt_mcp": { "name": "Felt MCP", "managed": false },
-    "fever_mcp": { "name": "Fever MCP", "managed": false },
-    "figma": { "name": "Figma", "managed": true },
+    "ebay": {
+      "name": "eBay",
+      "managed": false
+    },
+    "educaplay_mcp": {
+      "name": "Educaplay MCP",
+      "managed": false
+    },
+    "egnyte": {
+      "name": "Egnyte",
+      "managed": false
+    },
+    "elasticemail_mcp": {
+      "name": "Elastic Email MCP",
+      "managed": false
+    },
+    "elead": {
+      "name": "Elead",
+      "managed": false
+    },
+    "elfsight_mcp": {
+      "name": "Elfsight MCP",
+      "managed": false
+    },
+    "emelia_mcp": {
+      "name": "Emelia MCP",
+      "managed": false
+    },
+    "enhancv_mcp": {
+      "name": "Enhancv MCP",
+      "managed": false
+    },
+    "epic_games": {
+      "name": "Epic Games",
+      "managed": false
+    },
+    "era_context_mcp": {
+      "name": "Era Context MCP",
+      "managed": false
+    },
+    "eraser_mcp": {
+      "name": "Eraser MCP",
+      "managed": false
+    },
+    "eventbrite": {
+      "name": "Eventbrite",
+      "managed": true
+    },
+    "everhour_mcp": {
+      "name": "Everhour MCP",
+      "managed": false
+    },
+    "excel": {
+      "name": "Excel",
+      "managed": true
+    },
+    "exist": {
+      "name": "Exist",
+      "managed": true
+    },
+    "expo_mcp": {
+      "name": "Expo MCP",
+      "managed": false
+    },
+    "extend_mcp": {
+      "name": "Extend MCP",
+      "managed": false
+    },
+    "facebook": {
+      "name": "Facebook",
+      "managed": true
+    },
+    "fairvalid_mcp": {
+      "name": "FairValid MCP",
+      "managed": false
+    },
+    "fathom": {
+      "name": "Fathom",
+      "managed": true
+    },
+    "fathom_mcp": {
+      "name": "Fathom MCP",
+      "managed": false
+    },
+    "fellow_ai_mcp": {
+      "name": "Fellow.ai MCP",
+      "managed": false
+    },
+    "felt_mcp": {
+      "name": "Felt MCP",
+      "managed": false
+    },
+    "fever_mcp": {
+      "name": "Fever MCP",
+      "managed": false
+    },
+    "figma": {
+      "name": "Figma",
+      "managed": true
+    },
     "financial_datasets_ai_mcp": {
       "name": "Financial Datasets AI MCP",
       "managed": false
     },
-    "fineguide_mcp": { "name": "FineGuide MCP", "managed": false },
-    "flora_mcp": { "name": "FLORA MCP", "managed": false },
-    "flowstep_mcp": { "name": "Flowstep MCP", "managed": false },
-    "folk_mcp": { "name": "folk MCP", "managed": false },
-    "follow_up_boss": { "name": "Follow Up Boss", "managed": false },
-    "formcarry_mcp": { "name": "Formcarry MCP", "managed": false },
-    "fotor_mcp": { "name": "Fotor MCP", "managed": false },
-    "frame_io_v4": { "name": "Frame.io V4", "managed": false },
-    "frameo_mcp": { "name": "Frameo MCP", "managed": false },
-    "framer_mcp": { "name": "Framer MCP", "managed": false },
-    "freeagent": { "name": "Freeagent", "managed": true },
-    "freee": { "name": "freee", "managed": false },
-    "freshbooks": { "name": "FreshBooks", "managed": true },
-    "freshsales": { "name": "Freshsales", "managed": false },
-    "front": { "name": "Front", "managed": false },
-    "fuseai_mcp": { "name": "FuseAI MCP", "managed": false },
-    "gagelist": { "name": "Gagelist", "managed": false },
-    "gender_api_mcp": { "name": "Gender API MCP", "managed": false },
-    "getperspective_mcp": { "name": "Perspective AI MCP", "managed": false },
-    "getresponse": { "name": "GetResponse", "managed": false },
-    "getresponse_mcp": { "name": "GetResponse MCP", "managed": false },
-    "gitbook_mcp": { "name": "GitBook MCP", "managed": false },
-    "github": { "name": "GitHub", "managed": true },
-    "gitlab": { "name": "GitLab", "managed": true },
-    "glen_mcp": { "name": "Glen MCP", "managed": false },
-    "glide_mcp": { "name": "Glide MCP", "managed": false },
-    "gmail": { "name": "Gmail", "managed": true },
-    "go_to_training": { "name": "GoTo Training", "managed": false },
-    "gocardless_mcp": { "name": "GoCardless MCP", "managed": false },
-    "gong": { "name": "Gong", "managed": true },
-    "google_admin": { "name": "Google Admin", "managed": false },
-    "google_adsense": { "name": "Google AdSense", "managed": true },
-    "google_analytics": { "name": "Google Analytics", "managed": true },
-    "google_apps_script": { "name": "Google Apps Script", "managed": false },
+    "fineguide_mcp": {
+      "name": "FineGuide MCP",
+      "managed": false
+    },
+    "flora_mcp": {
+      "name": "FLORA MCP",
+      "managed": false
+    },
+    "flowstep_mcp": {
+      "name": "Flowstep MCP",
+      "managed": false
+    },
+    "folk_mcp": {
+      "name": "folk MCP",
+      "managed": false
+    },
+    "follow_up_boss": {
+      "name": "Follow Up Boss",
+      "managed": false
+    },
+    "formcarry_mcp": {
+      "name": "Formcarry MCP",
+      "managed": false
+    },
+    "fotor_mcp": {
+      "name": "Fotor MCP",
+      "managed": false
+    },
+    "frame_io_v4": {
+      "name": "Frame.io V4",
+      "managed": false
+    },
+    "frameo_mcp": {
+      "name": "Frameo MCP",
+      "managed": false
+    },
+    "framer_mcp": {
+      "name": "Framer MCP",
+      "managed": false
+    },
+    "freeagent": {
+      "name": "Freeagent",
+      "managed": true
+    },
+    "freee": {
+      "name": "freee",
+      "managed": false
+    },
+    "freshbooks": {
+      "name": "FreshBooks",
+      "managed": true
+    },
+    "freshsales": {
+      "name": "Freshsales",
+      "managed": false
+    },
+    "front": {
+      "name": "Front",
+      "managed": false
+    },
+    "fuseai_mcp": {
+      "name": "FuseAI MCP",
+      "managed": false
+    },
+    "gagelist": {
+      "name": "Gagelist",
+      "managed": false
+    },
+    "gender_api_mcp": {
+      "name": "Gender API MCP",
+      "managed": false
+    },
+    "getperspective_mcp": {
+      "name": "Perspective AI MCP",
+      "managed": false
+    },
+    "getresponse": {
+      "name": "GetResponse",
+      "managed": false
+    },
+    "getresponse_mcp": {
+      "name": "GetResponse MCP",
+      "managed": false
+    },
+    "gitbook_mcp": {
+      "name": "GitBook MCP",
+      "managed": false
+    },
+    "github": {
+      "name": "GitHub",
+      "managed": true
+    },
+    "gitlab": {
+      "name": "GitLab",
+      "managed": true
+    },
+    "glen_mcp": {
+      "name": "Glen MCP",
+      "managed": false
+    },
+    "glide_mcp": {
+      "name": "Glide MCP",
+      "managed": false
+    },
+    "gmail": {
+      "name": "Gmail",
+      "managed": true
+    },
+    "go_to_training": {
+      "name": "GoTo Training",
+      "managed": false
+    },
+    "gocardless_mcp": {
+      "name": "GoCardless MCP",
+      "managed": false
+    },
+    "gong": {
+      "name": "Gong",
+      "managed": true
+    },
+    "google_admin": {
+      "name": "Google Admin",
+      "managed": false
+    },
+    "google_adsense": {
+      "name": "Google AdSense",
+      "managed": true
+    },
+    "google_analytics": {
+      "name": "Google Analytics",
+      "managed": true
+    },
+    "google_apps_script": {
+      "name": "Google Apps Script",
+      "managed": false
+    },
     "google_business_profile": {
       "name": "Google Business Profile",
       "managed": true
     },
-    "google_chat": { "name": "Google Chat", "managed": false },
-    "google_classroom": { "name": "Google Classroom", "managed": true },
+    "google_chat": {
+      "name": "Google Chat",
+      "managed": false
+    },
+    "google_classroom": {
+      "name": "Google Classroom",
+      "managed": true
+    },
     "google_cloud_console": {
       "name": "Google Cloud Console",
       "managed": false
@@ -276,13 +969,22 @@
       "name": "Google Cloud Logging",
       "managed": false
     },
-    "google_data_studio": { "name": "Google Data Studio", "managed": false },
+    "google_data_studio": {
+      "name": "Google Data Studio",
+      "managed": false
+    },
     "google_drive_activity": {
       "name": "Google Drive Activity",
       "managed": false
     },
-    "google_maps": { "name": "Google Maps", "managed": true },
-    "google_merchant": { "name": "Google Merchant Center", "managed": false },
+    "google_maps": {
+      "name": "Google Maps",
+      "managed": true
+    },
+    "google_merchant": {
+      "name": "Google Merchant Center",
+      "managed": false
+    },
     "google_search_console": {
       "name": "Google Search Console",
       "managed": true
@@ -291,247 +993,874 @@
       "name": "Google Site Verification",
       "managed": false
     },
-    "google_tag_manager": { "name": "Google Tag Manager", "managed": false },
-    "googleads": { "name": "Google Ads", "managed": true },
-    "googlebigquery": { "name": "Google BigQuery", "managed": true },
-    "googlecalendar": { "name": "Google Calendar", "managed": true },
-    "googlecontacts": { "name": "Googlecontacts", "managed": false },
-    "googledocs": { "name": "Google Docs", "managed": true },
-    "googledrive": { "name": "Google Drive", "managed": true },
-    "googleforms": { "name": "Googleforms", "managed": false },
-    "googlekeep": { "name": "Google Keep", "managed": false },
-    "googlemeet": { "name": "Google Meet", "managed": true },
-    "googlephotos": { "name": "Google Photos", "managed": true },
-    "googlesheets": { "name": "Google Sheets", "managed": true },
-    "googleslides": { "name": "Google Slides", "managed": true },
-    "googlesuper": { "name": "Google Super", "managed": true },
-    "googletasks": { "name": "Google Tasks", "managed": true },
-    "gorgias": { "name": "Gorgias", "managed": true },
-    "grafana_cloud_mcp": { "name": "Grafana Cloud MCP", "managed": false },
-    "granola_mcp": { "name": "Granola MCP", "managed": false },
-    "greenhouse": { "name": "Greenhouse", "managed": true },
-    "greptile_mcp": { "name": "Greptile MCP", "managed": false },
-    "growthbook_mcp": { "name": "GrowthBook MCP", "managed": false },
-    "gtmetrix_mcp": { "name": "GTmetrix MCP", "managed": false },
-    "gumroad": { "name": "Gumroad", "managed": true },
-    "gusto": { "name": "Gusto", "managed": false },
-    "halopsa": { "name": "HaloPSA", "managed": false },
-    "harvest": { "name": "Harvest", "managed": true },
-    "hashnode_mcp": { "name": "Hashnode MCP", "managed": false },
-    "helixdb_mcp": { "name": "HelixDB MCP", "managed": false },
-    "help_scout": { "name": "Help Scout", "managed": false },
-    "hex_mcp": { "name": "Hex MCP", "managed": false },
-    "higgsfield_mcp": { "name": "Higgsfield MCP", "managed": false },
-    "highlevel_agency": { "name": "HighLevel Agency", "managed": false },
-    "highlevel_location": { "name": "HighLevel Location", "managed": false },
-    "hjarni_mcp": { "name": "Hjarni MCP", "managed": false },
-    "honeycomb_mcp": { "name": "Honeycomb MCP", "managed": false },
-    "hostinger_mcp": { "name": "Hostinger MCP", "managed": false },
-    "hubspot": { "name": "HubSpot", "managed": true },
-    "hugging_face": { "name": "Hugging Face", "managed": true },
-    "hunter_mcp": { "name": "Hunter MCP", "managed": false },
-    "hypotize_mcp": { "name": "Hypotize MCP", "managed": false },
-    "icons8_mcp": { "name": "Icons8 MCP", "managed": false },
-    "ideogram_mcp": { "name": "Ideogram MCP", "managed": false },
-    "ignav_flights_mcp": { "name": "Ignav Flights MCP", "managed": false },
-    "imejis_io_mcp": { "name": "Imejis.io MCP", "managed": false },
-    "imply_polaris": { "name": "Imply Polaris", "managed": false },
-    "infisical": { "name": "Infisical", "managed": false },
-    "instagram": { "name": "Instagram", "managed": true },
-    "instatus_mcp": { "name": "Instatus MCP", "managed": false },
-    "intercom": { "name": "Intercom", "managed": true },
-    "ironclad": { "name": "Ironclad", "managed": false },
-    "jam_mcp": { "name": "Jam MCP", "managed": false },
-    "jentic_mcp": { "name": "Jentic MCP", "managed": false },
-    "jibble": { "name": "Jibble", "managed": false },
-    "jira": { "name": "Jira", "managed": true },
+    "google_tag_manager": {
+      "name": "Google Tag Manager",
+      "managed": false
+    },
+    "googleads": {
+      "name": "Google Ads",
+      "managed": true
+    },
+    "googlebigquery": {
+      "name": "Google BigQuery",
+      "managed": true
+    },
+    "googlecalendar": {
+      "name": "Google Calendar",
+      "managed": true
+    },
+    "googlecontacts": {
+      "name": "Googlecontacts",
+      "managed": false
+    },
+    "googledocs": {
+      "name": "Google Docs",
+      "managed": true
+    },
+    "googledrive": {
+      "name": "Google Drive",
+      "managed": true
+    },
+    "googleforms": {
+      "name": "Googleforms",
+      "managed": false
+    },
+    "googlekeep": {
+      "name": "Google Keep",
+      "managed": false
+    },
+    "googlemeet": {
+      "name": "Google Meet",
+      "managed": true
+    },
+    "googlephotos": {
+      "name": "Google Photos",
+      "managed": true
+    },
+    "googlesheets": {
+      "name": "Google Sheets",
+      "managed": true
+    },
+    "googleslides": {
+      "name": "Google Slides",
+      "managed": true
+    },
+    "googlesuper": {
+      "name": "Google Super",
+      "managed": true
+    },
+    "googletasks": {
+      "name": "Google Tasks",
+      "managed": true
+    },
+    "gorgias": {
+      "name": "Gorgias",
+      "managed": true
+    },
+    "grafana_cloud_mcp": {
+      "name": "Grafana Cloud MCP",
+      "managed": false
+    },
+    "granola_mcp": {
+      "name": "Granola MCP",
+      "managed": false
+    },
+    "greenhouse": {
+      "name": "Greenhouse",
+      "managed": true
+    },
+    "greptile_mcp": {
+      "name": "Greptile MCP",
+      "managed": false
+    },
+    "growthbook_mcp": {
+      "name": "GrowthBook MCP",
+      "managed": false
+    },
+    "gtmetrix_mcp": {
+      "name": "GTmetrix MCP",
+      "managed": false
+    },
+    "gumroad": {
+      "name": "Gumroad",
+      "managed": true
+    },
+    "gusto": {
+      "name": "Gusto",
+      "managed": false
+    },
+    "halopsa": {
+      "name": "HaloPSA",
+      "managed": false
+    },
+    "harvest": {
+      "name": "Harvest",
+      "managed": true
+    },
+    "hashnode_mcp": {
+      "name": "Hashnode MCP",
+      "managed": false
+    },
+    "helixdb_mcp": {
+      "name": "HelixDB MCP",
+      "managed": false
+    },
+    "help_scout": {
+      "name": "Help Scout",
+      "managed": false
+    },
+    "hex_mcp": {
+      "name": "Hex MCP",
+      "managed": false
+    },
+    "higgsfield_mcp": {
+      "name": "Higgsfield MCP",
+      "managed": false
+    },
+    "highlevel_agency": {
+      "name": "HighLevel Agency",
+      "managed": false
+    },
+    "highlevel_location": {
+      "name": "HighLevel Location",
+      "managed": false
+    },
+    "hjarni_mcp": {
+      "name": "Hjarni MCP",
+      "managed": false
+    },
+    "honeycomb_mcp": {
+      "name": "Honeycomb MCP",
+      "managed": false
+    },
+    "hostinger_mcp": {
+      "name": "Hostinger MCP",
+      "managed": false
+    },
+    "hubspot": {
+      "name": "HubSpot",
+      "managed": true
+    },
+    "hugging_face": {
+      "name": "Hugging Face",
+      "managed": true
+    },
+    "hunter_mcp": {
+      "name": "Hunter MCP",
+      "managed": false
+    },
+    "hypotize_mcp": {
+      "name": "Hypotize MCP",
+      "managed": false
+    },
+    "icons8_mcp": {
+      "name": "Icons8 MCP",
+      "managed": false
+    },
+    "ideogram_mcp": {
+      "name": "Ideogram MCP",
+      "managed": false
+    },
+    "ignav_flights_mcp": {
+      "name": "Ignav Flights MCP",
+      "managed": false
+    },
+    "imejis_io_mcp": {
+      "name": "Imejis.io MCP",
+      "managed": false
+    },
+    "imply_polaris": {
+      "name": "Imply Polaris",
+      "managed": false
+    },
+    "infisical": {
+      "name": "Infisical",
+      "managed": false
+    },
+    "instagram": {
+      "name": "Instagram",
+      "managed": true
+    },
+    "instatus_mcp": {
+      "name": "Instatus MCP",
+      "managed": false
+    },
+    "intercom": {
+      "name": "Intercom",
+      "managed": true
+    },
+    "ironclad": {
+      "name": "Ironclad",
+      "managed": false
+    },
+    "jam_mcp": {
+      "name": "Jam MCP",
+      "managed": false
+    },
+    "jentic_mcp": {
+      "name": "Jentic MCP",
+      "managed": false
+    },
+    "jibble": {
+      "name": "Jibble",
+      "managed": false
+    },
+    "jira": {
+      "name": "Jira",
+      "managed": true
+    },
     "jira_service_management": {
       "name": "Jira Service Management",
       "managed": false
     },
-    "jobber": { "name": "Jobber", "managed": false },
-    "judge_me": { "name": "Judge.me", "managed": false },
-    "kahoot_mcp": { "name": "Kahoot MCP", "managed": false },
-    "kajabi": { "name": "Kajabi", "managed": false },
-    "kapso_mcp": { "name": "Kapso MCP", "managed": false },
-    "kapwing_mcp": { "name": "Kapwing MCP", "managed": false },
-    "keiki_mcp": { "name": "Keiki MCP", "managed": false },
-    "kernel_mcp": { "name": "Kernel MCP", "managed": false },
-    "kick": { "name": "Kick", "managed": false },
-    "kintone_rest": { "name": "Kintone REST", "managed": false },
-    "kit": { "name": "Kit", "managed": true },
-    "klaviyo": { "name": "Klaviyo", "managed": false },
-    "klaviyo_mcp": { "name": "Klaviyo MCP", "managed": false },
-    "kommo": { "name": "Kommo", "managed": false },
-    "konghq_mcp": { "name": "Kong Konnect MCP", "managed": false },
-    "krea_mcp": { "name": "Krea MCP", "managed": false },
-    "kroger": { "name": "Kroger", "managed": false },
-    "kuliko_mcp": { "name": "Kuliko AI MCP", "managed": false },
-    "lark": { "name": "Lark", "managed": false },
-    "launch_darkly": { "name": "LaunchDarkly", "managed": false },
-    "launch_darkly_mcp": { "name": "LaunchDarkly MCP", "managed": false },
-    "lawmatics": { "name": "Lawmatics", "managed": false },
+    "jobber": {
+      "name": "Jobber",
+      "managed": false
+    },
+    "judge_me": {
+      "name": "Judge.me",
+      "managed": false
+    },
+    "kahoot_mcp": {
+      "name": "Kahoot MCP",
+      "managed": false
+    },
+    "kajabi": {
+      "name": "Kajabi",
+      "managed": false
+    },
+    "kapso_mcp": {
+      "name": "Kapso MCP",
+      "managed": false
+    },
+    "kapwing_mcp": {
+      "name": "Kapwing MCP",
+      "managed": false
+    },
+    "keiki_mcp": {
+      "name": "Keiki MCP",
+      "managed": false
+    },
+    "kernel_mcp": {
+      "name": "Kernel MCP",
+      "managed": false
+    },
+    "kick": {
+      "name": "Kick",
+      "managed": false
+    },
+    "kintone_rest": {
+      "name": "Kintone REST",
+      "managed": false
+    },
+    "kit": {
+      "name": "Kit",
+      "managed": true
+    },
+    "klaviyo": {
+      "name": "Klaviyo",
+      "managed": false
+    },
+    "klaviyo_mcp": {
+      "name": "Klaviyo MCP",
+      "managed": false
+    },
+    "kommo": {
+      "name": "Kommo",
+      "managed": false
+    },
+    "konghq_mcp": {
+      "name": "Kong Konnect MCP",
+      "managed": false
+    },
+    "krea_mcp": {
+      "name": "Krea MCP",
+      "managed": false
+    },
+    "kroger": {
+      "name": "Kroger",
+      "managed": false
+    },
+    "kuliko_mcp": {
+      "name": "Kuliko AI MCP",
+      "managed": false
+    },
+    "lark": {
+      "name": "Lark",
+      "managed": false
+    },
+    "launch_darkly": {
+      "name": "LaunchDarkly",
+      "managed": false
+    },
+    "launch_darkly_mcp": {
+      "name": "LaunchDarkly MCP",
+      "managed": false
+    },
+    "lawmatics": {
+      "name": "Lawmatics",
+      "managed": false
+    },
     "legal_data_hunter_mcp": {
       "name": "Legal Data Hunter MCP",
       "managed": false
     },
-    "lever": { "name": "Lever", "managed": false },
-    "lightspeed": { "name": "Lightspeed Retail X-Series", "managed": false },
-    "lilt_mcp": { "name": "LILT MCP", "managed": false },
-    "linear": { "name": "Linear", "managed": true },
-    "linear_mcp": { "name": "Linear MCP", "managed": false },
-    "linkedin": { "name": "LinkedIn", "managed": true },
-    "linkedin_ads": { "name": "Linkedin Ads", "managed": false },
-    "linkhut": { "name": "Linkhut", "managed": true },
-    "linkly_mcp": { "name": "Linkly MCP", "managed": false },
-    "linode": { "name": "Linode", "managed": false },
-    "livechat": { "name": "LiveChat", "managed": false },
-    "livestorm_mcp": { "name": "Livestorm MCP", "managed": false },
-    "llamaindex_mcp": { "name": "LlamaIndex MCP", "managed": false },
-    "lodgify": { "name": "Lodgify", "managed": false },
-    "logfire_mcp": { "name": "Logfire MCP", "managed": false },
-    "logo_dev_mcp": { "name": "Logo.dev MCP", "managed": false },
-    "logrocket_mcp": { "name": "LogRocket MCP", "managed": false },
-    "longbridge_mcp": { "name": "Longbridge MCP", "managed": false },
-    "lottiefiles_mcp": { "name": "LottieFiles MCP", "managed": false },
-    "lucid_mcp": { "name": "Lucid MCP", "managed": false },
-    "lunarcrush_mcp": { "name": "LunarCrush MCP", "managed": false },
-    "magic_patterns_mcp": { "name": "Magic Patterns MCP", "managed": false },
-    "mail_up": { "name": "MailUp", "managed": false },
-    "mailchimp": { "name": "Mailchimp", "managed": true },
-    "mailercloud_mcp": { "name": "Mailercloud MCP", "managed": false },
-    "marcopolo_mcp": { "name": "MarcoPolo MCP", "managed": false },
-    "matterport": { "name": "Matterport", "managed": false },
-    "meister_task": { "name": "MeisterTask", "managed": false },
-    "mem0_mcp": { "name": "Mem0 MCP", "managed": false },
-    "memelord_mcp": { "name": "Memelord MCP", "managed": false },
-    "mercury_mcp": { "name": "Mercury MCP", "managed": false },
-    "metaads": { "name": "Meta Ads", "managed": true },
-    "metricool_mcp": { "name": "Metricool MCP", "managed": false },
-    "microsoft_365": { "name": "Microsoft 365", "managed": true },
+    "lever": {
+      "name": "Lever",
+      "managed": false
+    },
+    "lightspeed": {
+      "name": "Lightspeed Retail X-Series",
+      "managed": false
+    },
+    "lilt_mcp": {
+      "name": "LILT MCP",
+      "managed": false
+    },
+    "linear": {
+      "name": "Linear",
+      "managed": true
+    },
+    "linear_mcp": {
+      "name": "Linear MCP",
+      "managed": false
+    },
+    "linkedin": {
+      "name": "LinkedIn",
+      "managed": true
+    },
+    "linkedin_ads": {
+      "name": "Linkedin Ads",
+      "managed": false
+    },
+    "linkhut": {
+      "name": "Linkhut",
+      "managed": true
+    },
+    "linkly_mcp": {
+      "name": "Linkly MCP",
+      "managed": false
+    },
+    "linode": {
+      "name": "Linode",
+      "managed": false
+    },
+    "livechat": {
+      "name": "LiveChat",
+      "managed": false
+    },
+    "livestorm_mcp": {
+      "name": "Livestorm MCP",
+      "managed": false
+    },
+    "llamaindex_mcp": {
+      "name": "LlamaIndex MCP",
+      "managed": false
+    },
+    "lodgify": {
+      "name": "Lodgify",
+      "managed": false
+    },
+    "logfire_mcp": {
+      "name": "Logfire MCP",
+      "managed": false
+    },
+    "logo_dev_mcp": {
+      "name": "Logo.dev MCP",
+      "managed": false
+    },
+    "logrocket_mcp": {
+      "name": "LogRocket MCP",
+      "managed": false
+    },
+    "longbridge_mcp": {
+      "name": "Longbridge MCP",
+      "managed": false
+    },
+    "lottiefiles_mcp": {
+      "name": "LottieFiles MCP",
+      "managed": false
+    },
+    "lucid_mcp": {
+      "name": "Lucid MCP",
+      "managed": false
+    },
+    "lunarcrush_mcp": {
+      "name": "LunarCrush MCP",
+      "managed": false
+    },
+    "magic_patterns_mcp": {
+      "name": "Magic Patterns MCP",
+      "managed": false
+    },
+    "mail_up": {
+      "name": "MailUp",
+      "managed": false
+    },
+    "mailchimp": {
+      "name": "Mailchimp",
+      "managed": true
+    },
+    "mailercloud_mcp": {
+      "name": "Mailercloud MCP",
+      "managed": false
+    },
+    "marcopolo_mcp": {
+      "name": "MarcoPolo MCP",
+      "managed": false
+    },
+    "matterport": {
+      "name": "Matterport",
+      "managed": false
+    },
+    "meister_task": {
+      "name": "MeisterTask",
+      "managed": false
+    },
+    "mem0_mcp": {
+      "name": "Mem0 MCP",
+      "managed": false
+    },
+    "memelord_mcp": {
+      "name": "Memelord MCP",
+      "managed": false
+    },
+    "mercury_mcp": {
+      "name": "Mercury MCP",
+      "managed": false
+    },
+    "metaads": {
+      "name": "Meta Ads",
+      "managed": true
+    },
+    "metricool_mcp": {
+      "name": "Metricool MCP",
+      "managed": false
+    },
+    "microsoft_365": {
+      "name": "Microsoft 365",
+      "managed": true
+    },
     "microsoft_advertising": {
       "name": "Microsoft Advertising",
       "managed": false
     },
-    "microsoft_bookings": { "name": "Microsoft Bookings", "managed": true },
-    "microsoft_copilot": { "name": "Microsoft 365 Copilot", "managed": false },
-    "microsoft_defender": { "name": "Microsoft Defender", "managed": false },
-    "microsoft_entra_id": { "name": "Microsoft Entra ID", "managed": false },
-    "microsoft_fabric": { "name": "Microsoft Fabric", "managed": true },
-    "microsoft_intune": { "name": "Microsoft Intune", "managed": false },
-    "microsoft_planner": { "name": "Microsoft Planner", "managed": true },
-    "microsoft_power_bi": { "name": "Microsoft Power Bi", "managed": true },
-    "microsoft_powerpoint": { "name": "Microsoft PowerPoint", "managed": true },
-    "microsoft_purview": { "name": "Microsoft Purview", "managed": false },
-    "microsoft_sentinel": { "name": "Microsoft Sentinel", "managed": false },
-    "microsoft_teams": { "name": "Microsoft Teams", "managed": true },
-    "microsoft_todo": { "name": "Microsoft To Do", "managed": true },
+    "microsoft_bookings": {
+      "name": "Microsoft Bookings",
+      "managed": true
+    },
+    "microsoft_copilot": {
+      "name": "Microsoft 365 Copilot",
+      "managed": false
+    },
+    "microsoft_defender": {
+      "name": "Microsoft Defender",
+      "managed": false
+    },
+    "microsoft_entra_id": {
+      "name": "Microsoft Entra ID",
+      "managed": false
+    },
+    "microsoft_fabric": {
+      "name": "Microsoft Fabric",
+      "managed": true
+    },
+    "microsoft_intune": {
+      "name": "Microsoft Intune",
+      "managed": false
+    },
+    "microsoft_planner": {
+      "name": "Microsoft Planner",
+      "managed": true
+    },
+    "microsoft_power_bi": {
+      "name": "Microsoft Power Bi",
+      "managed": true
+    },
+    "microsoft_powerpoint": {
+      "name": "Microsoft PowerPoint",
+      "managed": true
+    },
+    "microsoft_purview": {
+      "name": "Microsoft Purview",
+      "managed": false
+    },
+    "microsoft_sentinel": {
+      "name": "Microsoft Sentinel",
+      "managed": false
+    },
+    "microsoft_teams": {
+      "name": "Microsoft Teams",
+      "managed": true
+    },
+    "microsoft_todo": {
+      "name": "Microsoft To Do",
+      "managed": true
+    },
     "microsoft_viva_engage": {
       "name": "Microsoft Viva Engage",
       "managed": false
     },
-    "microsoft_word": { "name": "Microsoft Word", "managed": true },
-    "midpage_mcp": { "name": "Midpage MCP", "managed": false },
-    "mintlify_mcp": { "name": "Mintlify MCP", "managed": false },
-    "miro": { "name": "Miro", "managed": true },
-    "mixpanel_mcp": { "name": "Mixpanel MCP", "managed": false },
-    "mobbin_mcp": { "name": "Mobbin MCP", "managed": false },
+    "microsoft_word": {
+      "name": "Microsoft Word",
+      "managed": true
+    },
+    "midpage_mcp": {
+      "name": "Midpage MCP",
+      "managed": false
+    },
+    "mintlify_mcp": {
+      "name": "Mintlify MCP",
+      "managed": false
+    },
+    "miro": {
+      "name": "Miro",
+      "managed": true
+    },
+    "mixpanel_mcp": {
+      "name": "Mixpanel MCP",
+      "managed": false
+    },
+    "mobbin_mcp": {
+      "name": "Mobbin MCP",
+      "managed": false
+    },
     "mobile_text_alerts_mcp": {
       "name": "Mobile Text Alerts MCP",
       "managed": false
     },
-    "modem_mcp": { "name": "Modem MCP", "managed": false },
-    "monday": { "name": "Monday", "managed": true },
-    "monday_mcp": { "name": "Monday MCP", "managed": false },
-    "money_forward": { "name": "Money Forward", "managed": false },
-    "moneybird": { "name": "Moneybird", "managed": true },
-    "mongodb": { "name": "MongoDB", "managed": false },
-    "mongodb_mcp": { "name": "MongoDB MCP", "managed": false },
-    "morgen_mcp": { "name": "Morgen MCP", "managed": false },
-    "mosaic_motion_mcp": { "name": "Motion by Mosaic MCP", "managed": false },
-    "motherduck_mcp": { "name": "MotherDuck MCP", "managed": false },
-    "mural": { "name": "Mural", "managed": true },
-    "mux_mcp": { "name": "Mux MCP", "managed": false },
-    "mymarky_mcp": { "name": "Marky MCP", "managed": false },
-    "navan": { "name": "Navan", "managed": false },
-    "needle_mcp": { "name": "Needle MCP", "managed": false },
-    "neo4j": { "name": "Neo4J", "managed": false },
-    "neon": { "name": "Neon", "managed": false },
-    "neon_mcp": { "name": "Neon MCP", "managed": false },
-    "netlify_mcp": { "name": "Netlify MCP", "managed": false },
-    "netsuite": { "name": "Netsuite", "managed": false },
-    "newscatcher_mcp": { "name": "NewsCatcher MCP", "managed": false },
-    "nmbrs": { "name": "Nmbrs", "managed": false },
-    "nocodb_mcp": { "name": "NocoDB MCP", "managed": false },
-    "notebook_lm": { "name": "NotebookLM", "managed": true },
-    "notion": { "name": "Notion", "managed": true },
-    "notion_mcp": { "name": "Notion MCP", "managed": false },
-    "octagon_mcp": { "name": "Octagon MCP", "managed": false },
-    "ohdear_mcp": { "name": "Oh Dear MCP", "managed": false },
-    "omnisend": { "name": "Omnisend", "managed": true },
-    "one_drive": { "name": "OneDrive", "managed": true },
-    "onenote": { "name": "Microsoft OneNote", "managed": true },
-    "onepage_mcp": { "name": "Onepage MCP", "managed": false },
+    "modem_mcp": {
+      "name": "Modem MCP",
+      "managed": false
+    },
+    "monday": {
+      "name": "Monday",
+      "managed": true
+    },
+    "monday_mcp": {
+      "name": "Monday MCP",
+      "managed": false
+    },
+    "money_forward": {
+      "name": "Money Forward",
+      "managed": false
+    },
+    "moneybird": {
+      "name": "Moneybird",
+      "managed": true
+    },
+    "mongodb": {
+      "name": "MongoDB",
+      "managed": false
+    },
+    "mongodb_mcp": {
+      "name": "MongoDB MCP",
+      "managed": false
+    },
+    "morgen_mcp": {
+      "name": "Morgen MCP",
+      "managed": false
+    },
+    "mosaic_motion_mcp": {
+      "name": "Motion by Mosaic MCP",
+      "managed": false
+    },
+    "motherduck_mcp": {
+      "name": "MotherDuck MCP",
+      "managed": false
+    },
+    "mural": {
+      "name": "Mural",
+      "managed": true
+    },
+    "mux_mcp": {
+      "name": "Mux MCP",
+      "managed": false
+    },
+    "mymarky_mcp": {
+      "name": "Marky MCP",
+      "managed": false
+    },
+    "navan": {
+      "name": "Navan",
+      "managed": false
+    },
+    "needle_mcp": {
+      "name": "Needle MCP",
+      "managed": false
+    },
+    "neo4j": {
+      "name": "Neo4J",
+      "managed": false
+    },
+    "neon": {
+      "name": "Neon",
+      "managed": false
+    },
+    "neon_mcp": {
+      "name": "Neon MCP",
+      "managed": false
+    },
+    "netlify_mcp": {
+      "name": "Netlify MCP",
+      "managed": false
+    },
+    "netsuite": {
+      "name": "Netsuite",
+      "managed": false
+    },
+    "newscatcher_mcp": {
+      "name": "NewsCatcher MCP",
+      "managed": false
+    },
+    "nmbrs": {
+      "name": "Nmbrs",
+      "managed": false
+    },
+    "nocodb_mcp": {
+      "name": "NocoDB MCP",
+      "managed": false
+    },
+    "notebook_lm": {
+      "name": "NotebookLM",
+      "managed": true
+    },
+    "notion": {
+      "name": "Notion",
+      "managed": true
+    },
+    "notion_mcp": {
+      "name": "Notion MCP",
+      "managed": false
+    },
+    "octagon_mcp": {
+      "name": "Octagon MCP",
+      "managed": false
+    },
+    "ohdear_mcp": {
+      "name": "Oh Dear MCP",
+      "managed": false
+    },
+    "omnisend": {
+      "name": "Omnisend",
+      "managed": true
+    },
+    "one_drive": {
+      "name": "OneDrive",
+      "managed": true
+    },
+    "onenote": {
+      "name": "Microsoft OneNote",
+      "managed": true
+    },
+    "onepage_mcp": {
+      "name": "Onepage MCP",
+      "managed": false
+    },
     "onlyoffice_docspace_mcp": {
       "name": "ONLYOFFICE DocSpace MCP",
       "managed": false
     },
-    "open_table": { "name": "OpenTable", "managed": false },
-    "openalex_mcp": { "name": "OpenAlex MCP", "managed": false },
-    "openlayer_mcp": { "name": "Openlayer MCP", "managed": false },
-    "openrouter_mcp": { "name": "OpenRouter MCP", "managed": false },
-    "openseo_mcp": { "name": "OpenSEO MCP", "managed": false },
-    "opik_mcp": { "name": "Opik MCP", "managed": false },
-    "opper_mcp": { "name": "Opper MCP", "managed": false },
-    "orcid": { "name": "ORCID", "managed": false },
-    "orgx_mcp": { "name": "OrgX MCP", "managed": false },
-    "orshot_mcp": { "name": "Orshot MCP", "managed": false },
-    "otter_ai_mcp": { "name": "Otter.ai MCP", "managed": false },
-    "outbound_dev_mcp": { "name": "Outbound MCP", "managed": false },
-    "outlook": { "name": "Outlook", "managed": true },
-    "padlet_mcp": { "name": "Padlet MCP", "managed": false },
-    "pagerduty": { "name": "PagerDuty", "managed": true },
-    "pandadoc_mcp": { "name": "PandaDoc MCP", "managed": false },
-    "parallel_task_mcp": { "name": "Parallel Task MCP", "managed": false },
-    "park_graph_mcp": { "name": "Park Graph MCP", "managed": false },
-    "parma": { "name": "Parma", "managed": false },
-    "particl_mcp": { "name": "Particl MCP", "managed": false },
-    "paypal": { "name": "Paypal", "managed": false },
-    "peec_ai_mcp": { "name": "Peec AI MCP", "managed": false },
-    "perigon_mcp": { "name": "Perigon MCP", "managed": false },
-    "personio": { "name": "Personio", "managed": false },
-    "photon_mcp": { "name": "Photon MCP", "managed": false },
-    "picsart_mcp": { "name": "Picsart MCP", "managed": false },
-    "pinata_mcp": { "name": "Pinata MCP", "managed": false },
-    "pinecone": { "name": "Pinecone", "managed": false },
-    "pingone": { "name": "PingOne", "managed": false },
-    "pinterest": { "name": "Pinterest", "managed": true },
-    "pinterest_ads": { "name": "Pinterest Ads", "managed": true },
-    "pipedrive": { "name": "Pipedrive", "managed": false },
-    "pixelbin_mcp": { "name": "Pixelbin MCP", "managed": false },
-    "plaid_mcp": { "name": "Plaid MCP", "managed": false },
-    "plain_mcp": { "name": "Plain MCP", "managed": false },
-    "planetscale": { "name": "PlanetScale", "managed": false },
-    "podio": { "name": "Podio", "managed": false },
-    "polar": { "name": "Polar", "managed": false },
-    "portant_mcp": { "name": "Portant MCP", "managed": false },
-    "porter_mcp": { "name": "Porter MCP", "managed": false },
-    "posthog_mcp": { "name": "PostHog MCP", "managed": false },
-    "postman_mcp": { "name": "Postman MCP", "managed": false },
-    "predictleads_mcp": { "name": "PredictLeads MCP", "managed": false },
-    "printful": { "name": "Printful", "managed": false },
-    "prisma": { "name": "Prisma", "managed": true },
-    "process_street_mcp": { "name": "Process Street MCP", "managed": false },
+    "open_table": {
+      "name": "OpenTable",
+      "managed": false
+    },
+    "openalex_mcp": {
+      "name": "OpenAlex MCP",
+      "managed": false
+    },
+    "openlayer_mcp": {
+      "name": "Openlayer MCP",
+      "managed": false
+    },
+    "openrouter_mcp": {
+      "name": "OpenRouter MCP",
+      "managed": false
+    },
+    "openseo_mcp": {
+      "name": "OpenSEO MCP",
+      "managed": false
+    },
+    "opik_mcp": {
+      "name": "Opik MCP",
+      "managed": false
+    },
+    "opper_mcp": {
+      "name": "Opper MCP",
+      "managed": false
+    },
+    "orcid": {
+      "name": "ORCID",
+      "managed": false
+    },
+    "orgx_mcp": {
+      "name": "OrgX MCP",
+      "managed": false
+    },
+    "orshot_mcp": {
+      "name": "Orshot MCP",
+      "managed": false
+    },
+    "otter_ai_mcp": {
+      "name": "Otter.ai MCP",
+      "managed": false
+    },
+    "outbound_dev_mcp": {
+      "name": "Outbound MCP",
+      "managed": false
+    },
+    "outlook": {
+      "name": "Outlook",
+      "managed": true
+    },
+    "padlet_mcp": {
+      "name": "Padlet MCP",
+      "managed": false
+    },
+    "pagerduty": {
+      "name": "PagerDuty",
+      "managed": true
+    },
+    "pandadoc_mcp": {
+      "name": "PandaDoc MCP",
+      "managed": false
+    },
+    "parallel_task_mcp": {
+      "name": "Parallel Task MCP",
+      "managed": false
+    },
+    "park_graph_mcp": {
+      "name": "Park Graph MCP",
+      "managed": false
+    },
+    "parma": {
+      "name": "Parma",
+      "managed": false
+    },
+    "particl_mcp": {
+      "name": "Particl MCP",
+      "managed": false
+    },
+    "paypal": {
+      "name": "Paypal",
+      "managed": false
+    },
+    "peec_ai_mcp": {
+      "name": "Peec AI MCP",
+      "managed": false
+    },
+    "perigon_mcp": {
+      "name": "Perigon MCP",
+      "managed": false
+    },
+    "personio": {
+      "name": "Personio",
+      "managed": false
+    },
+    "photon_mcp": {
+      "name": "Photon MCP",
+      "managed": false
+    },
+    "picsart_mcp": {
+      "name": "Picsart MCP",
+      "managed": false
+    },
+    "pinata_mcp": {
+      "name": "Pinata MCP",
+      "managed": false
+    },
+    "pinecone": {
+      "name": "Pinecone",
+      "managed": false
+    },
+    "pingone": {
+      "name": "PingOne",
+      "managed": false
+    },
+    "pinterest": {
+      "name": "Pinterest",
+      "managed": true
+    },
+    "pinterest_ads": {
+      "name": "Pinterest Ads",
+      "managed": true
+    },
+    "pipedrive": {
+      "name": "Pipedrive",
+      "managed": false
+    },
+    "pixelbin_mcp": {
+      "name": "Pixelbin MCP",
+      "managed": false
+    },
+    "plaid_mcp": {
+      "name": "Plaid MCP",
+      "managed": false
+    },
+    "plain_mcp": {
+      "name": "Plain MCP",
+      "managed": false
+    },
+    "planetscale": {
+      "name": "PlanetScale",
+      "managed": false
+    },
+    "podio": {
+      "name": "Podio",
+      "managed": false
+    },
+    "polar": {
+      "name": "Polar",
+      "managed": false
+    },
+    "portant_mcp": {
+      "name": "Portant MCP",
+      "managed": false
+    },
+    "porter_mcp": {
+      "name": "Porter MCP",
+      "managed": false
+    },
+    "posthog_mcp": {
+      "name": "PostHog MCP",
+      "managed": false
+    },
+    "postman_mcp": {
+      "name": "Postman MCP",
+      "managed": false
+    },
+    "predictleads_mcp": {
+      "name": "PredictLeads MCP",
+      "managed": false
+    },
+    "printful": {
+      "name": "Printful",
+      "managed": false
+    },
+    "prisma": {
+      "name": "Prisma",
+      "managed": true
+    },
+    "process_street_mcp": {
+      "name": "Process Street MCP",
+      "managed": false
+    },
     "procore_company_admin": {
       "name": "Procore Company Admin",
       "managed": false
     },
-    "procore_core": { "name": "Procore Core", "managed": false },
+    "procore_core": {
+      "name": "Procore Core",
+      "managed": false
+    },
     "procore_field_operations": {
       "name": "Procore Field Operations",
       "managed": false
     },
-    "procore_financials": { "name": "Procore Financials", "managed": false },
+    "procore_financials": {
+      "name": "Procore Financials",
+      "managed": false
+    },
     "procore_preconstruction": {
       "name": "Procore Preconstruction",
       "managed": false
@@ -548,250 +1877,895 @@
       "name": "Procore Resource Management",
       "managed": false
     },
-    "product_hunt": { "name": "Product Hunt", "managed": false },
-    "product_hunt_mcp": { "name": "Product Hunt MCP", "managed": false },
-    "productboard": { "name": "Productboard", "managed": true },
-    "productboard_mcp": { "name": "Productboard MCP", "managed": false },
-    "productnow_mcp": { "name": "ProductNow MCP", "managed": false },
-    "pushbullet": { "name": "Pushbullet", "managed": true },
-    "pylon_mcp": { "name": "Pylon MCP", "managed": false },
-    "quickbooks": { "name": "QuickBooks", "managed": true },
-    "quicknode_mcp": { "name": "QuickNode MCP", "managed": false },
-    "quire": { "name": "Quire", "managed": false },
-    "quire_mcp": { "name": "Quire MCP", "managed": false },
-    "quo_mcp": { "name": "Quo MCP", "managed": false },
-    "railway": { "name": "Railway", "managed": false },
-    "railway_mcp": { "name": "Railway MCP", "managed": false },
-    "ramp": { "name": "Ramp", "managed": false },
-    "ramp_mcp": { "name": "Ramp MCP", "managed": false },
-    "razorpay": { "name": "Razorpay", "managed": false },
+    "product_hunt": {
+      "name": "Product Hunt",
+      "managed": false
+    },
+    "product_hunt_mcp": {
+      "name": "Product Hunt MCP",
+      "managed": false
+    },
+    "productboard": {
+      "name": "Productboard",
+      "managed": true
+    },
+    "productboard_mcp": {
+      "name": "Productboard MCP",
+      "managed": false
+    },
+    "productnow_mcp": {
+      "name": "ProductNow MCP",
+      "managed": false
+    },
+    "pushbullet": {
+      "name": "Pushbullet",
+      "managed": true
+    },
+    "pylon_mcp": {
+      "name": "Pylon MCP",
+      "managed": false
+    },
+    "quickbooks": {
+      "name": "QuickBooks",
+      "managed": true
+    },
+    "quicknode_mcp": {
+      "name": "QuickNode MCP",
+      "managed": false
+    },
+    "quire": {
+      "name": "Quire",
+      "managed": false
+    },
+    "quire_mcp": {
+      "name": "Quire MCP",
+      "managed": false
+    },
+    "quo_mcp": {
+      "name": "Quo MCP",
+      "managed": false
+    },
+    "railway": {
+      "name": "Railway",
+      "managed": false
+    },
+    "railway_mcp": {
+      "name": "Railway MCP",
+      "managed": false
+    },
+    "ramp": {
+      "name": "Ramp",
+      "managed": false
+    },
+    "ramp_mcp": {
+      "name": "Ramp MCP",
+      "managed": false
+    },
+    "razorpay": {
+      "name": "Razorpay",
+      "managed": false
+    },
     "rd_station_marketing": {
       "name": "RD Station Marketing",
       "managed": false
     },
-    "read_ai_mcp": { "name": "Read AI MCP", "managed": false },
-    "rebrandly": { "name": "Rebrandly", "managed": false },
-    "recraft_mcp": { "name": "Recraft MCP", "managed": false },
-    "recruitee": { "name": "Recruitee", "managed": false },
-    "reddit": { "name": "Reddit", "managed": true },
-    "reddit_ads": { "name": "Reddit Ads", "managed": true },
-    "reloadly": { "name": "Reloadly", "managed": false },
-    "resend": { "name": "Resend", "managed": true },
-    "resend_mcp": { "name": "Resend MCP", "managed": false },
-    "rillet": { "name": "Rillet", "managed": false },
-    "roam": { "name": "Roam", "managed": true },
-    "roblox": { "name": "Roblox", "managed": false },
-    "roboflow_mcp": { "name": "Roboflow MCP", "managed": false },
-    "rootly_mcp": { "name": "Rootly MCP", "managed": false },
-    "sage_intacct": { "name": "Sage Intacct", "managed": false },
-    "salesforce": { "name": "Salesforce", "managed": true },
-    "salesforce_data_360": { "name": "Salesforce Data 360", "managed": false },
+    "read_ai_mcp": {
+      "name": "Read AI MCP",
+      "managed": false
+    },
+    "rebrandly": {
+      "name": "Rebrandly",
+      "managed": false
+    },
+    "recraft_mcp": {
+      "name": "Recraft MCP",
+      "managed": false
+    },
+    "recruitee": {
+      "name": "Recruitee",
+      "managed": false
+    },
+    "reddit": {
+      "name": "Reddit",
+      "managed": true
+    },
+    "reddit_ads": {
+      "name": "Reddit Ads",
+      "managed": true
+    },
+    "reloadly": {
+      "name": "Reloadly",
+      "managed": false
+    },
+    "resend": {
+      "name": "Resend",
+      "managed": true
+    },
+    "resend_mcp": {
+      "name": "Resend MCP",
+      "managed": false
+    },
+    "rillet": {
+      "name": "Rillet",
+      "managed": false
+    },
+    "roam": {
+      "name": "Roam",
+      "managed": true
+    },
+    "roblox": {
+      "name": "Roblox",
+      "managed": false
+    },
+    "roboflow_mcp": {
+      "name": "Roboflow MCP",
+      "managed": false
+    },
+    "rootly_mcp": {
+      "name": "Rootly MCP",
+      "managed": false
+    },
+    "sage_intacct": {
+      "name": "Sage Intacct",
+      "managed": false
+    },
+    "salesforce": {
+      "name": "Salesforce",
+      "managed": true
+    },
+    "salesforce_data_360": {
+      "name": "Salesforce Data 360",
+      "managed": false
+    },
     "salesforce_service_cloud": {
       "name": "Salesforce Service Cloud",
       "managed": false
     },
-    "sanity_mcp": { "name": "Sanity MCP", "managed": false },
-    "savvycal": { "name": "SavvyCal", "managed": false },
-    "scheduleonce": { "name": "Scheduleonce", "managed": false },
-    "schedulin_mcp": { "name": "Schedulin MCP", "managed": false },
-    "scorecard_mcp": { "name": "Scorecard MCP", "managed": false },
-    "search1api_mcp": { "name": "Search1API MCP", "managed": false },
-    "searchapi_mcp": { "name": "SearchAPI MCP", "managed": false },
-    "searchatlas_mcp": { "name": "Search Atlas MCP", "managed": false },
-    "sellfy_mcp": { "name": "Sellfy MCP", "managed": false },
-    "semrush_mcp": { "name": "Semrush MCP", "managed": false },
-    "send_pulse": { "name": "SendPulse", "managed": false },
-    "sendloop": { "name": "Sendloop", "managed": false },
-    "sentry": { "name": "Sentry", "managed": true },
-    "sentry_mcp": { "name": "Sentry MCP", "managed": false },
-    "serpstat_mcp": { "name": "Serpstat MCP", "managed": false },
-    "servicem8": { "name": "Servicem8", "managed": true },
-    "servicem8_mcp": { "name": "ServiceM8 MCP", "managed": false },
-    "servicenow": { "name": "ServiceNow", "managed": false },
-    "servicetitan": { "name": "ServiceTitan", "managed": false },
-    "share_point": { "name": "SharePoint", "managed": true },
-    "sharepoint_graph": { "name": "SharePoint Graph", "managed": false },
-    "shipeasy_mcp": { "name": "Shipeasy MCP", "managed": false },
-    "shippo": { "name": "Shippo", "managed": true },
-    "shopify": { "name": "Shopify", "managed": false },
-    "shotlane_mcp": { "name": "Shotlane MCP", "managed": false },
-    "sideshow_mcp": { "name": "Sideshow MCP", "managed": false },
-    "sign_now": { "name": "SignNow", "managed": false },
-    "signeasy": { "name": "Signeasy", "managed": false },
-    "signwith_mcp": { "name": "SignWith MCP", "managed": false },
-    "simplelocalize_mcp": { "name": "SimpleLocalize MCP", "managed": false },
-    "simplescraper_mcp": { "name": "Simplescraper MCP", "managed": false },
-    "singularityapp_mcp": { "name": "SingularityApp MCP", "managed": false },
-    "site24x7": { "name": "Site24x7", "managed": false },
-    "slack": { "name": "Slack", "managed": true },
-    "slackbot": { "name": "Slackbot", "managed": true },
-    "slite_mcp": { "name": "Slite MCP", "managed": false },
-    "smartsheet": { "name": "Smartsheet", "managed": false },
-    "smokeball": { "name": "Smokeball", "managed": false },
-    "snapchat": { "name": "Snapchat", "managed": false },
-    "snaprender_mcp": { "name": "SnapRender MCP", "managed": false },
-    "snitcher_mcp": { "name": "Snitcher MCP", "managed": false },
-    "snowflake": { "name": "Snowflake", "managed": false },
-    "snyk": { "name": "Snyk", "managed": false },
-    "sophos_central": { "name": "Sophos Central", "managed": false },
-    "soundcloud": { "name": "SoundCloud", "managed": false },
-    "spider_mcp": { "name": "Spider MCP", "managed": false },
-    "splice_mcp": { "name": "Splice MCP", "managed": false },
-    "splitwise": { "name": "Splitwise", "managed": true },
-    "spotify": { "name": "Spotify", "managed": false },
-    "spreaker": { "name": "Spreaker", "managed": false },
-    "sprout_social": { "name": "Sprout Social", "managed": false },
-    "square": { "name": "Square", "managed": true },
-    "squarespace": { "name": "Squarespace", "managed": false },
-    "stack_exchange": { "name": "Stack Exchange", "managed": true },
-    "starcovery_mcp": { "name": "Starcovery MCP", "managed": false },
-    "statsig_mcp": { "name": "Statsig MCP", "managed": false },
-    "storyblok": { "name": "Storyblok", "managed": false },
-    "stripe": { "name": "Stripe", "managed": true },
-    "stripe_mcp": { "name": "Stripe MCP", "managed": false },
-    "stytch_mcp": { "name": "Stytch MCP", "managed": false },
-    "suno_mcp": { "name": "Suno MCP", "managed": false },
-    "supabase": { "name": "Supabase", "managed": true },
-    "supabase_mcp": { "name": "Supabase MCP", "managed": false },
-    "supabase_read_mcp": { "name": "Supabase Read MCP", "managed": false },
-    "supadata_mcp": { "name": "Supadata MCP", "managed": false },
-    "superhuman_docs_mcp": { "name": "Superhuman Docs MCP", "managed": false },
-    "survey_monkey": { "name": "SurveyMonkey", "managed": false },
-    "survicate_mcp": { "name": "Survicate MCP", "managed": false },
-    "synthesize_bio_mcp": { "name": "Synthesize Bio MCP", "managed": false },
-    "tally": { "name": "Tally", "managed": false },
-    "tally_mcp": { "name": "Tally MCP", "managed": false },
-    "tavily_mcp": { "name": "Tavily MCP", "managed": false },
-    "teamleader": { "name": "Teamleader Focus", "managed": false },
-    "templated_mcp": { "name": "Templated MCP", "managed": false },
-    "theirstack_mcp": { "name": "TheirStack MCP", "managed": false },
+    "sanity_mcp": {
+      "name": "Sanity MCP",
+      "managed": false
+    },
+    "savvycal": {
+      "name": "SavvyCal",
+      "managed": false
+    },
+    "scheduleonce": {
+      "name": "Scheduleonce",
+      "managed": false
+    },
+    "schedulin_mcp": {
+      "name": "Schedulin MCP",
+      "managed": false
+    },
+    "scorecard_mcp": {
+      "name": "Scorecard MCP",
+      "managed": false
+    },
+    "search1api_mcp": {
+      "name": "Search1API MCP",
+      "managed": false
+    },
+    "searchapi_mcp": {
+      "name": "SearchAPI MCP",
+      "managed": false
+    },
+    "searchatlas_mcp": {
+      "name": "Search Atlas MCP",
+      "managed": false
+    },
+    "sellfy_mcp": {
+      "name": "Sellfy MCP",
+      "managed": false
+    },
+    "semrush_mcp": {
+      "name": "Semrush MCP",
+      "managed": false
+    },
+    "send_pulse": {
+      "name": "SendPulse",
+      "managed": false
+    },
+    "sendloop": {
+      "name": "Sendloop",
+      "managed": false
+    },
+    "sentry": {
+      "name": "Sentry",
+      "managed": true
+    },
+    "sentry_mcp": {
+      "name": "Sentry MCP",
+      "managed": false
+    },
+    "serpstat_mcp": {
+      "name": "Serpstat MCP",
+      "managed": false
+    },
+    "servicem8": {
+      "name": "Servicem8",
+      "managed": true
+    },
+    "servicem8_mcp": {
+      "name": "ServiceM8 MCP",
+      "managed": false
+    },
+    "servicenow": {
+      "name": "ServiceNow",
+      "managed": false
+    },
+    "servicetitan": {
+      "name": "ServiceTitan",
+      "managed": false
+    },
+    "share_point": {
+      "name": "SharePoint",
+      "managed": true
+    },
+    "sharepoint_graph": {
+      "name": "SharePoint Graph",
+      "managed": false
+    },
+    "shipeasy_mcp": {
+      "name": "Shipeasy MCP",
+      "managed": false
+    },
+    "shippo": {
+      "name": "Shippo",
+      "managed": true
+    },
+    "shopify": {
+      "name": "Shopify",
+      "managed": false
+    },
+    "shotlane_mcp": {
+      "name": "Shotlane MCP",
+      "managed": false
+    },
+    "sideshow_mcp": {
+      "name": "Sideshow MCP",
+      "managed": false
+    },
+    "sign_now": {
+      "name": "SignNow",
+      "managed": false
+    },
+    "signeasy": {
+      "name": "Signeasy",
+      "managed": false
+    },
+    "signwith_mcp": {
+      "name": "SignWith MCP",
+      "managed": false
+    },
+    "simplelocalize_mcp": {
+      "name": "SimpleLocalize MCP",
+      "managed": false
+    },
+    "simplescraper_mcp": {
+      "name": "Simplescraper MCP",
+      "managed": false
+    },
+    "singularityapp_mcp": {
+      "name": "SingularityApp MCP",
+      "managed": false
+    },
+    "site24x7": {
+      "name": "Site24x7",
+      "managed": false
+    },
+    "slack": {
+      "name": "Slack",
+      "managed": true
+    },
+    "slackbot": {
+      "name": "Slackbot",
+      "managed": true
+    },
+    "slite_mcp": {
+      "name": "Slite MCP",
+      "managed": false
+    },
+    "smartsheet": {
+      "name": "Smartsheet",
+      "managed": false
+    },
+    "smokeball": {
+      "name": "Smokeball",
+      "managed": false
+    },
+    "snapchat": {
+      "name": "Snapchat",
+      "managed": false
+    },
+    "snaprender_mcp": {
+      "name": "SnapRender MCP",
+      "managed": false
+    },
+    "snitcher_mcp": {
+      "name": "Snitcher MCP",
+      "managed": false
+    },
+    "snowflake": {
+      "name": "Snowflake",
+      "managed": false
+    },
+    "snyk": {
+      "name": "Snyk",
+      "managed": false
+    },
+    "sophos_central": {
+      "name": "Sophos Central",
+      "managed": false
+    },
+    "soundcloud": {
+      "name": "SoundCloud",
+      "managed": false
+    },
+    "spider_mcp": {
+      "name": "Spider MCP",
+      "managed": false
+    },
+    "splice_mcp": {
+      "name": "Splice MCP",
+      "managed": false
+    },
+    "splitwise": {
+      "name": "Splitwise",
+      "managed": true
+    },
+    "spotify": {
+      "name": "Spotify",
+      "managed": false
+    },
+    "spreaker": {
+      "name": "Spreaker",
+      "managed": false
+    },
+    "sprout_social": {
+      "name": "Sprout Social",
+      "managed": false
+    },
+    "square": {
+      "name": "Square",
+      "managed": true
+    },
+    "squarespace": {
+      "name": "Squarespace",
+      "managed": false
+    },
+    "stack_exchange": {
+      "name": "Stack Exchange",
+      "managed": true
+    },
+    "starcovery_mcp": {
+      "name": "Starcovery MCP",
+      "managed": false
+    },
+    "statsig_mcp": {
+      "name": "Statsig MCP",
+      "managed": false
+    },
+    "storyblok": {
+      "name": "Storyblok",
+      "managed": false
+    },
+    "stripe": {
+      "name": "Stripe",
+      "managed": true
+    },
+    "stripe_mcp": {
+      "name": "Stripe MCP",
+      "managed": false
+    },
+    "stytch_mcp": {
+      "name": "Stytch MCP",
+      "managed": false
+    },
+    "suno_mcp": {
+      "name": "Suno MCP",
+      "managed": false
+    },
+    "supabase": {
+      "name": "Supabase",
+      "managed": true
+    },
+    "supabase_mcp": {
+      "name": "Supabase MCP",
+      "managed": false
+    },
+    "supabase_read_mcp": {
+      "name": "Supabase Read MCP",
+      "managed": false
+    },
+    "supadata_mcp": {
+      "name": "Supadata MCP",
+      "managed": false
+    },
+    "superhuman_docs_mcp": {
+      "name": "Superhuman Docs MCP",
+      "managed": false
+    },
+    "survey_monkey": {
+      "name": "SurveyMonkey",
+      "managed": false
+    },
+    "survicate_mcp": {
+      "name": "Survicate MCP",
+      "managed": false
+    },
+    "synthesize_bio_mcp": {
+      "name": "Synthesize Bio MCP",
+      "managed": false
+    },
+    "tally": {
+      "name": "Tally",
+      "managed": false
+    },
+    "tally_mcp": {
+      "name": "Tally MCP",
+      "managed": false
+    },
+    "tavily_mcp": {
+      "name": "Tavily MCP",
+      "managed": false
+    },
+    "teamleader": {
+      "name": "Teamleader Focus",
+      "managed": false
+    },
+    "templated_mcp": {
+      "name": "Templated MCP",
+      "managed": false
+    },
+    "theirstack_mcp": {
+      "name": "TheirStack MCP",
+      "managed": false
+    },
     "thoughtspot_spotter_mcp": {
       "name": "ThoughtSpot Spotter MCP",
       "managed": false
     },
-    "threads": { "name": "Threads", "managed": false },
-    "thunderphone_mcp": { "name": "ThunderPhone MCP", "managed": false },
-    "ticket_tailor_mcp": { "name": "Ticket Tailor MCP", "managed": false },
-    "ticketdesk_mcp": { "name": "Ticketdesk AI MCP", "managed": false },
-    "ticketmaster": { "name": "Ticketmaster", "managed": true },
-    "ticktick": { "name": "Ticktick", "managed": true },
-    "tidal": { "name": "TIDAL", "managed": false },
-    "tiktok": { "name": "Tiktok", "managed": false },
-    "tiktok_ads": { "name": "TikTok Ads", "managed": true },
-    "timely": { "name": "Timely", "managed": true },
-    "tinyfish_mcp": { "name": "TinyFish MCP", "managed": false },
-    "tipalti": { "name": "Tipalti", "managed": false },
-    "todoist": { "name": "Todoist", "managed": true },
-    "todoist_mcp": { "name": "Todoist MCP", "managed": false },
-    "toneden": { "name": "Toneden", "managed": false },
-    "transifex_mcp": { "name": "Transifex MCP", "managed": false },
-    "trello": { "name": "Trello", "managed": true },
-    "trello_mcp": { "name": "Trello MCP", "managed": false },
-    "trellus_mcp": { "name": "Trellus MCP", "managed": false },
-    "truelist_mcp": { "name": "TrueList MCP", "managed": false },
-    "truthscan_mcp": { "name": "TruthScan MCP", "managed": false },
-    "twelve_data_mcp": { "name": "Twelve Data MCP", "managed": false },
-    "twilio": { "name": "Twilio", "managed": false },
-    "twitch": { "name": "Twitch", "managed": true },
-    "twitter": { "name": "Twitter", "managed": false },
-    "typeform": { "name": "Typeform", "managed": true },
-    "typeform_mcp": { "name": "Typeform MCP", "managed": false },
-    "typefully_mcp": { "name": "Typefully MCP", "managed": false },
-    "uku_mcp": { "name": "Uku MCP", "managed": false },
-    "unbounce_mcp": { "name": "Unbounce MCP", "managed": false },
-    "universe": { "name": "Universe", "managed": false },
-    "unkey_mcp": { "name": "Unkey MCP", "managed": false },
-    "unsplash": { "name": "Unsplash", "managed": false },
+    "threads": {
+      "name": "Threads",
+      "managed": false
+    },
+    "thunderphone_mcp": {
+      "name": "ThunderPhone MCP",
+      "managed": false
+    },
+    "ticket_tailor_mcp": {
+      "name": "Ticket Tailor MCP",
+      "managed": false
+    },
+    "ticketdesk_mcp": {
+      "name": "Ticketdesk AI MCP",
+      "managed": false
+    },
+    "ticketmaster": {
+      "name": "Ticketmaster",
+      "managed": true
+    },
+    "ticktick": {
+      "name": "Ticktick",
+      "managed": true
+    },
+    "tidal": {
+      "name": "TIDAL",
+      "managed": false
+    },
+    "tiktok": {
+      "name": "Tiktok",
+      "managed": false
+    },
+    "tiktok_ads": {
+      "name": "TikTok Ads",
+      "managed": true
+    },
+    "timely": {
+      "name": "Timely",
+      "managed": true
+    },
+    "tinyfish_mcp": {
+      "name": "TinyFish MCP",
+      "managed": false
+    },
+    "tipalti": {
+      "name": "Tipalti",
+      "managed": false
+    },
+    "todoist": {
+      "name": "Todoist",
+      "managed": true
+    },
+    "todoist_mcp": {
+      "name": "Todoist MCP",
+      "managed": false
+    },
+    "toneden": {
+      "name": "Toneden",
+      "managed": false
+    },
+    "transifex_mcp": {
+      "name": "Transifex MCP",
+      "managed": false
+    },
+    "trello": {
+      "name": "Trello",
+      "managed": true
+    },
+    "trello_mcp": {
+      "name": "Trello MCP",
+      "managed": false
+    },
+    "trellus_mcp": {
+      "name": "Trellus MCP",
+      "managed": false
+    },
+    "truelist_mcp": {
+      "name": "TrueList MCP",
+      "managed": false
+    },
+    "truthscan_mcp": {
+      "name": "TruthScan MCP",
+      "managed": false
+    },
+    "twelve_data_mcp": {
+      "name": "Twelve Data MCP",
+      "managed": false
+    },
+    "twilio": {
+      "name": "Twilio",
+      "managed": false
+    },
+    "twitch": {
+      "name": "Twitch",
+      "managed": true
+    },
+    "twitter": {
+      "name": "Twitter",
+      "managed": false
+    },
+    "typeform": {
+      "name": "Typeform",
+      "managed": true
+    },
+    "typeform_mcp": {
+      "name": "Typeform MCP",
+      "managed": false
+    },
+    "typefully_mcp": {
+      "name": "Typefully MCP",
+      "managed": false
+    },
+    "uku_mcp": {
+      "name": "Uku MCP",
+      "managed": false
+    },
+    "unbounce_mcp": {
+      "name": "Unbounce MCP",
+      "managed": false
+    },
+    "universe": {
+      "name": "Universe",
+      "managed": false
+    },
+    "unkey_mcp": {
+      "name": "Unkey MCP",
+      "managed": false
+    },
+    "unsplash": {
+      "name": "Unsplash",
+      "managed": false
+    },
     "unstoppabledomains_mcp": {
       "name": "Unstoppable Domains MCP",
       "managed": false
     },
-    "upstash_mcp": { "name": "Upstash MCP", "managed": false },
-    "usenotra_mcp": { "name": "Notra MCP", "managed": false },
-    "userjot_mcp": { "name": "UserJot MCP", "managed": false },
-    "vantage_mcp": { "name": "Vantage MCP", "managed": false },
-    "vapi_mcp": { "name": "Vapi MCP", "managed": false },
-    "veed_mcp": { "name": "VEED MCP", "managed": false },
-    "vercel": { "name": "Vercel", "managed": false },
-    "vercel_mcp": { "name": "Vercel MCP", "managed": false },
-    "vibe": { "name": "Vibe", "managed": false },
+    "upstash_mcp": {
+      "name": "Upstash MCP",
+      "managed": false
+    },
+    "usenotra_mcp": {
+      "name": "Notra MCP",
+      "managed": false
+    },
+    "userjot_mcp": {
+      "name": "UserJot MCP",
+      "managed": false
+    },
+    "vantage_mcp": {
+      "name": "Vantage MCP",
+      "managed": false
+    },
+    "vapi_mcp": {
+      "name": "Vapi MCP",
+      "managed": false
+    },
+    "veed_mcp": {
+      "name": "VEED MCP",
+      "managed": false
+    },
+    "vercel": {
+      "name": "Vercel",
+      "managed": false
+    },
+    "vercel_mcp": {
+      "name": "Vercel MCP",
+      "managed": false
+    },
+    "vibe": {
+      "name": "Vibe",
+      "managed": false
+    },
     "vibe_prospecting_mcp": {
       "name": "Vibe Prospecting MCP",
       "managed": false
     },
-    "videodb_mcp": { "name": "VideoDB MCP", "managed": false },
-    "vidiq_mcp": { "name": "vidIQ MCP", "managed": false },
-    "viewmax_mcp": { "name": "ViewMax MCP", "managed": false },
-    "vimeo": { "name": "Vimeo", "managed": false },
-    "virustotal_mcp": { "name": "VirusTotal MCP", "managed": false },
-    "wakatime": { "name": "WakaTime", "managed": true },
-    "webex": { "name": "Webex", "managed": true },
-    "webflow": { "name": "Webflow", "managed": false },
-    "webflow_mcp": { "name": "Webflow MCP", "managed": false },
-    "webshare_mcp": { "name": "Webshare MCP", "managed": false },
-    "whatsapp": { "name": "WhatsApp", "managed": true },
-    "whimsical_mcp": { "name": "Whimsical MCP", "managed": false },
-    "whop": { "name": "Whop", "managed": false },
-    "wild_apricot": { "name": "WildApricot", "managed": false },
-    "wispr_flow_mcp": { "name": "Wispr Flow MCP", "managed": false },
-    "wix": { "name": "Wix", "managed": false },
-    "wix_mcp": { "name": "Wix MCP", "managed": false },
-    "wonder_mcp": { "name": "Wonder MCP", "managed": false },
-    "wonderchat_mcp": { "name": "Wonderchat MCP", "managed": false },
-    "woopsocial_mcp": { "name": "WoopSocial MCP", "managed": false },
-    "wordpress_com": { "name": "WordPress.com", "managed": false },
-    "workable": { "name": "Workable", "managed": false },
-    "workday": { "name": "Workday", "managed": false },
+    "videodb_mcp": {
+      "name": "VideoDB MCP",
+      "managed": false
+    },
+    "vidiq_mcp": {
+      "name": "vidIQ MCP",
+      "managed": false
+    },
+    "viewmax_mcp": {
+      "name": "ViewMax MCP",
+      "managed": false
+    },
+    "vimeo": {
+      "name": "Vimeo",
+      "managed": false
+    },
+    "virustotal_mcp": {
+      "name": "VirusTotal MCP",
+      "managed": false
+    },
+    "wakatime": {
+      "name": "WakaTime",
+      "managed": true
+    },
+    "webex": {
+      "name": "Webex",
+      "managed": true
+    },
+    "webflow": {
+      "name": "Webflow",
+      "managed": false
+    },
+    "webflow_mcp": {
+      "name": "Webflow MCP",
+      "managed": false
+    },
+    "webshare_mcp": {
+      "name": "Webshare MCP",
+      "managed": false
+    },
+    "whatsapp": {
+      "name": "WhatsApp",
+      "managed": true
+    },
+    "whimsical_mcp": {
+      "name": "Whimsical MCP",
+      "managed": false
+    },
+    "whop": {
+      "name": "Whop",
+      "managed": false
+    },
+    "wild_apricot": {
+      "name": "WildApricot",
+      "managed": false
+    },
+    "wispr_flow_mcp": {
+      "name": "Wispr Flow MCP",
+      "managed": false
+    },
+    "wix": {
+      "name": "Wix",
+      "managed": false
+    },
+    "wix_mcp": {
+      "name": "Wix MCP",
+      "managed": false
+    },
+    "wonder_mcp": {
+      "name": "Wonder MCP",
+      "managed": false
+    },
+    "wonderchat_mcp": {
+      "name": "Wonderchat MCP",
+      "managed": false
+    },
+    "woopsocial_mcp": {
+      "name": "WoopSocial MCP",
+      "managed": false
+    },
+    "wordpress_com": {
+      "name": "WordPress.com",
+      "managed": false
+    },
+    "workable": {
+      "name": "Workable",
+      "managed": false
+    },
+    "workday": {
+      "name": "Workday",
+      "managed": false
+    },
     "workday_adaptive_planning": {
       "name": "Workday Adaptive Planning",
       "managed": false
     },
-    "workos_mcp": { "name": "WorkOS MCP", "managed": false },
-    "wrike": { "name": "Wrike", "managed": true },
-    "x_mcp": { "name": "X MCP", "managed": false },
-    "xero": { "name": "Xero", "managed": false },
-    "yandex": { "name": "Yandex", "managed": true },
-    "ynab": { "name": "YNAB", "managed": true },
-    "youtube": { "name": "YouTube", "managed": true },
-    "zelt": { "name": "Zelt", "managed": false },
-    "zendesk": { "name": "Zendesk", "managed": true },
-    "zeplin": { "name": "Zeplin", "managed": true },
-    "zernio_mcp": { "name": "Zernio MCP", "managed": false },
-    "zettle": { "name": "PayPal Zettle", "managed": false },
-    "zoho": { "name": "Zoho", "managed": true },
-    "zoho_analytics": { "name": "Zoho Analytics", "managed": false },
-    "zoho_bigin": { "name": "Zoho Bigin", "managed": true },
-    "zoho_billing": { "name": "Zoho Billing", "managed": false },
-    "zoho_bookings": { "name": "Zoho Bookings", "managed": false },
-    "zoho_books": { "name": "Zoho Books", "managed": true },
-    "zoho_bugtracker": { "name": "Zoho BugTracker", "managed": false },
-    "zoho_calendar": { "name": "Zoho Calendar", "managed": false },
-    "zoho_campaigns": { "name": "Zoho Campaigns", "managed": false },
-    "zoho_cliq": { "name": "Zoho Cliq", "managed": false },
-    "zoho_creator": { "name": "Zoho Creator", "managed": false },
-    "zoho_desk": { "name": "Zoho Desk", "managed": true },
-    "zoho_expense": { "name": "Zoho Expense", "managed": false },
-    "zoho_forms": { "name": "Zoho Forms", "managed": false },
-    "zoho_fsm": { "name": "Zoho FSM", "managed": false },
-    "zoho_inventory": { "name": "Zoho Inventory", "managed": true },
-    "zoho_invoice": { "name": "Zoho Invoice", "managed": true },
-    "zoho_mail": { "name": "Zoho Mail", "managed": true },
-    "zoho_meeting": { "name": "Zoho Meeting", "managed": false },
-    "zoho_people": { "name": "Zoho People", "managed": false },
-    "zoho_projects": { "name": "Zoho Projects", "managed": false },
-    "zoho_recruit": { "name": "Zoho Recruit", "managed": false },
-    "zoho_salesiq": { "name": "Zoho SalesIQ", "managed": false },
-    "zoho_sheet": { "name": "Zoho Sheet", "managed": false },
-    "zoho_sign": { "name": "Zoho Sign", "managed": true },
-    "zoho_work_drive": { "name": "Zoho WorkDrive", "managed": true },
-    "zoom": { "name": "Zoom", "managed": true },
-    "zoom_chat": { "name": "Zoom Team Chat", "managed": false },
-    "zoominfo": { "name": "Zoominfo", "managed": false }
+    "workos_mcp": {
+      "name": "WorkOS MCP",
+      "managed": false
+    },
+    "wrike": {
+      "name": "Wrike",
+      "managed": true
+    },
+    "x_mcp": {
+      "name": "X MCP",
+      "managed": false
+    },
+    "xero": {
+      "name": "Xero",
+      "managed": false
+    },
+    "yandex": {
+      "name": "Yandex",
+      "managed": true
+    },
+    "ynab": {
+      "name": "YNAB",
+      "managed": true
+    },
+    "youtube": {
+      "name": "YouTube",
+      "managed": true
+    },
+    "zelt": {
+      "name": "Zelt",
+      "managed": false
+    },
+    "zendesk": {
+      "name": "Zendesk",
+      "managed": true
+    },
+    "zeplin": {
+      "name": "Zeplin",
+      "managed": true
+    },
+    "zernio_mcp": {
+      "name": "Zernio MCP",
+      "managed": false
+    },
+    "zettle": {
+      "name": "PayPal Zettle",
+      "managed": false
+    },
+    "zoho": {
+      "name": "Zoho",
+      "managed": true
+    },
+    "zoho_analytics": {
+      "name": "Zoho Analytics",
+      "managed": false
+    },
+    "zoho_bigin": {
+      "name": "Zoho Bigin",
+      "managed": true
+    },
+    "zoho_billing": {
+      "name": "Zoho Billing",
+      "managed": false
+    },
+    "zoho_bookings": {
+      "name": "Zoho Bookings",
+      "managed": false
+    },
+    "zoho_books": {
+      "name": "Zoho Books",
+      "managed": true
+    },
+    "zoho_bugtracker": {
+      "name": "Zoho BugTracker",
+      "managed": false
+    },
+    "zoho_calendar": {
+      "name": "Zoho Calendar",
+      "managed": false
+    },
+    "zoho_campaigns": {
+      "name": "Zoho Campaigns",
+      "managed": false
+    },
+    "zoho_cliq": {
+      "name": "Zoho Cliq",
+      "managed": false
+    },
+    "zoho_creator": {
+      "name": "Zoho Creator",
+      "managed": false
+    },
+    "zoho_desk": {
+      "name": "Zoho Desk",
+      "managed": true
+    },
+    "zoho_expense": {
+      "name": "Zoho Expense",
+      "managed": false
+    },
+    "zoho_forms": {
+      "name": "Zoho Forms",
+      "managed": false
+    },
+    "zoho_fsm": {
+      "name": "Zoho FSM",
+      "managed": false
+    },
+    "zoho_inventory": {
+      "name": "Zoho Inventory",
+      "managed": true
+    },
+    "zoho_invoice": {
+      "name": "Zoho Invoice",
+      "managed": true
+    },
+    "zoho_mail": {
+      "name": "Zoho Mail",
+      "managed": true
+    },
+    "zoho_meeting": {
+      "name": "Zoho Meeting",
+      "managed": false
+    },
+    "zoho_people": {
+      "name": "Zoho People",
+      "managed": false
+    },
+    "zoho_projects": {
+      "name": "Zoho Projects",
+      "managed": false
+    },
+    "zoho_recruit": {
+      "name": "Zoho Recruit",
+      "managed": false
+    },
+    "zoho_salesiq": {
+      "name": "Zoho SalesIQ",
+      "managed": false
+    },
+    "zoho_sheet": {
+      "name": "Zoho Sheet",
+      "managed": false
+    },
+    "zoho_sign": {
+      "name": "Zoho Sign",
+      "managed": true
+    },
+    "zoho_work_drive": {
+      "name": "Zoho WorkDrive",
+      "managed": true
+    },
+    "zoom": {
+      "name": "Zoom",
+      "managed": true
+    },
+    "zoom_chat": {
+      "name": "Zoom Team Chat",
+      "managed": false
+    },
+    "zoominfo": {
+      "name": "Zoominfo",
+      "managed": false
+    }
   },
   "callback": {
     "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
     "title": "Composio: white-labeling authentication",
-    "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add",
+    "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio.",
     "uri": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
     "legacyUri": "https://backend.composio.dev/api/v1/auth-apps/add"
   },

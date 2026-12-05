@@ -65,7 +65,7 @@ export function composioClaims(status: ToolkitStatus): { needOwnApp: Claim; redi
           ...base,
           id: "composio.managed",
           text: status.managed
-            ? `Composio offers a managed OAuth app for ${status.name}, so you can connect users without your own app while prototyping; production branding, scopes or quota may still need your own app.`
+            ? `Composio lists ${status.name} under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.`
             : `Composio has no managed OAuth app for ${status.name}: you must create your own OAuth app and add its credentials to a Composio auth config.`,
           tag: "S",
           sources: [source(snapshot.directory)],
