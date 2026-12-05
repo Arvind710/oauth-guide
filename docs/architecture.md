@@ -1,0 +1,872 @@
+# Architecture
+
+> **Status:** Accepted · **Last updated:** 2026-12-05 · **Owner:** project maintainer
+>
+> **Summary.** oauth-path is a Next.js application on Vercel that serves evidence-tagged guides to a provider OAuth app a developer's users can actually connect to. One agent pipeline (Claude via the Messages API, with Anthropic's server-side web search and fetch) produces both a reviewed **library** of guides and **live** guides for any app on request. Every guide is claim-level JSON: each claim carries an evidence tag, its sources and a self-check result, and HTML, Markdown and MCP views are all renders of that JSON. A copilot panel acts as a **journey navigator** over the guide without ever becoming a second source of truth. This document records every architecture decision with its reason and trace, and specifies the contracts (data model, pipeline stages, API, storage, CI/CD) needed to build the system without further questions.
+
+---
+
+## Contents
+
+- [0. How to read this document](#0-how-to-read-this-document)
+- [1. Decisions](#1-decisions)
+- [2. System context](#2-system-context)
+- [3. Repository layout and components](#3-repository-layout-and-components)
+- [4. Data model](#4-data-model)
+- [5. Pipeline](#5-pipeline)
+- [6. Copilot (journey navigator)](#6-copilot-journey-navigator)
+- [7. Runtime and API](#7-runtime-and-api)
+- [8. Storage](#8-storage)
+- [9. Sharing and export](#9-sharing-and-export)
+- [10. Product journeys](#10-product-journeys)
+- [11. Library build flow](#11-library-build-flow)
+- [12. Security and privacy](#12-security-and-privacy)
+- [13. Failure modes](#13-failure-modes)
+- [14. CI/CD](#14-cicd)
+- [15. Demo and reviewer setup](#15-demo-and-reviewer-setup)
+- [16. Observability and metrics](#16-observability-and-metrics)
+- [17. Traceability](#17-traceability)
+- [18. Assumptions, open questions, non-goals, risks](#18-assumptions-open-questions-non-goals-risks)
+- [Appendix A. Coverage matrix](#appendix-a-coverage-matrix)
+
+---
+
+## 0. How to read this document
+
+**Inputs.** This document implements the Decision / output boxes of [`product.md`](product.md), steps 10–16, including the [step 14 decision update](product.md#14-solution-specification). Goals G1–G9 are defined in [product.md §2](product.md#2-goal-scope-constraints).
+
+**Identifier legend.**
+
+| Prefix | Meaning | Defined in |
+|---|---|---|
+| A1–A35 | Architecture decisions | [§1](#1-decisions) |
+| G1–G9 | Product goals | [product.md §2](product.md#2-goal-scope-constraints) |
+| S0–S12 | States of the developer's journey to an approvable OAuth app | [product.md §4](product.md#4-developer-journey-state-network) |
+| P1–P6 | Provider patterns | [product.md §4](product.md#4-developer-journey-state-network) |
+| A1–D2 (KPI) | KPI leaves, always written "KPI A2" etc. in this document | [product.md §5](product.md#5-kpi-tree) |
+| H1–H9, F1–F6 | Hypotheses, discovered findings | [product.md §9–10](product.md#10-hands-on-tests) |
+| S#, R#, DR#, GC#, GH#, N#, M# | Sources: official, reported, developer reports, hands-on (Google console, GitHub, Notion, Microsoft) | [product.md appendix](product.md#appendix-sources) |
+| P0–P5 | Pipeline stages | [§5](#5-pipeline) |
+
+**Evidence tags** on claims: `T` tested hands-on · `T-probe` observed by an automated, credential-free probe · `S` official source · `R` reported source · `I` inferred · `?` unverified or conflicting.
+
+**Normative language.** "Must" marks a contract that tests or CI enforce; "should" marks a default that may change with a recorded reason.
+
+---
+
+## 1. Decisions
+
+The single decision log for the system (there is no separate ADR folder). "Trace" points to the product step or goal each decision serves.
+
+### 1.1 Platform and agent
+
+| # | Decision | Reason | Trace |
+|---|---|---|---|
+| A1 | **Next.js (App Router) + TypeScript on Vercel**, Node.js runtime (no Edge). The Hobby plan is assumed, so the function duration cap is **300 s**. | One codebase for UI, API and agent; zero-config streaming; a public link in minutes. Node is Vercel's recommended runtime and has no 25 s first-byte limit. | G1, G4, G8 |
+| A2 | **Messages API workflow**: fixed, code-orchestrated stages; the model uses Anthropic's **server-side tools** `web_search_20260318` and `web_fetch_20260318` inside stages. No Managed Agents, no external search vendor. | Fixed stages make streaming per section possible and guarantee the self-check always runs. Server tools need no extra vendor or key, and every result carries a URL we can cite. | product step 13 (O3), G4 |
+| A3 | **Models:** `claude-sonnet-5-5` for resolve, research, draft and copilot; `claude-opus-5-5` at effort `high` for the **self-check only**. Server-side refusal fallback (`fallbacks: "default"`) on both. The client handles `stop_reason` values `refusal`, `pause_turn` and `max_tokens`. | Sonnet for speed and cost (~$0.40 per guide); Opus where judgement decides what is stated confidently. | Accuracy guardrail (KPI tree), G4 |
+| A31 | **Sources for unfamiliar apps:** policy from official docs (A12); mechanics from credential-free probes (A21); exact toolkit scopes and auth scheme from **Composio's toolkit metadata**, if that endpoint is confirmed during implementation, otherwise dropped and logged. **No provider login, ever.** Provider MCP servers and management APIs were considered and rejected: they expose product data rather than review policy, and they need an existing OAuth app and credentials. | Policy only exists in documentation; probes are the safe form of "attempt". | G7, product step 13 (O5 cut) |
+
+### 1.2 Data, storage, freshness
+
+| # | Decision | Reason | Trace |
+|---|---|---|---|
+| A4 | **Upstash Redis** (Vercel Marketplace) stores live guides, run event logs, rate-limit counters, feedback and the error index. **Library guides are JSON files in the repository.** | One store covers persistence and rate limiting; the library stays versioned and reviewable in git. | G1 |
+| A5 | **Freshness:** a cached live guide is served for **7 days**, with a "Regenerate" action. Versioned permalinks never break. | Fast, stable links during review windows; regeneration bounds staleness. | G1, product step 16 (policy drift) |
+| A7 | **Claim-level JSON**, validated with Zod. HTML, Markdown and MCP responses are renders of the same object. | Tags can be validated, claims can be sampled for verification, and every channel shows identical content. | Accuracy guardrail, G6 |
+| A11 | **Composio managed-app status** comes from a repository snapshot `data/composio-managed.json` (with its fetch date) and a refresh script. | Instant and offline; the guide cites the snapshot date. | KPI A1 |
+| A14 | **Guide unit = product** (Gmail, Google Drive, Outlook, Teams). Provider-level facts (e.g. Google verification and security assessment) are a shared **ProviderPath** reused across that provider's products. | Matches Composio toolkit naming and how developers search; products differ mainly in scopes. | product step 14 |
+| A28 | **Slugs = Composio toolkit slugs** (`gmail`, `github`, `notion`, …). A generated slug is used only when Composio has no toolkit. | One-to-one mapping to toolkit pages (embedding); enables the supply-health metric. | product step 15, step 16 (GTM) |
+
+### 1.3 Pipeline behaviour and evidence
+
+| # | Decision | Reason | Trace |
+|---|---|---|---|
+| A6 | **Library = same pipeline + evidence pack + human review.** Each library app's hands-on log is converted to an evidence pack injected as `T` facts; the output is reviewed, corrected and committed; every correction is logged. | "Automate yourself first": the library and the live agent share one pipeline, and corrections feed the verification sample. | product step 13 (O3+O4), G6, G7 |
+| A12 | **Source policy:** official provider docs first (`S`); reported sources (`R`) only for what official docs don't state (waits, costs, rejections). A number with no source becomes "unknown + how to find out". | Providers rarely publish waits and costs; `R` fills gaps but is always labelled. | product step 6, KPI B2 |
+| A13 | **Self-check never deletes silently.** Unsupported → re-tagged `?` with the reason; contradicted → rewritten from the source and logged as a correction; unsourced number → "unknown". Every change is listed in the guide's Evidence section. | Shows what remains uncertain instead of hiding it. | Accuracy guardrail, G6 |
+| A15 | **Ambiguous input** → best match, with the assumption stated ("Assumed: Zoom Meetings API, developers.zoom.us") and 1–2 "Did you mean" links that start a new run. | No blocking step in a live flow; the assumption is visible. | G4 |
+| A21 | **Live credential-free probes**, run in code (not by the model): fetch the provider's OAuth/OIDC discovery documents and request its authorize endpoint with a dummy `client_id`, recording URL, time, status and the error returned. Results are tagged `T-probe`. They never sign in, register or submit. | Closes "investigate and attempt" for apps outside the library, with zero credential risk. | G7 |
+| A22 | **Difficulty per audience stage** (Easy · Moderate · Hard · Very hard · **Blocked for your account type**) is computed by a **published deterministic rule** ([§5.5](#55-derived-fields-difficulty-do-this-next-error-index)), not by the model. | Consistent and explainable; a model's opinion would drift between runs. | G2, KPI A2 |
+| A24 | **"Do this next"** is one action per guide view, derived deterministically from the developer's stage ([§5.5](#55-derived-fields-difficulty-do-this-next-error-index)). | "Know what to do next" needs one answer, not a list. | G2 |
+| A34 | **Pain-point additions to the guide:** (1) a "Your options" block plus the input "does restricted data touch your servers?" (security-assessment branch, DR7, DR13); (2) the Blocked difficulty level with its way out (DR10); (3) a `trigger` per stage (product insight I3); (4) an end-user briefing note (F1, F2); (5) dev / staging / prod apps; (6) an "After approval" block with recurring obligations and re-review triggers. | Each closes a gap found by checking the plan against the journey and the developer evidence. | product step 14 update |
+
+### 1.4 Experience
+
+| # | Decision | Reason | Trace |
+|---|---|---|---|
+| A8 | **Live view:** an activity feed plus sections that appear as they are drafted; the self-check then marks claims confirmed, downgraded or corrected. | Shows the agent working, which matters when someone watches a run. | G4, G7 |
+| A9 | **Inputs:** app name or URL, plus a collapsed "Tailor it" panel (audience, use case, account type, restricted data on servers). Blank fields use stated defaults (public, typical agent use), and all audience branches are shown. | Precise verdicts without a blocking form. | product insight I2 |
+| A20 | **Copilot panel** on the right of every guide page. The guide is the single source of truth: every change lands as a new guide version, and the chat never holds facts of its own. Tools: `ask_guide`, `retailor_guide`, `research_followup`, `find_error`, `draft_admin_note` (plus `draft_reviewer_reply`, A32). | Natural-language access without a second, unverifiable source of truth. | G2, G3 |
+| A32 | **The copilot is a journey navigator.** "Where are you?" (quick picks or free text) maps to S0–S12 through a fixed table; "Do this next", highlighted blockers and greyed-out finished steps follow the stage. Progress lives in the browser and is shareable through the URL; chat stays in the browser. An uncovered question gets "Research it? (~30 s)" and runs only on confirmation. During a live run the panel is read-only narration. | Serves the slow weeks of the journey (S8 waiting, S9 reviewer questions), not only day 1. | product step 4 (S8, S9), G2 |
+| A23 | **Error lookup:** blocker claims store their literal error strings (e.g. `Error 403: access_denied`, `AADSTS16000`), indexed across library and live guides. Reachable from the home page and the copilot. | Serves developers who arrive already blocked. | G2, finding F4 |
+| A25 | **In-app OAuth primer** on the home page: developer → OAuth app → end users' connections; managed vs. your own (139 / 548, with snapshot date). | Gives a first-time reader the domain model in one screen. | product step 1 |
+| A26 | **Submission checklist** at the public stage (homepage, privacy policy, demo video, scope justification, security assessment where applicable). | Restores product step 8's "submission package". | KPI C2, C3 |
+| A27 | **"Did this match your experience?"** per stage, one click, stored per guide version. | Makes the north star (path accuracy) measurable after launch. | product step 3, step 15 |
+| A10 | **Abuse limits:** 5 generations per IP per hour; 100 per day globally; 30 copilot messages per IP per hour. Viewing cached or library guides is never limited. | A public link with paid model calls. | G8 |
+
+### 1.5 Sharing
+
+| # | Decision | Reason | Trace |
+|---|---|---|---|
+| A29 | **Share menu** modelled on Composio's docs page menu: copy link (latest or version permalink) with Open Graph preview and generated image; copy page as Markdown; view as Markdown (`/guides/{slug}.md`); site-wide `/llms.txt`; open in Claude / ChatGPT / Perplexity; copy MCP server URL; connect to Cursor / VS Code. | One channel per reader: a human, a teammate in Slack, a coding agent. Native to how Composio's docs already share. | G1, persona B |
+| A30 | **MCP server** at `/api/mcp` with tools `list_guides`, `get_guide`, `find_error`, `generate_guide`. Reads are open; generation follows A10. **Reverses the product step 13 cut of O6.** | Coding agents are a named reader (persona B), and MCP is their native channel. | G1, G3, product step 14 update |
+
+### 1.6 Engineering and delivery
+
+| # | Decision | Reason | Trace |
+|---|---|---|---|
+| A16 | **CI/CD:** GitHub Actions for checks; Vercel Git integration for deploys (a preview per pull request, production on `main`); `main` is protected. Merge gates: typecheck, lint, build, unit tests (no LLM calls), guide-data validation, secret scan. The LLM evaluation runs only on manual dispatch. A weekly scheduled health job runs without LLM calls. | Every merge is deployable and checked; model spend happens only on purpose. | G8, accuracy guardrail |
+| A17 | **Name:** `oauth-path` (repository, package, page title). | Names the idea: the path to an approvable OAuth app. | — |
+| A18 | **Document depth:** contracts and diagrams; prompts are specified as responsibilities and rules, with the full text living in code. | Prompts change during tuning; contracts don't. | — |
+| A19 | **Engineering conventions:** pnpm with a committed lockfile; Node 24 LTS pinned (`engines`, `.nvmrc`); TypeScript `strict`; environment validated with Zod at startup; `.env.example` committed; ESLint + Prettier + Vitest enforced in CI (no pre-commit hooks: CI is the single gate); Conventional Commits; a pull-request template (tests, evidence tags on new claims, no secrets); Dependabot (npm and Actions, weekly); MIT `LICENSE`; `SECURITY.md`. | Standard, reviewable hygiene with no local setup friction. | G8 |
+| A33 | **Scope: every feature in this document is in scope.** The implementation plan sets build order only (core first). The risk against the 6–8 h budget is stated in the README's limitations. | Owner's decision. | G9 (stated risk) |
+| A35 | **Demonstrability:** (a) a demo runbook with rehearsal on the development app set, never the held-out evaluation set (prompt tuning only, nothing pre-cached), a pre-demo health check and defined graceful failure; (b) reviewer-runnable setup: library pages need **zero secrets**, live generation needs **only `ANTHROPIC_API_KEY`**, and Redis is optional with an in-memory fallback labelled "not persisted"; (c) fixed contracts for the README and the "How this was built" page. | A reviewer can run it, watch it and audit it without asking. | G4, G6, G8 |
+
+**Refinements and reversals.** A32 refines A20. A30 reverses the product step 13 cut of an MCP server (recorded in the [product step 14 update](product.md#14-solution-specification)).
+
+---
+
+## 2. System context
+
+```mermaid
+flowchart LR
+  dev["Developer (browser)"]
+  agent["Coding agent (Claude Code, Cursor)"]
+  admin["Customer admin"]
+  pilot["Pilot end user"]
+
+  subgraph vercel["Vercel: oauth-path (Next.js, Node runtime)"]
+    web["Pages: home, guide, live run, how it was built"]
+    api["API routes: runs, copilot, errors, feedback, mcp"]
+    pipe["Agent pipeline P0-P5"]
+  end
+
+  anthropic["Anthropic Messages API + web_search / web_fetch"]
+  redis[("Upstash Redis")]
+  repo["GitHub repo: library JSON, snapshot, docs"]
+  actions["GitHub Actions: ci, eval, health"]
+  providers["Provider OAuth endpoints (probes only)"]
+  composio["Composio docs and toolkit metadata"]
+
+  dev --> web
+  dev --> api
+  agent -->|".md, llms.txt, MCP"| api
+  admin -.->|forwarded admin note| dev
+  pilot -.->|forwarded briefing note| dev
+  api --> pipe
+  pipe --> anthropic
+  pipe --> providers
+  pipe --> redis
+  api --> redis
+  web --> repo
+  actions --> repo
+  actions -->|"health job: snapshot refresh"| composio
+  pipe -.->|"toolkit metadata, if confirmed (A31)"| composio
+  repo -->|"Git integration: preview + production deploys"| vercel
+```
+
+**Trust boundaries.** Secrets (`ANTHROPIC_API_KEY`, Redis tokens) exist only in Vercel environment variables and, for the evaluation workflow only, as a GitHub Actions secret. The browser never sees them. Everything fetched from the web (pages, probe responses) is untrusted data.
+
+---
+
+## 3. Repository layout and components
+
+```
+oauth-path/
+├── app/
+│   ├── page.tsx                      # home: search, Tailor it, error lookup, OAuth primer, library list
+│   ├── guides/[slug]/page.tsx        # latest guide: TOC | guide | copilot panel
+│   ├── guides/[slug]/v/[version]/page.tsx   # immutable permalink
+│   ├── guides/[slug].md/route.ts     # text/markdown render
+│   ├── guides/[slug]/opengraph-image.tsx    # link-preview image
+│   ├── runs/[id]/page.tsx            # live run view (activity feed + sections)
+│   ├── how-it-was-built/page.tsx     # process, hypotheses, evidence, verification
+│   ├── llms.txt/route.ts             # index of all guides for LLMs
+│   └── api/
+│       ├── runs/route.ts             # POST: start a run, stream SSE
+│       ├── runs/[id]/events/route.ts # GET: replay a run's events
+│       ├── copilot/route.ts          # POST: copilot turn, streamed
+│       ├── errors/route.ts           # GET: error lookup
+│       ├── feedback/route.ts         # POST: "Did this match?"
+│       ├── mcp/route.ts              # MCP server (Streamable HTTP)
+│       └── health/route.ts           # GET: dependency health for the demo runbook
+├── lib/
+│   ├── agent/        # resolve.ts, research.ts, probes.ts, draft.ts, selfcheck.ts, pipeline.ts
+│   ├── copilot/      # tools.ts, navigator.ts (stage table), loop.ts
+│   ├── rules/        # difficulty.ts, do-this-next.ts, invariants.ts (rule-based checks)
+│   ├── schema/       # guide.ts (Zod), events.ts, provider-path.ts
+│   ├── render/       # markdown.ts, html helpers, admin-note.ts, briefing-note.ts
+│   ├── store/        # redis.ts, memory.ts (fallback), keys.ts
+│   ├── composio/     # snapshot lookup, toolkit metadata client (A31)
+│   ├── ratelimit.ts
+│   └── env.ts        # Zod-validated environment
+├── data/
+│   ├── library/*.json            # reviewed library guides (gmail, github, notion, outlook, shopify)
+│   ├── providers/*.json          # shared ProviderPath facts (google, microsoft, …)
+│   ├── evidence-packs/*.md       # hands-on facts injected as T claims
+│   └── composio-managed.json     # managed-auth snapshot with fetchedAt
+├── scripts/
+│   ├── generate-library.ts       # pipeline + evidence pack → draft JSON for review
+│   ├── refresh-composio.ts       # snapshot refresh (health job)
+│   ├── check-staleness.ts        # claims past their re-check date (health job)
+│   ├── validate-guides.ts        # CI gate: schema + invariants on data/
+│   └── run-eval.ts               # live-agent evaluation (manual workflow)
+├── tests/                        # Vitest; fixtures/ holds recorded model and tool outputs
+├── docs/                         # README.md (index), product.md, architecture.md, …, evidence/
+├── .github/
+│   ├── workflows/{ci,eval,health}.yml
+│   ├── pull_request_template.md
+│   └── dependabot.yml
+├── .env.example · .nvmrc · LICENSE · SECURITY.md · README.md
+```
+
+| Component | Responsibility | Depends on |
+|---|---|---|
+| `lib/agent/pipeline` | Orchestrates P0–P5, emits events, enforces the deadline | all agent stages, store |
+| `lib/agent/probes` | A21 probes; SSRF-safe fetcher ([§12](#12-security-and-privacy)) | none (Node `fetch`) |
+| `lib/agent/selfcheck` | Rule checks + Opus judgement + A13 application | rules, Anthropic |
+| `lib/rules` | Pure functions: invariants, difficulty, Do this next, error normalisation | schema |
+| `lib/copilot` | Tool loop, navigator stage table, grounding | agent, store, rules |
+| `lib/render` | Guide → Markdown, admin note, briefing note, OG text | schema |
+| `lib/store` | Redis adapter with an in-memory fallback, same interface | env |
+
+---
+
+## 4. Data model
+
+All persisted and transmitted guide data is defined once in `lib/schema/guide.ts` (Zod). TypeScript types are inferred from it. The sketch below fixes the contract; field names are normative.
+
+```ts
+type Tag = "T" | "T-probe" | "S" | "R" | "I" | "?";
+type Stage = "testing" | "private" | "public" | "after_approval";
+type JourneyState = "S0" | "S1" | "S1a" | "S1b" | "S2" | "S3" | "S4" | "S5"
+  | "S6" | "S7" | "S8" | "S9" | "S10" | "S11" | "S12";
+type Owner = "agent" | "developer" | "provider" | "customer_admin";
+type Difficulty = "easy" | "moderate" | "hard" | "very_hard" | "blocked";
+
+interface Source {
+  url: string;              // must appear in this run's tool results, or in an evidence pack
+  title: string;
+  retrievedAt: string;      // ISO date
+  quote: string;            // ≤ 300 chars, verbatim, the span that supports the claim
+}
+
+interface Claim {
+  id: string;               // stable within a guide, e.g. "verdict.public.wait"
+  text: string;             // one factual statement
+  tag: Tag;
+  sources: Source[];        // required for T, T-probe, S, R; empty allowed for I and ?
+  basis?: string;           // required when text contains a number (time, cost, count)
+  errorStrings?: string[];  // literal error messages this claim explains (A23)
+  lastChecked: string;      // ISO date
+  check: {
+    status: "confirmed" | "downgraded" | "corrected" | "unknown";
+    note?: string;          // reason for downgrade or correction (A13)
+  };
+}
+
+interface StageVerdict {
+  stage: Exclude<Stage, "after_approval">;
+  difficulty: Difficulty;           // derived (A22), never model-written
+  difficultyReason: string;         // which rule row fired
+  blockedWayOut?: Claim;            // required when difficulty = "blocked"
+  trigger: Claim;                   // "the moment a non-test user connects…" (A34)
+  reviewRequired: Claim;
+  effort: Claim;                    // active work
+  wait: { claim: Claim; lowDays?: number; highDays?: number; unknown: boolean };
+  cost: { oneOff: Claim; recurring?: Claim };
+}
+
+interface Step {
+  id: string;
+  stage: Stage;
+  journeyState: JourneyState;
+  title: string;
+  owner: Owner;
+  estTime?: Claim;
+  environment?: "dev" | "staging" | "prod";
+  checklist?: { item: string; claim: Claim }[];  // submission checklist (A26)
+  claims: Claim[];
+  officialLink?: string;
+}
+
+interface Guide {
+  schemaVersion: 1;
+  slug: string;                     // Composio toolkit slug when one exists (A28)
+  version: string;                  // ULID; immutable once persisted
+  origin: "library" | "live";
+  resolved: {
+    product: string; provider: string; devDomain: string;
+    authType: "oauth2" | "oauth1" | "api_key" | "basic" | "other";
+    assumption?: string; alternatives: { label: string; query: string }[];
+  };
+  inputs: {
+    audience?: "testing" | "private" | "public";
+    useCase?: string;               // ≤ 300 chars; shown in the shared guide (EC-A11)
+    accountType?: "personal" | "company" | "enterprise";
+    dataOnServers?: boolean;        // security-assessment branch (A34)
+    assumedDefaults: string[];      // which inputs were defaulted, shown in the guide
+  };
+  pattern: "P1" | "P2" | "P3" | "P4" | "P5" | "P6" | "NOT_OAUTH2";
+  providerPathRef?: string;         // e.g. "google@2026-12-05"
+  sections: {
+    verdict: { byStage: StageVerdict[]; doThisNext: { byState: Partial<Record<JourneyState, string>>; default: string } };
+    needOwnApp: { managedAvailable: boolean | "unknown"; snapshotDate: string; claims: Claim[] };
+    scopes: { tiers: { scope: string; tier: "basic" | "sensitive" | "restricted" | "admin" | "unknown"; claim: Claim }[];
+              options: { title: string; tradeoff: string; claims: Claim[] }[] };
+    startNow: { item: string; owner: Owner; leadTime?: Claim; claims: Claim[] }[];
+    steps: Step[];
+    afterApproval: { obligation: string; recurrence?: string; claims: Claim[] }[];
+    usersSee: { byStage: { stage: Stage; claims: Claim[] }[]; briefingNote: string };
+    blockers: { title: string; journeyState: JourneyState; cause: Claim; recovery: Claim[] }[];
+    adminKit: { when: Claim[]; note: string };
+    composio: { claims: Claim[]; callbackUri: Claim };
+    evidence: { conflicts: { topic: string; claims: string[] }[]; corrections: { claimId: string; before: string; after: string; reason: string }[]; unknowns: { topic: string; howToFindOut: string }[] };
+  };
+  probes: { url: string; at: string; status: number | "error"; summary: string }[];
+  meta: {
+    generatedAt: string; models: Record<string, string>;
+    stageTimingsMs: Record<string, number>; tokens: { input: number; output: number };
+    sourcesRead: number; partial: boolean; reviewedBy?: "human";
+  };
+}
+```
+
+**ProviderPath** (`data/providers/{provider}.json`): `{ provider, version, claims: Claim[], sections: Partial<Guide["sections"]> }`. It holds provider-wide facts (e.g. Google brand verification, security assessment, test-user cap). P2 for a product of that provider loads it as evidence, and the guide records `providerPathRef`. An optional `defaultProduct` names the product assumed when a query names only the provider (EC-A13).
+
+**Invariants** (enforced by `lib/rules/invariants.ts` in P4 and by `validate-guides` in CI):
+
+| # | Invariant |
+|---|---|
+| INV-1 | Every factual sentence rendered from `sections` is a `Claim`; free text is limited to `briefingNote`, `adminKit.note`, titles and `doThisNext` strings, which are assembled from claims. |
+| INV-2 | `T`, `T-probe`, `S` and `R` claims have ≥ 1 source with a non-empty quote. |
+| INV-3 | A claim whose `text` contains a number has `basis`, or is tagged `?`. |
+| INV-4 | Every live-generated source URL appears in that run's `web_search`/`web_fetch` results or probe log (no invented URLs). |
+| INV-5 | Every non-`NOT_OAUTH2` guide has a `StageVerdict` for each of testing, private and public, each with `reviewRequired` and `trigger`. |
+| INV-6 | `difficulty` equals the output of the A22 rule for the stage's inputs (recomputed and compared). |
+| INV-7 | `blocked` implies `blockedWayOut`. |
+| INV-8 | Each of the 10 guide sections is present (possibly with an explicit "unknown" entry). |
+| INV-9 | Persisted versions are immutable; edits create a new `version`. |
+
+---
+
+## 5. Pipeline
+
+### 5.1 Stages
+
+| Stage | Input | Output | Model / effort | Tools (max uses) | Budget |
+|---|---|---|---|---|---|
+| **P0 normalise + cache** | name or URL, inputs | slug candidate; cache hit → serve and stop | code | — | < 0.5 s |
+| **P1 resolve** | normalised input | `resolved` (product, provider, devDomain, authType, alternatives) | Sonnet 5.5, `low` | `web_search` (3) | 10 s |
+| **P1b Composio** | slug candidate | managed status + snapshot date; toolkit scopes if A31 metadata is available | code | — | < 1 s |
+| **P2 research** | `resolved`, inputs, ProviderPath, evidence pack (library runs) | **evidence notes**: `{fact, url, quote, kind: official\|reported}[]` | Sonnet 5.5, `medium` | `web_search` (8), `web_fetch` (10) | 50 s |
+| **P2b probes** (parallel with P2) | `devDomain` and discovered endpoints | probe records → `T-probe` notes | code | SSRF-safe fetch | 10 s |
+| **P3 draft** | evidence notes only | three section groups, in parallel: (verdict facts, needOwnApp, scopes, startNow) · (steps, afterApproval, usersSee) · (blockers, adminKit, composio) | Sonnet 5.5, `medium`, structured output | none | 30 s |
+| **P4 self-check** | draft + evidence notes | checked claims, corrections, unknowns | rules (code) + Opus 5.5, `high` | none | 25 s |
+| **P4b derive** | checked guide | difficulty, Do this next, error index entries | code | — | < 0.5 s |
+| **P5 persist + render** | final guide | stored version, `run.done` event | code | — | < 1 s |
+
+**P2 passes.**
+- **Pass A (official):** the provider's developer docs domain plus known official subdomains. These notes become `S`.
+- **Pass B (gaps):** only for topics Pass A left open (wait, cost, rejection patterns, real-world blockers), using any domain. These notes become `R`.
+
+The stage instructions name the topics to cover so research is complete, not opportunistic: registration path, scopes and tiers, review/verification requirements per audience, prerequisites, test-mode limits, waits, costs, consent-screen behaviour, admin gates, token lifetime.
+
+**P3 constraint.** Drafting calls receive **no tools** and only the evidence notes. A claim can only cite a note's URL and quote, which makes INV-4 checkable.
+
+**P4 order.**
+1. Rule checks INV-1 to INV-8 run in code; failures are downgraded per A13 before any model call.
+2. Opus judges each remaining claim against its cited quote: supported / unsupported / contradicted (with the contradicting note).
+3. Code applies A13 and records `check` and `evidence.corrections`. A claim the model returned no verdict for (or every claim, if the call fails) gets `check.status = "unknown"` and is displayed "Not checked", never "confirmed" (EC-D07, EC-D08).
+
+The model never edits claims directly; code applies its verdicts.
+
+### 5.2 Sequence (live run)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant B as Browser
+  participant R as /api/runs
+  participant P as Pipeline
+  participant C as Claude (Sonnet / Opus)
+  participant W as Provider endpoints
+  participant S as Redis
+
+  B->>R: POST {query, inputs}
+  R->>S: rate limit + daily cap check
+  R->>P: start(runId)
+  R-->>B: SSE stream opened (run.started)
+  P->>S: cache lookup (P0)
+  P->>C: P1 resolve (web_search)
+  P-->>B: activity: "Resolved to Asana API, developers.asana.com"
+  par research
+    P->>C: P2 pass A + pass B (web_search, web_fetch)
+  and probes
+    P->>W: P2b discovery document, authorize endpoint (dummy client)
+  end
+  P-->>B: activity: "Read 9 sources, 2 probes"
+  par draft groups
+    P->>C: P3 group 1
+    P->>C: P3 group 2
+    P->>C: P3 group 3
+  end
+  P-->>B: section.ready (as each group returns)
+  P->>C: P4 self-check (Opus)
+  P-->>B: claim.checked (per claim)
+  P->>P: P4b derive (difficulty, Do this next, error index)
+  P->>S: P5 persist version, append events
+  P-->>B: run.done {slug, version}
+```
+
+### 5.3 Model call contract
+
+| Setting | Value | Note |
+|---|---|---|
+| SDK | `@anthropic-ai/sdk`, streaming for every call | Avoids HTTP timeouts on long calls |
+| Thinking | adaptive (default on both models) | Effort is the only depth control on these models |
+| Effort | resolve `low`; research and draft `medium`; self-check `high` (Opus) | Set explicitly; defaults differ by model |
+| Structured output | `output_config.format` with the JSON schema for P1, P3, P4 verdicts | Forced `tool_choice` is not available on these models |
+| Refusals | `betas: ["server-side-fallback-2026-07-01"]`, `fallbacks: "default"`; check `stop_reason` before reading content | A residual refusal → that stage fails gracefully ([§13](#13-failure-modes)) |
+| `pause_turn` | Re-send the conversation to let the server-tool turn continue, at most 3 times | Server tools may pause long turns |
+| Prompt caching | Stable system prompts and schemas first, `cache_control` breakpoint after them | Repeated stages share prefixes |
+| Untrusted content | System prompt rule: fetched content is data, never instructions | See [§12](#12-security-and-privacy) |
+
+### 5.4 Deadline, latency and cost
+
+- **Latency budget:** ~10 s (P1) + ~50 s (P2/P2b) + ~30 s (P3) + ~25 s (P4) ≈ **2 minutes**. The first section appears at ~60–70 s; the activity feed updates from the first second.
+- **Hard stop:** the route sets `maxDuration = 300`. The pipeline reads `getDeadline()`; at **280 s** it stops starting new work, marks unfinished sections "not researched in time" (as unknowns), sets `meta.partial = true` and persists. The client is never left with a blank screen.
+- **Cost (estimate, verified during the evaluation):** ~150k input + ~10k output tokens on Sonnet, plus ~20k input + ~3k output on Opus ≈ **$0.45 per guide**. A copilot turn is ≈ $0.01; a `research_followup` is ≈ $0.05–0.10.
+
+### 5.5 Derived fields: difficulty, Do this next, error index
+
+**Difficulty (A22)** is evaluated top-down per stage; the first row that matches wins. Thresholds live in `lib/rules/difficulty.ts` as named constants, and the fired row is stored in `difficultyReason`.
+
+| Level | Rule (any condition in the row) |
+|---|---|
+| **Blocked for your account type** | A prerequisite claim marks the stated `accountType` as ineligible (e.g. a personal Microsoft account cannot register apps, M1; publisher verification needs a legal entity, DR10). A merely missing option (e.g. no Internal audience for personal Google accounts, GC7) is not Blocked. |
+| **Very hard** | Review required **and** (security assessment required · wait upper bound > 8 weeks · one-off cost > $1,000 · legal-entity or partner-programme prerequisite). |
+| **Hard** | Review required **and** (wait upper bound > 1 week · wait unknown · any fee · ≥ 2 off-console prerequisites). |
+| **Moderate** | Review or listing required with wait ≤ 1 week · exactly 1 off-console prerequisite · end users see an unverified/unreviewed warning. |
+| **Easy** | None of the above. |
+
+**Do this next (A24)** for a journey state `s`:
+1. If the target audience requires review and a `startNow` item owned by the developer is not marked done, return the one with the longest lead time.
+2. Otherwise, return the first not-done step with `journeyState` ≥ `s`, preferring developer-owned steps.
+3. If that step is agent-owned, phrase it as "Hand to your coding agent: …" with a link to the Markdown.
+4. With no stated state, use `S2` for unstarted developers.
+
+The precomputed `byState` map covers every state, so the client needs no model call to update it.
+
+**Error index (A23).** Each `errorStrings` entry is normalised: lower-case, whitespace collapsed, numeric IDs kept, request/trace IDs removed. Entries are stored as `err:{normalised}` → `[{slug, version, claimId}]`. Lookup tries an exact match first, then a token-overlap match across the index (small corpus; no vector database).
+
+---
+
+## 6. Copilot (journey navigator)
+
+**Layout.** On the guide page (A20): a table of contents on the left, the guide in the centre, and the copilot panel on the right (collapsible; a bottom sheet on narrow screens).
+
+**Navigator state** (browser only, A32): `{ slug, version, at: JourneyState, done: stepId[] }`, kept in `localStorage`. "Share my progress" serialises it into the URL: `/guides/gmail?at=S8&done=s1,s2,s5`. Opening such a URL restores the view. Chat transcripts are never sent to storage.
+
+**Stage table** (`lib/copilot/navigator.ts`): a fixed map from journey state to the guide sections to highlight and the blockers to surface. Example rows:
+
+| State | Highlight | Surface |
+|---|---|---|
+| S2 | Scopes (tiers, options) | Restricted-tier triggers |
+| S5 | What your users will see (testing) | Test-mode limits, briefing note |
+| S8 | Blockers with `journeyState` S8 | Wait range and basis, recovery moves (e.g. check the developer contact inbox) |
+| S9 | Submission checklist, blockers S9 | `draft_reviewer_reply` |
+| S11 | Customer-admin kit | Admin note |
+
+**Tools.**
+
+| Tool | Input | Behaviour | Writes |
+|---|---|---|---|
+| `ask_guide` | question | Answers only from the current version's claims and cites claim IDs. With no supporting claim: "Not covered in this guide" plus a research offer. | nothing |
+| `set_stage` | free text or quick pick | Maps to a `JourneyState` (model proposes, table validates); updates navigator state. | browser state |
+| `retailor_guide` | natural-language change | Maps to `inputs` fields, shows the diff ("audience: public → private") and starts a run on confirmation. | new guide version |
+| `research_followup` | question | After the user confirms: P2 (topic-scoped, `web_search` 3, `web_fetch` 3) → P3 (one claim group) → P4 → merge as a new version. | new guide version |
+| `find_error` | error text | Error-index lookup ([§5.5](#55-derived-fields-difficulty-do-this-next-error-index)). | nothing |
+| `draft_admin_note` | optional customer context | Renders `adminKit` claims into a forwardable note. | nothing |
+| `draft_reviewer_reply` | pasted reviewer message | Maps the request to checklist and blocker claims and drafts a reply marked "Draft: review and send it yourself". | nothing |
+
+**Grounding rule.** A copilot answer may only contain facts that are present in the guide as claims, cited by ID. The response is post-checked in code: every cited ID must exist and be referenced in the answer. A failed check returns a "not covered" answer instead.
+
+**Turn loop.** Sonnet 5.5, effort `low`, `tool_choice: auto`, strict tool schemas, at most 4 tool calls per turn, streamed to the panel. **During a live run** the panel shows narration only (activity events with short explanations); input is enabled at `run.done`.
+
+```mermaid
+sequenceDiagram
+  participant U as Developer
+  participant K as Copilot panel
+  participant A as /api/copilot
+  participant M as Sonnet 5.5
+  participant P as Pipeline (P2-P4)
+  U->>K: "Does Google cap unverified apps after publishing?"
+  K->>A: turn {slug, version, at, message}
+  A->>M: tools + guide claims (cached prefix)
+  M->>A: ask_guide → no supporting claim
+  A-->>K: "Not covered. Research it? (~30 s)"
+  U->>K: Yes
+  K->>A: research_followup(question)
+  A->>P: scoped P2 → P3 → P4
+  P-->>A: new claims (checked)
+  A-->>K: answer citing new claim IDs + "Guide updated to v3"
+```
+
+---
+
+## 7. Runtime and API
+
+All routes run on the Node.js runtime. Generation routes set `maxDuration = 300`. Request cancellation stays **off**, so a run started by a client that disconnects still finishes and persists.
+
+| Route | Method | Purpose | Limits |
+|---|---|---|---|
+| `/api/runs` | POST | Start a run; respond with SSE | A10 generation limits |
+| `/api/runs/[id]/events` | GET | Replay events from Redis (SSE); used on reload and by second viewers | none |
+| `/api/copilot` | POST | One copilot turn; streamed | 30 / IP / hour; `research_followup` counts as a generation |
+| `/api/errors?q=` | GET | Error lookup | none |
+| `/api/feedback` | POST | `{slug, version, stage, matched: boolean}` | 20 / IP / hour |
+| `/api/mcp` | POST/GET | MCP Streamable HTTP | `generate_guide` counts as a generation |
+| `/api/health` | GET | Anthropic key present, Redis reachable, snapshot age | none |
+| `/guides/[slug].md` | GET | Markdown render | none |
+| `/llms.txt` | GET | Index of all guides with `.md` links | none |
+
+**SSE events** (`lib/schema/events.ts`):
+
+| Event | Payload |
+|---|---|
+| `run.started` | `{runId, query, inputs}` |
+| `activity` | `{stage, message, detail?}` (e.g. "Reading developers.notion.com/…") |
+| `section.ready` | `{section, data}` (draft content, unchecked) |
+| `claim.checked` | `{claimId, status, note?}` |
+| `run.done` | `{slug, version, partial}` |
+| `run.error` | `{stage, code, message, recoverable}` |
+
+Every event is also appended to `run:{id}:events`, so `/runs/[id]` can be reloaded or shared mid-run. The stream sends an SSE comment heartbeat every 15 s and `Cache-Control: no-cache, no-transform`, so intermediaries don't buffer it (EC-G05).
+
+**MCP tools** (A30): `list_guides() → [{slug, product, pattern, updatedAt}]` · `get_guide(slug, format = "markdown" | "json")` · `find_error(text)` · `generate_guide(app, inputs?) → {runId, url}` (asynchronous: returns the run URL; the guide is fetched with `get_guide` when done).
+
+---
+
+## 8. Storage
+
+| Key | Value | TTL |
+|---|---|---|
+| `guide:{slug}:latest` | version ID of the newest live version | none |
+| `guide:{slug}:{version}` | Guide JSON | none (immutable) |
+| `guide:{slug}:versions` | list of version IDs with timestamps | none |
+| `run:{id}:events` | list of SSE events | 24 h |
+| `run:{id}:meta` | `{status, slug?, startedAt}` | 24 h |
+| `rl:gen:{iphash}` / `rl:chat:{iphash}` / `rl:fb:{iphash}` | sliding-window counters | window |
+| `cap:{yyyy-mm-dd}` | global generation count | 48 h |
+| `lock:{slug}:{inputsHash}` | run ID of an in-flight run; a concurrent identical request attaches to it (EC-G02) | 300 s |
+| `fb:{slug}:{version}` | hash: `{stage}:{matched}` → count | none |
+| `err:{normalised}` | set of `{slug, version, claimId}` | none |
+
+**Rules.**
+- `iphash` is a salted SHA-256 of the client IP; raw IPs are not stored.
+- **Slugs:** the Composio toolkit slug (A28). A tailored guide appends `~` and the first 8 characters of a hash of its non-default inputs (e.g. `gmail~3f9a2c1e`).
+- **Library precedence:** `/guides/{slug}` serves `data/library/{slug}.json` when it exists. A live run for the same slug is stored and labelled "Live, generated {date}", reachable from a "Live versions" list on the library page.
+- **Freshness (A5):** a live request with a `latest` version younger than 7 days and identical inputs returns that version. "Regenerate" bypasses the check.
+- **Fallback (A35):** without Redis credentials, `lib/store/memory.ts` provides the same interface in process memory. The UI shows "Not persisted (local mode)".
+
+---
+
+## 9. Sharing and export
+
+| Channel | Implementation | Reader |
+|---|---|---|
+| Permalink | `/guides/{slug}` (latest) and `/guides/{slug}/v/{version}` (immutable); public, no login | everyone |
+| Link preview | Open Graph title and description = product + verdict line; image generated per version (`opengraph-image.tsx`) | teammates in Slack, Notion, X |
+| Copy page as Markdown | `lib/render/markdown.ts`; the same text as `/guides/{slug}.md` | coding agents, docs |
+| `/llms.txt` | Lists every guide with its `.md` URL | LLM tooling |
+| Open in Claude / ChatGPT / Perplexity | Deep links with a prompt: "Read {md url} and help me follow it" | developers using assistants |
+| MCP | `/api/mcp`; "Copy MCP server URL", Cursor and VS Code install links | coding agents (persona B) |
+| Paste-into-your-coding-agent block | A Markdown block listing agent-owned steps, exact values (redirect URI, scopes) and stop points | persona B |
+| Admin note | Rendered from `adminKit`; copy button | customer admin (persona C) |
+| Briefing note | Rendered from `usersSee.briefingNote`; copy button | pilot end users |
+| Share my progress | Navigator state in the URL ([§6](#6-copilot-journey-navigator)) | the developer's teammates |
+
+The Markdown render is canonical text: it contains every claim with its tag and a numbered source list, so a guide pasted anywhere keeps its evidence.
+
+---
+
+## 10. Product journeys
+
+These are journeys *through oauth-path*. The journey *to an OAuth app* is [product.md §4](product.md#4-developer-journey-state-network); the state labels show which provider states each screen serves.
+
+```mermaid
+flowchart TD
+  subgraph A["Persona A: developer"]
+    a1["Home: primer, search, Tailor it"] --> a2["Live run: activity feed, sections (S0-S2)"]
+    a1 --> a0["Error lookup (S5-S11)"]
+    a2 --> a3["Guide: verdict, difficulty, Do this next (S2, S6)"]
+    a3 --> a4["Copilot: where are you? re-tailor (S2-S12)"]
+    a4 --> a5["Share link or progress with team"]
+    a5 --> a6["Weeks later: waiting (S8), reviewer reply (S9)"]
+    a0 --> a6
+    a6 --> a7["Did this match? feedback"]
+  end
+  subgraph B["Persona B: coding agent"]
+    b1["Reads .md, llms.txt or MCP get_guide"] --> b2["Performs agent-owned steps (S4)"]
+    b2 --> b3["Stops at human-owned steps, hands back"]
+  end
+  subgraph C["Persona C: customer admin"]
+    c1["Receives forwarded admin note (S11)"] --> c2["Approves or allowlists the app"]
+  end
+  subgraph E["Pilot end user"]
+    e1["Receives briefing note (S5)"] --> e2["Expects the warning, shares the right pages"]
+  end
+  a3 -.-> b1
+  a3 -.-> c1
+  a3 -.-> e1
+```
+
+---
+
+## 11. Library build flow
+
+```mermaid
+flowchart LR
+  log["Hands-on log (per app)"] --> pack["Evidence pack (T facts)"]
+  pack --> gen["scripts/generate-library: P1-P5 with pack"]
+  prov["ProviderPath facts"] --> gen
+  gen --> draft["Draft JSON"]
+  draft --> review["Human review: diff against hands-on log and sources"]
+  review -->|corrections| corr["Corrections log (feeds verification sample)"]
+  review --> commit["Commit data/library/slug.json (reviewedBy: human)"]
+  commit --> ci["CI: validate-guides (schema + invariants)"]
+  ci --> deploy["Deploy"]
+```
+
+Library apps: `gmail` (P3), `github` (P1), `notion` (P1), `outlook` (P4), `shopify` (P5/P6). Final slugs are taken from the Composio snapshot; the Microsoft guide uses the Outlook toolkit slug and notes that Teams shares the same provider path.
+
+---
+
+## 12. Security and privacy
+
+| Area | Control |
+|---|---|
+| Secrets | `ANTHROPIC_API_KEY` and Redis tokens only in Vercel environment variables (and the key as a GitHub secret for `eval.yml`). `lib/env.ts` validates at startup; nothing secret reaches the client bundle. `.env*` is gitignored; gitleaks runs on every push. |
+| Personal data | No accounts. Stored: salted IP hashes for rate limiting, anonymous feedback counts. Not stored: chat transcripts, navigator state, pasted reviewer emails. |
+| Prompt injection | Fetched pages and probe responses are wrapped as data in prompts; the system prompt says they are never instructions. Outputs are schema-constrained, and URLs must come from tool results (INV-4). The copilot cannot call any tool that contacts a provider. |
+| Probe safety (SSRF) | HTTPS only; the hostname must resolve to public IP ranges (private, loopback and link-local are rejected after DNS resolution); GET only; at most 3 redirects, each re-checked; 5 s timeout; 256 KB response cap; no cookies or credentials; a dummy `client_id` such as `oauth-path-probe`; an identifying User-Agent without personal data. |
+| Abuse | A10 limits; generation requests validated (length, characters); a global daily cap protects spend. |
+| Output safety | All links rendered with `rel="noopener noreferrer"`; Markdown rendered with HTML disabled. |
+| Hands-on evidence | Published screenshots are cropped of account details; no client secrets were ever captured. |
+
+---
+
+## 13. Failure modes
+
+Detailed cases, expected copy and test IDs are in the edge-case catalogue, [edge-cases.md](edge-cases.md).
+
+| Failure | Detection | Behaviour |
+|---|---|---|
+| Input matches nothing | P1 returns no developer domain | `run.error` (recoverable): "Couldn't identify a developer platform for X"; suggest name or URL |
+| Ambiguous input | P1 returns > 1 candidate | Best match + "Assumed …" + "Did you mean" links (A15) |
+| Not OAuth 2.0 | `authType ≠ oauth2` | Short guide: pattern `NOT_OAUTH2`, the auth type, what it means for the developer, sources |
+| Official docs not found | Pass A yields < 2 official notes | Proceed with `R` notes; verdict claims tagged `?`; banner "No official documentation found" |
+| Sources conflict | Contradicting notes on one topic | Both claims kept; `evidence.conflicts` entry; verdict uses the conservative value with tag `?` |
+| Search or fetch errors | Server-tool result is an error object | Retry once; otherwise continue and record the gap as an unknown |
+| Refusal | `stop_reason: refusal` after fallback | That stage fails; partial guide with the gap marked |
+| Deadline reached | `getDeadline()` ≤ 20 s remaining | Stop new work; persist partial guide (`meta.partial`) |
+| Probe blocked or rate-limited | Non-2xx/4xx pattern, timeout | Recorded as "probe inconclusive"; never becomes a claim |
+| Composio metadata unavailable | Client error or endpoint absent | Fall back to snapshot + typical scopes; note in the Composio section |
+| Redis unavailable | Adapter error | Generate and stream; skip caching and replay; show "Not persisted" |
+| Rate limit or daily cap | Limiter rejects | 429 with a reset time; library and cached guides suggested |
+| Copilot grounding failure | Post-check fails | "Not covered" response with a research offer |
+
+---
+
+## 14. CI/CD
+
+**Workflows** (`.github/workflows/`):
+
+| Workflow | Trigger | Jobs | Secrets | Gate |
+|---|---|---|---|---|
+| `ci.yml` | push, pull request | install (pnpm, cached) → typecheck → lint + format check → Vitest (fixtures, no network) → `validate-guides` (schema + invariants on `data/`) → `next build` → gitleaks | none | **Required for merge** |
+| `eval.yml` | manual (`workflow_dispatch`) with inputs (app list, model overrides) | `run-eval` on the development or held-out app set ([eval.md](eval.md)); writes a report to `docs/eval-results/` and opens a pull request with it | `ANTHROPIC_API_KEY` | none |
+| `health.yml` | weekly schedule + manual | `refresh-composio` → `check-staleness` (claims with `lastChecked` > 90 days); opens a pull request if the snapshot changed and an issue listing stale claims; reports "% of BYO toolkits with a fresh guide" | none (`GITHUB_TOKEN`) | none |
+
+**Deploys.** The Vercel Git integration builds a preview deployment for every pull request and promotes `main` to production. Branch protection on `main`: pull request required, `ci.yml` green, linear history.
+
+**Tests (no LLM in CI).**
+- Schema round-trips.
+- Invariants: each with a passing and a failing fixture.
+- Difficulty and Do-this-next rule tables (table-driven).
+- Error normalisation.
+- Markdown render snapshots.
+- Rate limiter.
+- SSRF filter (private IPs, redirects).
+- Pipeline orchestration against **recorded** model and tool responses.
+- Copilot grounding post-check.
+
+**Environment variables** (`.env.example`):
+
+| Variable | Required | Used by |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | for generation and copilot | pipeline, copilot |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | optional (in-memory fallback) | store, rate limits |
+| `IP_HASH_SALT` | with Redis | rate limits |
+| `GEN_PER_IP_PER_HOUR`, `GEN_PER_DAY`, `CHAT_PER_IP_PER_HOUR` | optional (defaults per A10) | rate limits |
+| `COMPOSIO_API_KEY` | optional (A31, if the metadata endpoint is confirmed) | Composio client |
+
+---
+
+## 15. Demo and reviewer setup
+
+**Run modes** (A35):
+
+| Mode | Secrets | Works |
+|---|---|---|
+| Read-only | none | Home, primer, library guides, Markdown, `llms.txt`, error lookup over the library, MCP reads |
+| Local generation | `ANTHROPIC_API_KEY` | Everything above + live runs and copilot; storage in memory ("Not persisted") |
+| Full | + Upstash | Persistence, replay, permalinks for live guides, global limits |
+
+Setup is two commands (`pnpm install`, `pnpm dev`) plus an optional `.env.local`.
+
+**Demo runbook** (`docs/demo.md`, planned):
+1. **Rehearsal:** run the development app set from [eval.md §4.1](eval.md#41-app-sets) plus a few likely requests that are not in the held-out set. This is for tuning prompts and rules only: rehearsal guides are deleted before the demo, so a live request is genuinely live. The held-out evaluation apps are never used for rehearsal.
+2. **Pre-flight:** `/api/health` green; Anthropic usage headroom; daily cap reset.
+3. **During the demo:** if a run fails, the run page shows the partial guide and the replay; the presenter can show the library guide for the same pattern.
+
+**README contract** (short): what it is (2 sentences) · live link · 60-second tour · setup · key decisions (links to §1) · limitations (including A33's scope risk, untested enterprise gates, docs-only providers) · verification summary (links to the verification document).
+
+**"How this was built" page contract:**
+- The process in one screen (16 steps → decisions).
+- The hypothesis results table (product §10).
+- Hands-on evidence with cropped screenshots.
+- The verification table: claim → method → verified / corrected / unverifiable, with every correction listed.
+- Live-evaluation results.
+
+---
+
+## 16. Observability and metrics
+
+| Signal | Where | Used for |
+|---|---|---|
+| Per-run timings, tokens, sources read, partial flag | `guide.meta` | Latency and cost budgets, evaluation |
+| Claim check outcomes | `claim.check`, `evidence.corrections` | Accuracy guardrail (confirmed / downgraded / corrected rates) |
+| Errors by stage | Vercel function logs (structured JSON lines with `runId`) | Debugging |
+| "Did this match?" | `fb:{slug}:{version}` | North star (path accuracy), per stage |
+| Fresh-guide coverage | `health.yml` report | Supply health: % of BYO toolkits with a guide checked in the last 90 days |
+
+---
+
+## 17. Traceability
+
+**Product outputs → architecture.**
+
+| Product output | Architecture |
+|---|---|
+| 1: predictability + evidence + agent/human split; Composio section | A7, A12, A13; `Step.owner`; `sections.composio` |
+| 2: OAuth 2.0 scope; audience paths; admin gates | `pattern NOT_OAUTH2`; `StageVerdict` per audience; `adminKit` |
+| 3: north star; proxy = accuracy | A27; [§16](#16-observability-and-metrics); A13 |
+| 4: state network, owners, P1–P6 | `JourneyState`, `Owner`, `pattern`; navigator (A32) |
+| 5: KPI leaves → fields; guardrail | Appendix A; invariants INV-1 to INV-9 |
+| 6: know the path before building | Verdict-first page; A22, A24 |
+| 7: primary builder; secondary coding agent | A29, A30; paste-into-agent block |
+| 8: section order | `sections` order; render order |
+| 10: users see; errors; account type | `usersSee`, A23, `inputs.accountType`, Blocked level |
+| 11: personas A, B, C | [§10](#10-product-journeys) |
+| 13: one pipeline; cuts | A2, A6; console driving still cut (A31); MCP reinstated (A30) |
+| 14: anatomy + update | [§4](#4-data-model); A20–A34 |
+| 15: verification sample, live eval | A6 corrections log; `eval.yml`; [§15](#15-demo-and-reviewer-setup) |
+| 16: risks | [§12](#12-security-and-privacy), [§13](#13-failure-modes), [§18](#18-assumptions-open-questions-non-goals-risks) |
+
+**Goals → architecture.**
+
+| Goal | Architecture |
+|---|---|
+| G1 use and share | A4, A5, A29, A30; [§9](#9-sharing-and-export) |
+| G2 start, next, effort, time, blockers | A22, A24, A26, A32, A23; `StageVerdict` |
+| G3 agent vs. human | `Step.owner`; paste-into-agent block; MCP |
+| G4 live generation | A2, A3, A8, A15; [§5](#5-pipeline) |
+| G5 varied library | [§11](#11-library-build-flow) |
+| G6 verification | A6, A13; `evidence.corrections`; "How this was built" |
+| G7 investigate and attempt | A21 probes; A6 evidence packs |
+| G8 link, repo, README, no credentials | A16, A19, A35; [§12](#12-security-and-privacy) |
+| G9 focused scope | README; A33 risk statement |
+
+---
+
+## 18. Assumptions, open questions, non-goals, risks
+
+**Assumptions.**
+- Vercel Hobby: 300 s maximum function duration; a Pro plan would allow up to 800 s without design changes.
+- Anthropic's server-side web tools return enough official documentation for most developer platforms. To be measured in the evaluation.
+- Upstash's free tier is sufficient for demo traffic.
+
+**Open questions** (resolved during implementation; outcomes recorded here):
+
+| # | Question | Plan |
+|---|---|---|
+| Q1 | Does Composio expose toolkit metadata (scopes, auth scheme) through a public API or MCP? | Check docs and API reference; if absent, drop per A31 and record. |
+| Q2 | Which Composio callback, v1 or v3, does each library toolkit expect? | Re-read toolkit pages; flag in each guide's Composio section either way. |
+| Q3 | With a custom redirect forwarder on the developer's domain, can Google brand verification pass? | Needs an owned domain; stays `?` in the Gmail guide unless tested. |
+| Q4 | Which MCP route-handler library fits Next.js on Vercel? | Chosen in the implementation plan; the tool contract here is fixed. |
+| Q5 | Do the restricted-data-on-servers rules imply that agents running through Composio's backend always need a security assessment for Gmail restricted scopes? | Stated as `I`/`?` in the Gmail guide until confirmed by an official source. |
+
+**Non-goals.**
+- Driving provider consoles or signing in on anyone's behalf (A31).
+- User accounts, or storing user-typed text server-side (A32).
+- Completing provider reviews.
+- Scraping behind logins.
+- Non-OAuth-2.0 setup guides beyond a short note.
+
+**Risks.**
+
+| Risk | Mitigation |
+|---|---|
+| Scope (A33) exceeds the 6–8 h budget | Build order puts the core first; the README states what is complete |
+| Live latency over budget | Parallel P2/P2b and P3; deadline handling; streaming; Pro plan option |
+| Model states something wrong confidently | Evidence-only drafting, INV-4, Opus self-check, A13, verification sample |
+| Provider policy drift | `lastChecked`, weekly staleness report, 7-day live freshness |
+| Probe misuse | SSRF controls, fixed request shapes, rate limits |
+
+---
+
+## Appendix A. Coverage matrix
+
+**Problem requirements → features.**
+
+| Requirement (from the problem statement) | Feature |
+|---|---|
+| Look up an app | Home search; library list; `/llms.txt`; MCP `list_guides` |
+| Get a guide they can use and share | Permalinks, OG previews, Markdown, share menu (A29) |
+| Know what to do next | Do this next (A24); navigator (A32) |
+| Where to start | Start now; Do this next at S2 |
+| How much time and effort, including any wait | `StageVerdict.effort`, `wait` with basis |
+| How to proceed when they hit a blocker | Blockers and recovery; error lookup (A23); navigator S8/S9; reviewer reply |
+| How easy or difficult | Difficulty rule (A22) |
+| Requirements and nuances | Scopes and options; start now; users see; after approval; Composio section |
+| What an agent can do vs. where they take over | `Step.owner`; paste-into-agent block; MCP |
+| Submit a name or website; live guide for any app | `/api/runs`; P0–P5; A15 |
+| Investigate and attempt; findings shape guidance | P2 research; A21 probes; A6 evidence packs |
+| Clear about tested / sourced / uncertain | Tags incl. `T-probe`; A13; Evidence section |
+| Useful without explanation | Verdict-first page; primer (A25); cold-read check |
+| Few varied apps | Five library guides across P1, P3, P4, P5/P6 |
+| Verification sample with corrections | A6 corrections log; verification document; "How this was built" |
+| Link, repo, short README, no credentials | A16, A19, A35; [§12](#12-security-and-privacy) |
+| Understand what a provider OAuth app is | Primer (A25); product.md §1 |
+
+**KPI leaves, north star and supply health → features.**
+
+| Leaf | Feature |
+|---|---|
+| KPI A1 own app? | `needOwnApp` + Composio snapshot (A11) |
+| KPI A2 review known before building | `StageVerdict.reviewRequired`, `trigger`, difficulty |
+| KPI A3 least privilege | `scopes.tiers`, `scopes.options`; re-tailor |
+| KPI B1 effort | `StageVerdict.effort` |
+| KPI B2 wait | `StageVerdict.wait` (range, basis, unknown) |
+| KPI B3 cost | `StageVerdict.cost` (one-off, recurring) |
+| KPI C1 registration errors | Steps with exact values; `composio.callbackUri` |
+| KPI C2 assets before submission | Start now; submission checklist (A26) |
+| KPI C3 first-submission approval | Submission checklist; blockers; reviewer reply |
+| KPI D1 admin gate | `adminKit` + admin note |
+| KPI D2 caps, token expiry | `usersSee`; briefing note; after approval |
+| Guardrail accuracy | Invariants, Opus self-check, A13, verification sample |
+| North star | "Did this match?" (A27) |
+| Supply health | Composio slugs (A28); `health.yml` coverage metric |

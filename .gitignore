@@ -1,0 +1,6 @@
+.env*
+!.env.example
+.ledger/
+node_modules/
+.next/
+.vercel/
