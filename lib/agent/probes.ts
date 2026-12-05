@@ -14,7 +14,9 @@ const TIMEOUT_MS = 5_000;
 const MAX_BYTES = 256 * 1024;
 const MAX_REDIRECTS = 3;
 
-const blocked = new BlockList();
+// Separate lists: Node matches IPv4 addresses against IPv4-mapped IPv6 subnets.
+const blocked4 = new BlockList();
+const blocked6 = new BlockList();
 for (const [net, prefix] of [
   ["0.0.0.0", 8],
   ["10.0.0.0", 8],
@@ -31,11 +33,10 @@ for (const [net, prefix] of [
   ["224.0.0.0", 4],
   ["240.0.0.0", 4],
 ] as const)
-  blocked.addSubnet(net, prefix, "ipv4");
+  blocked4.addSubnet(net, prefix, "ipv4");
 for (const [net, prefix] of [
   ["::", 128],
   ["::1", 128],
-  ["::ffff:0:0", 96],
   ["64:ff9b::", 96],
   ["100::", 64],
   ["2001:db8::", 32],
@@ -43,18 +44,17 @@ for (const [net, prefix] of [
   ["fe80::", 10],
   ["ff00::", 8],
 ] as const)
-  blocked.addSubnet(net, prefix, "ipv6");
+  blocked6.addSubnet(net, prefix, "ipv6");
 
 /** True when an address is private, loopback, link-local, reserved or mapped. */
 export function isBlockedAddress(address: string): boolean {
   const family = isIP(address);
   if (family === 0) return true;
   if (family === 6) {
-    const mapped = address.toLowerCase().match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
-    if (mapped) return true; // IPv4-mapped: refuse rather than reason about it
-    return blocked.check(address, "ipv6");
+    if (/^(0*:)*:?ffff:/i.test(address) || /^::ffff/i.test(address)) return true; // IPv4-mapped: refuse
+    return blocked6.check(address, "ipv6");
   }
-  return blocked.check(address, "ipv4");
+  return blocked4.check(address, "ipv4");
 }
 
 export class ProbeBlockedError extends Error {}
@@ -147,6 +147,7 @@ export async function getFollowing(
   const hops: string[] = [];
   let current = url;
   for (let i = 0; i <= MAX_REDIRECTS; i++) {
+    checkProbeUrl(current); // every hop, including redirect targets
     const res = await get(current);
     if (res.status >= 300 && res.status < 400 && res.location) {
       hops.push(current);

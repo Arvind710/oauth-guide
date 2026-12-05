@@ -1,0 +1,871 @@
+{
+  "query": "OpenWeatherMap",
+  "recordedAt": "2026-12-05T18:04:44.690Z",
+  "calls": {
+    "resolve": {
+      "responses": [
+        {
+          "model": "claude-sonnet-5-5",
+          "id": "msg_011Chj2AHGswVxk6q8Fe4h5p",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "server_tool_use",
+              "id": "srvtoolu_01GKedapXxmAagphiKeUja7T",
+              "name": "code_execution",
+              "input": {
+                "code": "r=await web_search({\"query\":\"OpenWeatherMap API authentication API key OAuth\"})\nfor x in r[:6]:print(x['url'],x['title'],x['content'][:400].replace(\"\\n\",\" \"))"
+              }
+            },
+            {
+              "type": "server_tool_use",
+              "id": "srvtoolu_01BEmRL4LJoH1QeEb8jE632m",
+              "name": "web_search",
+              "input": {
+                "query": "OpenWeatherMap API authentication API key OAuth"
+              },
+              "caller": {
+                "type": "code_execution_20260120",
+                "tool_id": "srvtoolu_01GKedapXxmAagphiKeUja7T"
+              }
+            },
+            {
+              "type": "web_search_tool_result",
+              "tool_use_id": "srvtoolu_01BEmRL4LJoH1QeEb8jE632m",
+              "content": [
+                {
+                  "type": "web_search_result",
+                  "title": "Okta Workflows Tutorial: Build a Connector for OpenWeather API",
+                  "url": "https://www.okta.com/blog/2024/04/workflows-connector-builder-tutorial/",
+                  "encrypted_content": "",
+                  "page_age": "877 days ago"
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "OpenWeather",
+                  "url": "https://docs.nexla.com/user-guides/connectors/openweathermap_api",
+                  "encrypted_content": "",
+                  "page_age": null
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "Protecting Your APIs: Understanding Authentication and Authorization - DEV Community",
+                  "url": "https://dev.to/edvichuki/protecting-your-apis-understanding-authentication-and-authorization-ij3",
+                  "encrypted_content": "",
+                  "page_age": "772 days ago"
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "OpenWeatherMap API - PublicAPI",
+                  "url": "https://publicapi.dev/open-weather-map-api",
+                  "encrypted_content": "",
+                  "page_age": null
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "How to Use the OpenWeatherMap API — A Practical Guide. - DEV Community",
+                  "url": "https://dev.to/joycefosterr/how-to-use-the-openweathermap-api-a-practical-guide-57i2",
+                  "encrypted_content": "",
+                  "page_age": "85 days ago"
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "Weather maps 1.0",
+                  "url": "https://openweathermap.org/api/weathermaps",
+                  "encrypted_content": "",
+                  "page_age": "4104 days ago"
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "OpenWeatherMap API - Documentation, Review & Integration Guide",
+                  "url": "https://public-api.org/api/1415/openweathermap",
+                  "encrypted_content": "",
+                  "page_age": "233 days ago"
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "OpenWeatherMap - Free Public APIs",
+                  "url": "https://openpublicapis.com/api/openweathermap",
+                  "encrypted_content": "",
+                  "page_age": null
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "OpenWeather API Authentication: API Keys & Security (2026) · apispine",
+                  "url": "https://apispine.com/openweather-api/authentication",
+                  "encrypted_content": "",
+                  "page_age": "190 days ago"
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "How to Use the OpenWeatherMap API — A Practical Guide.",
+                  "url": "https://techbreakdown.hashnode.dev/how-to-use-the-openweathermap-api-a-practical-guide",
+                  "encrypted_content": "",
+                  "page_age": "82 days ago"
+                }
+              ],
+              "caller": {
+                "type": "code_execution_20260120",
+                "tool_id": "srvtoolu_01GKedapXxmAagphiKeUja7T"
+              }
+            },
+            {
+              "type": "code_execution_tool_result",
+              "tool_use_id": "srvtoolu_01GKedapXxmAagphiKeUja7T",
+              "content": {
+                "type": "encrypted_code_execution_result",
+                "encrypted_stdout": "Eo4BCioIFhgCIiQwYzNhMmQwMC0wMGZjLTQ0MmItOWRjOS02NDI2YzM4OWU0NjYSDChNa7NBSNxX87QzOxoMf0NOnQlZ7mjpWYFNIjDZL3752MTIoKOskQ6UiW8/9UemPjfrhNq5VwJ3ClbgccBT6P6CnR7su5sbChTnMXQqEsvZxRkTspe6HN2Uf052/SQTphgD",
+                "stderr": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/asyncio/base_events.py\", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/srvtoolu_01GKedapXxmAagphiKeUja7T/cell.py\", line 9, in <module>\n    for x in r[:6]:print(x['url'],x['title'],x['content'][:400].replace(\"\\n\",\" \"))\n                         ~^^^^^^^\nTypeError: string indices must be integers, not 'str'\n",
+                "return_code": 1,
+                "content": []
+              }
+            },
+            {
+              "type": "server_tool_use",
+              "id": "srvtoolu_01WosWQ2xMtPQvBLeedokK9S",
+              "name": "code_execution",
+              "input": {
+                "code": "print(str(r)[:3000])"
+              }
+            },
+            {
+              "type": "code_execution_tool_result",
+              "tool_use_id": "srvtoolu_01WosWQ2xMtPQvBLeedokK9S",
+              "content": {
+                "type": "code_execution_result",
+                "stdout": "[{\"type\": \"web_search_result\", \"title\": \"Okta Workflows Tutorial: Build a Connector for OpenWeather API\", \"url\": \"https://www.okta.com/blog/2024/04/workflows-connector-builder-tutorial/\", \"content\": \"Create an OpenWeather account to get an API key. \\u2026 Custom: uses API key or other authentication process.\\n\\n\\u00b7 **Enter your OpenWeather API key for the API Key**.\\n\\n- A flow to check authentication to the service is working.\\n\\nA connector can have other flows, such as OAuth authentication. This tutorial will not cover OAuth authentication.\\n\\nYou need OpenWeather API key before you start building the connector.\\n\\n**Get OpenWeather API key**\\n\\nCreate\\u00a0an OpenWeather account to get an API key.\\n\\nYou will use an API key from this page in the following sections.\\n\\nThe connector also has\\u00a0**Authentication**.\\n\\n- **OAuth 2.0:** grants limited access to resources to\\u00a0a third party.\\n\\n- **Custom**:\\u00a0uses API key or other authentication process.\\n\\n**Create authentication for OpenWeather API**\\n\\nThe OpenWeather API passes an API key in the request query for authentication. You will set up a custom authentication with an API key for the connector.\\n\\nEnter the\\u00a0**API Key**\\u00a0for the\\u00a0**Label**.\\n\\n*Setting up authentication.*\\n\\nhttps://api.openweathermap.org/data/2.5/weather?q={city name}&units={units}&appid={API key}\\n\\nFor the\\u00a0**url**\\u00a0field, enter:\\u00a0**https://api.openweathermap.org/data/2.5/weather**\\n\\nEnter your OpenWeather API key for the\\u00a0**API Key**.\\n\\nFor the\\u00a0**query**, enter with your OpenWeather API key:\\n\\nYou must use an API endpoint that requires authentication.\\n\\nhttps://api.openweathermap.org/data/2.5/weather?q={city name},{country code},units={units}&appid={API key}\\n\\nEnter your\\u00a0**OpenWeather API**\\u00a0key for the\\u00a0**API Key**\\u00a0field. You can find the API key on the\\u00a0API keys page.\", \"page_age\": \"877 days ago\"}, {\"type\": \"web_search_result\", \"title\": \"OpenWeather\", \"url\": \"https://docs.nexla.com/user-guides/connectors/openweathermap_api\", \"content\": \"**Enter your OpenWeather API key in the API Key field**. This is the API key you obtained from your OpenWeather account settings (API keys section).\\n\\n- Enter a name or description for the API key (e.g., \\\"Nexla Integration\\\")\\n\\nClick **Generate** or **Create** to create the API key.\\n\\nThe API key is sensitive information and should be kept confidential.\\n\\nFor detailed information about obtaining API keys, API authentication, and available endpoints, refer to the OpenWeather API documentation.\\n\\n| API Key | No | Yes | OpenWeather API Key |\\n\\nEnter your OpenWeather API key in the **API Key** field. This is the API key you obtained from your OpenWeather account settings (API keys section). The API key is sent as a query parameter (appid) in the API request URL for all API requests to the OpenWeather API. The API key is sensitive information and must be kept confidential.\\n\\nYour OpenWeather API key can be \n",
+                "stderr": "",
+                "return_code": 0,
+                "content": [],
+                "abort_reason": null
+              }
+            },
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": ""
+            },
+            {
+              "type": "server_tool_use",
+              "id": "srvtoolu_015hqyKBZXtm2w3gBkyEcTmC",
+              "name": "code_execution",
+              "input": {
+                "code": "r=await web_search({\"query\":\"openweathermap.org api appid API key how to use\"})\nfor x in r[:6]:print(x['url'],x['title'],x['content'][:300].replace(\"\\n\",\" \"))"
+              }
+            },
+            {
+              "type": "server_tool_use",
+              "id": "srvtoolu_01L4rR1gyya2av1JGYqQK5WM",
+              "name": "web_search",
+              "input": {
+                "query": "openweathermap.org api appid API key how to use"
+              },
+              "caller": {
+                "type": "code_execution_20260120",
+                "tool_id": "srvtoolu_015hqyKBZXtm2w3gBkyEcTmC"
+              }
+            },
+            {
+              "type": "web_search_tool_result",
+              "tool_use_id": "srvtoolu_01L4rR1gyya2av1JGYqQK5WM",
+              "content": [
+                {
+                  "type": "web_search_result",
+                  "title": "Using an API (with OpenWeatherMap.org as an example) If the organization",
+                  "url": "https://web.stanford.edu/group/csp/cs22/using-an-api.pdf",
+                  "encrypted_content": "",
+                  "page_age": null
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "How to Use the OpenWeatherMap API — A Practical Guide. - DEV Community",
+                  "url": "https://dev.to/joycefosterr/how-to-use-the-openweathermap-api-a-practical-guide-57i2",
+                  "encrypted_content": "",
+                  "page_age": "85 days ago"
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "Frequently Asked Questions",
+                  "url": "https://openweathermap.org/faq",
+                  "encrypted_content": "",
+                  "page_age": "2998 days ago"
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "Current weather data",
+                  "url": "https://openweathermap.org/api/current",
+                  "encrypted_content": "",
+                  "page_age": null
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "Frequently Asked Questions - OpenWeatherMap",
+                  "url": "https://translate.google.com/translate?u=https%3A%2F%2Fopenweathermap.org%2Ffaq&hl=pt&sl=en&tl=pt&client=srp",
+                  "encrypted_content": "",
+                  "page_age": null
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "How to start to work with Openweather API - OpenWeatherMap",
+                  "url": "https://old.openweathermap.org/appid",
+                  "encrypted_content": "",
+                  "page_age": null
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "OpenWeatherMap",
+                  "url": "https://openweathermap.desk.com/customer/en/portal/articles/1626890-how-to-use-api-key-in-your-call",
+                  "encrypted_content": "",
+                  "page_age": "3602 days ago"
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "How to Use the OpenWeatherMap API — A Practical Guide.",
+                  "url": "https://techbreakdown.hashnode.dev/how-to-use-the-openweathermap-api-a-practical-guide",
+                  "encrypted_content": "",
+                  "page_age": "82 days ago"
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "How to get the OpenWeather API key",
+                  "url": "https://www.educative.io/answers/how-to-get-the-openweather-api-key",
+                  "encrypted_content": "",
+                  "page_age": null
+                },
+                {
+                  "type": "web_search_result",
+                  "title": "getting started with the openweathermap api ebe4d9b5ea0d",
+                  "url": "https://medium.com/@shotile33/getting-started-with-the-openweathermap-api-ebe4d9b5ea0d",
+                  "encrypted_content": "",
+                  "page_age": null
+                }
+              ],
+              "caller": {
+                "type": "code_execution_20260120",
+                "tool_id": "srvtoolu_015hqyKBZXtm2w3gBkyEcTmC"
+              }
+            },
+            {
+              "type": "code_execution_tool_result",
+              "tool_use_id": "srvtoolu_015hqyKBZXtm2w3gBkyEcTmC",
+              "content": {
+                "type": "encrypted_code_execution_result",
+                "encrypted_stdout": "Eo4BCioIFhgCIiQwYzNhMmQwMC0wMGZjLTQ0MmItOWRjOS02NDI2YzM4OWU0NjYSDHta5S6gl/kbfDLwoBoMFkcWJQUP/+nPUjDjIjB/Nq+YVqLjiF/1Cbszi883v8A53lCfIcR2DTwTHzS0REwT+j9Jy+WsJ7fCScV/EVQqEtkMPmA9h2wpH7a7SUrKO8rXeRgD",
+                "stderr": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/asyncio/base_events.py\", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/srvtoolu_015hqyKBZXtm2w3gBkyEcTmC/cell.py\", line 9, in <module>\n    for x in r[:6]:print(x['url'],x['title'],x['content'][:300].replace(\"\\n\",\" \"))\n                         ~^^^^^^^\nTypeError: string indices must be integers, not 'str'\n",
+                "return_code": 1,
+                "content": []
+              }
+            },
+            {
+              "type": "server_tool_use",
+              "id": "srvtoolu_01UdDy8WcDgmPKxZEApG4HNg",
+              "name": "code_execution",
+              "input": {
+                "code": "import json\nr=json.loads(r) if isinstance(r,str) else r\nfor x in r[:6]:print(x['url'],x['title'],x['content'][:300].replace(\"\\n\",\" \"))"
+              }
+            },
+            {
+              "type": "code_execution_tool_result",
+              "tool_use_id": "srvtoolu_01UdDy8WcDgmPKxZEApG4HNg",
+              "content": {
+                "type": "code_execution_result",
+                "stdout": "https://web.stanford.edu/group/csp/cs22/using-an-api.pdf Using an API (with OpenWeatherMap.org as an example) If the organization **Visit http://openweathermap.org/appid and click Sign Up**. · Create a new account by entering the desired information, and then click Create Account. … Click API Keys to view your existing keys, as well as to generate new ones (if needed).  Using an API (with OpenWeatherMap.org as an example)  If \nhttps://dev.to/joycefosterr/how-to-use-the-openweathermap-api-a-practical-guide-57i2 How to Use the OpenWeatherMap API — A Practical Guide. - DEV Community … Using your key: **Your API key must be included in every request as a query parameter called appid**. … 2.) **Copy your API key from the API keys tab** (allow up to 2 hours for it to activate).  # How to Use the OpenWeatherMap API — A Practical Guide. This API requires a free API key to make reque\nhttps://openweathermap.org/faq Frequently Asked Questions Choose the API you would like to use and follow its documentation. **Include your personal API key in the appid parameter of your request**. … You can then access the API using your existing API key.  # Frequently Asked Questions ### 1. Getting started Create an OpenWeather account and verify your e\nhttps://openweathermap.org/api/current Current weather data https://api.openweathermap.org/data/2.5/weather?zip={zip code},{country **code}&appid={API key**}  ## How to make an API call  If you need the geocoder to automatic convert city names and zip-codes to geo coordinates and the other way around, please use our Geocoding API |  If you need the geocoder \nhttps://translate.google.com/translate?u=https%3A%2F%2Fopenweathermap.org%2Ffaq&hl=pt&sl=en&tl=pt&client=srp Frequently Asked Questions - OpenWeatherMap **api.openweathermap.org/data/2.5/weather?id=524901&appid=YOUR_API_KEY** **Just use your API key instead of “YOUR_API_KEY” with your personal API key, it can be found in your personal account on the “API keys” page**.  How to get an API key  In order to use our services, you need to get and use your\nhttps://old.openweathermap.org/appid How to start to work with Openweather API - OpenWeatherMap Once you sign up using your email, the API key (APPID) **will be sent** to you in a confirmation email. Your API keys can always be found on your account page, where you can also generate additional API keys if needed.  # How to start using professional collections ### How to call OpenWeather APIs w\n",
+                "stderr": "",
+                "return_code": 0,
+                "content": [],
+                "abort_reason": null
+              }
+            },
+            {
+              "type": "text",
+              "text": "OpenWeatherMap is a weather data API. It uses API keys, not OAuth. Third-party apps can't use an OAuth flow to act for users.\n\n"
+            },
+            {
+              "citations": [],
+              "type": "text",
+              "text": "The FAQ says to include your personal API key in the `appid` parameter of your request."
+            },
+            {
+              "type": "text",
+              "text": " I did not check the OpenWeatherMap site for any OAuth or app-registration page.\n\n```json\n{\n  \"found\": true,\n  \"product\": \"OpenWeather API\",\n  \"provider\": \"OpenWeather\",\n  \"slug\": \"openweathermap\",\n  \"devDocsUrl\": \"https://openweathermap.org/faq\",\n  \"officialDomains\": [\"openweathermap.org\", \"api.openweathermap.org\"],\n  \"authType\": \"api_key\",\n  \"authorizeUrl\": null,\n  \"authEvidence\": {\n    \"url\": \"https://openweathermap.org/faq\",\n    \"title\": \"Frequently Asked Questions\",\n    \"quote\": \"Include your personal API key in the appid parameter of your request\"\n  },\n  \"assumption\": \"I assumed the OpenWeatherMap weather data API (api.openweathermap.org). I found no OAuth 2.0 authorization-code flow or app-registration process for it. Access is by API key only.\",\n  \"alternatives\": []\n}\n```"
+            }
+          ],
+          "container": {
+            "id": "container_01Lufyi3ARwErGmsJ7xr2iYh",
+            "expires_at": "2026-12-05T19:04:41.505385Z"
+          },
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 101,
+            "cache_creation_input_tokens": 3346,
+            "cache_read_input_tokens": 38481,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 841,
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard",
+            "server_tool_use": {
+              "web_search_requests": 2,
+              "web_fetch_requests": 0
+            },
+            "iterations": [
+              {
+                "input_tokens": 93,
+                "output_tokens": 118,
+                "cache_read_input_tokens": 6747,
+                "cache_creation_input_tokens": 0,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message",
+                "model": null
+              },
+              {
+                "input_tokens": 2,
+                "output_tokens": 58,
+                "cache_read_input_tokens": 6747,
+                "cache_creation_input_tokens": 582,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 582,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message",
+                "model": null
+              },
+              {
+                "input_tokens": 2,
+                "output_tokens": 135,
+                "cache_read_input_tokens": 7329,
+                "cache_creation_input_tokens": 1244,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1244,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message",
+                "model": null
+              },
+              {
+                "input_tokens": 2,
+                "output_tokens": 110,
+                "cache_read_input_tokens": 8573,
+                "cache_creation_input_tokens": 512,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 512,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message",
+                "model": null
+              },
+              {
+                "input_tokens": 2,
+                "output_tokens": 420,
+                "cache_read_input_tokens": 9085,
+                "cache_creation_input_tokens": 1008,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1008,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message",
+                "model": null
+              }
+            ],
+            "output_tokens_details": {
+              "thinking_tokens": 20
+            }
+          },
+          "diagnostics": null,
+          "parsed_output": null
+        }
+      ],
+      "final": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011Chj2AHGswVxk6q8Fe4h5p",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "server_tool_use",
+            "id": "srvtoolu_01GKedapXxmAagphiKeUja7T",
+            "name": "code_execution",
+            "input": {
+              "code": "r=await web_search({\"query\":\"OpenWeatherMap API authentication API key OAuth\"})\nfor x in r[:6]:print(x['url'],x['title'],x['content'][:400].replace(\"\\n\",\" \"))"
+            }
+          },
+          {
+            "type": "server_tool_use",
+            "id": "srvtoolu_01BEmRL4LJoH1QeEb8jE632m",
+            "name": "web_search",
+            "input": {
+              "query": "OpenWeatherMap API authentication API key OAuth"
+            },
+            "caller": {
+              "type": "code_execution_20260120",
+              "tool_id": "srvtoolu_01GKedapXxmAagphiKeUja7T"
+            }
+          },
+          {
+            "type": "web_search_tool_result",
+            "tool_use_id": "srvtoolu_01BEmRL4LJoH1QeEb8jE632m",
+            "content": [
+              {
+                "type": "web_search_result",
+                "title": "Okta Workflows Tutorial: Build a Connector for OpenWeather API",
+                "url": "https://www.okta.com/blog/2024/04/workflows-connector-builder-tutorial/",
+                "encrypted_content": "",
+                "page_age": "877 days ago"
+              },
+              {
+                "type": "web_search_result",
+                "title": "OpenWeather",
+                "url": "https://docs.nexla.com/user-guides/connectors/openweathermap_api",
+                "encrypted_content": "",
+                "page_age": null
+              },
+              {
+                "type": "web_search_result",
+                "title": "Protecting Your APIs: Understanding Authentication and Authorization - DEV Community",
+                "url": "https://dev.to/edvichuki/protecting-your-apis-understanding-authentication-and-authorization-ij3",
+                "encrypted_content": "",
+                "page_age": "772 days ago"
+              },
+              {
+                "type": "web_search_result",
+                "title": "OpenWeatherMap API - PublicAPI",
+                "url": "https://publicapi.dev/open-weather-map-api",
+                "encrypted_content": "",
+                "page_age": null
+              },
+              {
+                "type": "web_search_result",
+                "title": "How to Use the OpenWeatherMap API — A Practical Guide. - DEV Community",
+                "url": "https://dev.to/joycefosterr/how-to-use-the-openweathermap-api-a-practical-guide-57i2",
+                "encrypted_content": "",
+                "page_age": "85 days ago"
+              },
+              {
+                "type": "web_search_result",
+                "title": "Weather maps 1.0",
+                "url": "https://openweathermap.org/api/weathermaps",
+                "encrypted_content": "",
+                "page_age": "4104 days ago"
+              },
+              {
+                "type": "web_search_result",
+                "title": "OpenWeatherMap API - Documentation, Review & Integration Guide",
+                "url": "https://public-api.org/api/1415/openweathermap",
+                "encrypted_content": "",
+                "page_age": "233 days ago"
+              },
+              {
+                "type": "web_search_result",
+                "title": "OpenWeatherMap - Free Public APIs",
+                "url": "https://openpublicapis.com/api/openweathermap",
+                "encrypted_content": "",
+                "page_age": null
+              },
+              {
+                "type": "web_search_result",
+                "title": "OpenWeather API Authentication: API Keys & Security (2026) · apispine",
+                "url": "https://apispine.com/openweather-api/authentication",
+                "encrypted_content": "",
+                "page_age": "190 days ago"
+              },
+              {
+                "type": "web_search_result",
+                "title": "How to Use the OpenWeatherMap API — A Practical Guide.",
+                "url": "https://techbreakdown.hashnode.dev/how-to-use-the-openweathermap-api-a-practical-guide",
+                "encrypted_content": "",
+                "page_age": "82 days ago"
+              }
+            ],
+            "caller": {
+              "type": "code_execution_20260120",
+              "tool_id": "srvtoolu_01GKedapXxmAagphiKeUja7T"
+            }
+          },
+          {
+            "type": "code_execution_tool_result",
+            "tool_use_id": "srvtoolu_01GKedapXxmAagphiKeUja7T",
+            "content": {
+              "type": "encrypted_code_execution_result",
+              "encrypted_stdout": "Eo4BCioIFhgCIiQwYzNhMmQwMC0wMGZjLTQ0MmItOWRjOS02NDI2YzM4OWU0NjYSDChNa7NBSNxX87QzOxoMf0NOnQlZ7mjpWYFNIjDZL3752MTIoKOskQ6UiW8/9UemPjfrhNq5VwJ3ClbgccBT6P6CnR7su5sbChTnMXQqEsvZxRkTspe6HN2Uf052/SQTphgD",
+              "stderr": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/asyncio/base_events.py\", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/srvtoolu_01GKedapXxmAagphiKeUja7T/cell.py\", line 9, in <module>\n    for x in r[:6]:print(x['url'],x['title'],x['content'][:400].replace(\"\\n\",\" \"))\n                         ~^^^^^^^\nTypeError: string indices must be integers, not 'str'\n",
+              "return_code": 1,
+              "content": []
+            }
+          },
+          {
+            "type": "server_tool_use",
+            "id": "srvtoolu_01WosWQ2xMtPQvBLeedokK9S",
+            "name": "code_execution",
+            "input": {
+              "code": "print(str(r)[:3000])"
+            }
+          },
+          {
+            "type": "code_execution_tool_result",
+            "tool_use_id": "srvtoolu_01WosWQ2xMtPQvBLeedokK9S",
+            "content": {
+              "type": "code_execution_result",
+              "stdout": "[{\"type\": \"web_search_result\", \"title\": \"Okta Workflows Tutorial: Build a Connector for OpenWeather API\", \"url\": \"https://www.okta.com/blog/2024/04/workflows-connector-builder-tutorial/\", \"content\": \"Create an OpenWeather account to get an API key. \\u2026 Custom: uses API key or other authentication process.\\n\\n\\u00b7 **Enter your OpenWeather API key for the API Key**.\\n\\n- A flow to check authentication to the service is working.\\n\\nA connector can have other flows, such as OAuth authentication. This tutorial will not cover OAuth authentication.\\n\\nYou need OpenWeather API key before you start building the connector.\\n\\n**Get OpenWeather API key**\\n\\nCreate\\u00a0an OpenWeather account to get an API key.\\n\\nYou will use an API key from this page in the following sections.\\n\\nThe connector also has\\u00a0**Authentication**.\\n\\n- **OAuth 2.0:** grants limited access to resources to\\u00a0a third party.\\n\\n- **Custom**:\\u00a0uses API key or other authentication process.\\n\\n**Create authentication for OpenWeather API**\\n\\nThe OpenWeather API passes an API key in the request query for authentication. You will set up a custom authentication with an API key for the connector.\\n\\nEnter the\\u00a0**API Key**\\u00a0for the\\u00a0**Label**.\\n\\n*Setting up authentication.*\\n\\nhttps://api.openweathermap.org/data/2.5/weather?q={city name}&units={units}&appid={API key}\\n\\nFor the\\u00a0**url**\\u00a0field, enter:\\u00a0**https://api.openweathermap.org/data/2.5/weather**\\n\\nEnter your OpenWeather API key for the\\u00a0**API Key**.\\n\\nFor the\\u00a0**query**, enter with your OpenWeather API key:\\n\\nYou must use an API endpoint that requires authentication.\\n\\nhttps://api.openweathermap.org/data/2.5/weather?q={city name},{country code},units={units}&appid={API key}\\n\\nEnter your\\u00a0**OpenWeather API**\\u00a0key for the\\u00a0**API Key**\\u00a0field. You can find the API key on the\\u00a0API keys page.\", \"page_age\": \"877 days ago\"}, {\"type\": \"web_search_result\", \"title\": \"OpenWeather\", \"url\": \"https://docs.nexla.com/user-guides/connectors/openweathermap_api\", \"content\": \"**Enter your OpenWeather API key in the API Key field**. This is the API key you obtained from your OpenWeather account settings (API keys section).\\n\\n- Enter a name or description for the API key (e.g., \\\"Nexla Integration\\\")\\n\\nClick **Generate** or **Create** to create the API key.\\n\\nThe API key is sensitive information and should be kept confidential.\\n\\nFor detailed information about obtaining API keys, API authentication, and available endpoints, refer to the OpenWeather API documentation.\\n\\n| API Key | No | Yes | OpenWeather API Key |\\n\\nEnter your OpenWeather API key in the **API Key** field. This is the API key you obtained from your OpenWeather account settings (API keys section). The API key is sent as a query parameter (appid) in the API request URL for all API requests to the OpenWeather API. The API key is sensitive information and must be kept confidential.\\n\\nYour OpenWeather API key can be \n",
+              "stderr": "",
+              "return_code": 0,
+              "content": [],
+              "abort_reason": null
+            }
+          },
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": ""
+          },
+          {
+            "type": "server_tool_use",
+            "id": "srvtoolu_015hqyKBZXtm2w3gBkyEcTmC",
+            "name": "code_execution",
+            "input": {
+              "code": "r=await web_search({\"query\":\"openweathermap.org api appid API key how to use\"})\nfor x in r[:6]:print(x['url'],x['title'],x['content'][:300].replace(\"\\n\",\" \"))"
+            }
+          },
+          {
+            "type": "server_tool_use",
+            "id": "srvtoolu_01L4rR1gyya2av1JGYqQK5WM",
+            "name": "web_search",
+            "input": {
+              "query": "openweathermap.org api appid API key how to use"
+            },
+            "caller": {
+              "type": "code_execution_20260120",
+              "tool_id": "srvtoolu_015hqyKBZXtm2w3gBkyEcTmC"
+            }
+          },
+          {
+            "type": "web_search_tool_result",
+            "tool_use_id": "srvtoolu_01L4rR1gyya2av1JGYqQK5WM",
+            "content": [
+              {
+                "type": "web_search_result",
+                "title": "Using an API (with OpenWeatherMap.org as an example) If the organization",
+                "url": "https://web.stanford.edu/group/csp/cs22/using-an-api.pdf",
+                "encrypted_content": "",
+                "page_age": null
+              },
+              {
+                "type": "web_search_result",
+                "title": "How to Use the OpenWeatherMap API — A Practical Guide. - DEV Community",
+                "url": "https://dev.to/joycefosterr/how-to-use-the-openweathermap-api-a-practical-guide-57i2",
+                "encrypted_content": "",
+                "page_age": "85 days ago"
+              },
+              {
+                "type": "web_search_result",
+                "title": "Frequently Asked Questions",
+                "url": "https://openweathermap.org/faq",
+                "encrypted_content": "",
+                "page_age": "2998 days ago"
+              },
+              {
+                "type": "web_search_result",
+                "title": "Current weather data",
+                "url": "https://openweathermap.org/api/current",
+                "encrypted_content": "",
+                "page_age": null
+              },
+              {
+                "type": "web_search_result",
+                "title": "Frequently Asked Questions - OpenWeatherMap",
+                "url": "https://translate.google.com/translate?u=https%3A%2F%2Fopenweathermap.org%2Ffaq&hl=pt&sl=en&tl=pt&client=srp",
+                "encrypted_content": "",
+                "page_age": null
+              },
+              {
+                "type": "web_search_result",
+                "title": "How to start to work with Openweather API - OpenWeatherMap",
+                "url": "https://old.openweathermap.org/appid",
+                "encrypted_content": "",
+                "page_age": null
+              },
+              {
+                "type": "web_search_result",
+                "title": "OpenWeatherMap",
+                "url": "https://openweathermap.desk.com/customer/en/portal/articles/1626890-how-to-use-api-key-in-your-call",
+                "encrypted_content": "",
+                "page_age": "3602 days ago"
+              },
+              {
+                "type": "web_search_result",
+                "title": "How to Use the OpenWeatherMap API — A Practical Guide.",
+                "url": "https://techbreakdown.hashnode.dev/how-to-use-the-openweathermap-api-a-practical-guide",
+                "encrypted_content": "",
+                "page_age": "82 days ago"
+              },
+              {
+                "type": "web_search_result",
+                "title": "How to get the OpenWeather API key",
+                "url": "https://www.educative.io/answers/how-to-get-the-openweather-api-key",
+                "encrypted_content": "",
+                "page_age": null
+              },
+              {
+                "type": "web_search_result",
+                "title": "getting started with the openweathermap api ebe4d9b5ea0d",
+                "url": "https://medium.com/@shotile33/getting-started-with-the-openweathermap-api-ebe4d9b5ea0d",
+                "encrypted_content": "",
+                "page_age": null
+              }
+            ],
+            "caller": {
+              "type": "code_execution_20260120",
+              "tool_id": "srvtoolu_015hqyKBZXtm2w3gBkyEcTmC"
+            }
+          },
+          {
+            "type": "code_execution_tool_result",
+            "tool_use_id": "srvtoolu_015hqyKBZXtm2w3gBkyEcTmC",
+            "content": {
+              "type": "encrypted_code_execution_result",
+              "encrypted_stdout": "Eo4BCioIFhgCIiQwYzNhMmQwMC0wMGZjLTQ0MmItOWRjOS02NDI2YzM4OWU0NjYSDHta5S6gl/kbfDLwoBoMFkcWJQUP/+nPUjDjIjB/Nq+YVqLjiF/1Cbszi883v8A53lCfIcR2DTwTHzS0REwT+j9Jy+WsJ7fCScV/EVQqEtkMPmA9h2wpH7a7SUrKO8rXeRgD",
+              "stderr": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/asyncio/runners.py\", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/asyncio/base_events.py\", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/srvtoolu_015hqyKBZXtm2w3gBkyEcTmC/cell.py\", line 9, in <module>\n    for x in r[:6]:print(x['url'],x['title'],x['content'][:300].replace(\"\\n\",\" \"))\n                         ~^^^^^^^\nTypeError: string indices must be integers, not 'str'\n",
+              "return_code": 1,
+              "content": []
+            }
+          },
+          {
+            "type": "server_tool_use",
+            "id": "srvtoolu_01UdDy8WcDgmPKxZEApG4HNg",
+            "name": "code_execution",
+            "input": {
+              "code": "import json\nr=json.loads(r) if isinstance(r,str) else r\nfor x in r[:6]:print(x['url'],x['title'],x['content'][:300].replace(\"\\n\",\" \"))"
+            }
+          },
+          {
+            "type": "code_execution_tool_result",
+            "tool_use_id": "srvtoolu_01UdDy8WcDgmPKxZEApG4HNg",
+            "content": {
+              "type": "code_execution_result",
+              "stdout": "https://web.stanford.edu/group/csp/cs22/using-an-api.pdf Using an API (with OpenWeatherMap.org as an example) If the organization **Visit http://openweathermap.org/appid and click Sign Up**. · Create a new account by entering the desired information, and then click Create Account. … Click API Keys to view your existing keys, as well as to generate new ones (if needed).  Using an API (with OpenWeatherMap.org as an example)  If \nhttps://dev.to/joycefosterr/how-to-use-the-openweathermap-api-a-practical-guide-57i2 How to Use the OpenWeatherMap API — A Practical Guide. - DEV Community … Using your key: **Your API key must be included in every request as a query parameter called appid**. … 2.) **Copy your API key from the API keys tab** (allow up to 2 hours for it to activate).  # How to Use the OpenWeatherMap API — A Practical Guide. This API requires a free API key to make reque\nhttps://openweathermap.org/faq Frequently Asked Questions Choose the API you would like to use and follow its documentation. **Include your personal API key in the appid parameter of your request**. … You can then access the API using your existing API key.  # Frequently Asked Questions ### 1. Getting started Create an OpenWeather account and verify your e\nhttps://openweathermap.org/api/current Current weather data https://api.openweathermap.org/data/2.5/weather?zip={zip code},{country **code}&appid={API key**}  ## How to make an API call  If you need the geocoder to automatic convert city names and zip-codes to geo coordinates and the other way around, please use our Geocoding API |  If you need the geocoder \nhttps://translate.google.com/translate?u=https%3A%2F%2Fopenweathermap.org%2Ffaq&hl=pt&sl=en&tl=pt&client=srp Frequently Asked Questions - OpenWeatherMap **api.openweathermap.org/data/2.5/weather?id=524901&appid=YOUR_API_KEY** **Just use your API key instead of “YOUR_API_KEY” with your personal API key, it can be found in your personal account on the “API keys” page**.  How to get an API key  In order to use our services, you need to get and use your\nhttps://old.openweathermap.org/appid How to start to work with Openweather API - OpenWeatherMap Once you sign up using your email, the API key (APPID) **will be sent** to you in a confirmation email. Your API keys can always be found on your account page, where you can also generate additional API keys if needed.  # How to start using professional collections ### How to call OpenWeather APIs w\n",
+              "stderr": "",
+              "return_code": 0,
+              "content": [],
+              "abort_reason": null
+            }
+          },
+          {
+            "type": "text",
+            "text": "OpenWeatherMap is a weather data API. It uses API keys, not OAuth. Third-party apps can't use an OAuth flow to act for users.\n\n"
+          },
+          {
+            "citations": [],
+            "type": "text",
+            "text": "The FAQ says to include your personal API key in the `appid` parameter of your request."
+          },
+          {
+            "type": "text",
+            "text": " I did not check the OpenWeatherMap site for any OAuth or app-registration page.\n\n```json\n{\n  \"found\": true,\n  \"product\": \"OpenWeather API\",\n  \"provider\": \"OpenWeather\",\n  \"slug\": \"openweathermap\",\n  \"devDocsUrl\": \"https://openweathermap.org/faq\",\n  \"officialDomains\": [\"openweathermap.org\", \"api.openweathermap.org\"],\n  \"authType\": \"api_key\",\n  \"authorizeUrl\": null,\n  \"authEvidence\": {\n    \"url\": \"https://openweathermap.org/faq\",\n    \"title\": \"Frequently Asked Questions\",\n    \"quote\": \"Include your personal API key in the appid parameter of your request\"\n  },\n  \"assumption\": \"I assumed the OpenWeatherMap weather data API (api.openweathermap.org). I found no OAuth 2.0 authorization-code flow or app-registration process for it. Access is by API key only.\",\n  \"alternatives\": []\n}\n```"
+          }
+        ],
+        "container": {
+          "id": "container_01Lufyi3ARwErGmsJ7xr2iYh",
+          "expires_at": "2026-12-05T19:04:41.505385Z"
+        },
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 101,
+          "cache_creation_input_tokens": 3346,
+          "cache_read_input_tokens": 38481,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 841,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard",
+          "server_tool_use": {
+            "web_search_requests": 2,
+            "web_fetch_requests": 0
+          },
+          "iterations": [
+            {
+              "input_tokens": 93,
+              "output_tokens": 118,
+              "cache_read_input_tokens": 6747,
+              "cache_creation_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            },
+            {
+              "input_tokens": 2,
+              "output_tokens": 58,
+              "cache_read_input_tokens": 6747,
+              "cache_creation_input_tokens": 582,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 582,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            },
+            {
+              "input_tokens": 2,
+              "output_tokens": 135,
+              "cache_read_input_tokens": 7329,
+              "cache_creation_input_tokens": 1244,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 1244,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            },
+            {
+              "input_tokens": 2,
+              "output_tokens": 110,
+              "cache_read_input_tokens": 8573,
+              "cache_creation_input_tokens": 512,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 512,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            },
+            {
+              "input_tokens": 2,
+              "output_tokens": 420,
+              "cache_read_input_tokens": 9085,
+              "cache_creation_input_tokens": 1008,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 1008,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            }
+          ],
+          "output_tokens_details": {
+            "thinking_tokens": 20
+          }
+        },
+        "diagnostics": null,
+        "parsed_output": null
+      },
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input": 101,
+        "output": 841,
+        "cacheRead": 38481,
+        "cacheWrite": 3346,
+        "webSearches": 2
+      }
+    }
+  },
+  "probes": {},
+  "guide": {
+    "schemaVersion": 1,
+    "slug": "openweathermap",
+    "version": "01M93P2F80F94GF36CY8CX564B",
+    "origin": "live",
+    "resolved": {
+      "product": "OpenWeather API",
+      "provider": "OpenWeather",
+      "devDomain": "openweathermap.org",
+      "authType": "api_key",
+      "assumption": "I assumed the OpenWeatherMap weather data API (api.openweathermap.org). I found no OAuth 2.0 authorization-code flow or app-registration process for it. Access is by API key only.",
+      "alternatives": []
+    },
+    "inputs": {
+      "assumedDefaults": [
+        "Audience not stated: all three stages (testing, private, public) are shown.",
+        "Account type not stated: the Blocked rating is not applied.",
+        "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+      ]
+    },
+    "pattern": "NOT_OAUTH2",
+    "sections": {
+      "verdict": {
+        "byStage": [],
+        "doThisNext": {
+          "byState": {},
+          "default": "No OAuth app is needed: OpenWeather API uses API keys. Set up a Composio auth config of that type."
+        }
+      },
+      "needOwnApp": {
+        "managedAvailable": "unknown",
+        "snapshotDate": "2026-12-05",
+        "claims": [
+          {
+            "id": "auth-type",
+            "text": "OpenWeather API does not offer an OAuth 2.0 authorization flow for third-party apps; it uses API keys. You don't need to create or get approval for an OAuth app: each user supplies their own credential, which Composio stores in a connected account.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://openweathermap.org/faq",
+                "title": "Frequently Asked Questions",
+                "retrievedAt": "2026-12-05",
+                "quote": "Include your personal API key in the appid parameter of your request"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "unknown"
+            }
+          }
+        ]
+      },
+      "scopes": {
+        "tiers": [],
+        "options": []
+      },
+      "startNow": [],
+      "steps": [],
+      "afterApproval": [],
+      "usersSee": {
+        "byStage": [],
+        "briefingNote": ""
+      },
+      "blockers": [],
+      "adminKit": {
+        "when": [],
+        "note": ""
+      },
+      "composio": {
+        "claims": []
+      },
+      "evidence": {
+        "conflicts": [],
+        "corrections": [],
+        "unknowns": []
+      }
+    },
+    "probes": [],
+    "meta": {
+      "generatedAt": "2026-12-05T18:04:44.672Z",
+      "models": {
+        "resolve": "claude-sonnet-5-5"
+      },
+      "stageTimingsMs": {
+        "resolve": 14448
+      },
+      "tokens": {
+        "input": 41928,
+        "output": 841
+      },
+      "sourcesRead": 20,
+      "partial": false
+    }
+  }
+}

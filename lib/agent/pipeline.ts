@@ -135,10 +135,23 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
       .catch(() => {});
     return { guide: null, usage, timingsMs: timings };
   };
-  const track = async (stage: StageName, result: ModelResult, key: string) => {
-    usage = addUsage(usage, result.usage);
-    models[stage] = result.model;
-    await deps.onUsage?.({ stage, key, model: result.model, usage: result.usage });
+  // Every model call is counted, including ones whose output later fails to parse.
+  const record = async (key: string, stage: StageName, model: ModelId, u: Usage) => {
+    usage = addUsage(usage, u);
+    models[stage] = model;
+    await deps.onUsage?.({ stage, key, model, usage: u });
+  };
+  const model: ModelClient = {
+    async call(c) {
+      try {
+        const r = await deps.model.call(c);
+        await record(c.key, c.stage, r.model, r.usage);
+        return r;
+      } catch (e) {
+        if (e instanceof ModelStopError && e.spent) await record(c.key, c.stage, e.spent.model, e.spent.usage);
+        throw e;
+      }
+    },
   };
   const timed = async <T>(name: string, p: Promise<T>): Promise<T> => {
     const t = Date.now();
@@ -201,10 +214,9 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
   let resolved: ResolveOutput;
   let resolveResult: ModelResult;
   try {
-    const r = await timed("resolve", resolve(deps.model, req.query));
+    const r = await timed("resolve", resolve(model, req.query));
     resolved = r.out;
     resolveResult = r.result;
-    await track("resolve", r.result, "resolve");
   } catch (e) {
     return fail(
       "resolve",
@@ -290,9 +302,8 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     hostOf(resolved.authorizeUrl ?? ""),
     ...resolved.officialDomains.map((d) => d.replace(/^https?:\/\//, "").replace(/\/.*$/, "")),
   ].filter(Boolean);
-  const researchP = timed("research", research(deps.model, resolved, { ...req.inputs, assumedDefaults: [] })).then(
-    async (r) => (await track("research", r.result, "research"), r),
-    (e: unknown) => e as Error,
+  const researchP = timed("research", research(model, resolved, { ...req.inputs, assumedDefaults: [] })).catch(
+    (e: unknown) => (e instanceof Error ? e : new Error(String(e))),
   );
   const probesP = timed(
     "probes",
@@ -373,8 +384,7 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
       "draft",
       Promise.allSettled(
         groups.map(async (g) => {
-          const { data, result } = await draftGroup(deps.model, g, context, notes);
-          await track("draft", result, `draft.${g}`);
+          const { data } = await draftGroup(model, g, context, notes);
           (drafts as Record<string, unknown>)[g] = data;
           await emit({ type: "section.ready", section: GROUP_SECTIONS[g].join(","), data });
         }),
@@ -443,7 +453,7 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     const report = await beforeStop(
       timed(
         "selfcheck",
-        selfCheck(deps.model, guide, notes, {
+        selfCheck(model, guide, notes, {
           allowedUrls: allowed,
           today,
           onChecked: (c) =>
@@ -460,7 +470,6 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
       partial = true;
       await activity("selfcheck", "The self-check did not finish in time: claims are shown as not checked.");
     } else {
-      if (report.result) await track("selfcheck", report.result, "selfcheck");
       guide.sections.evidence.corrections = report.corrections;
       const counts = countChecks(guide);
       await activity(
@@ -543,9 +552,12 @@ function message(e: unknown): string {
   return e instanceof Error ? e.message : String(e);
 }
 
-function dedupeTopics<T extends { topic: string }>(items: T[]): T[] {
+function dedupeTopics<T extends { topic: string; howToFindOut: string }>(items: T[]): T[] {
   const seen = new Set<string>();
-  return items.filter((i) => (seen.has(i.topic) ? false : (seen.add(i.topic), true)));
+  return items
+    .filter((i) => i.topic.trim())
+    .map((i) => ({ ...i, howToFindOut: i.howToFindOut.trim() || "Not stated in the sources read." }))
+    .filter((i) => (seen.has(i.topic) ? false : (seen.add(i.topic), true)));
 }
 
 function countChecks(g: Guide) {

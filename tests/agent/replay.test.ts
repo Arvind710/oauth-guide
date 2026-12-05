@@ -1,0 +1,70 @@
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { seenUrls } from "@/lib/agent/anthropic";
+import { runPipeline } from "@/lib/agent/pipeline";
+import { snapshotUrls } from "@/lib/composio/snapshot";
+import { checkInvariants, normaliseUrl } from "@/lib/rules/invariants";
+import type { RunEvent } from "@/lib/schema/events";
+import { Guide } from "@/lib/schema/guide";
+import { MemoryStore } from "@/lib/store/memory";
+import { replayer, type Recording } from "../../scripts/lib-recording";
+
+/**
+ * Replays real recorded runs (scripts/record-fixtures.ts) through the
+ * current pipeline code, with no network: every model response and probe
+ * comes from the fixture.
+ */
+const DIR = path.join(__dirname, "..", "fixtures", "runs");
+const fixtures = readdirSync(DIR)
+  .filter((f) => f.endsWith(".json"))
+  .map((f) => ({
+    name: f.replace(/\.json$/, ""),
+    ...(JSON.parse(readFileSync(path.join(DIR, f), "utf8")) as Recording & { query: string }),
+  }));
+
+describe.each(fixtures)("replay: $name", (fx) => {
+  async function replay() {
+    const { model, probe } = replayer(fx);
+    const events: RunEvent[] = [];
+    const outcome = await runPipeline(
+      { runId: "01JREPLAY00000000000000000", query: fx.query, inputs: {}, regenerate: true },
+      { model, probeGet: probe, store: new MemoryStore(), onEvent: (e) => events.push(e) },
+    );
+    return { outcome, events };
+  }
+
+  it("produces a valid guide with events in order", async () => {
+    const { outcome, events } = await replay();
+    expect(Guide.safeParse(outcome.guide).success).toBe(true);
+    expect(events[0].type).toBe("run.started");
+    expect(events.at(-1)?.type).toBe("run.done");
+    const types = events.map((e) => e.type);
+    if (outcome.guide!.pattern !== "NOT_OAUTH2") {
+      expect(types.filter((t) => t === "section.ready")).toHaveLength(3);
+      expect(types.lastIndexOf("section.ready")).toBeLessThan(types.indexOf("claim.checked"));
+    }
+  });
+
+  it("cites only URLs seen in the run's tool results or probes (INV-4)", async () => {
+    const { outcome } = await replay();
+    const allowed = new Set(
+      [
+        ...Object.values(fx.calls).flatMap((r) => seenUrls(r.responses).map((s) => s.url)),
+        ...Object.keys(fx.probes),
+        ...snapshotUrls,
+      ].map(normaliseUrl),
+    );
+    expect(checkInvariants(outcome.guide!, { allowedUrls: allowed })).toEqual([]);
+  });
+});
+
+it("the non-OAuth-2 fixture yields a NOT_OAUTH2 short guide", async () => {
+  const fx = fixtures.find((f) => f.name.includes("not-oauth2"))!;
+  const { model, probe } = replayer(fx);
+  const { guide } = await runPipeline(
+    { runId: "01JREPLAY00000000000000001", query: fx.query, inputs: {}, regenerate: true },
+    { model, probeGet: probe, store: new MemoryStore() },
+  );
+  expect(guide?.pattern).toBe("NOT_OAUTH2");
+});
