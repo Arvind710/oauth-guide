@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { useSamplesOnly } from "../fixtures/samples-only";
 
 vi.mock("next/server", async (original) => ({
   ...(await original<typeof import("next/server")>()),
@@ -14,6 +15,8 @@ const { siteUrl } = await import("@/lib/site");
 const { NextRequest } = await import("next/server");
 
 const ctx = (slug: string) => ({ params: Promise.resolve({ slug }) });
+
+useSamplesOnly();
 
 describe("/guides/{slug}.md", () => {
   it("serves the renderer's Markdown for the guide", async () => {

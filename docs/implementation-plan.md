@@ -290,6 +290,13 @@ Each milestone lists **tasks** (with paths), **acceptance criteria** (AC, all mu
 
 **Risks:** Composio's directory page changes shape → the snapshot script fails loudly, and the previous snapshot is kept.
 
+**Outcome (2026-12-06).** Done. All five library guides were generated, reviewed and approved by the maintainer; all AC met. Spend $4.78 against ~$3.60 (+33%, under the 50% pause): the first GitHub run failed at validation (a hands-on quote over 300 characters) and was repeated after the fix. Deviations:
+- **No Composio API key needed.** Q2 was settled from Composio's white-labelling page: register the v3 callback, and set the same URL as `oauth_redirect_uri`. v1 is a supported legacy default, and all five toolkit pages still show it. Q1 was settled without the metadata API (architecture §15). The directory and the callbacks come from the docs' Markdown pages.
+- **Hands-on notes** are a new note kind, `hands_on`, which draft tags `T`. Each note links to a finding's anchor in `docs/evidence/hands-on/`. `validate-guides` rejects a library `T` claim without such a link.
+- **`pnpm review-library`** applies the corrections in `data/library/corrections/{slug}.json` and refreshes the Composio claims from the snapshot. It records each claim's original text and writes `library-corrections.md`. `--approve` sets `reviewedBy: "human"`. In total: 39 corrections, 23 of them citation fixes, and 2 confident claims that were wrong (both Gmail `T` overstatements).
+- **Screenshots:** one per finding (21), saved as PNG without metadata. Five needed redaction: a handle, two avatars, a client ID and Microsoft trace IDs.
+- **Tests** that exercise sample and live precedence now point the loader at a temporary data folder (`GUIDE_DATA_DIR`). An earlier test wrote into `data/library/` and deleted the file afterwards.
+
 ### M6 · Copilot: journey navigator (2.5 h, ~$0.90)
 
 **Tasks**
@@ -465,7 +472,7 @@ A milestone is done when all of the following hold:
 
 | Q (architecture §18) | Resolved in | Outcome recorded in |
 |---|---|---|
-| Q1 Composio toolkit metadata API | M5 | architecture §18; `lib/composio/metadata.ts` or fallback note |
+| Q1 Composio toolkit metadata API | M5 | Settled: key-free docs pages instead; metadata API not used (architecture §15) |
 | Q2 v1 vs. v3 callback per library toolkit | M5 | Resolved: v3 recommended, v1 legacy and shown on all five toolkit pages (architecture §15) |
 | Q3 Google brand verification with a forwarder | Not resolved (needs an owned domain) | stays `?` in the Gmail guide |
 | Q4 MCP route-handler library | M7 | architecture §18 |

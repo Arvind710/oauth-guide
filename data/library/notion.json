@@ -1,0 +1,2633 @@
+{
+  "schemaVersion": 1,
+  "slug": "notion",
+  "version": "01M93WP692H3GKCRQXTERD9DRG",
+  "origin": "library",
+  "resolved": {
+    "product": "Notion",
+    "provider": "Notion",
+    "devDomain": "developers.notion.com",
+    "authType": "oauth2",
+    "alternatives": []
+  },
+  "inputs": {
+    "assumedDefaults": [
+      "Audience not stated: all three stages (testing, private, public) are shown.",
+      "Account type not stated: the Blocked rating is not applied.",
+      "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+    ]
+  },
+  "pattern": "P1",
+  "sections": {
+    "verdict": {
+      "byStage": [
+        {
+          "stage": "testing",
+          "difficulty": "moderate",
+          "difficultyReason": "Moderate: no review, but end users see an unverified-app warning.",
+          "facts": {
+            "reviewRequired": false,
+            "securityAssessment": false,
+            "anyFee": "unknown",
+            "oneOffCostUsd": null,
+            "prerequisites": [],
+            "endUserWarning": true,
+            "ineligibleAccountTypes": [],
+            "claimIds": [
+              "v-testing-trigger",
+              "v-testing-review",
+              "v-testing-effort",
+              "v-testing-wait",
+              "v-testing-cost-oneoff"
+            ]
+          },
+          "trigger": {
+            "id": "v-testing-trigger",
+            "text": "You enter this stage when you create an OAuth connection in the Developer portal with New connection, then OAuth as the authentication method, and add your redirect URIs.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "Under **Authentication method**, choose **OAuth**. Add your [redirect URIs]"
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "Fill out the form with your connection details, including your redirect URI(s) under the OAuth configuration section and the connection's installation scope"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "reviewRequired": {
+            "id": "v-testing-review",
+            "text": "No review applies: a public OAuth connection was installable in any workspace immediately after creation. Only a Marketplace listing is reviewed.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "title": "Hands-on test N2 (2026-12-05)",
+                "retrievedAt": "2026-12-06",
+                "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-05: \"No separate sandbox or test mode\" was in no source; restated what the hands-on test showed."
+            }
+          },
+          "effort": {
+            "id": "v-testing-effort",
+            "text": "Create the connection, choose its capabilities on the Configuration tab, then copy the OAuth client ID and OAuth client secret. The workspace you are in becomes the development workspace and cannot be changed later.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "The workspace you're in becomes the connection's **development workspace**. It can't be changed later"
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "choose the connection's capabilities on the **Configuration** tab. Then copy your **OAuth client ID** and **OAuth client secret**"
+              },
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n1",
+                "title": "Hands-on test N1 (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A Notion connection can use an API token (workspace-scoped, one workspace, not Marketplace-eligible) or OAuth (user-scoped, multiple workspaces, Marketplace-eligible); an agent serving many users needs OAuth. The development workspace cannot be changed later. On screen: \"OAuth…"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "wait": {
+            "claim": {
+              "id": "v-testing-wait",
+              "text": "No wait: a public OAuth connection was installable in any workspace immediately after creation.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                  "title": "Hands-on test N2 (2026-12-05)",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            "unknown": true
+          },
+          "cost": {
+            "oneOff": {
+              "id": "v-testing-cost-oneoff",
+              "text": "No one-off cost is stated in the notes read, so it is unknown.",
+              "tag": "?",
+              "sources": [],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "unknown" }
+            }
+          }
+        },
+        {
+          "stage": "private",
+          "difficulty": "moderate",
+          "difficultyReason": "Moderate: no review, but end users see an unverified-app warning.",
+          "facts": {
+            "reviewRequired": false,
+            "securityAssessment": false,
+            "anyFee": "unknown",
+            "oneOffCostUsd": null,
+            "prerequisites": [],
+            "endUserWarning": true,
+            "ineligibleAccountTypes": [],
+            "claimIds": [
+              "v-private-trigger",
+              "v-private-review",
+              "v-private-effort",
+              "v-private-wait",
+              "v-private-cost-oneoff"
+            ]
+          },
+          "trigger": {
+            "id": "v-private-trigger",
+            "text": "You choose the installation scope at creation: 'Or select 1 or more workspaces' for a scoped integration. Only those workspaces can install it. This cannot be changed afterward.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "either **Any workspace** or **Or select 1 or more workspaces**. This can't be changed after creation."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+                "title": "OAuth integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "Only those workspaces can install it, and it cannot be listed on the Marketplace."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "reviewRequired": {
+            "id": "v-private-review",
+            "text": "A scoped integration needs no review, but it cannot be listed on the Marketplace. The consent screen footer says Notion does not review third-party connections.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+                "title": "OAuth integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "Only those workspaces can install it, and it cannot be listed on the Marketplace."
+              },
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                "title": "Hands-on test N3 (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see, so an agent whose users select nothing connects but finds no content. The footer names the redirect domain and says Notion does not review third-party connections. On…"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "effort": {
+            "id": "v-private-effort",
+            "text": "Pick the allowed workspaces in the 'Installable in' field. The creator and every workspace owner of the development workspace can manage the integration. Each user must run the authorization flow individually.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+                "title": "OAuth integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "The person who creates an OAuth integration and every workspace owner of its development workspace can manage it."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "each prospective user needs to individually follow the auth flow for the connection."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "wait": {
+            "claim": {
+              "id": "v-private-wait",
+              "text": "No wait is stated for scoped integrations. Authorization can start as soon as credentials and redirect URI are set.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/get-started/authorization",
+                  "title": "Authorization",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "You can start authorization as soon as you configure the integration's client credentials and redirect URI; Marketplace submission or review is not required."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            "unknown": true
+          },
+          "cost": {
+            "oneOff": {
+              "id": "v-private-cost-oneoff",
+              "text": "No cost is stated in the notes read, so it is unknown.",
+              "tag": "?",
+              "sources": [],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "unknown" }
+            }
+          }
+        },
+        {
+          "stage": "public",
+          "difficulty": "moderate",
+          "difficultyReason": "Moderate: no review, but 1 off-console prerequisite, end users see an unverified-app warning.",
+          "facts": {
+            "reviewRequired": false,
+            "reviewKind": "listing",
+            "securityAssessment": true,
+            "anyFee": "unknown",
+            "oneOffCostUsd": null,
+            "prerequisites": [
+              {
+                "kind": "off_console",
+                "claimId": "v-prereq-marketplace-profile"
+              }
+            ],
+            "endUserWarning": true,
+            "ineligibleAccountTypes": [],
+            "claimIds": [
+              "v-public-trigger",
+              "v-public-review",
+              "v-public-effort",
+              "v-public-wait",
+              "v-public-cost-oneoff",
+              "v-prereq-marketplace-profile"
+            ]
+          },
+          "trigger": {
+            "id": "v-public-trigger",
+            "text": "Choosing the installation scope 'Any workspace' makes a public connection that any workspace can use. Only such connections can be listed on the Marketplace.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "either **Any workspace** or **Or select 1 or more workspaces**. This can't be changed after creation."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "You can create and use a public connection without listing it."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Only public connections with an installation scope of **Any workspace** can be listed on the Marketplace."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+                "title": "List your connection on the Notion Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Only public connections with an installation scope of Any workspace can be listed on the Marketplace."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "reviewRequired": {
+            "id": "v-public-review",
+            "text": "A public connection can be created and used without listing or review. A Notion security review is required only before Marketplace listing, which is optional.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "You can create and use a public connection without listing it."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "Public connections must undergo a Notion security review before being listed on the Marketplace."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Public connections work independently of Marketplace listings."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Create a public Notion integration",
+                "retrievedAt": "2026-12-05",
+                "quote": "Public connections must undergo a Notion security review before being listed on the Marketplace. You can create and use a public connection without listing it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "effort": {
+            "id": "v-public-effort",
+            "text": "To list, go to Listings > Connections in the Marketplace listing dashboard, select Publish a connection under Drafts, fill in the details, save, then submit for review. A listing cannot be edited while its submission waits for review. Rejections can come from brand or trademark issues, quality concerns or unmet baseline criteria; Notion emails the reason and you can resubmit.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Under **Drafts**, select **Publish a connection**."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns"
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "You can't edit a listing while its submission is waiting for review."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+                "title": "List your connection on the Notion Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "You can’t edit a listing while its submission is waiting for review."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/publishing-integrations-to-notions-integration-gallery",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns to situations where the baseline connection criteria isn’t met."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The cited quotes only cover 'Under Drafts, select Publish a connection', the edit lock and the rejection reasons; they do not establish the Listings > Connections path, the save/submit steps, or that Notion emails the reason and allows resubmission."
+            }
+          },
+          "wait": {
+            "claim": {
+              "id": "v-public-wait",
+              "text": "Notion says to expect an email reply within 5-10 business days after you submit a Marketplace listing. This applies to the listing only, not to the OAuth app.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                  "title": "List on the Marketplace",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "expect to hear back from our team within 5-10 business days via email."
+                },
+                {
+                  "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+                  "title": "List your connection on the Notion Marketplace",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "After submission, expect to hear back from our team within 5-10 business days via email."
+                }
+              ],
+              "basis": "Notion's Marketplace listing guide",
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            "unknown": true
+          },
+          "cost": {
+            "oneOff": {
+              "id": "v-public-cost-oneoff",
+              "text": "No listing or review fee is stated in the notes read, so it is unknown.",
+              "tag": "?",
+              "sources": [],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "unknown" }
+            }
+          }
+        }
+      ],
+      "doThisNext": {
+        "byState": {
+          "S0": "Create an OAuth connection in the Developer portal.",
+          "S1": "Create an OAuth connection in the Developer portal.",
+          "S1a": "Create an OAuth connection in the Developer portal.",
+          "S1b": "Create an OAuth connection in the Developer portal.",
+          "S2": "Create an OAuth connection in the Developer portal.",
+          "S3": "Create an OAuth connection in the Developer portal.",
+          "S4": "Optionally add a template page for consent.",
+          "S5": "Choose capabilities and copy client credentials.",
+          "S6": "Share management of the connection with teammates.",
+          "S7": "Prepare a Marketplace listing (optional).",
+          "S8": "Submit the listing for review.",
+          "S9": "Respond to rejection feedback and resubmit.",
+          "S10": "Serve live users with a public connection.",
+          "S11": "Serve live users with a public connection.",
+          "S12": "Hand to your coding agent: Store and refresh tokens for each user (guide as Markdown: /guides/notion.md)."
+        },
+        "default": "Create an OAuth connection in the Developer portal."
+      }
+    },
+    "needOwnApp": {
+      "managedAvailable": true,
+      "snapshotDate": "2026-12-05",
+      "claims": [
+        {
+          "id": "composio.managed",
+          "text": "Composio lists Notion under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/managed-auth",
+              "title": "Composio managed-auth directory",
+              "retrievedAt": "2026-12-05",
+              "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "v-needownapp-managed",
+          "text": "Composio lists Notion under managed OAuth, so it can provide the OAuth app your users authorize: you don't need your own app to connect users.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/managed-auth",
+              "title": "Composio managed-auth directory",
+              "retrievedAt": "2026-12-06",
+              "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": {
+            "status": "corrected",
+            "note": "Reviewed 2026-12-05: \"Prototyping\" and production caveats were in no source; restated from Composio's directory."
+          }
+        },
+        {
+          "id": "v-needownapp-oauth",
+          "text": "An agent serving many users needs OAuth, not an API token. An API token is workspace-scoped to one workspace and not Marketplace-eligible.",
+          "tag": "T",
+          "sources": [
+            {
+              "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n1",
+              "title": "Hands-on test N1 (2026-12-05)",
+              "retrievedAt": "2026-12-05",
+              "quote": "Observed first-hand: A Notion connection can use an API token (workspace-scoped, one workspace, not Marketplace-eligible) or OAuth (user-scoped, multiple workspaces, Marketplace-eligible); an agent serving many users needs OAuth. The development workspace cannot be changed later. On screen: \"OAuth…"
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "v-needownapp-redirect",
+          "text": "For your own app with Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. They must match exactly.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+              "title": "Composio: white-labeling authentication",
+              "retrievedAt": "2026-12-06",
+              "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/notion",
+              "title": "Composio Notion toolkit page",
+              "retrievedAt": "2026-12-06",
+              "quote": "add the redirect URI `https://backend.composio.dev/api/v1/auth-apps/add`. Use it exactly as shown: HTTPS, no trailing slash, no fragments or wildcards. It must exactly match the `oauth_redirect_uri` field in your Composio auth config."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": {
+            "status": "confirmed",
+            "note": "Reviewed 2026-12-05: The cited quote omitted the URL; the full sentences give it and the exact-match rule."
+          }
+        },
+        {
+          "id": "v-needownapp-invalid-client",
+          "text": "A community report says an invalid_client error at token exchange usually means the integration was created as Internal instead of Public. This is not confirmed by the official docs.",
+          "tag": "R",
+          "sources": [
+            {
+              "url": "https://community.latenode.com/t/getting-invalid-client-error-during-notion-oauth-token-exchange/32465",
+              "title": "Getting invalid_client error during Notion OAuth token exchange",
+              "retrievedAt": "2026-12-05",
+              "quote": "Make sure you’ve got a “Public integration” set up, not an “Internal integration” - internal ones don’t work with OAuth and you’ll get those invalid_client errors"
+            }
+          ],
+          "errorStrings": ["invalid_client"],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        }
+      ]
+    },
+    "scopes": {
+      "tiers": [
+        {
+          "scope": "Read content",
+          "tier": "unknown",
+          "claim": {
+            "id": "v-scope-read",
+            "text": "Notion uses capabilities, not OAuth scope strings. Read content is one capability you choose on the Configuration tab. Notion publishes no sensitivity tiers in these notes, so the tier is unknown.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "choose the connection's capabilities on the **Configuration** tab. Then copy your **OAuth client ID** and **OAuth client secret**"
+              },
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "title": "Hands-on test N2 (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        },
+        {
+          "scope": "Update content and Insert content",
+          "tier": "unknown",
+          "claim": {
+            "id": "v-scope-write",
+            "text": "Update and insert content are capabilities chosen on the Configuration tab. No review tier is stated, so it is unknown.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "choose the connection's capabilities on the **Configuration** tab. Then copy your **OAuth client ID** and **OAuth client secret**"
+              },
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "title": "Hands-on test N2 (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        },
+        {
+          "scope": "Read comments and Insert comments",
+          "tier": "unknown",
+          "claim": {
+            "id": "v-scope-comments",
+            "text": "Comment capabilities exist alongside content capabilities. No tier is stated, so it is unknown.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "title": "Hands-on test N2 (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        },
+        {
+          "scope": "User information (with or without email)",
+          "tier": "unknown",
+          "claim": {
+            "id": "v-scope-user",
+            "text": "User information can be requested with or without email. No tier is stated, so it is unknown.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "title": "Hands-on test N2 (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        }
+      ],
+      "options": [
+        {
+          "title": "Choose only the capabilities you need",
+          "tradeoff": "A shorter capability list shows users a smaller consent prompt, but the agent cannot do actions outside those capabilities.",
+          "claims": [
+            {
+              "id": "v-opt-capabilities",
+              "text": "The consent prompt lists the connection's capabilities, which you choose on the Configuration tab. The user can then select pages or cancel.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                  "title": "Public integrations",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "choose the connection's capabilities on the **Configuration** tab. Then copy your **OAuth client ID** and **OAuth client secret**"
+                },
+                {
+                  "url": "https://developers.notion.com/guides/get-started/authorization",
+                  "title": "Authorization",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "a prompt describes the connection capabilities, presented to the user as what the connection would like to be able to do in the workspace."
+                },
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "title": "Hands-on test N3 (2026-12-05)",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""
+                },
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "title": "Hands-on test N3 (2026-12-05)",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed",
+                "note": "Reviewed 2026-12-05: The Select pages and Cancel buttons were observed first-hand (N3)."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Use a scoped integration for internal use",
+          "tradeoff": "No Marketplace route and only the chosen workspaces can install it, but it suits internal tools.",
+          "claims": [
+            {
+              "id": "v-opt-scoped",
+              "text": "A scoped integration can be installed only in the chosen workspaces and cannot be listed on the Marketplace.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+                  "title": "OAuth integrations",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Only those workspaces can install it, and it cannot be listed on the Marketplace."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "title": "Use Composio's managed app while prototyping",
+          "tradeoff": "Fastest start, but production branding, scopes or quota may need your own app.",
+          "claims": [
+            {
+              "id": "v-opt-managed",
+              "text": "Composio's managed OAuth app for Notion lets you connect users without your own app.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/managed-auth",
+                  "title": "Composio managed-auth directory",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed",
+                "note": "Reviewed 2026-12-05: The directory lists Notion as managed; cited the sentence that says what that means."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "startNow": [
+      {
+        "id": "v-start-scope-decision",
+        "item": "Decide the installation scope before creating the connection",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-start-scope-claim",
+            "text": "Installation scope and development workspace are fixed at creation. If you pick specific workspaces and later want to list it, you must create a new connection.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "The workspace you're in becomes the connection's **development workspace**. It can't be changed later"
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "either **Any workspace** or **Or select 1 or more workspaces**. This can't be changed after creation."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Create a public Notion integration",
+                "retrievedAt": "2026-12-05",
+                "quote": "Installation scope is set once, at creation time, and can’t be changed afterward."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The quotes establish that scope and development workspace are fixed, but none of them says a new connection is needed to list a workspace-scoped connection, and the Any-workspace listing rule is not cited."
+            }
+          }
+        ]
+      },
+      {
+        "id": "v-start-marketplace-profile",
+        "item": "Set up a Marketplace profile if you plan to list",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-start-profile-claim",
+            "text": "Publishing a listing needs a connection owner who is also an owner or admin of your Marketplace profile. Listing is optional.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Public connections work independently of Marketplace listings."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "you need to be one of its connection owners and an owner or admin of your Marketplace profile."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "v-start-listing-review",
+        "item": "Submit the Marketplace listing early if you want it",
+        "owner": "provider",
+        "leadTime": {
+          "id": "v-start-listing-lead",
+          "text": "Notion says to expect an email reply within 5-10 business days after submission.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+              "title": "List on the Marketplace",
+              "retrievedAt": "2026-12-05",
+              "quote": "expect to hear back from our team within 5-10 business days via email."
+            },
+            {
+              "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+              "title": "List your connection on the Notion Marketplace",
+              "retrievedAt": "2026-12-05",
+              "quote": "After submission, expect to hear back from our team within 5-10 business days via email."
+            }
+          ],
+          "basis": "Notion's Marketplace listing guide",
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "claims": [
+          {
+            "id": "v-start-listing-claim",
+            "text": "A Notion security review is required before Marketplace listing. The OAuth flow works without it.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "Public connections must undergo a Notion security review before being listed on the Marketplace."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Public connections work independently of Marketplace listings."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "prereq-v-prereq-marketplace-profile",
+        "item": "Own a Marketplace profile as owner or admin",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-prereq-marketplace-profile",
+            "text": "To publish a Marketplace listing you must be a connection owner and an owner or admin of your Marketplace profile.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "you need to be one of its connection owners and an owner or admin of your Marketplace profile."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+                "title": "List your connection on the Notion Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "To publish a connection, you need to be one of its connection owners and an owner or admin of your Marketplace profile."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "s-create-connection",
+        "stage": "testing",
+        "journeyState": "S3",
+        "title": "Create an OAuth connection in the Developer portal",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-portal-location",
+            "text": "The Notion Developer portal is at app.notion.com/developers/connections. Create the OAuth integration there and fill in the form with your redirect URI(s) and installation scope.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "Fill out the form with your connection details, including your redirect URI(s) under the OAuth configuration section and the connection's installation scope"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The cited quote describes filling in the form but does not give the portal address app.notion.com/developers/connections."
+            }
+          },
+          {
+            "id": "s-new-connection-oauth",
+            "text": "Choose New connection, then under Authentication method choose OAuth, then add your redirect URIs.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "Under **Authentication method**, choose **OAuth**. Add your [redirect URIs]"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-oauth-needed",
+            "text": "An API token connection is workspace-scoped, covers one workspace and is not Marketplace-eligible. An agent serving many users needs OAuth.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n1",
+                "title": "Hands-on test N1 (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A Notion connection can use an API token (workspace-scoped, one workspace, not Marketplace-eligible) or OAuth (user-scoped, multiple workspaces, Marketplace-eligible); an agent serving many users needs OAuth. The development workspace cannot be changed later. On screen: \"OAuth…"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-dev-workspace",
+            "text": "The workspace you are in when you click New connection becomes the development workspace. It cannot be changed later.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "The workspace you're in becomes the connection's **development workspace**. It can't be changed later"
+              },
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n1",
+                "title": "Hands-on test N1 (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A Notion connection can use an API token (workspace-scoped, one workspace, not Marketplace-eligible) or OAuth (user-scoped, multiple workspaces, Marketplace-eligible); an agent serving many users needs OAuth. The development workspace cannot be changed later. On screen: \"OAuth…"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-terms",
+            "text": "Creating the connection accepts the Notion Developer Terms.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "title": "Hands-on test N2 (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-invalid-client",
+            "text": "A community report says an invalid_client error at the token exchange usually means the integration was created as Internal instead of Public. This is not confirmed by the official docs.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://community.latenode.com/t/getting-invalid-client-error-during-notion-oauth-token-exchange/32465",
+                "title": "Getting invalid_client error during Notion OAuth token exchange",
+                "retrievedAt": "2026-12-05",
+                "quote": "Make sure you’ve got a “Public integration” set up, not an “Internal integration” - internal ones don’t work with OAuth and you’ll get those invalid_client errors"
+              }
+            ],
+            "errorStrings": ["invalid_client"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://developers.notion.com/guides/get-started/authorization"
+      },
+      {
+        "id": "s-choose-install-scope",
+        "stage": "testing",
+        "journeyState": "S3",
+        "title": "Choose the installation scope at creation",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-scope-choice",
+            "text": "Installation scope must be chosen at creation: either Any workspace or Or select 1 or more workspaces. It cannot be changed afterward.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "either **Any workspace** or **Or select 1 or more workspaces**. This can't be changed after creation."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Create a public Notion integration",
+                "retrievedAt": "2026-12-05",
+                "quote": "Installation scope is set once, at creation time, and can’t be changed afterward."
+              }
+            ],
+            "basis": "Notion authorization guide",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-scope-private",
+            "text": "A scoped integration can only be installed in the chosen workspaces. It suits internal tools and cannot be listed on the Marketplace.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+                "title": "OAuth integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "Only those workspaces can install it, and it cannot be listed on the Marketplace."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-scope-relist",
+            "text": "If you pick specific workspaces and later want to list the connection, you must create a new connection.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Create a public Notion integration",
+                "retrievedAt": "2026-12-05",
+                "quote": "Installation scope is set once, at creation time, and can’t be changed afterward."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-public-for-users",
+            "text": "For users in many workspaces, Any workspace is likely the right choice.",
+            "tag": "I",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "either **Any workspace** or **Or select 1 or more workspaces**. This can't be changed after creation."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+                "title": "OAuth integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "Only those workspaces can install it, and it cannot be listed on the Marketplace."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "You can create and use a public connection without listing it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://developers.notion.com/guides/get-started/authorization"
+      },
+      {
+        "id": "s-register-composio-redirect",
+        "stage": "testing",
+        "journeyState": "S3",
+        "title": "Register the Composio redirect URI in the Notion console",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-composio-redirect",
+            "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the Notion developer console. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+                "title": "Composio: white-labeling authentication",
+                "retrievedAt": "2026-12-06",
+                "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+              },
+              {
+                "url": "https://docs.composio.dev/toolkits/notion",
+                "title": "Composio Notion toolkit page",
+                "retrievedAt": "2026-12-06",
+                "quote": "add the redirect URI `https://backend.composio.dev/api/v1/auth-apps/add`. Use it exactly as shown: HTTPS, no trailing slash, no fragments or wildcards. It must exactly match the `oauth_redirect_uri` field in your Composio auth config."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-05: Same as NOTION-6."
+            }
+          },
+          {
+            "id": "s-composio-legacy",
+            "text": "Composio's Notion toolkit page shows the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. It still works if you use it in both places.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://docs.composio.dev/toolkits/notion",
+                "title": "Composio Notion toolkit page",
+                "retrievedAt": "2026-12-06",
+                "quote": "add the redirect URI `https://backend.composio.dev/api/v1/auth-apps/add`. Use it exactly as shown: HTTPS, no trailing slash, no fragments or wildcards. It must exactly match the `oauth_redirect_uri` field in your Composio auth config."
+              },
+              {
+                "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+                "title": "Composio: white-labeling authentication",
+                "retrievedAt": "2026-12-06",
+                "quote": "Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-05: Cited Composio's Notion page, which shows the v1 URL."
+            }
+          },
+          {
+            "id": "s-composio-managed",
+            "text": "Composio lists Notion under managed OAuth, so it can provide the OAuth app your users authorize: you don't need your own app to connect users.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://docs.composio.dev/toolkits/managed-auth",
+                "title": "Composio managed-auth directory",
+                "retrievedAt": "2026-12-06",
+                "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-05: Same as NOTION-3."
+            }
+          }
+        ],
+        "officialLink": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview"
+      },
+      {
+        "id": "s-configure-capabilities",
+        "stage": "testing",
+        "journeyState": "S5",
+        "title": "Choose capabilities and copy client credentials",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-capabilities",
+            "text": "Notion uses capabilities, not OAuth scope strings. Choose them on the Configuration tab, then copy your OAuth client ID and OAuth client secret.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "choose the connection's capabilities on the **Configuration** tab. Then copy your **OAuth client ID** and **OAuth client secret**"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-capability-list",
+            "text": "Capabilities seen were read, update and insert content, comments, and user information with or without email.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "title": "Hands-on test N2 (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview"
+      },
+      {
+        "id": "s-configure-template",
+        "stage": "testing",
+        "journeyState": "S4",
+        "title": "Optionally add a template page for consent",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-template",
+            "text": "You can add the URL of a public Notion template page in the 'Notion URL for optional template' input under Basic information in the Configuration tab. Users can duplicate it during consent.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "add the URL of the Notion page you selected to the **Notion URL for optional template** input."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The quote names only the input; it does not mention a public page, Basic information, the Configuration tab, or users duplicating the page during consent."
+            }
+          }
+        ],
+        "officialLink": "https://developers.notion.com/guides/get-started/authorization"
+      },
+      {
+        "id": "s-test-own-account",
+        "stage": "testing",
+        "journeyState": "S6",
+        "title": "Run the authorization flow with your own account",
+        "owner": "agent",
+        "environment": "dev",
+        "claims": [
+          {
+            "id": "s-no-sandbox",
+            "text": "No review applies: a public OAuth connection was installable in any workspace immediately after creation. Only a Marketplace listing is reviewed.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "title": "Hands-on test N2 (2026-12-05)",
+                "retrievedAt": "2026-12-06",
+                "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-05: Same as NOTION-1."
+            }
+          },
+          {
+            "id": "s-auth-url",
+            "text": "The authorization URL starts at https://api.notion.com/v1/oauth/authorize. Required parameters are client_id, redirect_uri, response_type=code and owner=user. The state parameter is optional.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Notion: Authorization",
+                "retrievedAt": "2026-12-06",
+                "quote": "The URL begins with `https://api.notion.com/v1/oauth/authorize` and has the following parameters:"
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Notion: Authorization",
+                "retrievedAt": "2026-12-06",
+                "quote": "| `response_type` | Always use `code`. | ✅ |"
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Notion: Authorization",
+                "retrievedAt": "2026-12-06",
+                "quote": "| `owner` | Always use `user`. | ✅ |"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-05: The parameter table marks client_id, redirect_uri, response_type and owner required and state optional."
+            }
+          },
+          {
+            "id": "s-token-exchange",
+            "text": "Exchange the code with a POST to https://api.notion.com/v1/oauth/token using HTTP Basic auth of CLIENT_ID:CLIENT_SECRET, with grant_type authorization_code.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "The request is authorized using HTTP Basic Authentication. The credential is a colon-delimited combination of the connection's `CLIENT_ID` and `CLIENT_SECRET`"
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Notion: Authorization",
+                "retrievedAt": "2026-12-06",
+                "quote": "Next, send the `code` as part of a `POST` request to Notion’s token endpoint: [https://api.notion.com/v1/oauth/token](https://api.notion.com/v1/oauth/token)."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Notion: Authorization",
+                "retrievedAt": "2026-12-06",
+                "quote": "| `\"grant_type\"` | `string` | Always use `\"authorization_code\"`. | ✅ |"
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Notion: Authorization",
+                "retrievedAt": "2026-12-06",
+                "quote": "Next, send the `code` as part of a `POST` request to Notion’s token endpoint: [https://api.notion.com/v1/oauth/token](https://api.notion.com/v1/oauth/token)."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Notion: Authorization",
+                "retrievedAt": "2026-12-06",
+                "quote": "| `\"grant_type\"` | `string` | Always use `\"authorization_code\"`. | ✅ |"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-05: Added the sentences giving the endpoint and grant_type."
+            }
+          },
+          {
+            "id": "s-cancel-error",
+            "text": "If the user cancels, Notion redirects to your redirect URI with error=access_denied.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "www.example.com/my-redirect-uri?error=access_denied&state="
+              }
+            ],
+            "errorStrings": ["error=access_denied"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-token-error",
+            "text": "Token request failures return a JSON body with an error field using standard OAuth error codes.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "the response contains a JSON-encoded body with an `\"error\"` field. Notion uses the common error codes from the OAuth specification."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-incomplete-exchange",
+            "text": "If the user clicks Allow access but the token exchange is not completed, the connection gets no access to the selected pages.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "the connection will *not* have access to the pages that were selected."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-invalid-state",
+            "text": "Cancelling an authorisation that Composio did not start returns to Composio with 'Connection failed: Invalid state'. This is expected.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n4",
+                "title": "Hands-on test N4 (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: Cancelling an authorisation that Composio did not start returns to Composio with \"Connection failed: Invalid state\"; this is expected. On screen: \"Invalid state\""
+              }
+            ],
+            "errorStrings": ["Connection failed: Invalid state"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://developers.notion.com/guides/get-started/authorization"
+      },
+      {
+        "id": "s-manage-access",
+        "stage": "private",
+        "journeyState": "S6",
+        "title": "Share management of the connection with teammates",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-scoped-manage",
+            "text": "For a scoped OAuth integration, the creator and every workspace owner of the development workspace can manage it.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+                "title": "OAuth integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "The person who creates an OAuth integration and every workspace owner of its development workspace can manage it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-public-manage",
+            "text": "Workspace owners do not manage a public integration by default. Share the connection with teammates to let them help.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "Workspace owners don't manage a public integration by default."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The quote supports the first sentence, but sharing the connection with teammates to let them help manage it is not in the quote."
+            }
+          },
+          {
+            "id": "s-internal-owner",
+            "text": "Creating an internal (non-OAuth) connection requires being a workspace owner.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "You are required to be a workspace owner to create a connection."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The quote says being a workspace owner is required to create 'a connection' and does not limit this to internal, non-OAuth connections."
+            }
+          },
+          {
+            "id": "s-per-user",
+            "text": "Authorization is per user. Each person who wants to use the app must go through the flow individually.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "each prospective user needs to individually follow the auth flow for the connection."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview"
+      },
+      {
+        "id": "s-go-public",
+        "stage": "public",
+        "journeyState": "S11",
+        "title": "Serve live users with a public connection",
+        "owner": "developer",
+        "environment": "prod",
+        "claims": [
+          {
+            "id": "s-public-no-review",
+            "text": "A public OAuth connection was installable in any workspace immediately after creation, with no review.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "title": "Hands-on test N2 (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "You can create and use a public connection without listing it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-listing-optional",
+            "text": "Marketplace listing is optional. The OAuth flow works without it.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Public connections work independently of Marketplace listings."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Create a public Notion integration",
+                "retrievedAt": "2026-12-05",
+                "quote": "Public connections must undergo a Notion security review before being listed on the Marketplace. You can create and use a public connection without listing it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview"
+      },
+      {
+        "id": "s-prepare-listing",
+        "stage": "public",
+        "journeyState": "S7",
+        "title": "Prepare a Marketplace listing (optional)",
+        "owner": "developer",
+        "checklist": [
+          {
+            "item": "Public connection with Any workspace installation scope",
+            "claim": {
+              "id": "s-cl-scope",
+              "text": "Only public connections with the Any workspace installation scope can be listed. Internal and selected-workspace connections are not eligible.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                  "title": "List on the Marketplace",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Only public connections with an installation scope of **Any workspace** can be listed on the Marketplace."
+                },
+                {
+                  "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+                  "title": "List your connection on the Notion Marketplace",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Only public connections with an installation scope of Any workspace can be listed on the Marketplace."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          },
+          {
+            "item": "Connection owner and Marketplace profile owner or admin",
+            "claim": {
+              "id": "s-cl-roles",
+              "text": "To publish you must be a connection owner and an owner or admin of your Marketplace profile.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                  "title": "List on the Marketplace",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "you need to be one of its connection owners and an owner or admin of your Marketplace profile."
+                },
+                {
+                  "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+                  "title": "List your connection on the Notion Marketplace",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "To publish a connection, you need to be one of its connection owners and an owner or admin of your Marketplace profile."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          },
+          {
+            "item": "Notion security review",
+            "claim": {
+              "id": "s-cl-security",
+              "text": "Public connections must undergo a Notion security review before being listed on the Marketplace.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                  "title": "Public integrations",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Public connections must undergo a Notion security review before being listed on the Marketplace."
+                },
+                {
+                  "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                  "title": "Create a public Notion integration",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Public connections must undergo a Notion security review before being listed on the Marketplace. You can create and use a public connection without listing it."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          }
+        ],
+        "claims": [
+          {
+            "id": "s-listing-details",
+            "text": "The other listing details required by the form are not covered in the notes read, so they are unknown.",
+            "tag": "?",
+            "sources": [],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "unknown" }
+          }
+        ],
+        "officialLink": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md"
+      },
+      {
+        "id": "s-submit-listing",
+        "stage": "public",
+        "journeyState": "S8",
+        "title": "Submit the listing for review",
+        "owner": "developer",
+        "estTime": {
+          "id": "s-listing-wait",
+          "text": "Notion says to expect an email reply within 5-10 business days after you submit a Marketplace listing. This covers the listing only, not the OAuth app.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+              "title": "List on the Marketplace",
+              "retrievedAt": "2026-12-05",
+              "quote": "expect to hear back from our team within 5-10 business days via email."
+            },
+            {
+              "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+              "title": "List your connection on the Notion Marketplace",
+              "retrievedAt": "2026-12-05",
+              "quote": "After submission, expect to hear back from our team within 5-10 business days via email."
+            }
+          ],
+          "basis": "Notion Marketplace listing guide",
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "claims": [
+          {
+            "id": "s-submit-path",
+            "text": "Go to Listings > Connections in the Marketplace listing dashboard, choose Publish a connection under Drafts, fill in the details, save, then submit for review. You can also start from the Developer portal with Publish to Marketplace.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Under **Drafts**, select **Publish a connection**."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The quote only covers selecting Publish a connection under Drafts; the dashboard path, the save and submit steps, and the Developer portal option are not in it."
+            }
+          },
+          {
+            "id": "s-no-edit",
+            "text": "You cannot edit a listing while its submission is waiting for review. Track status under Listings > Connections.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "You can't edit a listing while its submission is waiting for review."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+                "title": "List your connection on the Notion Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "You can’t edit a listing while its submission is waiting for review."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The quotes support the no-edit rule, but tracking status under Listings > Connections is not in them."
+            }
+          }
+        ],
+        "officialLink": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md"
+      },
+      {
+        "id": "s-handle-feedback",
+        "stage": "public",
+        "journeyState": "S9",
+        "title": "Respond to rejection feedback and resubmit",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-rejection",
+            "text": "Rejection reasons include brand or trademark issues, quality concerns and unmet baseline criteria. Notion emails the reason and you can fix the issues and resubmit.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns"
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/publishing-integrations-to-notions-integration-gallery",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns to situations where the baseline connection criteria isn’t met."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The quotes list rejection reasons but do not say Notion emails the reason or that you can fix the issues and resubmit."
+            }
+          }
+        ],
+        "officialLink": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md"
+      },
+      {
+        "id": "s-store-tokens",
+        "stage": "after_approval",
+        "journeyState": "S12",
+        "title": "Store and refresh tokens for each user",
+        "owner": "agent",
+        "claims": [
+          {
+            "id": "s-store",
+            "text": "Store the access_token, refresh_token and bot_id from each authorization. Re-authorization may return a new token pair.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Notion: Authorization",
+                "retrievedAt": "2026-12-06",
+                "quote": "Store the token pair from each successful authorization response. This includes re-authorization of the same connection, where Notion may return a new `access_token` and `refresh_token`."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-05: Cited the sentence that gives the instruction to store the token pair."
+            }
+          },
+          {
+            "id": "s-refresh",
+            "text": "To refresh, POST to the same token endpoint with grant_type refresh_token and the refresh_token. Refreshing returns a new access token and a new refresh token.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "| `\"grant_type\"` | `string` | Always use `\"refresh_token\"`. | ✅ |"
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "Refreshing an access token will generate a new access token and a new refresh token."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Notion: Authorization",
+                "retrievedAt": "2026-12-06",
+                "quote": "Send the `refresh_token` provided from [Step 4] as part of a `POST` request to Notion’s token endpoint: https://api.notion.com/v1/oauth/token."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Notion: Authorization",
+                "retrievedAt": "2026-12-06",
+                "quote": "Send the `refresh_token` provided from [Step 4] as part of a `POST` request to Notion’s token endpoint: https://api.notion.com/v1/oauth/token."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-05: Added the sentence naming the same token endpoint."
+            }
+          }
+        ],
+        "officialLink": "https://developers.notion.com/guides/get-started/authorization"
+      }
+    ],
+    "afterApproval": [
+      {
+        "obligation": "Replace stored tokens whenever a refresh or re-authorization returns a new pair",
+        "recurrence": "On every refresh or re-authorization",
+        "claims": [
+          {
+            "id": "s-rotate-tokens",
+            "text": "Refreshing returns a new access token and a new refresh token, and re-authorization may return a new pair. Save the new values each time.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "Refreshing an access token will generate a new access token and a new refresh token."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "This includes re-authorization of the same connection, where Notion may return a new `access_token` and `refresh_token`."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-token-lifetime",
+            "text": "Token lifetime is not stated in the docs read, so it is unknown.",
+            "tag": "?",
+            "sources": [],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "unknown" }
+          }
+        ]
+      },
+      {
+        "obligation": "Listing re-review or periodic compliance requirements",
+        "claims": [
+          {
+            "id": "s-recurring-unknown",
+            "text": "The notes give no recurring re-verification, annual assessment or re-review rule for Notion, so these are unknown.",
+            "tag": "?",
+            "sources": [],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "unknown" }
+          }
+        ]
+      }
+    ],
+    "usersSee": {
+      "byStage": [
+        {
+          "stage": "testing",
+          "claims": [
+            {
+              "id": "s-see-capabilities",
+              "text": "The consent prompt describes the connection's capabilities as what the connection would like to be able to do in the workspace. The user can then select pages or cancel.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                  "title": "Public integrations",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "choose the connection's capabilities on the **Configuration** tab. Then copy your **OAuth client ID** and **OAuth client secret**"
+                },
+                {
+                  "url": "https://developers.notion.com/guides/get-started/authorization",
+                  "title": "Authorization",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "a prompt describes the connection capabilities, presented to the user as what the connection would like to be able to do in the workspace."
+                },
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "title": "Hands-on test N3 (2026-12-05)",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""
+                },
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "title": "Hands-on test N3 (2026-12-05)",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed",
+                "note": "Reviewed 2026-12-05: Same as NOTION-9."
+              }
+            },
+            {
+              "id": "s-see-select-pages",
+              "text": "The primary button on the consent screen is Select pages. If users select nothing, the agent connects but finds no content.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "title": "Hands-on test N3 (2026-12-05)",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see, so an agent whose users select nothing connects but finds no content. The footer names the redirect domain and says Notion does not review third-party connections. On…"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            {
+              "id": "s-see-picker",
+              "text": "The page picker only shows pages and databases the user has full access to.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/get-started/authorization",
+                  "title": "Authorization",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "The page picker only displays pages or databases to which a user has full access"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "stage": "private",
+          "claims": [
+            {
+              "id": "s-see-footer",
+              "text": "The consent footer names the redirect domain and says Notion does not review third-party connections.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "title": "Hands-on test N3 (2026-12-05)",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see, so an agent whose users select nothing connects but finds no content. The footer names the redirect domain and says Notion does not review third-party connections. On…"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            {
+              "id": "s-see-cancel",
+              "text": "If a user cancels, they return to your redirect URI with error=access_denied.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/get-started/authorization",
+                  "title": "Authorization",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "www.example.com/my-redirect-uri?error=access_denied&state="
+                }
+              ],
+              "errorStrings": ["error=access_denied"],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "stage": "public",
+          "claims": [
+            {
+              "id": "s-see-unpublished",
+              "text": "A public connection that is not listed on the Marketplace shows as Unpublished in the portal.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                  "title": "Hands-on test N2 (2026-12-05)",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            {
+              "id": "s-see-template",
+              "text": "If you added a template page, users can duplicate it during consent.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/get-started/authorization",
+                  "title": "Authorization",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "add the URL of the Notion page you selected to the **Notion URL for optional template** input."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "stage": "after_approval",
+          "claims": [
+            {
+              "id": "s-see-reauth",
+              "text": "Each user must authorize individually, and re-authorization may return a new token pair.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/get-started/authorization",
+                  "title": "Authorization",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "each prospective user needs to individually follow the auth flow for the connection."
+                },
+                {
+                  "url": "https://developers.notion.com/guides/get-started/authorization",
+                  "title": "Authorization",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "This includes re-authorization of the same connection, where Notion may return a new `access_token` and `refresh_token`."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        }
+      ],
+      "briefingNote": "When you connect Notion, you will see a Notion screen that lists what the app wants to be able to do in your workspace. The main button is Select pages. Choose the pages you want the agent to see. If you choose none, the connection works but the agent will find no content. The footer says Notion does not review third-party connections, so only continue if you trust this app. You can cancel at any time."
+    },
+    "blockers": [
+      {
+        "title": "Installation scope or development workspace chosen wrongly at creation",
+        "journeyState": "S2",
+        "cause": {
+          "id": "b-scope-fixed",
+          "text": "Installation scope ('Any workspace' or 'Or select 1 or more workspaces') cannot be changed after creation, and the development workspace cannot be changed later either.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+              "title": "Public integrations",
+              "retrievedAt": "2026-12-05",
+              "quote": "The workspace you're in becomes the connection's **development workspace**. It can't be changed later"
+            },
+            {
+              "url": "https://developers.notion.com/guides/get-started/authorization",
+              "title": "Authorization",
+              "retrievedAt": "2026-12-05",
+              "quote": "either **Any workspace** or **Or select 1 or more workspaces**. This can't be changed after creation."
+            },
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+              "title": "Create a public Notion integration",
+              "retrievedAt": "2026-12-05",
+              "quote": "Installation scope is set once, at creation time, and can’t be changed afterward."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-scope-new-connection",
+            "text": "If you picked specific workspaces and later want to list on the Marketplace, you must create a new connection with the 'Any workspace' scope.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Create a public Notion integration",
+                "retrievedAt": "2026-12-05",
+                "quote": "Installation scope is set once, at creation time, and can’t be changed afterward."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+                "title": "List your connection on the Notion Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Only public connections with an installation scope of Any workspace can be listed on the Marketplace."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Connection created as Internal instead of Public",
+        "journeyState": "S6",
+        "cause": {
+          "id": "b-invalid-client",
+          "text": "A community report says an invalid_client error at the token exchange usually means the integration was created as Internal instead of Public. This is not confirmed by official docs.",
+          "tag": "R",
+          "sources": [
+            {
+              "url": "https://community.latenode.com/t/getting-invalid-client-error-during-notion-oauth-token-exchange/32465",
+              "title": "Getting invalid_client error during Notion OAuth token exchange",
+              "retrievedAt": "2026-12-05",
+              "quote": "Make sure you’ve got a “Public integration” set up, not an “Internal integration” - internal ones don’t work with OAuth and you’ll get those invalid_client errors"
+            }
+          ],
+          "errorStrings": ["invalid_client"],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-invalid-client-fix",
+            "text": "Create the connection with OAuth as the authentication method, and check that the token request uses HTTP Basic auth of CLIENT_ID:CLIENT_SECRET with grant_type 'authorization_code'.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "Under **Authentication method**, choose **OAuth**. Add your [redirect URIs]"
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "The request is authorized using HTTP Basic Authentication. The credential is a colon-delimited combination of the connection's `CLIENT_ID` and `CLIENT_SECRET`"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "User cancels on the consent prompt",
+        "journeyState": "S5",
+        "cause": {
+          "id": "b-cancel",
+          "text": "If the user cancels, Notion redirects to your redirect URI with error=access_denied.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/get-started/authorization",
+              "title": "Authorization",
+              "retrievedAt": "2026-12-05",
+              "quote": "www.example.com/my-redirect-uri?error=access_denied&state="
+            }
+          ],
+          "errorStrings": ["access_denied"],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-cancel-retry",
+            "text": "Handle the error parameter on your redirect URI and let the user restart the authorization flow.",
+            "tag": "I",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "www.example.com/my-redirect-uri?error=access_denied&state="
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "each prospective user needs to individually follow the auth flow for the connection."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Agent connects but finds no content",
+        "journeyState": "S7",
+        "cause": {
+          "id": "b-no-pages",
+          "text": "On the consent screen the primary button is 'Select pages'. If users select nothing, the agent connects but finds no content. The page picker only shows pages and databases the user has full access to.",
+          "tag": "T",
+          "sources": [
+            {
+              "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+              "title": "Hands-on test N3 (2026-12-05)",
+              "retrievedAt": "2026-12-05",
+              "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see, so an agent whose users select nothing connects but finds no content. The footer names the redirect domain and says Notion does not review third-party connections. On…"
+            },
+            {
+              "url": "https://developers.notion.com/guides/get-started/authorization",
+              "title": "Authorization",
+              "retrievedAt": "2026-12-05",
+              "quote": "The page picker only displays pages or databases to which a user has full access"
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-no-pages-fix",
+            "text": "Tell users to select the pages the agent needs. Optionally add a public template page URL in 'Notion URL for optional template' under Basic information in the Configuration tab so users can duplicate it during consent.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "add the URL of the Notion page you selected to the **Notion URL for optional template** input."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "a prompt describes the connection capabilities, presented to the user as what the connection would like to be able to do in the workspace."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Token exchange not completed after Allow access",
+        "journeyState": "S6",
+        "cause": {
+          "id": "b-no-exchange",
+          "text": "If the user clicks Allow access but the flow is not completed with the token exchange, the connection gets no access to the selected pages.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/get-started/authorization",
+              "title": "Authorization",
+              "retrievedAt": "2026-12-05",
+              "quote": "the connection will *not* have access to the pages that were selected."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-no-exchange-fix",
+            "text": "Complete the POST to https://api.notion.com/v1/oauth/token and store access_token, refresh_token and bot_id. Token failures return a JSON body with an 'error' field using standard OAuth codes.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "The request is authorized using HTTP Basic Authentication. The credential is a colon-delimited combination of the connection's `CLIENT_ID` and `CLIENT_SECRET`"
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "the response contains a JSON-encoded body with an `\"error\"` field. Notion uses the common error codes from the OAuth specification."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/authorization",
+                "title": "Authorization",
+                "retrievedAt": "2026-12-05",
+                "quote": "This includes re-authorization of the same connection, where Notion may return a new `access_token` and `refresh_token`."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Marketplace listing rejected or locked",
+        "journeyState": "S9",
+        "cause": {
+          "id": "b-rejected",
+          "text": "Marketplace rejections have many causes, including brand or trademark issues, quality concerns and unmet baseline criteria. Notion emails the reason. A listing cannot be edited while its submission is waiting for review.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+              "title": "List on the Marketplace",
+              "retrievedAt": "2026-12-05",
+              "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns"
+            },
+            {
+              "url": "https://developers.notion.com/guides/get-started/publishing-integrations-to-notions-integration-gallery",
+              "title": "List on the Marketplace",
+              "retrievedAt": "2026-12-05",
+              "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns to situations where the baseline connection criteria isn’t met."
+            },
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+              "title": "List on the Marketplace",
+              "retrievedAt": "2026-12-05",
+              "quote": "You can't edit a listing while its submission is waiting for review."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-rejected-resubmit",
+            "text": "Fix the issues in the emailed feedback and resubmit. Track status under Listings > Connections.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns"
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/publishing-integrations-to-notions-integration-gallery",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns to situations where the baseline connection criteria isn’t met."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+                "title": "List your connection on the Notion Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "You can’t edit a listing while its submission is waiting for review."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-review-wait",
+            "text": "Notion says to expect an email reply within 5-10 business days after submission of a Marketplace listing. This applies to the listing only, not the OAuth app.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "expect to hear back from our team within 5-10 business days via email."
+              },
+              {
+                "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+                "title": "List your connection on the Notion Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "After submission, expect to hear back from our team within 5-10 business days via email."
+              }
+            ],
+            "basis": "Notion's Marketplace listing guide",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Not allowed to publish a listing",
+        "journeyState": "S8",
+        "cause": {
+          "id": "b-publish-perms",
+          "text": "To publish a listing you must be a connection owner and an owner or admin of your Marketplace profile. Only public connections with the 'Any workspace' scope can be listed.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+              "title": "List on the Marketplace",
+              "retrievedAt": "2026-12-05",
+              "quote": "you need to be one of its connection owners and an owner or admin of your Marketplace profile."
+            },
+            {
+              "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+              "title": "List your connection on the Notion Marketplace",
+              "retrievedAt": "2026-12-05",
+              "quote": "To publish a connection, you need to be one of its connection owners and an owner or admin of your Marketplace profile."
+            },
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+              "title": "List on the Marketplace",
+              "retrievedAt": "2026-12-05",
+              "quote": "Only public connections with an installation scope of **Any workspace** can be listed on the Marketplace."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-publish-share",
+            "text": "Ask a person with the needed roles to publish, or share the connection with teammates, because workspace owners do not manage a public integration by default.",
+            "tag": "I",
+            "sources": [
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                "title": "Public integrations",
+                "retrievedAt": "2026-12-05",
+                "quote": "Workspace owners don't manage a public integration by default."
+              },
+              {
+                "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+                "title": "List on the Marketplace",
+                "retrievedAt": "2026-12-05",
+                "quote": "you need to be one of its connection owners and an owner or admin of your Marketplace profile."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      }
+    ],
+    "adminKit": {
+      "when": [
+        {
+          "id": "b-admin-none-public",
+          "text": "A public connection with 'Any workspace' scope can be created and used without listing or review. The notes give no workspace-owner approval step for installing it.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+              "title": "Public integrations",
+              "retrievedAt": "2026-12-05",
+              "quote": "You can create and use a public connection without listing it."
+            },
+            {
+              "url": "https://developers.notion.com/guides/get-started/authorization",
+              "title": "Authorization",
+              "retrievedAt": "2026-12-05",
+              "quote": "You can start authorization as soon as you configure the integration's client credentials and redirect URI; Marketplace submission or review is not required."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-admin-scoped",
+          "text": "A scoped integration can only be installed in the workspaces chosen in the 'Installable in' field and cannot be listed on the Marketplace.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+              "title": "OAuth integrations",
+              "retrievedAt": "2026-12-05",
+              "quote": "Only those workspaces can install it, and it cannot be listed on the Marketplace."
+            },
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+              "title": "OAuth integrations",
+              "retrievedAt": "2026-12-05",
+              "quote": "The person who creates an OAuth integration and every workspace owner of its development workspace can manage it."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-admin-internal",
+          "text": "Creating an internal (non-OAuth) connection requires being a workspace owner.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/get-started/authorization",
+              "title": "Authorization",
+              "retrievedAt": "2026-12-05",
+              "quote": "You are required to be a workspace owner to create a connection."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        }
+      ],
+      "note": "Notion OAuth is authorized per user. Each person who wants to use the app goes through the consent flow and picks the pages to share. The notes show no workspace-owner approval step for a public connection. If your workspace uses a scoped integration, an owner of the development workspace can manage it."
+    },
+    "composio": {
+      "claims": [
+        {
+          "id": "b-composio-managed",
+          "text": "Composio offers a managed OAuth app for Notion, so you can prototype without your own app. Production branding, scopes or quota may still need your own app.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/managed-auth",
+              "title": "Composio managed-auth directory",
+              "retrievedAt": "2026-12-05",
+              "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-composio-redirect",
+          "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the Notion developer portal and set the same URL as oauth_redirect_uri in your Composio auth config. They must match exactly. The legacy callback https://backend.composio.dev/api/v1/auth-apps/add also works if used in both places.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+              "title": "Composio: white-labeling authentication",
+              "retrievedAt": "2026-12-05",
+              "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+            },
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+              "title": "Public integrations",
+              "retrievedAt": "2026-12-05",
+              "quote": "Under **Authentication method**, choose **OAuth**. Add your [redirect URIs]"
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-composio-creds",
+          "text": "Copy the OAuth client ID and OAuth client secret from the Configuration tab of your Notion connection into your Composio auth config.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+              "title": "Public integrations",
+              "retrievedAt": "2026-12-05",
+              "quote": "choose the connection's capabilities on the **Configuration** tab. Then copy your **OAuth client ID** and **OAuth client secret**"
+            },
+            {
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+              "title": "Composio: white-labeling authentication",
+              "retrievedAt": "2026-12-05",
+              "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-composio-state",
+          "text": "Cancelling an authorisation that Composio did not start returns to Composio with 'Connection failed: Invalid state'. This is expected.",
+          "tag": "T",
+          "sources": [
+            {
+              "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n4",
+              "title": "Hands-on test N4 (2026-12-05)",
+              "retrievedAt": "2026-12-05",
+              "quote": "Observed first-hand: Cancelling an authorisation that Composio did not start returns to Composio with \"Connection failed: Invalid state\"; this is expected. On screen: \"Invalid state\""
+            }
+          ],
+          "errorStrings": ["Connection failed: Invalid state"],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        }
+      ],
+      "callbackUri": {
+        "id": "composio.redirect-uri",
+        "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Composio's Notion toolkit page shows the legacy callback https://backend.composio.dev/api/v1/auth-apps/add, which still works if you use it in both places.",
+        "tag": "S",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+            "title": "Composio: white-labeling authentication",
+            "retrievedAt": "2026-12-05",
+            "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/notion",
+            "title": "Composio Notion toolkit page",
+            "retrievedAt": "2026-12-05",
+            "quote": "https://backend.composio.dev/api/v1/auth-apps/add"
+          }
+        ],
+        "lastChecked": "2026-12-05",
+        "check": { "status": "confirmed" }
+      }
+    },
+    "evidence": {
+      "conflicts": [],
+      "corrections": [],
+      "unknowns": [
+        {
+          "topic": "Access token and refresh token lifetime",
+          "howToFindOut": "Read the token response in your own test, or ask Notion developer support. The docs read give no lifetime."
+        },
+        {
+          "topic": "Whether installing a public connection ever requires workspace-owner approval",
+          "howToFindOut": "Test installing from a non-owner member account in a workspace, or check Notion's help center on workspace connection settings."
+        },
+        {
+          "topic": "Notion rate limits and costs for OAuth apps",
+          "howToFindOut": "Check the Notion API request limits page and pricing page."
+        },
+        {
+          "topic": "tokens",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "review",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "errors",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "test_mode",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "prerequisites",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "cost",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "wait",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        }
+      ]
+    }
+  },
+  "probes": [
+    {
+      "url": "https://api.notion.com/.well-known/openid-configuration",
+      "at": "2026-12-05T20:00:22.307Z",
+      "status": 400,
+      "summary": "No discovery document (HTTP 400)."
+    },
+    {
+      "url": "https://api.notion.com/.well-known/oauth-authorization-server",
+      "at": "2026-12-05T20:00:22.717Z",
+      "status": 400,
+      "summary": "No discovery document (HTTP 400)."
+    },
+    {
+      "url": "https://developers.notion.com/.well-known/openid-configuration",
+      "at": "2026-12-05T20:00:23.123Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://developers.notion.com/.well-known/oauth-authorization-server",
+      "at": "2026-12-05T20:00:23.816Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://www.notion.so/.well-known/openid-configuration",
+      "at": "2026-12-05T20:00:24.634Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://www.notion.so/.well-known/oauth-authorization-server",
+      "at": "2026-12-05T20:00:25.509Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://api.notion.com/v1/oauth/authorize?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
+      "at": "2026-12-05T20:00:25.812Z",
+      "status": 200,
+      "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
+    }
+  ],
+  "meta": {
+    "generatedAt": "2026-12-05T20:02:04.614Z",
+    "models": {
+      "resolve": "claude-sonnet-5-5",
+      "research": "claude-sonnet-5-5",
+      "draft": "claude-sonnet-5-5",
+      "selfcheck": "claude-opus-5-5"
+    },
+    "stageTimingsMs": {
+      "resolve": 12125,
+      "probes": 3894,
+      "research": 34082,
+      "draft": 37844,
+      "selfcheck": 30365
+    },
+    "tokens": { "input": 212702, "output": 30206 },
+    "sourcesRead": 57,
+    "partial": false,
+    "reviewedBy": "human"
+  }
+}

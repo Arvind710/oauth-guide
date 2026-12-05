@@ -1,0 +1,2548 @@
+{
+  "schemaVersion": 1,
+  "slug": "outlook",
+  "version": "01M93WSW01QESCS8Y22RP5ZR15",
+  "origin": "library",
+  "resolved": {
+    "product": "Outlook",
+    "provider": "Microsoft",
+    "devDomain": "learn.microsoft.com",
+    "authType": "oauth2",
+    "assumption": "I assumed 'Outlook' means Outlook mail (and calendar) accessed through Microsoft Graph. The older Outlook REST API v2.0 is retired, according to a third-party source (unipile.com). I did not verify that on an official Microsoft page. Apps register in Microsoft Entra, and the same OAuth flow covers other Microsoft 365 products.",
+    "alternatives": [
+      { "label": "Outlook Calendar (Microsoft)", "query": "Outlook Calendar" },
+      { "label": "Microsoft Teams (Microsoft 365)", "query": "Microsoft Teams" }
+    ]
+  },
+  "inputs": {
+    "assumedDefaults": [
+      "Audience not stated: all three stages (testing, private, public) are shown.",
+      "Account type not stated: the Blocked rating is not applied.",
+      "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+    ]
+  },
+  "pattern": "P4",
+  "providerPathRef": "microsoft@2026-12-05",
+  "sections": {
+    "verdict": {
+      "byStage": [
+        {
+          "stage": "testing",
+          "difficulty": "moderate",
+          "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+          "facts": {
+            "reviewRequired": false,
+            "securityAssessment": false,
+            "anyFee": false,
+            "oneOffCostUsd": null,
+            "prerequisites": [
+              { "kind": "off_console", "claimId": "v-prereq-tenant" }
+            ],
+            "endUserWarning": false,
+            "ineligibleAccountTypes": ["personal"],
+            "claimIds": [
+              "v-trigger-testing",
+              "v-review-testing",
+              "v-effort-testing",
+              "v-wait-testing",
+              "v-cost-oneoff-testing",
+              "v-prereq-tenant"
+            ]
+          },
+          "blockedWayOut": {
+            "id": "v-blocked-testing",
+            "text": "A developer with only a personal Outlook.com account cannot register an app. The Entra admin center shows AADSTS16000. The way out is to get a directory (tenant) from a work or school account, the Microsoft 365 Developer Program or an Azure sign-up.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5964218/personal-outlook-com-account-cannot-create-or-acce",
+                "title": "Personal Outlook.com account cannot create or access an Entra tenant for Azure App Registration",
+                "retrievedAt": "2026-12-05",
+                "quote": "The selected user account does not exist in the \"Microsoft Services\" tenant."
+              },
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+                "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"
+              }
+            ],
+            "errorStrings": ["AADSTS16000"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "trigger": {
+            "id": "v-trigger-testing",
+            "text": "Registering an app in your own tenant and signing in with users from that tenant puts you in this stage. Registration is self-service.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Browse to **Identity** > **Applications** > **App registrations** and select **New registration**."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Select **Register** to complete the initial app registration."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Select this option if you're building an application for use only by users (or guests) in *your* tenant."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "reviewRequired": {
+            "id": "v-review-testing",
+            "text": "The registration docs describe no approval step. Registration ends with the Register button and an Overview pane showing the IDs.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Select **Register** to complete the initial app registration."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "effort": {
+            "id": "v-effort-testing",
+            "text": "Go to Identity > Applications > App registrations > New registration. Leave Redirect URI empty, then add it under Manage > Authentication > Platform configurations > Add a platform. Save the client ID, a credential for web apps, and the redirect URI.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Browse to **Identity** > **Applications** > **App registrations** and select **New registration**."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Don't enter anything for **Redirect URI (optional)**. You'll configure a redirect URI in the next section."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Under **Platform configurations**, select **Add a platform**."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "A client secret (application password), a certificate, or a federated identity credential. This property isn't needed for public clients like native, mobile, and single page applications."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "wait": {
+            "claim": {
+              "id": "v-wait-testing",
+              "text": "No wait is documented for registration. It is self-service.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                  "title": "Register an application with the Microsoft identity platform",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Select **Register** to complete the initial app registration."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            "unknown": true
+          },
+          "cost": {
+            "oneOff": {
+              "id": "v-cost-oneoff-testing",
+              "text": "No one-off cost is stated in the sources for registration. A free Azure account is the documented way to get a tenant.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                  "title": "Register an application with the Microsoft identity platform",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "A Microsoft Entra ID tenant. If you don't have a tenant, create a free Azure account to get free subscription."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          }
+        },
+        {
+          "stage": "private",
+          "difficulty": "moderate",
+          "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+          "facts": {
+            "reviewRequired": false,
+            "securityAssessment": false,
+            "anyFee": false,
+            "oneOffCostUsd": null,
+            "prerequisites": [
+              { "kind": "off_console", "claimId": "v-prereq-tenant" }
+            ],
+            "endUserWarning": false,
+            "ineligibleAccountTypes": ["personal"],
+            "claimIds": [
+              "v-trigger-private",
+              "v-review-private",
+              "v-effort-private",
+              "v-wait-private",
+              "v-cost-oneoff-private",
+              "v-prereq-tenant"
+            ]
+          },
+          "blockedWayOut": {
+            "id": "v-blocked-private",
+            "text": "A personal Microsoft account cannot register an app. Get a directory (tenant) from a work or school account, the Microsoft 365 Developer Program or an Azure sign-up first.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5964218/personal-outlook-com-account-cannot-create-or-acce",
+                "title": "Personal Outlook.com account cannot create or access an Entra tenant for Azure App Registration",
+                "retrievedAt": "2026-12-05",
+                "quote": "The selected user account does not exist in the \"Microsoft Services\" tenant."
+              },
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+                "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"
+              }
+            ],
+            "errorStrings": ["AADSTS16000"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "trigger": {
+            "id": "v-trigger-private",
+            "text": "Choosing 'Accounts in this organizational directory only' makes a single-tenant app for users and guests in your own tenant.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Select this option if you're building an application for use only by users (or guests) in *your* tenant."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "reviewRequired": {
+            "id": "v-review-private",
+            "text": "No Microsoft review is described for a single-tenant app. Users who have not consented are asked to consent after signing in. Some tenants require admin consent and then show AADSTS90094 or 'Need admin approval' to non-admin users.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Select **Register** to complete the initial app registration."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "If the user or administrator didn't consent to any permission, they're asked to consent to the required permissions."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5884635/admin-consent-is-required-for-the-permissions-requ",
+                "title": "Admin consent is required for the permissions requested by this application.",
+                "retrievedAt": "2026-12-05",
+                "quote": "If Do not allow user consent is selected, non-admin users will always see “Need admin approval” / AADSTS90094."
+              }
+            ],
+            "errorStrings": ["AADSTS90094", "Need admin approval"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "effort": {
+            "id": "v-effort-private",
+            "text": "A tenant admin can fix 'Need admin approval' by selecting 'Grant admin consent for <Organization>' in Enterprise applications. Also check that 'Assignment required' is off or that the user is assigned. Avoid prompt=consent, which can block non-admin users with AADSTS90094 even after tenant-wide admin consent.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5884635/admin-consent-is-required-for-the-permissions-requ",
+                "title": "Admin consent is required for the permissions requested by this application.",
+                "retrievedAt": "2026-12-05",
+                "quote": "If Do not allow user consent is selected, non-admin users will always see “Need admin approval” / AADSTS90094."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5847660/bug-report-prompt-consent-blocks-non-admin-users-e",
+                "title": "Bug Report: prompt=consent blocks non-admin users even when tenant-wide admin consent has been granted",
+                "retrievedAt": "2026-12-05",
+                "quote": "non-admin users are blocked with the \"Need admin approval\" (AADSTS90094) screen, even when a Global Administrator has already granted tenant-wide admin consent"
+              }
+            ],
+            "errorStrings": ["AADSTS90094"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "wait": {
+            "claim": {
+              "id": "v-wait-private",
+              "text": "No wait is documented. The time depends on how fast your tenant admin grants consent. Ask them.",
+              "tag": "?",
+              "sources": [],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "unknown" }
+            },
+            "unknown": true
+          },
+          "cost": {
+            "oneOff": {
+              "id": "v-cost-oneoff-private",
+              "text": "No cost is stated in the sources for single-tenant use.",
+              "tag": "?",
+              "sources": [],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "unknown" }
+            }
+          }
+        },
+        {
+          "stage": "public",
+          "difficulty": "very_hard",
+          "difficultyReason": "Very hard: review required (review assumed: not confirmed) and legal-entity or partner-programme prerequisite.",
+          "facts": {
+            "reviewRequired": "unknown",
+            "reviewKind": "review",
+            "securityAssessment": "unknown",
+            "anyFee": "unknown",
+            "oneOffCostUsd": null,
+            "prerequisites": [
+              { "kind": "off_console", "claimId": "v-prereq-tenant" },
+              { "kind": "partner_programme", "claimId": "v-prereq-partner" },
+              { "kind": "off_console", "claimId": "v-prereq-domain" }
+            ],
+            "endUserWarning": true,
+            "ineligibleAccountTypes": ["personal"],
+            "claimIds": [
+              "v-trigger-public",
+              "v-review-public",
+              "v-effort-public",
+              "v-wait-public",
+              "v-cost-oneoff-public",
+              "v-prereq-tenant",
+              "v-prereq-partner",
+              "v-prereq-domain"
+            ]
+          },
+          "blockedWayOut": {
+            "id": "v-blocked-public",
+            "text": "An app registered by a personal Microsoft account cannot be publisher verified. Register the app in an Entra tenant instead.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "An app registered by a personal Microsoft account cannot be publisher verified."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5964218/personal-outlook-com-account-cannot-create-or-acce",
+                "title": "Personal Outlook.com account cannot create or access an Entra tenant for Azure App Registration",
+                "retrievedAt": "2026-12-05",
+                "quote": "The selected user account does not exist in the \"Microsoft Services\" tenant."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "trigger": {
+            "id": "v-trigger-public",
+            "text": "Choosing 'Accounts in any organizational directory' (multitenant) lets users from any tenant sign in. Unverified multitenant apps likely hit admin-consent walls in other tenants.",
+            "tag": "I",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Select this option if you want users in *any* Microsoft Entra tenant to be able to use your application."
+              },
+              {
+                "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+                "title": "Microsoft Entra Multi-Tenant App Registration and Admin Consent",
+                "retrievedAt": "2026-12-05",
+                "quote": "Apps that read files, mail or calendars need admin consent in most tenants now."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5884635/admin-consent-is-required-for-the-permissions-requ",
+                "title": "Admin consent is required for the permissions requested by this application.",
+                "retrievedAt": "2026-12-05",
+                "quote": "If Do not allow user consent is selected, non-admin users will always see “Need admin approval” / AADSTS90094."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "reviewRequired": {
+            "id": "v-review-public",
+            "text": "Publisher verification is the documented step. Unverified multitenant apps cannot get user consent in tenants with risk-based step-up consent, and apps that read mail need admin consent in most tenants (reported). Whether Microsoft requires further review for Outlook mail scopes is not stated in these notes.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+                "title": "Microsoft Entra Multi-Tenant App Registration and Admin Consent",
+                "retrievedAt": "2026-12-05",
+                "quote": "Apps that read files, mail or calendars need admin consent in most tenants now."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "effort": {
+            "id": "v-effort-public",
+            "text": "Set the Publisher Domain under App registrations > your app > Branding to the domain verified in Partner Center, then add the MPN ID. Errors seen: 'The MPN ID you provided does not exist, or you do not have access to it' (MPNAccountNotFoundOrNoAccess), 'A verified publisher cannot be added to this application', and an MPN ID that has not completed vetting, possibly from sync lag where support may need to validate.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5959913/publisher-verification-blocked-by-missing-partner",
+                "title": "Publisher verification blocked by missing Partner Center tenant association (MPNAccountNotFoundOrNoAccess)",
+                "retrievedAt": "2026-12-05",
+                "quote": "The MPN ID you provided does not exist, or you do not have access to it."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5856489/mpn-id-verification-fails",
+                "title": "MPN id verification fails - Microsoft Q&A",
+                "retrievedAt": "2026-12-05",
+                "quote": "Update Publisher Domain in App Registration: In Microsoft Entra, go to App registrations > Your app > Branding"
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "The vetting status does not seem to have synced to the publisher verification service."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/763235/not-able-to-add-mpn-id-to-app-registration?page=1#answer-774035",
+                "title": "Not able to add MPN ID to App registration - Microsoft Q&A",
+                "retrievedAt": "2026-12-05",
+                "quote": "A verified publisher cannot be added to this application"
+              }
+            ],
+            "errorStrings": [
+              "MPNAccountNotFoundOrNoAccess",
+              "The MPN ID you provided does not exist, or you do not have access to it.",
+              "A verified publisher cannot be added to this application"
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "wait": {
+            "claim": {
+              "id": "v-wait-public",
+              "text": "Sources conflict and none is authoritative. A vendor guide says 1-5 business days with no source. A third-party guide says minutes once requirements are met, not counting Partner Center business verification. A Q&A answer says 1 to 2 weeks and links to a different process. The real wait is unknown. Start Partner Center verification and see what it shows.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://www.unipile.com/microsoft-graph-oauth-email/",
+                  "title": "Microsoft Graph OAuth: Authenticate Outlook and Microsoft 365 Mailboxes (2026 Guide)",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Requires Microsoft Partner Network (MPN) ID linked to a verified business identity. Takes 1-5 business days."
+                },
+                {
+                  "url": "https://nhimg.org/microsoft-365-app-compliance-and-publisher-verification-guide",
+                  "title": "Microsoft 365 App Compliance and Publisher Verification",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Verification is free and, Microsoft says, can take minutes when requirements are already met"
+                },
+                {
+                  "url": "https://learn.microsoft.com/en-us/answers/questions/1361241/my-company-is-microsoft-verified-publisher-what-is",
+                  "title": "My company is Microsoft verified publisher. What is the time line for windows verification to become active.",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "This should take 1 to 2 weeks to verify the Published app by Microsoft"
+                }
+              ],
+              "basis": "a vendor guide, a third-party guide and a Microsoft Q&A answer, none sourced",
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            "unknown": true
+          },
+          "cost": {
+            "oneOff": {
+              "id": "v-cost-oneoff-public",
+              "text": "One report says verification is free. No official cost is given in these notes, and Partner Center business verification costs are not covered.",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://nhimg.org/microsoft-365-app-compliance-and-publisher-verification-guide",
+                  "title": "Microsoft 365 App Compliance and Publisher Verification",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Verification is free and, Microsoft says, can take minutes when requirements are already met"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          }
+        }
+      ],
+      "doThisNext": {
+        "byState": {
+          "S0": "Start now: Get an Entra tenant.",
+          "S1": "Start now: Get an Entra tenant.",
+          "S1a": "Start now: Get an Entra tenant.",
+          "S1b": "Start now: Get an Entra tenant.",
+          "S2": "Start now: Get an Entra tenant.",
+          "S3": "Start now: Get an Entra tenant.",
+          "S4": "Start now: Get an Entra tenant.",
+          "S5": "Start now: Get an Entra tenant.",
+          "S6": "Start now: Get an Entra tenant.",
+          "S7": "Start now: Get an Entra tenant.",
+          "S8": "Add the MPN ID and wait for verification.",
+          "S9": "Resolve vetting sync problems.",
+          "S10": "Get admin consent in your own tenant.",
+          "S11": "Go live with production users.",
+          "S12": "You've reached the end of the path. See After approval for ongoing obligations."
+        },
+        "default": "Start now: Get an Entra tenant."
+      }
+    },
+    "needOwnApp": {
+      "managedAvailable": true,
+      "snapshotDate": "2026-12-05",
+      "claims": [
+        {
+          "id": "composio.managed",
+          "text": "Composio lists Outlook under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/managed-auth",
+              "title": "Composio managed-auth directory",
+              "retrievedAt": "2026-12-05",
+              "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "v-own-app-composio",
+          "text": "Composio offers a managed OAuth app for Outlook, so you can prototype without your own app. Production branding, scopes or quota may still need your own app.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/managed-auth",
+              "title": "Composio managed-auth directory",
+              "retrievedAt": "2026-12-05",
+              "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "v-own-app-shared-risk",
+          "text": "A reported maintainer concern: Microsoft can suspend a shared multi-tenant app globally if abuse is detected, which breaks every user at once. This favours your own app for production.",
+          "tag": "R",
+          "sources": [
+            {
+              "url": "https://github.com/littlebearapps/outlook-assistant/issues/147",
+              "title": "feat: publisher-verified shared multi-tenant app (one-click setup for read-only)",
+              "retrievedAt": "2026-12-05",
+              "quote": "Microsoft detects abuse → suspends the app globally - Every LBA user's Outlook Assistant breaks at once"
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "v-own-app-redirect",
+          "text": "If you use your own app with Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. They must match exactly.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+              "title": "Composio: white-labeling authentication",
+              "retrievedAt": "2026-12-05",
+              "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        }
+      ]
+    },
+    "scopes": {
+      "tiers": [
+        {
+          "scope": "offline_access",
+          "tier": "basic",
+          "claim": {
+            "id": "v-scope-offline",
+            "text": "offline_access is needed to get a refresh token. Without it, no refresh token is returned.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "A refresh token is only returned if you include `offline_access` as a `scope` parameter."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        },
+        {
+          "scope": "User.Read",
+          "tier": "basic",
+          "claim": {
+            "id": "v-scope-user-read",
+            "text": "User.Read is used in the official example for Outlook mail reads. The notes give no tier for it, so it is likely basic.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "scope=offline_access%20user.read%20mail.read"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "Appearing in the official example says nothing about its tier, so the 'likely basic' inference does not follow from the quote."
+            }
+          }
+        },
+        {
+          "scope": "Mail.Read",
+          "tier": "unknown",
+          "claim": {
+            "id": "v-scope-mail-read",
+            "text": "Mail.Read is used in the official example. Apps that read mail need admin consent in most tenants (reported).",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "scope=offline_access%20user.read%20mail.read"
+              },
+              {
+                "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+                "title": "Microsoft Entra Multi-Tenant App Registration and Admin Consent",
+                "retrievedAt": "2026-12-05",
+                "quote": "Apps that read files, mail or calendars need admin consent in most tenants now."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        }
+      ],
+      "options": [
+        {
+          "title": "Use read-only scopes",
+          "tradeoff": "Lowers risk and consent friction but the agent cannot send or change mail.",
+          "claims": [
+            {
+              "id": "v-opt-readonly",
+              "text": "A maintainer of a shared app chose read-only scopes because of suspension risk (reported).",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://github.com/littlebearapps/outlook-assistant/issues/147",
+                  "title": "feat: publisher-verified shared multi-tenant app (one-click setup for read-only)",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Microsoft detects abuse → suspends the app globally - Every LBA user's Outlook Assistant breaks at once"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "title": "Use the Composio managed app while prototyping",
+          "tradeoff": "No registration needed but production branding, scopes or quota may need your own app.",
+          "claims": [
+            {
+              "id": "v-opt-managed",
+              "text": "Composio's managed OAuth app lets you connect users without your own app while prototyping.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/managed-auth",
+                  "title": "Composio managed-auth directory",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "title": "Single-tenant app for your own organisation",
+          "tradeoff": "Avoids publisher verification but only your tenant's users and guests can use it.",
+          "claims": [
+            {
+              "id": "v-opt-single",
+              "text": "Choosing 'Accounts in this organizational directory only' is for use only by users or guests in your tenant.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                  "title": "Register an application with the Microsoft identity platform",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Select this option if you're building an application for use only by users (or guests) in *your* tenant."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        }
+      ]
+    },
+    "startNow": [
+      {
+        "id": "v-start-tenant",
+        "item": "Get an Entra tenant",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-start-tenant-claim",
+            "text": "A personal Microsoft account cannot register an app. You need a directory (tenant) from a work or school account, the Microsoft 365 Developer Program or an Azure sign-up.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "A Microsoft Entra ID tenant. If you don't have a tenant, create a free Azure account to get free subscription."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5964218/personal-outlook-com-account-cannot-create-or-acce",
+                "title": "Personal Outlook.com account cannot create or access an Entra tenant for Azure App Registration",
+                "retrievedAt": "2026-12-05",
+                "quote": "The selected user account does not exist in the \"Microsoft Services\" tenant."
+              },
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+                "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"
+              }
+            ],
+            "errorStrings": ["AADSTS16000"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "v-start-partner",
+        "item": "Start Partner Center verification",
+        "owner": "developer",
+        "leadTime": {
+          "id": "v-start-partner-lead",
+          "text": "The wait for publisher verification is unknown. Reports range from minutes to 1 to 2 weeks and none is authoritative.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://www.unipile.com/microsoft-graph-oauth-email/",
+              "title": "Microsoft Graph OAuth: Authenticate Outlook and Microsoft 365 Mailboxes (2026 Guide)",
+              "retrievedAt": "2026-12-05",
+              "quote": "Requires Microsoft Partner Network (MPN) ID linked to a verified business identity. Takes 1-5 business days."
+            },
+            {
+              "url": "https://nhimg.org/microsoft-365-app-compliance-and-publisher-verification-guide",
+              "title": "Microsoft 365 App Compliance and Publisher Verification",
+              "retrievedAt": "2026-12-05",
+              "quote": "Verification is free and, Microsoft says, can take minutes when requirements are already met"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/answers/questions/1361241/my-company-is-microsoft-verified-publisher-what-is",
+              "title": "My company is Microsoft verified publisher. What is the time line for windows verification to become active.",
+              "retrievedAt": "2026-12-05",
+              "quote": "This should take 1 to 2 weeks to verify the Published app by Microsoft"
+            }
+          ],
+          "basis": "three unsourced reports",
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "claims": [
+          {
+            "id": "v-start-partner-claim",
+            "text": "Publisher verification needs a verified Partner Center account (MPN) whose tenant association and domain match the app.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "In Partner Center Account settings > Tenants, confirm the app-registration tenant is associated with that same PGA."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "An app registered by a personal Microsoft account cannot be publisher verified."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "v-start-domain",
+        "item": "Verify a custom domain in the tenant",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-start-domain-claim",
+            "text": "The publisher domain must match the Partner Center verified email domain or a DNS-verified custom domain, and cannot be onmicrosoft.com.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "In Partner Center Account settings > Tenants, confirm the app-registration tenant is associated with that same PGA."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "prereq-v-prereq-tenant",
+        "item": "Get an Entra tenant",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-prereq-tenant",
+            "text": "You need a Microsoft Entra ID tenant to register an app. A free Azure account can provide one. A personal Microsoft account alone cannot register an app.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "A Microsoft Entra ID tenant. If you don't have a tenant, create a free Azure account to get free subscription."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5964218/personal-outlook-com-account-cannot-create-or-acce",
+                "title": "Personal Outlook.com account cannot create or access an Entra tenant for Azure App Registration",
+                "retrievedAt": "2026-12-05",
+                "quote": "The selected user account does not exist in the \"Microsoft Services\" tenant."
+              },
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+                "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"
+              }
+            ],
+            "errorStrings": ["AADSTS16000"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "prereq-v-prereq-partner",
+        "item": "Verify a Partner Center account",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-prereq-partner",
+            "text": "Publisher verification needs a verified Partner Center account (MPN). Use the global Partner ID, not a location-specific MPN ID. The app tenant must be associated under Partner Center > Account settings > Tenants.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "In Partner Center Account settings > Tenants, confirm the app-registration tenant is associated with that same PGA."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "An app registered by a personal Microsoft account cannot be publisher verified."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "prereq-v-prereq-domain",
+        "item": "Verify a custom domain",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-prereq-domain",
+            "text": "The verified email domain of the Partner Center account must match the app's publisher domain or a DNS-verified custom domain in the tenant. The publisher domain cannot be onmicrosoft.com.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "In Partner Center Account settings > Tenants, confirm the app-registration tenant is associated with that same PGA."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5856489/mpn-id-verification-fails",
+                "title": "MPN id verification fails - Microsoft Q&A",
+                "retrievedAt": "2026-12-05",
+                "quote": "Update Publisher Domain in App Registration: In Microsoft Entra, go to App registrations > Your app > Branding"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "s-get-tenant",
+        "stage": "testing",
+        "journeyState": "S2",
+        "title": "Get a Microsoft Entra tenant",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-tenant-required",
+            "text": "You need a Microsoft Entra ID tenant to register an app. If you do not have one, create a free Azure account.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "A Microsoft Entra ID tenant. If you don't have a tenant, create a free Azure account to get free subscription."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-tenant-personal-hands-on",
+            "text": "A personal Microsoft account cannot register an app. The Entra admin center repeatedly shows AADSTS16000 and a banner says creating applications outside a directory is deprecated. First get a directory from a work or school account, the Microsoft 365 Developer Program or an Azure sign-up.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+                "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"
+              }
+            ],
+            "errorStrings": [
+              "AADSTS16000",
+              "The ability to create applications outside of a directory has been deprecated."
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-tenant-role",
+            "text": "The least privileged role that can register an app is Cloud Application Administrator.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Cloud Application Administrator is the least privileged role supported to complete the steps in this article."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2"
+      },
+      {
+        "id": "s-register-app",
+        "stage": "testing",
+        "journeyState": "S3",
+        "title": "Register the app in Entra admin center",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-register-path",
+            "text": "Register in the Microsoft Entra admin center under Identity > Applications > App registrations > New registration, then select Register.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Browse to **Identity** > **Applications** > **App registrations** and select **New registration**."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Select **Register** to complete the initial app registration."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-register-selfservice",
+            "text": "Registration is self-service. The page describes no approval step.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Select **Register** to complete the initial app registration."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-register-ids",
+            "text": "Registration gives the app an Application (client) ID and an Object ID.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "**Application (client) ID** which uniquely identifies your application in the Microsoft cloud ecosystem, across all tenants."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-register-tenant-lock",
+            "text": "After creation, the app object cannot be moved to a different tenant.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Once created, the application object can't be moved between different tenants."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-register-audience-private",
+            "text": "For use only inside your own organisation, choose 'Accounts in this organizational directory only'. This makes a single-tenant app.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Select this option if you're building an application for use only by users (or guests) in *your* tenant."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-register-audience-public",
+            "text": "For a multitenant app, choose 'Accounts in any organizational directory'. To also reach personal accounts such as Outlook.com and Hotmail, choose 'Accounts in any organizational directory and personal Microsoft accounts'.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Select this option if you want users in *any* Microsoft Entra tenant to be able to use your application."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Select this option to target the widest set of customers."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-register-aadsts700016",
+            "text": "AADSTS700016 usually means a single-tenant registration or a wrong client ID or authority.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+                "title": "Microsoft Entra Multi-Tenant App Registration and Admin Consent",
+                "retrievedAt": "2026-12-05",
+                "quote": "AADSTS65001 (consent not granted), AADSTS90094 (the grant requires admin permission), and AADSTS700016 (the app was not found in the directory"
+              }
+            ],
+            "errorStrings": ["AADSTS700016"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2"
+      },
+      {
+        "id": "s-register-redirect",
+        "stage": "testing",
+        "journeyState": "S4",
+        "title": "Register the Composio redirect URI",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-redirect-empty",
+            "text": "Leave Redirect URI empty at registration. Add it afterwards under Manage > Authentication > Platform configurations > Add a platform.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Don't enter anything for **Redirect URI (optional)**. You'll configure a redirect URI in the next section."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Under **Platform configurations**, select **Add a platform**."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-redirect-platform",
+            "text": "Pick Web for server apps and Single-page application for JavaScript apps.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Under **Platform configurations**, select **Add a platform**."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-redirect-composio",
+            "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly. The legacy callback https://backend.composio.dev/api/v1/auth-apps/add still works if you use it in both places.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+                "title": "Composio: white-labeling authentication",
+                "retrievedAt": "2026-12-05",
+                "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-redirect-exact",
+            "text": "The redirect_uri in the request must exactly match a registered one.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "It must exactly match one of the redirect URIs you registered in the app registration portal, except it must be URL encoded."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-redirect-managed",
+            "text": "Composio offers a managed OAuth app for Outlook for prototyping. Production branding, scopes or quota may still need your own app.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://docs.composio.dev/toolkits/managed-auth",
+                "title": "Composio managed-auth directory",
+                "retrievedAt": "2026-12-05",
+                "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2"
+      },
+      {
+        "id": "s-credential",
+        "stage": "testing",
+        "journeyState": "S4",
+        "title": "Create a credential and choose the sign-in authority",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-credential-needed",
+            "text": "Save the client ID, a credential (secret, certificate or federated credential) and a redirect URI. Public clients do not need a credential.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "A client secret (application password), a certificate, or a federated identity credential. This property isn't needed for public clients like native, mobile, and single page applications."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-credential-web",
+            "text": "The client secret is required in the token request only for web apps.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "&client_secret=HF8Q~Krjqh4r...    // NOTE: Only required for web apps"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-authority",
+            "text": "The {tenant} value in the authorize and token URLs controls who can sign in: common, organizations, consumers, or a tenant ID or domain.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "`common` for both Microsoft accounts and work or school accounts\n`organizations` for work or school accounts only\n`consumers` for Microsoft accounts only"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-authority-personal",
+            "text": "Personal Microsoft accounts get AADSTS50020 unless the app allows them. Choose the account type that includes personal Microsoft accounts and use the /common authority.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/1179131/getting-aadsts500200-even-with-a-multitenant-and-p?page=1#answer-1173439",
+                "title": "Getting AADSTS500200 even with a Multitenant and personal accounts app",
+                "retrievedAt": "2026-12-05",
+                "quote": "Multitenant and personal accounts https://login.microsoftonline.com/common Personal accounts only https://login.microsoftonline.com/consumers"
+              }
+            ],
+            "errorStrings": ["AADSTS50020"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://learn.microsoft.com/en-us/graph/auth-v2-user"
+      },
+      {
+        "id": "s-scopes",
+        "stage": "testing",
+        "journeyState": "S5",
+        "title": "Choose scopes",
+        "owner": "agent",
+        "claims": [
+          {
+            "id": "s-scopes-format",
+            "text": "Send scopes space-separated in the required scope parameter. The Outlook mail example uses offline_access, user.read and mail.read.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "scope=offline_access%20user.read%20mail.read"
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "A space-separated list of the Microsoft Graph permissions that you want the user to consent to."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-scopes-offline",
+            "text": "A refresh token is returned only if offline_access is requested.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "A refresh token is only returned if you include `offline_access` as a `scope` parameter."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-scopes-offline-reported",
+            "text": "Without offline_access, users must sign in again roughly every 60-90 minutes.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://www.unipile.com/microsoft-graph-oauth-email/",
+                "title": "Microsoft Graph OAuth: Authenticate Outlook and Microsoft 365 Mailboxes (2026 Guide)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Without this scope, Microsoft does not issue a refresh token. Your users will need to re-authenticate every 60-90 minutes."
+              }
+            ],
+            "basis": "one vendor guide",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://learn.microsoft.com/en-us/graph/auth-v2-user"
+      },
+      {
+        "id": "s-test-own",
+        "stage": "testing",
+        "journeyState": "S6",
+        "title": "Test the flow with your own account",
+        "owner": "developer",
+        "environment": "dev",
+        "claims": [
+          {
+            "id": "s-test-state",
+            "text": "Verify that the state value on return matches the one you sent, to detect CSRF attacks.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "The app should verify that the state values in the request and response are identical."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-test-code",
+            "text": "The authorization code is short lived and typically expires after about 10 minutes.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "Authorization codes are short lived, typically they expire after about 10 minutes."
+              }
+            ],
+            "basis": "Microsoft auth-v2-user page",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-test-refresh",
+            "text": "Always store the newly returned refresh token in place of the old one. The page gives no exact refresh token lifetime.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "Replace the old refresh token with this newly acquired refresh token to ensure your refresh tokens remain valid for as long as possible."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-test-library",
+            "text": "Microsoft recommends using MSAL or a supported auth library instead of raw HTTP requests.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "Typically, you don't need to write raw HTTP requests and instead use a Microsoft-built or supported authentication library"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-test-prompt",
+            "text": "Using prompt=consent can block non-admin users with AADSTS90094 even after tenant-wide admin consent was granted.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5847660/bug-report-prompt-consent-blocks-non-admin-users-e",
+                "title": "Bug Report: prompt=consent blocks non-admin users even when tenant-wide admin consent has been granted",
+                "retrievedAt": "2026-12-05",
+                "quote": "non-admin users are blocked with the \"Need admin approval\" (AADSTS90094) screen, even when a Global Administrator has already granted tenant-wide admin consent"
+              }
+            ],
+            "errorStrings": ["AADSTS90094"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://learn.microsoft.com/en-us/graph/auth-v2-user"
+      },
+      {
+        "id": "s-private-admin-consent",
+        "stage": "private",
+        "journeyState": "S10",
+        "title": "Get admin consent in your own tenant",
+        "owner": "customer_admin",
+        "claims": [
+          {
+            "id": "s-admin-fix",
+            "text": "If non-admin users see 'Need admin approval' or AADSTS90094, an admin selects 'Grant admin consent for <Organization>' in Enterprise applications. Also check that 'Assignment required' is off or the user is assigned.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5884635/admin-consent-is-required-for-the-permissions-requ",
+                "title": "Admin consent is required for the permissions requested by this application.",
+                "retrievedAt": "2026-12-05",
+                "quote": "If Do not allow user consent is selected, non-admin users will always see “Need admin approval” / AADSTS90094."
+              }
+            ],
+            "errorStrings": ["AADSTS90094", "Need admin approval"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-admin-65001",
+            "text": "AADSTS65001 means consent was not granted.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+                "title": "Microsoft Entra Multi-Tenant App Registration and Admin Consent",
+                "retrievedAt": "2026-12-05",
+                "quote": "AADSTS65001 (consent not granted), AADSTS90094 (the grant requires admin permission), and AADSTS700016 (the app was not found in the directory"
+              }
+            ],
+            "errorStrings": ["AADSTS65001"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "s-publisher-prep",
+        "stage": "public",
+        "journeyState": "S7",
+        "title": "Prepare publisher verification",
+        "owner": "developer",
+        "estTime": {
+          "id": "s-publisher-wait-unknown",
+          "text": "The wait for publisher verification is unclear. Sources conflict: one vendor guide says 1-5 business days with no source, a third-party guide says minutes once requirements are met, and a Q&A answer says 1 to 2 weeks but links to a different process. Treat it as unknown.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://www.unipile.com/microsoft-graph-oauth-email/",
+              "title": "Microsoft Graph OAuth: Authenticate Outlook and Microsoft 365 Mailboxes (2026 Guide)",
+              "retrievedAt": "2026-12-05",
+              "quote": "Requires Microsoft Partner Network (MPN) ID linked to a verified business identity. Takes 1-5 business days."
+            },
+            {
+              "url": "https://nhimg.org/microsoft-365-app-compliance-and-publisher-verification-guide",
+              "title": "Microsoft 365 App Compliance and Publisher Verification",
+              "retrievedAt": "2026-12-05",
+              "quote": "Verification is free and, Microsoft says, can take minutes when requirements are already met"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/answers/questions/1361241/my-company-is-microsoft-verified-publisher-what-is",
+              "title": "My company is Microsoft verified publisher. What is the time line for windows verification to become active.",
+              "retrievedAt": "2026-12-05",
+              "quote": "This should take 1 to 2 weeks to verify the Published app by Microsoft"
+            }
+          ],
+          "basis": "a vendor guide, a third-party guide and a Microsoft Q&A answer, none citing a source",
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "checklist": [
+          {
+            "item": "Verified Partner Center account (MPN)",
+            "claim": {
+              "id": "s-check-mpn",
+              "text": "Publisher verification needs a verified Partner Center account (MPN). Use the global Partner ID, because location-specific MPN IDs are not supported.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                  "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "In Partner Center Account settings > Tenants, confirm the app-registration tenant is associated with that same PGA."
+                },
+                {
+                  "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                  "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "An app registered by a personal Microsoft account cannot be publisher verified."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          },
+          {
+            "item": "Verified domain matching the publisher domain",
+            "claim": {
+              "id": "s-check-domain",
+              "text": "The Partner Center verified email domain must match the app's publisher domain or a DNS-verified custom domain in the tenant. The publisher domain cannot be onmicrosoft.com.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                  "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "In Partner Center Account settings > Tenants, confirm the app-registration tenant is associated with that same PGA."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          },
+          {
+            "item": "App tenant associated with Partner Center",
+            "claim": {
+              "id": "s-check-tenant",
+              "text": "The app tenant must be associated under Partner Center > Account settings > Tenants.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                  "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "In Partner Center Account settings > Tenants, confirm the app-registration tenant is associated with that same PGA."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          }
+        ],
+        "claims": [
+          {
+            "id": "s-publisher-personal",
+            "text": "An app registered by a personal Microsoft account cannot be publisher verified.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "An app registered by a personal Microsoft account cannot be publisher verified."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-publisher-why",
+            "text": "Unverified multi-tenant apps cannot get user consent in tenants with risk-based step-up consent. Apps that read mail need admin consent in most tenants.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+                "title": "Microsoft Entra Multi-Tenant App Registration and Admin Consent",
+                "retrievedAt": "2026-12-05",
+                "quote": "Apps that read files, mail or calendars need admin consent in most tenants now."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-publisher-suspend",
+            "text": "One maintainer reports Microsoft can suspend a shared multi-tenant app globally if abuse is detected, so they chose read-only scopes.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://github.com/littlebearapps/outlook-assistant/issues/147",
+                "title": "feat: publisher-verified shared multi-tenant app (one-click setup for read-only)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Microsoft detects abuse → suspends the app globally - Every LBA user's Outlook Assistant breaks at once"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c"
+      },
+      {
+        "id": "s-publisher-submit",
+        "stage": "public",
+        "journeyState": "S8",
+        "title": "Add the MPN ID and wait for verification",
+        "owner": "provider",
+        "environment": "prod",
+        "claims": [
+          {
+            "id": "s-submit-mpnerr",
+            "text": "Adding the MPN ID fails with 'The MPN ID you provided does not exist, or you do not have access to it.' when the ID is wrong, the tenant is not associated, or the user lacks a role in Partner Center. The provider error is MPNAccountNotFoundOrNoAccess.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5959913/publisher-verification-blocked-by-missing-partner",
+                "title": "Publisher verification blocked by missing Partner Center tenant association (MPNAccountNotFoundOrNoAccess)",
+                "retrievedAt": "2026-12-05",
+                "quote": "The MPN ID you provided does not exist, or you do not have access to it."
+              }
+            ],
+            "errorStrings": [
+              "The MPN ID you provided does not exist, or you do not have access to it.",
+              "MPNAccountNotFoundOrNoAccess"
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-submit-domain",
+            "text": "A domain mismatch blocks adding an MPN ID. Set the Publisher Domain under App registrations > your app > Branding to the domain verified in Partner Center.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5856489/mpn-id-verification-fails",
+                "title": "MPN id verification fails - Microsoft Q&A",
+                "retrievedAt": "2026-12-05",
+                "quote": "Update Publisher Domain in App Registration: In Microsoft Entra, go to App registrations > Your app > Branding"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-submit-generic",
+            "text": "The portal shows 'A verified publisher cannot be added to this application' when the verification requirements are not met.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/763235/not-able-to-add-mpn-id-to-app-registration?page=1#answer-774035",
+                "title": "Not able to add MPN ID to App registration - Microsoft Q&A",
+                "retrievedAt": "2026-12-05",
+                "quote": "A verified publisher cannot be added to this application"
+              }
+            ],
+            "errorStrings": [
+              "A verified publisher cannot be added to this application"
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://learn.microsoft.com/en-us/answers/questions/5856489/mpn-id-verification-fails"
+      },
+      {
+        "id": "s-publisher-questions",
+        "stage": "public",
+        "journeyState": "S9",
+        "title": "Resolve vetting sync problems",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-vetting-lag",
+            "text": "A verified Partner Center account can still fail with an error saying the MPN ID has not completed vetting. The cause may be a sync lag, and support may need to validate it.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "The vetting status does not seem to have synced to the publisher verification service."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c"
+      },
+      {
+        "id": "s-public-live",
+        "stage": "public",
+        "journeyState": "S11",
+        "title": "Go live with production users",
+        "owner": "developer",
+        "environment": "prod",
+        "claims": [
+          {
+            "id": "s-live-admin",
+            "text": "Non-admin users see 'Need admin approval' or AADSTS90094 when the tenant selects 'Do not allow user consent' or the permissions need admin consent.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5884635/admin-consent-is-required-for-the-permissions-requ",
+                "title": "Admin consent is required for the permissions requested by this application.",
+                "retrievedAt": "2026-12-05",
+                "quote": "If Do not allow user consent is selected, non-admin users will always see “Need admin approval” / AADSTS90094."
+              }
+            ],
+            "errorStrings": ["AADSTS90094", "Need admin approval"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      }
+    ],
+    "afterApproval": [
+      {
+        "obligation": "Store each newly returned refresh token",
+        "recurrence": "on every token refresh",
+        "claims": [
+          {
+            "id": "s-after-refresh",
+            "text": "Replace the old refresh token with the newly returned one so refresh tokens stay valid as long as possible.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "Replace the old refresh token with this newly acquired refresh token to ensure your refresh tokens remain valid for as long as possible."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "obligation": "Rotate the client credential",
+        "recurrence": "unknown",
+        "claims": [
+          {
+            "id": "s-after-secret",
+            "text": "The notes do not state a secret rotation schedule or any re-verification interval for Outlook apps. This is unknown.",
+            "tag": "?",
+            "sources": [],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "unknown" }
+          }
+        ]
+      }
+    ],
+    "usersSee": {
+      "byStage": [
+        {
+          "stage": "testing",
+          "claims": [
+            {
+              "id": "s-users-testing",
+              "text": "After signing in, a user who has not yet consented is asked to consent to the requested permissions.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                  "title": "Get access on behalf of a user - Microsoft Graph",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "If the user or administrator didn't consent to any permission, they're asked to consent to the required permissions."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "stage": "private",
+          "claims": [
+            {
+              "id": "s-users-private",
+              "text": "Non-admin users see 'Need admin approval' (AADSTS90094) if the tenant blocks user consent until an admin grants it.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://learn.microsoft.com/en-us/answers/questions/5884635/admin-consent-is-required-for-the-permissions-requ",
+                  "title": "Admin consent is required for the permissions requested by this application.",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "If Do not allow user consent is selected, non-admin users will always see “Need admin approval” / AADSTS90094."
+                }
+              ],
+              "errorStrings": ["AADSTS90094", "Need admin approval"],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "stage": "public",
+          "claims": [
+            {
+              "id": "s-users-public",
+              "text": "Apps that read mail need admin consent in most tenants, so many users may be asked to get an admin to approve.",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+                  "title": "Microsoft Entra Multi-Tenant App Registration and Admin Consent",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Apps that read files, mail or calendars need admin consent in most tenants now."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        { "stage": "after_approval", "claims": [] }
+      ],
+      "briefingNote": "When you connect Outlook you will sign in with your Microsoft account and be asked to approve the permissions the app requests. In some organisations a non-admin user will see a 'Need admin approval' screen. If so, ask your IT admin to grant consent for the app."
+    },
+    "blockers": [
+      {
+        "title": "Personal Microsoft account cannot register an app",
+        "journeyState": "S2",
+        "cause": {
+          "id": "b-personal-account-register",
+          "text": "A personal Microsoft account cannot register an app. The Entra admin center repeatedly shows AADSTS16000 and a banner says: \"The ability to create applications outside of a directory has been deprecated.\"",
+          "tag": "T",
+          "sources": [
+            {
+              "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+              "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
+              "retrievedAt": "2026-12-05",
+              "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/answers/questions/5964218/personal-outlook-com-account-cannot-create-or-acce",
+              "title": "Personal Outlook.com account cannot create or access an Entra tenant for Azure App Registration",
+              "retrievedAt": "2026-12-05",
+              "quote": "The selected user account does not exist in the \"Microsoft Services\" tenant."
+            }
+          ],
+          "errorStrings": [
+            "AADSTS16000",
+            "The ability to create applications outside of a directory has been deprecated."
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-personal-account-tenant",
+            "text": "Get a directory (tenant) first, from a work or school account, the Microsoft 365 Developer Program or an Azure sign-up. Microsoft's docs say a free Azure account provides a tenant.",
+            "tag": "T",
+            "sources": [
+              {
+                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+                "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
+                "retrievedAt": "2026-12-05",
+                "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "A Microsoft Entra ID tenant. If you don't have a tenant, create a free Azure account to get free subscription."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5964218/personal-outlook-com-account-cannot-create-or-acce",
+                "title": "Personal Outlook.com account cannot create or access an Entra tenant for Azure App Registration",
+                "retrievedAt": "2026-12-05",
+                "quote": "The selected user account does not exist in the \"Microsoft Services\" tenant."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-register-role",
+            "text": "The least privileged role that can register an app is Cloud Application Administrator.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Cloud Application Administrator is the least privileged role supported to complete the steps in this article."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Publisher verification cannot add the MPN ID",
+        "journeyState": "S7",
+        "cause": {
+          "id": "b-mpn-add-fails",
+          "text": "Adding the MPN ID fails with \"The MPN ID you provided does not exist, or you do not have access to it.\" (MPNAccountNotFoundOrNoAccess). Causes: wrong MPN ID, tenant not associated with the Partner Center account, or the user lacks a role there. Other portal errors are \"A verified publisher cannot be added to this application\" when requirements are not met, and a domain mismatch.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/answers/questions/5959913/publisher-verification-blocked-by-missing-partner",
+              "title": "Publisher verification blocked by missing Partner Center tenant association (MPNAccountNotFoundOrNoAccess)",
+              "retrievedAt": "2026-12-05",
+              "quote": "The MPN ID you provided does not exist, or you do not have access to it."
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/answers/questions/5856489/mpn-id-verification-fails",
+              "title": "MPN id verification fails - Microsoft Q&A",
+              "retrievedAt": "2026-12-05",
+              "quote": "Update Publisher Domain in App Registration: In Microsoft Entra, go to App registrations > Your app > Branding"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/answers/questions/763235/not-able-to-add-mpn-id-to-app-registration?page=1#answer-774035",
+              "title": "Not able to add MPN ID to App registration - Microsoft Q&A",
+              "retrievedAt": "2026-12-05",
+              "quote": "A verified publisher cannot be added to this application"
+            }
+          ],
+          "errorStrings": [
+            "MPNAccountNotFoundOrNoAccess",
+            "The MPN ID you provided does not exist, or you do not have access to it.",
+            "A verified publisher cannot be added to this application"
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-mpn-tenant-assoc",
+            "text": "In Partner Center, go to Account settings > Tenants and confirm the app-registration tenant is associated with the same Partner Global Account. Use the global Partner ID, not a location-specific MPN ID.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "In Partner Center Account settings > Tenants, confirm the app-registration tenant is associated with that same PGA."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "An app registered by a personal Microsoft account cannot be publisher verified."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-mpn-domain",
+            "text": "On a domain mismatch, set the Publisher Domain under App registrations > your app > Branding to the domain verified in Partner Center. The publisher domain cannot be onmicrosoft.com.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5856489/mpn-id-verification-fails",
+                "title": "MPN id verification fails - Microsoft Q&A",
+                "retrievedAt": "2026-12-05",
+                "quote": "Update Publisher Domain in App Registration: In Microsoft Entra, go to App registrations > Your app > Branding"
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "In Partner Center Account settings > Tenants, confirm the app-registration tenant is associated with that same PGA."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-mpn-personal",
+            "text": "An app registered by a personal Microsoft account cannot be publisher verified.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "An app registered by a personal Microsoft account cannot be publisher verified."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-mpn-vetting-lag",
+            "text": "A verified Partner Center account can still fail with an error that the MPN ID has not completed vetting. The cause may be a sync lag between Partner Center and the verification service, and support may need to validate it.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+                "title": "Publisher verification fails with \"MPN ID has not completed the vetting process\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "The vetting status does not seem to have synced to the publisher verification service."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Users see Need admin approval",
+        "journeyState": "S9",
+        "cause": {
+          "id": "b-admin-approval",
+          "text": "Non-admin users see \"Need admin approval\" (AADSTS90094) when the tenant selects \"Do not allow user consent\" or the permissions need admin consent. Reports say apps that read mail need admin consent in most tenants.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/answers/questions/5884635/admin-consent-is-required-for-the-permissions-requ",
+              "title": "Admin consent is required for the permissions requested by this application.",
+              "retrievedAt": "2026-12-05",
+              "quote": "If Do not allow user consent is selected, non-admin users will always see “Need admin approval” / AADSTS90094."
+            },
+            {
+              "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+              "title": "Microsoft Entra Multi-Tenant App Registration and Admin Consent",
+              "retrievedAt": "2026-12-05",
+              "quote": "Apps that read files, mail or calendars need admin consent in most tenants now."
+            }
+          ],
+          "errorStrings": ["AADSTS90094", "Need admin approval"],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-admin-grant",
+            "text": "An admin selects \"Grant admin consent for <Organization>\" in Enterprise applications. Also check that \"Assignment required\" is off or the user is assigned.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5884635/admin-consent-is-required-for-the-permissions-requ",
+                "title": "Admin consent is required for the permissions requested by this application.",
+                "retrievedAt": "2026-12-05",
+                "quote": "If Do not allow user consent is selected, non-admin users will always see “Need admin approval” / AADSTS90094."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-prompt-consent",
+            "text": "Using prompt=consent can block non-admin users with AADSTS90094 even after tenant-wide admin consent was granted, so avoid that parameter for ordinary sign-ins.",
+            "tag": "I",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/5847660/bug-report-prompt-consent-blocks-non-admin-users-e",
+                "title": "Bug Report: prompt=consent blocks non-admin users even when tenant-wide admin consent has been granted",
+                "retrievedAt": "2026-12-05",
+                "quote": "non-admin users are blocked with the \"Need admin approval\" (AADSTS90094) screen, even when a Global Administrator has already granted tenant-wide admin consent"
+              }
+            ],
+            "errorStrings": ["AADSTS90094"],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "App not found or wrong account type",
+        "journeyState": "S8",
+        "cause": {
+          "id": "b-aadsts-account-type",
+          "text": "AADSTS700016 usually means a single-tenant registration or a wrong client ID or authority. Personal Microsoft accounts get AADSTS50020 unless the app allows them.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+              "title": "Microsoft Entra Multi-Tenant App Registration and Admin Consent",
+              "retrievedAt": "2026-12-05",
+              "quote": "AADSTS65001 (consent not granted), AADSTS90094 (the grant requires admin permission), and AADSTS700016 (the app was not found in the directory"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/answers/questions/1179131/getting-aadsts500200-even-with-a-multitenant-and-p?page=1#answer-1173439",
+              "title": "Getting AADSTS500200 even with a Multitenant and personal accounts app",
+              "retrievedAt": "2026-12-05",
+              "quote": "Multitenant and personal accounts https://login.microsoftonline.com/common Personal accounts only https://login.microsoftonline.com/consumers"
+            }
+          ],
+          "errorStrings": ["AADSTS700016", "AADSTS50020"],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-account-type-fix",
+            "text": "Pick the account type \"Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant) and personal Microsoft accounts\" and use the /common authority.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/answers/questions/1179131/getting-aadsts500200-even-with-a-multitenant-and-p?page=1#answer-1173439",
+                "title": "Getting AADSTS500200 even with a Multitenant and personal accounts app",
+                "retrievedAt": "2026-12-05",
+                "quote": "Multitenant and personal accounts https://login.microsoftonline.com/common Personal accounts only https://login.microsoftonline.com/consumers"
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Select this option to target the widest set of customers."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "`common` for both Microsoft accounts and work or school accounts\n`organizations` for work or school accounts only\n`consumers` for Microsoft accounts only"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-tenant-immovable",
+            "text": "After creation, the app object cannot be moved to a different tenant.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+                "title": "Register an application with the Microsoft identity platform",
+                "retrievedAt": "2026-12-05",
+                "quote": "Once created, the application object can't be moved between different tenants."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Consent not granted",
+        "journeyState": "S9",
+        "cause": {
+          "id": "b-consent-missing",
+          "text": "AADSTS65001 means consent was not granted, according to a reported source.",
+          "tag": "R",
+          "sources": [
+            {
+              "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+              "title": "Microsoft Entra Multi-Tenant App Registration and Admin Consent",
+              "retrievedAt": "2026-12-05",
+              "quote": "AADSTS65001 (consent not granted), AADSTS90094 (the grant requires admin permission), and AADSTS700016 (the app was not found in the directory"
+            }
+          ],
+          "errorStrings": ["AADSTS65001"],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-consent-prompt",
+            "text": "If neither the user nor an admin has consented, the user is asked to consent to the requested permissions after signing in.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "If the user or administrator didn't consent to any permission, they're asked to consent to the required permissions."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "No refresh token, users must sign in again",
+        "journeyState": "S11",
+        "cause": {
+          "id": "b-no-offline-access",
+          "text": "A refresh token is returned only if offline_access is requested. A vendor guide reports users must then sign in again roughly every 60-90 minutes.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+              "title": "Get access on behalf of a user - Microsoft Graph",
+              "retrievedAt": "2026-12-05",
+              "quote": "A refresh token is only returned if you include `offline_access` as a `scope` parameter."
+            },
+            {
+              "url": "https://www.unipile.com/microsoft-graph-oauth-email/",
+              "title": "Microsoft Graph OAuth: Authenticate Outlook and Microsoft 365 Mailboxes (2026 Guide)",
+              "retrievedAt": "2026-12-05",
+              "quote": "Without this scope, Microsoft does not issue a refresh token. Your users will need to re-authenticate every 60-90 minutes."
+            }
+          ],
+          "basis": "vendor guide (Unipile), reported",
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-add-offline-access",
+            "text": "Include offline_access in the scope parameter, for example scope=offline_access%20user.read%20mail.read. Replace the old refresh token with each newly returned one.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "scope=offline_access%20user.read%20mail.read"
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "A refresh token is only returned if you include `offline_access` as a `scope` parameter."
+              },
+              {
+                "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+                "title": "Get access on behalf of a user - Microsoft Graph",
+                "retrievedAt": "2026-12-05",
+                "quote": "Replace the old refresh token with this newly acquired refresh token to ensure your refresh tokens remain valid for as long as possible."
+              }
+            ],
+            "basis": "Example request in Microsoft's auth-v2-user guide",
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-05: The flagged \"number\" is URL encoding (%20) in Microsoft's example; added the basis."
+            }
+          }
+        ]
+      }
+    ],
+    "adminKit": {
+      "when": [
+        {
+          "id": "b-admin-when-consent",
+          "text": "A customer's administrator must grant consent when the tenant selects \"Do not allow user consent\" or the requested permissions need admin consent. Reports say mail-reading apps need admin consent in most tenants.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/answers/questions/5884635/admin-consent-is-required-for-the-permissions-requ",
+              "title": "Admin consent is required for the permissions requested by this application.",
+              "retrievedAt": "2026-12-05",
+              "quote": "If Do not allow user consent is selected, non-admin users will always see “Need admin approval” / AADSTS90094."
+            },
+            {
+              "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+              "title": "Microsoft Entra Multi-Tenant App Registration and Admin Consent",
+              "retrievedAt": "2026-12-05",
+              "quote": "Apps that read files, mail or calendars need admin consent in most tenants now."
+            }
+          ],
+          "errorStrings": ["AADSTS90094"],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-admin-unverified",
+          "text": "A reported source says unverified multi-tenant apps cannot get user consent in tenants with risk-based step-up consent.",
+          "tag": "R",
+          "sources": [
+            {
+              "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+              "title": "Microsoft Entra Multi-Tenant App Registration and Admin Consent",
+              "retrievedAt": "2026-12-05",
+              "quote": "Apps that read files, mail or calendars need admin consent in most tenants now."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-admin-where",
+          "text": "The administrator grants consent by selecting \"Grant admin consent for <Organization>\" in Enterprise applications.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/answers/questions/5884635/admin-consent-is-required-for-the-permissions-requ",
+              "title": "Admin consent is required for the permissions requested by this application.",
+              "retrievedAt": "2026-12-05",
+              "quote": "If Do not allow user consent is selected, non-admin users will always see “Need admin approval” / AADSTS90094."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        }
+      ],
+      "note": "Our app asks to read Outlook mail through Microsoft Graph. If users see \"Need admin approval\", please open Enterprise applications in the Microsoft Entra admin center, find our app, and select \"Grant admin consent for <Organization>\". Also check that \"Assignment required\" is off, or that the users are assigned to the app."
+    },
+    "composio": {
+      "claims": [
+        {
+          "id": "b-composio-managed",
+          "text": "Composio lists Outlook under managed OAuth, so it can provide the OAuth app your users authorize: you don't need your own app to connect users.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/managed-auth",
+              "title": "Composio managed-auth directory",
+              "retrievedAt": "2026-12-06",
+              "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": {
+            "status": "corrected",
+            "note": "Reviewed 2026-12-05: \"Prototype\" and production caveats were in no source; restated from Composio's directory."
+          }
+        },
+        {
+          "id": "b-composio-redirect",
+          "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI under Authentication > Add a platform in your Entra app, and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+              "title": "Composio: white-labeling authentication",
+              "retrievedAt": "2026-12-05",
+              "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+              "title": "Register an application with the Microsoft identity platform",
+              "retrievedAt": "2026-12-05",
+              "quote": "Under **Platform configurations**, select **Add a platform**."
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+              "title": "Get access on behalf of a user - Microsoft Graph",
+              "retrievedAt": "2026-12-05",
+              "quote": "It must exactly match one of the redirect URIs you registered in the app registration portal, except it must be URL encoded."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-composio-legacy",
+          "text": "Composio's Outlook toolkit page shows the legacy callback https://backend.composio.dev/api/v1/auth-apps/add, which still works if you use it in both places.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+              "title": "Composio: white-labeling authentication",
+              "retrievedAt": "2026-12-05",
+              "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-composio-creds",
+          "text": "Your Application (client) ID and client secret go into your Composio auth config. The secret is required for web apps.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+              "title": "Register an application with the Microsoft identity platform",
+              "retrievedAt": "2026-12-05",
+              "quote": "**Application (client) ID** which uniquely identifies your application in the Microsoft cloud ecosystem, across all tenants."
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+              "title": "Get access on behalf of a user - Microsoft Graph",
+              "retrievedAt": "2026-12-05",
+              "quote": "A client secret (application password), a certificate, or a federated identity credential. This property isn't needed for public clients like native, mobile, and single page applications."
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+              "title": "Get access on behalf of a user - Microsoft Graph",
+              "retrievedAt": "2026-12-05",
+              "quote": "&client_secret=HF8Q~Krjqh4r...    // NOTE: Only required for web apps"
+            },
+            {
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+              "title": "Composio: white-labeling authentication",
+              "retrievedAt": "2026-12-05",
+              "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/outlook",
+              "title": "Composio Outlook toolkit page",
+              "retrievedAt": "2026-12-06",
+              "quote": "Select **OAuth 2.0** and **Your Own Credentials**. Paste the Application (client) ID into **Client id** and the secret value into **Client secret**. Leave **Redirect URI** as shown."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/outlook",
+              "title": "Composio Outlook toolkit page",
+              "retrievedAt": "2026-12-06",
+              "quote": "Select **OAuth 2.0** and **Your Own Credentials**. Paste the Application (client) ID into **Client id** and the secret value into **Client secret**. Leave **Redirect URI** as shown."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": {
+            "status": "confirmed",
+            "note": "Reviewed 2026-12-05: Composio's Outlook page gives the auth-config fields."
+          }
+        }
+      ],
+      "callbackUri": {
+        "id": "composio.redirect-uri",
+        "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Composio's Outlook toolkit page shows the legacy callback https://backend.composio.dev/api/v1/auth-apps/add, which still works if you use it in both places.",
+        "tag": "S",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+            "title": "Composio: white-labeling authentication",
+            "retrievedAt": "2026-12-05",
+            "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/outlook",
+            "title": "Composio Outlook toolkit page",
+            "retrievedAt": "2026-12-05",
+            "quote": "https://backend.composio.dev/api/v1/auth-apps/add"
+          }
+        ],
+        "lastChecked": "2026-12-05",
+        "check": { "status": "confirmed" }
+      }
+    },
+    "evidence": {
+      "conflicts": [],
+      "corrections": [],
+      "unknowns": [
+        {
+          "topic": "Exact publisher verification wait time",
+          "howToFindOut": "Start verification in Partner Center and the Entra app Branding page and record the elapsed time, or ask Microsoft support."
+        },
+        {
+          "topic": "Refresh token lifetime",
+          "howToFindOut": "Microsoft's refresh token lifetime documentation; the auth-v2-user page gives no exact figure."
+        },
+        {
+          "topic": "Whether publisher verification is required for your target tenants",
+          "howToFindOut": "Test sign-in with a customer tenant that has restricted user consent, or ask the customer's administrator about their consent policy."
+        },
+        {
+          "topic": "Cost of Partner Center and MPN enrollment",
+          "howToFindOut": "Check Microsoft Partner Center enrollment pages before starting."
+        },
+        {
+          "topic": "review",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "test_mode",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "admin_gate",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "errors",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "consent_screen",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "after_approval",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "wait",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "cost",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        }
+      ]
+    }
+  },
+  "probes": [
+    {
+      "url": "https://login.microsoftonline.com/.well-known/openid-configuration",
+      "at": "2026-12-05T20:02:22.850Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://login.microsoftonline.com/.well-known/oauth-authorization-server",
+      "at": "2026-12-05T20:02:23.160Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://learn.microsoft.com/.well-known/openid-configuration",
+      "at": "2026-12-05T20:02:23.323Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://learn.microsoft.com/.well-known/oauth-authorization-server",
+      "at": "2026-12-05T20:02:23.989Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://entra.microsoft.com/.well-known/openid-configuration",
+      "at": "2026-12-05T20:02:24.733Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://entra.microsoft.com/.well-known/oauth-authorization-server",
+      "at": "2026-12-05T20:02:24.891Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://login.microsoftonline.com/%7Btenant%7D/oauth2/v2.0/authorize?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
+      "at": "2026-12-05T20:02:24.937Z",
+      "status": 200,
+      "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
+    }
+  ],
+  "meta": {
+    "generatedAt": "2026-12-05T20:03:53.354Z",
+    "models": {
+      "resolve": "claude-sonnet-5-5",
+      "research": "claude-sonnet-5-5",
+      "draft": "claude-sonnet-5-5",
+      "selfcheck": "claude-opus-5-5"
+    },
+    "stageTimingsMs": {
+      "resolve": 18131,
+      "probes": 2213,
+      "research": 36831,
+      "draft": 31776,
+      "selfcheck": 21886
+    },
+    "tokens": { "input": 235080, "output": 32328 },
+    "sourcesRead": 70,
+    "partial": false,
+    "reviewedBy": "human"
+  }
+}

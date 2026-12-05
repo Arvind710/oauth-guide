@@ -27,7 +27,8 @@ export interface GuideSummary {
   source: GuideSource;
 }
 
-const DATA = path.join(process.cwd(), "data");
+/** Data folder; tests point GUIDE_DATA_DIR at a fixture folder. */
+const dataDir = () => process.env.GUIDE_DATA_DIR ?? path.join(process.cwd(), "data");
 const SLUG = /^[a-z0-9][a-z0-9_-]*(~[0-9a-f]{8,12})?$/;
 const VERSION = /^[0-9A-HJKMNP-TV-Z]{26}$/;
 
@@ -36,14 +37,14 @@ export const isVersion = (v: string) => VERSION.test(v);
 
 async function readFileGuide(dir: "library" | "samples", slug: string): Promise<Guide | null> {
   if (!isSlug(slug)) return null;
-  const raw = await readFile(path.join(DATA, dir, `${slug}.json`), "utf8").catch(() => null);
+  const raw = await readFile(path.join(dataDir(), dir, `${slug}.json`), "utf8").catch(() => null);
   if (raw === null) return null;
   const parsed = Guide.safeParse(JSON.parse(raw));
   return parsed.success ? parsed.data : null;
 }
 
 async function listFileGuides(dir: "library" | "samples"): Promise<Guide[]> {
-  const names = await readdir(path.join(DATA, dir)).catch(() => [] as string[]);
+  const names = await readdir(path.join(dataDir(), dir)).catch(() => [] as string[]);
   const guides = await Promise.all(
     names.filter((n) => n.endsWith(".json")).map((n) => readFileGuide(dir, n.replace(/\.json$/, ""))),
   );

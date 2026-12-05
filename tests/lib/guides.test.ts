@@ -1,10 +1,12 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { fileGuides, listGuides, loadGuide, loadGuideVersion } from "@/lib/guides";
 import type { Guide } from "@/lib/schema/guide";
 import { keys } from "@/lib/store/keys";
 import { MemoryStore } from "@/lib/store/memory";
+import { useSamplesOnly } from "../fixtures/samples-only";
 
 const V1 = "01M90000000000000000000001";
 const V2 = "01M90000000000000000000002";
@@ -22,6 +24,8 @@ async function persist(s: MemoryStore, g: Guide) {
 }
 
 describe("guide loading", () => {
+  useSamplesOnly();
+
   it("serves samples when nothing else exists (read-only mode)", async () => {
     const loaded = await loadGuide("github", new MemoryStore());
     expect(loaded?.source).toBe("sample");
@@ -69,15 +73,24 @@ describe("guide loading", () => {
 });
 
 describe("library precedence", () => {
-  const file = path.join(process.cwd(), "data", "library", "gmail.json");
-  afterAll(() => rmSync(file, { force: true }));
+  // A temporary data folder, so the test never touches the committed library.
+  let dir = "";
+  beforeAll(() => {
+    dir = mkdtempSync(path.join(tmpdir(), "oauth-path-lib-"));
+    symlinkSync(path.join(process.cwd(), "data", "samples"), path.join(dir, "samples"));
+    mkdirSync(path.join(dir, "library"));
+    process.env.GUIDE_DATA_DIR = dir;
+  });
+  afterAll(() => {
+    delete process.env.GUIDE_DATA_DIR;
+    rmSync(dir, { recursive: true, force: true });
+  });
 
   it("a reviewed library guide wins over live and sample", async () => {
     const s = new MemoryStore();
     const g = await sample("gmail");
     await persist(s, { ...g, version: V1 });
-    mkdirSync(path.dirname(file), { recursive: true });
-    writeFileSync(file, JSON.stringify({ ...g, version: V2, origin: "library" }));
+    writeFileSync(path.join(dir, "library", "gmail.json"), JSON.stringify({ ...g, version: V2, origin: "library" }));
     expect(await loadGuide("gmail", s)).toMatchObject({ source: "library", guide: { version: V2 } });
     expect((await loadGuideVersion("gmail", V1, s))?.source).toBe("live");
   });

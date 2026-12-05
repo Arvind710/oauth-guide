@@ -13,10 +13,10 @@
         }
       ]
     },
+    "was": "[?] Notion has no separate sandbox or test mode for OAuth. You can start authorizing once the client credentials and redirect URI are set, with no review.",
     "reason": "\"No separate sandbox or test mode\" was in no source; restated what the hands-on test showed.",
     "evidence": "hands-on N2",
-    "kind": "fact",
-    "was": "[?] Notion has no separate sandbox or test mode for OAuth. You can start authorizing once the client credentials and redirect URI are set, with no review."
+    "kind": "fact"
   },
   {
     "claim": "s-no-sandbox",
@@ -32,10 +32,10 @@
         }
       ]
     },
+    "was": "[?] Notion has no separate sandbox or test mode for OAuth. You can start authorizing once client credentials and redirect URI are set, with no review.",
     "reason": "Same as NOTION-1.",
     "evidence": "hands-on N2",
-    "kind": "fact",
-    "was": "[?] Notion has no separate sandbox or test mode for OAuth. You can start authorizing once client credentials and redirect URI are set, with no review."
+    "kind": "fact"
   },
   {
     "claim": "v-needownapp-managed",
@@ -51,10 +51,10 @@
         }
       ]
     },
+    "was": "[?] Composio offers a managed OAuth app for Notion, so you can connect users while prototyping without your own app. Production branding, scopes or quota may still need your own app.",
     "reason": "\"Prototyping\" and production caveats were in no source; restated from Composio's directory.",
     "evidence": "Composio managed-auth directory",
-    "kind": "fact",
-    "was": "[?] Composio offers a managed OAuth app for Notion, so you can connect users while prototyping without your own app. Production branding, scopes or quota may still need your own app."
+    "kind": "fact"
   },
   {
     "claim": "v-opt-managed",
@@ -69,10 +69,10 @@
         }
       ]
     },
+    "was": "[?] Composio's managed OAuth app for Notion lets you connect users without your own app.",
     "reason": "The directory lists Notion as managed; cited the sentence that says what that means.",
     "evidence": "Composio managed-auth directory",
-    "kind": "citation",
-    "was": "[?] Composio's managed OAuth app for Notion lets you connect users without your own app."
+    "kind": "citation"
   },
   {
     "claim": "s-composio-managed",
@@ -88,10 +88,10 @@
         }
       ]
     },
+    "was": "[?] Composio offers a managed OAuth app for Notion for prototyping. Production branding, scopes or quota may still need your own app.",
     "reason": "Same as NOTION-3.",
     "evidence": "Composio managed-auth directory",
-    "kind": "fact",
-    "was": "[?] Composio offers a managed OAuth app for Notion for prototyping. Production branding, scopes or quota may still need your own app."
+    "kind": "fact"
   },
   {
     "claim": "v-needownapp-redirect",
@@ -112,10 +112,10 @@
         }
       ]
     },
+    "was": "[?] For your own app with Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. They must match exactly.",
     "reason": "The cited quote omitted the URL; the full sentences give it and the exact-match rule.",
     "evidence": "Composio white-labelling and Notion toolkit pages",
-    "kind": "citation",
-    "was": "[?] For your own app with Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. They must match exactly."
+    "kind": "citation"
   },
   {
     "claim": "s-composio-redirect",
@@ -136,10 +136,10 @@
         }
       ]
     },
+    "was": "[?] Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the Notion developer console. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
     "reason": "Same as NOTION-6.",
     "evidence": "Composio white-labelling and Notion toolkit pages",
-    "kind": "citation",
-    "was": "[?] Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the Notion developer console. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly."
+    "kind": "citation"
   },
   {
     "claim": "s-composio-legacy",
@@ -160,10 +160,10 @@
         }
       ]
     },
+    "was": "[?] Composio's Notion toolkit page shows the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. It still works if you use it in both places.",
     "reason": "Cited Composio's Notion page, which shows the v1 URL.",
     "evidence": "Composio Notion toolkit page",
-    "kind": "citation",
-    "was": "[?] Composio's Notion toolkit page shows the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. It still works if you use it in both places."
+    "kind": "citation"
   },
   {
     "claim": "v-opt-capabilities",
@@ -176,10 +176,10 @@
         "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""
       }
     ],
+    "was": "[?] The consent prompt lists the connection's capabilities, which you choose on the Configuration tab. The user can then select pages or cancel.",
     "reason": "The Select pages and Cancel buttons were observed first-hand (N3).",
     "evidence": "hands-on N3",
-    "kind": "citation",
-    "was": "[?] The consent prompt lists the connection's capabilities, which you choose on the Configuration tab. The user can then select pages or cancel."
+    "kind": "citation"
   },
   {
     "claim": "s-see-capabilities",
@@ -192,10 +192,10 @@
         "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""
       }
     ],
+    "was": "[?] The consent prompt describes the connection's capabilities as what the connection would like to be able to do in the workspace. The user can then select pages or cancel.",
     "reason": "Same as NOTION-9.",
     "evidence": "hands-on N3",
-    "kind": "citation",
-    "was": "[?] The consent prompt describes the connection's capabilities as what the connection would like to be able to do in the workspace. The user can then select pages or cancel."
+    "kind": "citation"
   },
   {
     "claim": "s-auth-url",
@@ -222,10 +222,10 @@
         }
       ]
     },
+    "was": "[?] The authorization URL starts at https://api.notion.com/v1/oauth/authorize. Required parameters are client_id, redirect_uri, response_type=code and owner=user. The state parameter is optional.",
     "reason": "The parameter table marks client_id, redirect_uri, response_type and owner required and state optional.",
     "evidence": "Notion authorization guide",
-    "kind": "citation",
-    "was": "[?] The authorization URL starts at https://api.notion.com/v1/oauth/authorize. Required parameters are client_id, redirect_uri, response_type=code and owner=user. The state parameter is optional."
+    "kind": "citation"
   },
   {
     "claim": "s-token-exchange",
@@ -244,10 +244,10 @@
         "quote": "| `\"grant_type\"` | `string` | Always use `\"authorization_code\"`. | ✅ |"
       }
     ],
+    "was": "[?] Exchange the code with a POST to https://api.notion.com/v1/oauth/token using HTTP Basic auth of CLIENT_ID:CLIENT_SECRET, with grant_type authorization_code.",
     "reason": "Added the sentences giving the endpoint and grant_type.",
     "evidence": "Notion authorization guide",
-    "kind": "citation",
-    "was": "[?] Exchange the code with a POST to https://api.notion.com/v1/oauth/token using HTTP Basic auth of CLIENT_ID:CLIENT_SECRET, with grant_type authorization_code."
+    "kind": "citation"
   },
   {
     "claim": "s-store",
@@ -262,10 +262,10 @@
         }
       ]
     },
+    "was": "[?] Store the access_token, refresh_token and bot_id from each authorization. Re-authorization may return a new token pair.",
     "reason": "Cited the sentence that gives the instruction to store the token pair.",
     "evidence": "Notion authorization guide",
-    "kind": "citation",
-    "was": "[?] Store the access_token, refresh_token and bot_id from each authorization. Re-authorization may return a new token pair."
+    "kind": "citation"
   },
   {
     "claim": "s-refresh",
@@ -278,9 +278,9 @@
         "quote": "Send the `refresh_token` provided from [Step 4] as part of a `POST` request to Notion’s token endpoint: https://api.notion.com/v1/oauth/token."
       }
     ],
+    "was": "[?] To refresh, POST to the same token endpoint with grant_type refresh_token and the refresh_token. Refreshing returns a new access token and a new refresh token.",
     "reason": "Added the sentence naming the same token endpoint.",
     "evidence": "Notion authorization guide",
-    "kind": "citation",
-    "was": "[?] To refresh, POST to the same token endpoint with grant_type refresh_token and the refresh_token. Refreshing returns a new access token and a new refresh token."
+    "kind": "citation"
   }
 ]

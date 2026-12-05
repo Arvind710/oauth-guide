@@ -1,0 +1,2809 @@
+{
+  "schemaVersion": 1,
+  "slug": "shopify",
+  "version": "01M93WWWEHG51KD1VAF13ZQHXC",
+  "origin": "library",
+  "resolved": {
+    "product": "Shopify Admin API (apps)",
+    "provider": "Shopify",
+    "devDomain": "shopify.dev",
+    "authType": "oauth2",
+    "assumption": "I assumed the Shopify Admin API, which lets apps act for a merchant's store. Shopify also has other APIs, such as the Storefront API and the Customer Account API. The authorize URL is per shop, so {shop} is the merchant's store domain.",
+    "alternatives": [
+      {
+        "label": "Shopify Customer Account API (shopper login)",
+        "query": "Shopify Customer Account API"
+      },
+      { "label": "Shopify Storefront API", "query": "Shopify Storefront API" }
+    ]
+  },
+  "inputs": {
+    "assumedDefaults": [
+      "Audience not stated: all three stages (testing, private, public) are shown.",
+      "Account type not stated: the Blocked rating is not applied.",
+      "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+    ]
+  },
+  "pattern": "P5",
+  "sections": {
+    "verdict": {
+      "byStage": [
+        {
+          "stage": "testing",
+          "difficulty": "moderate",
+          "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+          "facts": {
+            "reviewRequired": false,
+            "securityAssessment": false,
+            "anyFee": false,
+            "oneOffCostUsd": null,
+            "prerequisites": [
+              { "kind": "off_console", "claimId": "v-prereq-partner" }
+            ],
+            "endUserWarning": false,
+            "ineligibleAccountTypes": [],
+            "claimIds": [
+              "v-trigger-testing",
+              "v-review-testing",
+              "v-effort-testing",
+              "v-wait-testing",
+              "v-cost1-testing",
+              "v-prereq-partner"
+            ]
+          },
+          "trigger": {
+            "id": "v-trigger-testing",
+            "text": "Testing starts when you create an app in the Dev Dashboard and install it on a dev store.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "The Dev Dashboard is your central hub for creating and managing Shopify apps."
+              },
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Dev stores let you install and test your apps in realistic Shopify conditions on any plan without risk to a live store."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "reviewRequired": {
+            "id": "v-review-testing",
+            "text": "Custom distribution needs no approval, and it covers installs on dev stores. Dev stores let you install and test apps on any plan without risk to a live store.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+              },
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Dev stores let you install and test your apps in realistic Shopify conditions on any plan without risk to a live store."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "effort": {
+            "id": "v-effort-testing",
+            "text": "Partner staff need the 'Build and manage apps' permission to create apps and the 'Development stores' permission to create dev stores. Add the redirect URL as an allowed redirection URL in the Partner Dashboard. Register the Composio callback there too.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Partner staff members need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "The complete URL specified here must be added to your app as an allowed redirection URL, as defined in the Partner Dashboard."
+              },
+              {
+                "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+                "title": "Composio: white-labeling authentication",
+                "retrievedAt": "2026-12-05",
+                "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "wait": {
+            "claim": {
+              "id": "v-wait-testing",
+              "text": "No wait is stated for creating an app or a dev store in the sources.",
+              "tag": "?",
+              "sources": [],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "unknown" }
+            },
+            "unknown": true
+          },
+          "cost": {
+            "oneOff": {
+              "id": "v-cost1-testing",
+              "text": "No one-off cost is stated for testing on dev stores.",
+              "tag": "?",
+              "sources": [],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "unknown" }
+            }
+          }
+        },
+        {
+          "stage": "private",
+          "difficulty": "moderate",
+          "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+          "facts": {
+            "reviewRequired": false,
+            "securityAssessment": false,
+            "anyFee": false,
+            "oneOffCostUsd": null,
+            "prerequisites": [
+              { "kind": "off_console", "claimId": "v-prereq-partner" }
+            ],
+            "endUserWarning": false,
+            "ineligibleAccountTypes": [],
+            "claimIds": [
+              "v-trigger-private",
+              "v-review-private",
+              "v-effort-private",
+              "v-wait-private",
+              "v-cost1-private",
+              "v-prereq-partner"
+            ]
+          },
+          "trigger": {
+            "id": "v-trigger-private",
+            "text": "You move here when you install the app on a live store with custom distribution: one store, or several stores in the same Plus organization.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                "title": "Select a distribution method",
+                "retrievedAt": "2026-12-05",
+                "quote": "Optional: to limit your app to a single store, clear Allow multi-store installs for one Plus organization."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "reviewRequired": {
+            "id": "v-review-private",
+            "text": "Custom distribution needs no approval. You generate an install link and send it to the store owner. Shopify's billing system cannot be used with it.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                "title": "Select a distribution method",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you selected Custom distribution, then generate an install link and send it to the store owner."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "effort": {
+            "id": "v-effort-private",
+            "text": "Choose Custom distribution in the Dev Dashboard, enter the store's myshopify.com or admin.shopify.com domain, and click Generate link. The distribution method cannot be changed after selection. Multi-store installs need the Allow multi-store installs for one Plus organization option. Custom apps created before July 26, 2023 need Shopify Support to enable multi-store installs. A client store in a different organization is installed through the install link.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                "title": "Select a distribution method",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you selected Custom distribution, then generate an install link and send it to the store owner."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "You can't change the distribution method after you select it."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                "title": "Select a distribution method",
+                "retrievedAt": "2026-12-05",
+                "quote": "Optional: to limit your app to a single store, clear Allow multi-store installs for one Plus organization."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                "title": "Select a distribution method",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you created your custom app before July 26, 2023, then contact Shopify Support to enable multi-store installs."
+              },
+              {
+                "url": "https://community.shopify.dev/t/help-as-partner-creating-custom-app-for-client/36631",
+                "title": "Help as partner creating custom app for client",
+                "retrievedAt": "2026-12-05",
+                "quote": "The no_redirect=true link only installs the app; it doesn't initiate OAuth."
+              }
+            ],
+            "basis": "Shopify docs give the July 26, 2023 date",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "wait": {
+            "claim": {
+              "id": "v-wait-private",
+              "text": "No wait is stated for custom distribution. It needs no approval.",
+              "tag": "?",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution",
+                  "title": "About app distribution",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            "unknown": true
+          },
+          "cost": {
+            "oneOff": {
+              "id": "v-cost1-private",
+              "text": "No fee is stated for custom distribution.",
+              "tag": "?",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution",
+                  "title": "About app distribution",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          }
+        },
+        {
+          "stage": "public",
+          "difficulty": "very_hard",
+          "difficultyReason": "Very hard: review required and legal-entity or partner-programme prerequisite.",
+          "facts": {
+            "reviewRequired": true,
+            "reviewKind": "review",
+            "securityAssessment": "unknown",
+            "anyFee": true,
+            "oneOffCostUsd": 19,
+            "prerequisites": [
+              { "kind": "partner_programme", "claimId": "v-prereq-appstore" },
+              { "kind": "off_console", "claimId": "v-prereq-partner" }
+            ],
+            "endUserWarning": false,
+            "ineligibleAccountTypes": [],
+            "claimIds": [
+              "v-trigger-public",
+              "v-review-public",
+              "v-effort-public",
+              "v-wait-public",
+              "v-cost1-public",
+              "v-prereq-appstore",
+              "v-prereq-partner"
+            ]
+          },
+          "trigger": {
+            "id": "v-trigger-public",
+            "text": "You move here when the app must install on multiple stores that are not in one Plus organization. This needs public distribution. A community answer says unlisted and limited-visibility apps are still public distribution.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "Public distribution | Can be installed on multiple Shopify stores | Public | ... | Yes |"
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+              },
+              {
+                "url": "https://community.shopify.dev/t/unlisted-shopify-app-review-required-before-installation/33101",
+                "title": "Unlisted shopify app - Review Required Before Installation?",
+                "retrievedAt": "2026-12-05",
+                "quote": "an app review is required, as the app does need to have a Public distribution status in order to install it on multiple stores"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "reviewRequired": {
+            "id": "v-review-public",
+            "text": "Public distribution requires approval. You create the App Store listing and submit it. Status goes Draft, Submitted, Reviewed, Published. The app may be selected for an audit. Public apps must sync certain data with Shopify, and the page does not say which. Fields returning a customer's personal data need a separate approval.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "Public distribution | Can be installed on multiple Shopify stores | Public | ... | Yes |"
+              },
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "During the review process your app changes status: Draft, Submitted, Reviewed, and Published."
+              },
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Your app might be selected for an audit."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "Must sync certain data with Shopify"
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
+                "title": "About app authentication",
+                "retrievedAt": "2026-12-05",
+                "quote": "Fields that return a customer's personal data need a separate approval if your app is public."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "effort": {
+            "id": "v-effort-public",
+            "text": "Reported rejections cite Billing API non-compliance, a missing onboarding screencast, off-platform billing, and marketplace connectors. Clear test instructions and a screencast matter. A developer was blocked from resubmitting until a set date after a rejection.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://community.shopify.com/t/app-rejected-help-needed/36547",
+                "title": "App rejected - help needed - Shopify Community",
+                "retrievedAt": "2026-12-05",
+                "quote": "App was rejected during Shopify review for two main reasons: Billing API compliance and missing onboarding screencast."
+              },
+              {
+                "url": "https://community.shopify.com/t/shopify-app-reviewer-not-following-instructions/675124",
+                "title": "Shopify app reviewer not following instructions",
+                "retrievedAt": "2026-12-05",
+                "quote": "They then reject our app because it has off platform billing."
+              },
+              {
+                "url": "https://community.shopify.dev/t/my-app-was-rejected-because-shopify-considers-it-a-marketplace-connector/35502",
+                "title": "My app was rejected because Shopify considers it a \"marketplace connector\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "Shopify is not currently accepting apps that connect to a marketplace system outside of Shopify."
+              },
+              {
+                "url": "https://community.shopify.dev/t/has-anyone-experienced-an-unfair-app-review-process-like-this-with-shopify/39909",
+                "title": "Has anyone experienced an unfair app review process like this with Shopify?",
+                "retrievedAt": "2026-12-05",
+                "quote": "I have now been told that I cannot resubmit my app until November 21."
+              },
+              {
+                "url": "https://community.shopify.dev/t/app-review-rejections/39677",
+                "title": "App Review rejections",
+                "retrievedAt": "2026-12-05",
+                "quote": "The reviewer wasn’t following the testing instructions and went off-script."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          "wait": {
+            "claim": {
+              "id": "v-wait-public",
+              "text": "Shopify's confirmation email says review takes up to 2 weeks. Reports say it is often longer: about 30 days from staff, 1 to 1.5 months in a Shopify post, and 4-6+ weeks from developers. Unlisted apps get no faster review. The low and high days here are about 2 weeks and 6 weeks.",
+              "tag": "?",
+              "sources": [
+                {
+                  "url": "https://community.shopify.dev/t/shopify-app-review-taking-more-than-2-weeks-is-this-normal/29646",
+                  "title": "Shopify App Review Taking More Than 2 Weeks",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "I received the confirmation email saying that the review process can take up to 2 weeks."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/app-submission-submission-delay/32609",
+                  "title": "App Submission - Submission Delay - Shopify Developer Community Forums",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "The current waiting time for submissions is ~30 days, but we’re working on strategies to improve this."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+                  "title": "Longer App Store Review Times: What You Need to Know",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "For example currently it’s 1 to 1.5 month wait."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/app-store-review-updates-new-tools-to-speed-up-submissions/33472",
+                  "title": "App Store review updates: New tools to speed up submissions",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "When an app is in review for 4-6+ weeks, it puts developers in a difficult position."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/review-timeline-for-unlisted-shopify-app/29152",
+                  "title": "Review Timeline for Unlisted Shopify App",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "There’s currently no process to speed up a review for an unlisted app - these are treated the same as listed apps."
+                }
+              ],
+              "basis": "Shopify confirmation email and several forum reports",
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "downgraded",
+                "note": "The reports say 4-6+ weeks and 1 to 1.5 months, so capping the high end at about 6 weeks understates the evidence, which gives no upper bound."
+              }
+            },
+            "lowDays": 14,
+            "highDays": 42,
+            "unknown": false
+          },
+          "cost": {
+            "oneOff": {
+              "id": "v-cost1-public",
+              "text": "The one-time App Store registration fee is $19 USD.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share",
+                  "title": "Shopify: revenue share",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "To access the revenue share plan, you need to register with the Shopify App Store for a one-time fee of $19 USD per Partner account."
+                }
+              ],
+              "basis": "Shopify Partner Program glossary",
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed",
+                "note": "Reviewed 2026-12-05: The cited glossary tied $19 to the revenue-share programme; Shopify's revenue-share page says it is the App Store registration fee, per Partner account."
+              }
+            },
+            "recurring": {
+              "id": "v-cost-rec-public",
+              "text": "No recurring fee is stated in the notes. The glossary describes the fee as one-time to join the app revenue share program.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://help.shopify.com/en/partners/partner-program/glossary",
+                  "title": "Shopify Help Center - Partner Program glossary",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "A one-time $19 USD fee to join the app revenue share program."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          }
+        }
+      ],
+      "doThisNext": {
+        "byState": {
+          "S0": "Start now: Create a Partner account and a dev store.",
+          "S1": "Start now: Create a Partner account and a dev store.",
+          "S1a": "Start now: Create a Partner account and a dev store.",
+          "S1b": "Start now: Create a Partner account and a dev store.",
+          "S2": "Start now: Create a Partner account and a dev store.",
+          "S3": "Start now: Create a Partner account and a dev store.",
+          "S4": "Start now: Create a Partner account and a dev store.",
+          "S5": "Start now: Create a Partner account and a dev store.",
+          "S6": "Start now: Create a Partner account and a dev store.",
+          "S7": "Start now: Create a Partner account and a dev store.",
+          "S8": "Submit for review and wait.",
+          "S9": "Respond to reviewer feedback or rejection.",
+          "S10": "Get approved and published.",
+          "S11": "Onboard production merchants.",
+          "S12": "You've reached the end of the path. See After approval for ongoing obligations."
+        },
+        "default": "Start now: Create a Partner account and a dev store."
+      }
+    },
+    "needOwnApp": {
+      "managedAvailable": false,
+      "snapshotDate": "2026-12-05",
+      "claims": [
+        {
+          "id": "composio.managed",
+          "text": "Composio has no managed OAuth app for Shopify: you must create your own OAuth app and add its credentials to a Composio auth config.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/managed-auth",
+              "title": "Composio managed-auth directory",
+              "retrievedAt": "2026-12-05",
+              "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "v-own-app-composio",
+          "text": "Yes. Composio has no managed OAuth app for Shopify. You must create your own app and add its credentials to a Composio auth config.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/managed-auth",
+              "title": "Composio managed-auth directory",
+              "retrievedAt": "2026-12-05",
+              "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "v-own-app-redirect",
+          "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as an allowed redirection URL and set the same URL as oauth_redirect_uri in Composio. The legacy callback https://backend.composio.dev/api/v1/auth-apps/add also works if used in both places.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+              "title": "Composio: white-labeling authentication",
+              "retrievedAt": "2026-12-05",
+              "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+              "title": "Authorization code grant",
+              "retrievedAt": "2026-12-05",
+              "quote": "The complete URL specified here must be added to your app as an allowed redirection URL, as defined in the Partner Dashboard."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "v-own-app-distribution",
+          "text": "Each merchant store cannot get its own duplicated custom app as a workaround for public distribution. Many stores outside one Plus organization need public distribution.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://community.shopify.dev/t/unlisted-shopify-app-review-required-before-installation/33101",
+              "title": "Unlisted shopify app - Review Required Before Installation?",
+              "retrievedAt": "2026-12-05",
+              "quote": "an app review is required, as the app does need to have a Public distribution status in order to install it on multiple stores"
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution",
+              "title": "About app distribution",
+              "retrievedAt": "2026-12-05",
+              "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        }
+      ]
+    },
+    "scopes": {
+      "tiers": [
+        {
+          "scope": "Read and write scopes for the resources the agent uses",
+          "tier": "basic",
+          "claim": {
+            "id": "v-scope-general",
+            "text": "Authorize takes a comma-separated scope list. Include every scope the app needs. Write access includes read access. Shopify's tier names do not map to these notes, so the tier is likely basic for ordinary resources.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "You should include every scope your app needs, regardless of any previously requested scopes. Any permission to write a resource includes the permission to read it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The cited quote says nothing about scope tiers, so the inference that the tier is likely basic does not follow from it."
+            }
+          }
+        },
+        {
+          "scope": "Scopes returning customer personal data (protected customer data)",
+          "tier": "restricted",
+          "claim": {
+            "id": "v-scope-pcd",
+            "text": "Protected customer data places additional requirements on the app. Fields returning a customer's personal data need a separate approval if the app is public.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "Some data is considered protected customer data, and places additional requirements on your app."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
+                "title": "About app authentication",
+                "retrievedAt": "2026-12-05",
+                "quote": "Fields that return a customer's personal data need a separate approval if your app is public."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        }
+      ],
+      "options": [
+        {
+          "title": "Request only the scopes you need",
+          "tradeoff": "Narrower scopes and no protected customer data likely speed review, but the agent can do less.",
+          "claims": [
+            {
+              "id": "v-opt-narrow",
+              "text": "A third-party guide says requesting broad scopes and protected customer data without need slows review.",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://www.imaddhin.com/blog/shopify-app-development-ai-features",
+                  "title": "Shopify app development: public vs custom apps",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Requesting broad access scopes and protected customer data without needing them, which slows review and increases risk."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            },
+            {
+              "id": "v-opt-check",
+              "text": "Users can alter the requested scopes in the URL, so the app must check the granted scopes before using the token.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                  "title": "Authorization code grant",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "it’s possible for an app user to change the requested scope in the URL during the authorize phase, so the app should ensure that all required scopes are granted"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "title": "Use custom distribution",
+          "tradeoff": "No approval is needed, but it covers one store or stores in one Plus organization, and Shopify billing cannot be used.",
+          "claims": [
+            {
+              "id": "v-opt-custom",
+              "text": "Custom distribution needs no approval and installs on a single store, multiple stores in the same Plus organization, or dev stores. Shopify billing cannot be used.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution",
+                  "title": "About app distribution",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        }
+      ]
+    },
+    "startNow": [
+      {
+        "id": "v-start-review",
+        "item": "Prepare the App Store submission with clear test instructions and an onboarding screencast",
+        "owner": "developer",
+        "leadTime": {
+          "id": "v-lead-review",
+          "text": "Public review wait is reported at about 2 weeks to 6 weeks or more.",
+          "tag": "R",
+          "sources": [
+            {
+              "url": "https://community.shopify.dev/t/shopify-app-review-taking-more-than-2-weeks-is-this-normal/29646",
+              "title": "Shopify App Review Taking More Than 2 Weeks",
+              "retrievedAt": "2026-12-05",
+              "quote": "I received the confirmation email saying that the review process can take up to 2 weeks."
+            },
+            {
+              "url": "https://community.shopify.dev/t/app-store-review-updates-new-tools-to-speed-up-submissions/33472",
+              "title": "App Store review updates: New tools to speed up submissions",
+              "retrievedAt": "2026-12-05",
+              "quote": "When an app is in review for 4-6+ weeks, it puts developers in a difficult position."
+            },
+            {
+              "url": "https://community.shopify.dev/t/app-submission-submission-delay/32609",
+              "title": "App Submission - Submission Delay - Shopify Developer Community Forums",
+              "retrievedAt": "2026-12-05",
+              "quote": "The current waiting time for submissions is ~30 days, but we’re working on strategies to improve this."
+            }
+          ],
+          "basis": "Shopify confirmation email and forum reports",
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "claims": [
+          {
+            "id": "v-start-review-claim",
+            "text": "Reported rejections involved a missing onboarding screencast and reviewers not following test instructions.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://community.shopify.com/t/app-rejected-help-needed/36547",
+                "title": "App rejected - help needed - Shopify Community",
+                "retrievedAt": "2026-12-05",
+                "quote": "App was rejected during Shopify review for two main reasons: Billing API compliance and missing onboarding screencast."
+              },
+              {
+                "url": "https://community.shopify.dev/t/app-review-rejections/39677",
+                "title": "App Review rejections",
+                "retrievedAt": "2026-12-05",
+                "quote": "The reviewer wasn’t following the testing instructions and went off-script."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "v-start-partner",
+        "item": "Create a Partner account and a dev store",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-start-partner-claim",
+            "text": "A Partner account is required. Dev stores are created from the Dev Dashboard.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "You've created a Partner account. You've created an app that doesn't use a Shopify app template."
+              },
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "The Dev Dashboard is your central hub for creating and managing Shopify apps."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "v-start-distribution",
+        "item": "Decide the distribution method before choosing it",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-start-dist-claim",
+            "text": "The distribution method cannot be changed once selected. If you have separate dev and production apps, choose it on the production app.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "You can't change the distribution method after you select it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "prereq-v-prereq-partner",
+        "item": "Create a Partner account",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-prereq-partner",
+            "text": "The authorization code grant tutorial requires a Partner account and an app that does not use a Shopify app template.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "You've created a Partner account. You've created an app that doesn't use a Shopify app template."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "prereq-v-prereq-appstore",
+        "item": "Register for the Shopify App Store",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "v-prereq-appstore",
+            "text": "Public distribution requires registering for the Shopify App Store. The Partner Program glossary lists a one-time $19 USD registration fee.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "Public distribution also requires registering for the Shopify App Store, which has a one-time fee."
+              },
+              {
+                "url": "https://help.shopify.com/en/partners/partner-program/glossary",
+                "title": "Shopify Help Center - Partner Program glossary",
+                "retrievedAt": "2026-12-05",
+                "quote": "A one-time $19 USD fee to join the app revenue share program."
+              }
+            ],
+            "basis": "Shopify Partner Program glossary",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "s-create-partner-account",
+        "stage": "testing",
+        "journeyState": "S2",
+        "title": "Create a Partner account and check staff permissions",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-partner-account-required",
+            "text": "The authorization code grant tutorial requires a Partner account and an app that does not use a Shopify app template, because templates already implement the grant.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "You've created a Partner account. You've created an app that doesn't use a Shopify app template."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-partner-permissions",
+            "text": "Partner staff need the 'Build and manage apps' permission to create apps and the 'Development stores' permission to create dev stores.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Partner staff members need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-no-composio-managed",
+            "text": "Composio has no managed OAuth app for Shopify, so you must create your own app and add its credentials to a Composio auth config.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://docs.composio.dev/toolkits/managed-auth",
+                "title": "Composio managed-auth directory",
+                "retrievedAt": "2026-12-05",
+                "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://help.shopify.com/en/partners/build-integrate/making-apps"
+      },
+      {
+        "id": "s-register-app",
+        "stage": "testing",
+        "journeyState": "S3",
+        "title": "Create the app in the Dev Dashboard",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-dev-dashboard",
+            "text": "The Dev Dashboard is where Shopify apps are created and configured.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "The Dev Dashboard is your central hub for creating and managing Shopify apps."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-grant-vs-token-exchange",
+            "text": "Shopify recommends token exchange for embedded apps and Shopify managed installation for all apps. The authorization code grant is for non-embedded and legacy apps.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "Embedded apps should use token exchange to acquire access tokens, and all apps should use Shopify managed installation."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-app-url",
+            "text": "On install, Shopify sends a GET request to the App URL set in the Partner Dashboard, with shop, timestamp and hmac query parameters.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "your app receives a GET request to the App URL path that you specify in the Partner Dashboard. The request includes the shop, timestamp, and hmac query parameters."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-distribution-permanent",
+            "text": "The distribution method cannot be changed once selected. If you have separate dev and production apps, choose it on the production app.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "You can't change the distribution method after you select it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://help.shopify.com/en/partners/build-integrate/making-apps"
+      },
+      {
+        "id": "s-register-composio-redirect",
+        "stage": "testing",
+        "journeyState": "S4",
+        "title": "Register the Composio redirect URI in the Shopify console",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-allowed-redirect",
+            "text": "The redirect_uri must be added to the app as an allowed redirection URL in the Partner Dashboard.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "The complete URL specified here must be added to your app as an allowed redirection URL, as defined in the Partner Dashboard."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-composio-redirect",
+            "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+                "title": "Composio: white-labeling authentication",
+                "retrievedAt": "2026-12-05",
+                "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-composio-legacy-redirect",
+            "text": "The legacy callback https://backend.composio.dev/api/v1/auth-apps/add still works if you use it in both places.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+                "title": "Composio: white-labeling authentication",
+                "retrievedAt": "2026-12-05",
+                "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant"
+      },
+      {
+        "id": "s-choose-scopes",
+        "stage": "testing",
+        "journeyState": "S5",
+        "title": "Choose the scopes the app needs",
+        "owner": "developer",
+        "claims": [
+          {
+            "id": "s-scope-list",
+            "text": "The authorize URL takes a comma-separated scope list. Include every scope the app needs, not only new ones. Write access includes read access.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "You should include every scope your app needs, regardless of any previously requested scopes. Any permission to write a resource includes the permission to read it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-scope-toml",
+            "text": "Scopes can be omitted from the URL if they are pushed via the TOML file.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "Some data is considered protected customer data, and places additional requirements on your app."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-scope-dashboard",
+            "text": "Some permissions cannot be requested in the TOML or .env file and must be requested in the Partner Dashboard.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "in some cases, you must request specific permission to access data from the user in your Partner Dashboard."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-protected-data",
+            "text": "Protected customer data places additional requirements on the app. Fields returning a customer's personal data need a separate approval if the app is public.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "Some data is considered protected customer data, and places additional requirements on your app."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
+                "title": "About app authentication",
+                "retrievedAt": "2026-12-05",
+                "quote": "Fields that return a customer's personal data need a separate approval if your app is public."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-broad-scopes-slow",
+            "text": "A third-party guide says requesting broad scopes and protected customer data without need slows review.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://www.imaddhin.com/blog/shopify-app-development-ai-features",
+                "title": "Shopify app development: public vs custom apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Requesting broad access scopes and protected customer data without needing them, which slows review and increases risk."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant"
+      },
+      {
+        "id": "s-test-dev-store",
+        "stage": "testing",
+        "journeyState": "S6",
+        "title": "Test the flow on a dev store",
+        "owner": "developer",
+        "environment": "dev",
+        "claims": [
+          {
+            "id": "s-dev-store",
+            "text": "Dev stores are created from the Dev Dashboard. You can install and test apps on any plan without risk to a live store. The CLI connects with `shopify app dev`.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Dev stores let you install and test your apps in realistic Shopify conditions on any plan without risk to a live store."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-callback-checks",
+            "text": "Reject the callback if any security check fails: nonce and cookie match, valid hmac, and a shop hostname that ends in myshopify.com and contains only a-z, 0-9, periods and hyphens.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "The shop parameter is a valid shop hostname, ends with myshopify.com, and doesn't contain characters other than letters (a-z), numbers (0-9), periods, and hyphens."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-hmac-verify",
+            "text": "The app must verify the hmac with HMAC-SHA256 and the client secret.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "your app receives a GET request to the App URL path that you specify in the Partner Dashboard. The request includes the shop, timestamp, and hmac query parameters."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-token-exchange-call",
+            "text": "The code is exchanged with a POST to the shop's access_token endpoint with client_id, client_secret and code. API calls send the token in the X-Shopify-Access-Token header.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "These requests are accompanied with a header X-Shopify-Access-Token: {access_token}"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-check-granted-scopes",
+            "text": "A user can change the requested scopes in the URL, so check the granted scopes before using the token. If both read and write were requested, check only the write scope.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "it’s possible for an app user to change the requested scope in the URL during the authorize phase, so the app should ensure that all required scopes are granted"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-token-lifetimes",
+            "text": "Offline tokens last as long as the app is installed. Online tokens (access_mode=per-user) last until uninstall or 24 hours, whichever comes first.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "An online access token can be used for as long as the app is installed or for the next 24 hours, whichever comes first."
+              }
+            ],
+            "basis": "Shopify authorization code grant docs",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://help.shopify.com/en/partners/build-integrate/making-apps"
+      },
+      {
+        "id": "s-choose-distribution",
+        "stage": "private",
+        "journeyState": "S7",
+        "title": "Select custom distribution and generate an install link",
+        "owner": "developer",
+        "environment": "prod",
+        "claims": [
+          {
+            "id": "s-custom-no-approval",
+            "text": "Custom distribution needs no approval. It installs on a single store, on multiple stores in the same Plus organization, or on dev stores. Shopify's billing system cannot be used with it.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-install-link",
+            "text": "For custom distribution, enter the store's myshopify.com or admin.shopify.com domain, click Generate link, and send the link to the store owner.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                "title": "Select a distribution method",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you selected Custom distribution, then generate an install link and send it to the store owner."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-multistore-checkbox",
+            "text": "Multi-store installs work only for stores in the same Plus organization. The option is the checkbox 'Allow multi-store installs for one Plus organization', which can be cleared to limit the app to one store.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                "title": "Select a distribution method",
+                "retrievedAt": "2026-12-05",
+                "quote": "Optional: to limit your app to a single store, clear Allow multi-store installs for one Plus organization."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-distribution-card",
+            "text": "The Distribution card appears only for apps in a Partner organization. Apps created in a store's own organization are installed from the Installs card.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                "title": "Select a distribution method",
+                "retrievedAt": "2026-12-05",
+                "quote": "The Distribution card appears only for apps that belong to a Partner organization."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-old-custom-apps",
+            "text": "Custom apps created before July 26, 2023 need Shopify Support to enable multi-store installs.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                "title": "Select a distribution method",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you created your custom app before July 26, 2023, then contact Shopify Support to enable multi-store installs."
+              }
+            ],
+            "basis": "Shopify distribution docs",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-client-store-other-org",
+            "text": "A forum answer says a client store in a different organization needs custom distribution with an install link, and the no_redirect=true link only installs the app and does not start OAuth.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://community.shopify.dev/t/help-as-partner-creating-custom-app-for-client/36631",
+                "title": "Help as partner creating custom app for client",
+                "retrievedAt": "2026-12-05",
+                "quote": "The no_redirect=true link only installs the app; it doesn't initiate OAuth."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method"
+      },
+      {
+        "id": "s-prepare-public-submission",
+        "stage": "public",
+        "journeyState": "S7",
+        "title": "Prepare the App Store listing and submission",
+        "owner": "developer",
+        "environment": "prod",
+        "checklist": [
+          {
+            "item": "App Store listing",
+            "claim": {
+              "id": "s-cl-listing",
+              "text": "With public distribution you create the App Store listing and submit it for review.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                  "title": "Shopify Help Center: Building and monetizing apps",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "During the review process your app changes status: Draft, Submitted, Reviewed, and Published."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          },
+          {
+            "item": "Clear test instructions and onboarding screencast",
+            "claim": {
+              "id": "s-cl-screencast",
+              "text": "Reports describe rejections for a missing onboarding screencast and for reviewers going off the supplied testing instructions, so clear test instructions and a screencast matter.",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://community.shopify.com/t/app-rejected-help-needed/36547",
+                  "title": "App rejected - help needed - Shopify Community",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "App was rejected during Shopify review for two main reasons: Billing API compliance and missing onboarding screencast."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/app-review-rejections/39677",
+                  "title": "App Review rejections",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "The reviewer wasn’t following the testing instructions and went off-script."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          },
+          {
+            "item": "Protected customer data approval where needed",
+            "claim": {
+              "id": "s-cl-pcd",
+              "text": "Fields that return a customer's personal data need a separate approval if the app is public.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
+                  "title": "About app authentication",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Fields that return a customer's personal data need a separate approval if your app is public."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          }
+        ],
+        "claims": [
+          {
+            "id": "s-public-needs-approval",
+            "text": "Public distribution requires approval. Even an unlisted public app needs review before installation on multiple stores, according to a community answer.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "Public distribution | Can be installed on multiple Shopify stores | Public | ... | Yes |"
+              },
+              {
+                "url": "https://community.shopify.dev/t/unlisted-shopify-app-review-required-before-installation/33101",
+                "title": "Unlisted shopify app - Review Required Before Installation?",
+                "retrievedAt": "2026-12-05",
+                "quote": "an app review is required, as the app does need to have a Public distribution status in order to install it on multiple stores"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-app-store-fee",
+            "text": "Public distribution requires registering for the Shopify App Store, with a one-time fee of $19 USD.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share",
+                "title": "Shopify: revenue share",
+                "retrievedAt": "2026-12-06",
+                "quote": "To access the revenue share plan, you need to register with the Shopify App Store for a one-time fee of $19 USD per Partner account."
+              }
+            ],
+            "basis": "Shopify Partner Program glossary",
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-05: Same as SHOPIFY-2."
+            }
+          },
+          {
+            "id": "s-must-sync",
+            "text": "Public apps must sync certain data with Shopify. The page does not say which data.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "Must sync certain data with Shopify"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-rejection-reasons",
+            "text": "Reported rejection reasons include Billing API non-compliance, off platform billing, being treated as a marketplace connector, and an Account UI Extension block not appearing.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://community.shopify.com/t/app-rejected-help-needed/36547",
+                "title": "App rejected - help needed - Shopify Community",
+                "retrievedAt": "2026-12-05",
+                "quote": "App was rejected during Shopify review for two main reasons: Billing API compliance and missing onboarding screencast."
+              },
+              {
+                "url": "https://community.shopify.com/t/shopify-app-reviewer-not-following-instructions/675124",
+                "title": "Shopify app reviewer not following instructions",
+                "retrievedAt": "2026-12-05",
+                "quote": "They then reject our app because it has off platform billing."
+              },
+              {
+                "url": "https://community.shopify.dev/t/my-app-was-rejected-because-shopify-considers-it-a-marketplace-connector/35502",
+                "title": "My app was rejected because Shopify considers it a \"marketplace connector\"",
+                "retrievedAt": "2026-12-05",
+                "quote": "Shopify is not currently accepting apps that connect to a marketplace system outside of Shopify."
+              },
+              {
+                "url": "https://community.shopify.dev/t/has-anyone-experienced-an-unfair-app-review-process-like-this-with-shopify/39909",
+                "title": "Has anyone experienced an unfair app review process like this with Shopify?",
+                "retrievedAt": "2026-12-05",
+                "quote": "I have now been told that I cannot resubmit my app until November 21."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://help.shopify.com/en/partners/build-integrate/making-apps"
+      },
+      {
+        "id": "s-wait-review",
+        "stage": "public",
+        "journeyState": "S8",
+        "title": "Submit for review and wait",
+        "owner": "provider",
+        "estTime": {
+          "id": "s-est-review",
+          "text": "Reported waits vary: a Shopify staff reply gave about 30 days, a Shopify post gave 1 to 1.5 months as an example, and Shopify's confirmation email says up to 2 weeks, which developers report is often exceeded, with some reviews taking 4-6+ weeks. Shopify's help centre gives no duration.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://community.shopify.dev/t/app-submission-submission-delay/32609",
+              "title": "App Submission - Submission Delay - Shopify Developer Community Forums",
+              "retrievedAt": "2026-12-05",
+              "quote": "The current waiting time for submissions is ~30 days, but we’re working on strategies to improve this."
+            },
+            {
+              "url": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+              "title": "Longer App Store Review Times: What You Need to Know",
+              "retrievedAt": "2026-12-05",
+              "quote": "For example currently it’s 1 to 1.5 month wait."
+            },
+            {
+              "url": "https://community.shopify.dev/t/shopify-app-review-taking-more-than-2-weeks-is-this-normal/29646",
+              "title": "Shopify App Review Taking More Than 2 Weeks",
+              "retrievedAt": "2026-12-05",
+              "quote": "I received the confirmation email saying that the review process can take up to 2 weeks."
+            },
+            {
+              "url": "https://community.shopify.dev/t/app-store-review-updates-new-tools-to-speed-up-submissions/33472",
+              "title": "App Store review updates: New tools to speed up submissions",
+              "retrievedAt": "2026-12-05",
+              "quote": "When an app is in review for 4-6+ weeks, it puts developers in a difficult position."
+            },
+            {
+              "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+              "title": "Shopify Help Center: Building and monetizing apps",
+              "retrievedAt": "2026-12-05",
+              "quote": "During the review process your app changes status: Draft, Submitted, Reviewed, and Published."
+            }
+          ],
+          "basis": "community forum posts and a Shopify staff reply",
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "environment": "prod",
+        "claims": [
+          {
+            "id": "s-status-flow",
+            "text": "The app status goes Draft, Submitted, Reviewed, then Published.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "During the review process your app changes status: Draft, Submitted, Reviewed, and Published."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-unlisted-no-faster",
+            "text": "Unlisted apps get no faster review than listed apps, and there is no way to speed one up.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://community.shopify.dev/t/review-timeline-for-unlisted-shopify-app/29152",
+                "title": "Review Timeline for Unlisted Shopify App",
+                "retrievedAt": "2026-12-05",
+                "quote": "There’s currently no process to speed up a review for an unlisted app - these are treated the same as listed apps."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-audit",
+            "text": "An app can be selected for an audit, and required changes are based on the App Store requirements.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Your app might be selected for an audit."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://help.shopify.com/en/partners/build-integrate/making-apps"
+      },
+      {
+        "id": "s-reviewer-feedback",
+        "stage": "public",
+        "journeyState": "S9",
+        "title": "Respond to reviewer feedback or rejection",
+        "owner": "developer",
+        "environment": "prod",
+        "claims": [
+          {
+            "id": "s-resubmit-block",
+            "text": "One developer reported being blocked from resubmitting until a set date after a rejection.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://community.shopify.dev/t/has-anyone-experienced-an-unfair-app-review-process-like-this-with-shopify/39909",
+                "title": "Has anyone experienced an unfair app review process like this with Shopify?",
+                "retrievedAt": "2026-12-05",
+                "quote": "I have now been told that I cannot resubmit my app until November 21."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-reviewer-account",
+            "text": "One free app was rejected for off platform billing because the reviewer created an account on the developer's own platform where charges apply.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://community.shopify.com/t/shopify-app-reviewer-not-following-instructions/675124",
+                "title": "Shopify app reviewer not following instructions",
+                "retrievedAt": "2026-12-05",
+                "quote": "They then reject our app because it has off platform billing."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "id": "s-approved-publish",
+        "stage": "public",
+        "journeyState": "S10",
+        "title": "Get approved and published",
+        "owner": "provider",
+        "environment": "prod",
+        "claims": [
+          {
+            "id": "s-published-status",
+            "text": "After review, the app status becomes Published.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "During the review process your app changes status: Draft, Submitted, Reviewed, and Published."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ],
+        "officialLink": "https://help.shopify.com/en/partners/build-integrate/making-apps"
+      },
+      {
+        "id": "s-live-users",
+        "stage": "after_approval",
+        "journeyState": "S11",
+        "title": "Onboard production merchants",
+        "owner": "customer_admin",
+        "environment": "prod",
+        "claims": [
+          {
+            "id": "s-reauth-triggers",
+            "text": "Re-run the authorization flow when the app has no token for the shop, an online token expired, the secret was rotated, or the scopes changed.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "Your app has a token for that shop, but it was created before you rotated the app's secret."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "s-request-fail",
+            "text": "Authenticated requests fail if the token's scopes do not permit the data or an online token has expired. The app should then redirect to the grant screen.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "Your app is requesting data that isn't permitted by the scope of the access_token. Your app uses online tokens and the access_token you're using has expired."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      }
+    ],
+    "afterApproval": [
+      {
+        "obligation": "Re-run authorization after secret rotation",
+        "recurrence": "When the client secret is rotated",
+        "claims": [
+          {
+            "id": "s-aa-secret",
+            "text": "Tokens created before the app's secret was rotated require the app to re-run the authorization flow.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "Your app has a token for that shop, but it was created before you rotated the app's secret."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "obligation": "Re-run authorization after scope changes",
+        "recurrence": "When requested scopes change",
+        "claims": [
+          {
+            "id": "s-aa-scopes",
+            "text": "When the app's scopes change, the app must re-run the authorization flow.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "Your app has a token for that shop, but it was created before you rotated the app's secret."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "obligation": "Refresh expired online tokens",
+        "recurrence": "Per online token lifetime",
+        "claims": [
+          {
+            "id": "s-aa-online",
+            "text": "Online tokens last until uninstall or 24 hours, whichever comes first, so the app must send the user back through authorization when one expires.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "An online access token can be used for as long as the app is installed or for the next 24 hours, whichever comes first."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "Your app has a token for that shop, but it was created before you rotated the app's secret."
+              }
+            ],
+            "basis": "Shopify authorization code grant docs",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "obligation": "Be ready for an audit",
+        "recurrence": "At Shopify's discretion",
+        "claims": [
+          {
+            "id": "s-aa-audit",
+            "text": "An app might be selected for an audit, with required changes based on the App Store requirements.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Your app might be selected for an audit."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      }
+    ],
+    "usersSee": {
+      "byStage": [
+        {
+          "stage": "testing",
+          "claims": [
+            {
+              "id": "s-see-testing",
+              "text": "On a dev store, Shopify shows a grant screen so the user can authorize the requested permissions. It may appear before or during the authorization code request, depending on the app's configuration.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                  "title": "Authorization code grant",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Depending on your app's configuration, the grant screen may display before or during your authorization code request."
+                },
+                {
+                  "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                  "title": "Shopify Help Center: Building and monetizing apps",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Dev stores let you install and test your apps in realistic Shopify conditions on any plan without risk to a live store."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "stage": "private",
+          "claims": [
+            {
+              "id": "s-see-private",
+              "text": "The store owner receives an install link from you and authorizes the requested permissions on a grant screen.",
+              "tag": "I",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                  "title": "Select a distribution method",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "If you selected Custom distribution, then generate an install link and send it to the store owner."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                  "title": "Authorization code grant",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Depending on your app's configuration, the grant screen may display before or during your authorization code request."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "stage": "public",
+          "claims": [
+            {
+              "id": "s-see-public",
+              "text": "Merchants see the same grant screen listing the requested permissions. The exact wording is not given in the notes.",
+              "tag": "?",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                  "title": "Authorization code grant",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Depending on your app's configuration, the grant screen may display before or during your authorization code request."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        },
+        {
+          "stage": "after_approval",
+          "claims": [
+            {
+              "id": "s-see-reauth",
+              "text": "Users may be sent back to the grant screen when a token expires or scopes change.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                  "title": "Authorization code grant",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Your app is requesting data that isn't permitted by the scope of the access_token. Your app uses online tokens and the access_token you're using has expired."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                  "title": "Authorization code grant",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Your app has a token for that shop, but it was created before you rotated the app's secret."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": { "status": "confirmed" }
+            }
+          ]
+        }
+      ],
+      "briefingNote": "When you connect your Shopify store, Shopify shows a screen asking you to approve the permissions the app requests. Please review them before approving. You may be asked to approve again later if the app's permissions change or your session expires."
+    },
+    "blockers": [
+      {
+        "title": "Public distribution needs Shopify review",
+        "journeyState": "S8",
+        "cause": {
+          "id": "b-review-public",
+          "text": "Public distribution requires Shopify approval. Custom distribution does not. An unlisted public app still needs review before it can be installed on multiple stores.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution",
+              "title": "About app distribution",
+              "retrievedAt": "2026-12-05",
+              "quote": "Public distribution | Can be installed on multiple Shopify stores | Public | ... | Yes |"
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution",
+              "title": "About app distribution",
+              "retrievedAt": "2026-12-05",
+              "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+            },
+            {
+              "url": "https://community.shopify.dev/t/unlisted-shopify-app-review-required-before-installation/33101",
+              "title": "Unlisted shopify app - Review Required Before Installation?",
+              "retrievedAt": "2026-12-05",
+              "quote": "an app review is required, as the app does need to have a Public distribution status in order to install it on multiple stores"
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-review-status",
+            "text": "For public distribution, create the App Store listing and submit it. The help centre says the status goes Draft, Submitted, Reviewed, then Published. It gives no review duration.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "During the review process your app changes status: Draft, Submitted, Reviewed, and Published."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-review-wait-reported",
+            "text": "Reported waits vary: Shopify's confirmation email says up to 2 weeks, a staff reply said about 30 days, a Shopify post gave 1 to 1.5 months as an example, and developers report 4-6+ weeks.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://community.shopify.dev/t/app-submission-submission-delay/32609",
+                "title": "App Submission - Submission Delay - Shopify Developer Community Forums",
+                "retrievedAt": "2026-12-05",
+                "quote": "The current waiting time for submissions is ~30 days, but we’re working on strategies to improve this."
+              },
+              {
+                "url": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+                "title": "Longer App Store Review Times: What You Need to Know",
+                "retrievedAt": "2026-12-05",
+                "quote": "For example currently it’s 1 to 1.5 month wait."
+              },
+              {
+                "url": "https://community.shopify.dev/t/shopify-app-review-taking-more-than-2-weeks-is-this-normal/29646",
+                "title": "Shopify App Review Taking More Than 2 Weeks",
+                "retrievedAt": "2026-12-05",
+                "quote": "I received the confirmation email saying that the review process can take up to 2 weeks."
+              },
+              {
+                "url": "https://community.shopify.dev/t/app-store-review-updates-new-tools-to-speed-up-submissions/33472",
+                "title": "App Store review updates: New tools to speed up submissions",
+                "retrievedAt": "2026-12-05",
+                "quote": "When an app is in review for 4-6+ weeks, it puts developers in a difficult position."
+              }
+            ],
+            "basis": "Shopify forum posts and developer reports in notes n31-n35",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-review-unlisted-no-speedup",
+            "text": "Unlisted apps get no faster review than listed apps, and there is no way to speed them up.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://community.shopify.dev/t/review-timeline-for-unlisted-shopify-app/29152",
+                "title": "Review Timeline for Unlisted Shopify App",
+                "retrievedAt": "2026-12-05",
+                "quote": "There’s currently no process to speed up a review for an unlisted app - these are treated the same as listed apps."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-custom-alt",
+            "text": "If the app only needs one store, or several stores in the same Plus organization, custom distribution needs no approval. Shopify's billing system can't be used with it.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Distribution method cannot be changed",
+        "journeyState": "S2",
+        "cause": {
+          "id": "b-distribution-locked",
+          "text": "You can't change the distribution method after you select it.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution",
+              "title": "About app distribution",
+              "retrievedAt": "2026-12-05",
+              "quote": "You can't change the distribution method after you select it."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-distribution-prod-app",
+            "text": "If you keep separate dev and production apps, choose the distribution method on the production app.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "You can't change the distribution method after you select it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "App Store registration fee and extra requirements for public apps",
+        "journeyState": "S3",
+        "cause": {
+          "id": "b-public-fee",
+          "text": "Public distribution also requires registering for the Shopify App Store, which has a one-time fee. The distribution page does not give the amount. The Partner Program glossary lists a one-time $19 USD fee.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution",
+              "title": "About app distribution",
+              "retrievedAt": "2026-12-05",
+              "quote": "Public distribution also requires registering for the Shopify App Store, which has a one-time fee."
+            },
+            {
+              "url": "https://help.shopify.com/en/partners/partner-program/glossary",
+              "title": "Shopify Help Center - Partner Program glossary",
+              "retrievedAt": "2026-12-05",
+              "quote": "A one-time $19 USD fee to join the app revenue share program."
+            }
+          ],
+          "basis": "Shopify Partner Program glossary",
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-public-sync",
+            "text": "Public apps must sync certain data with Shopify. The page does not say which data.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution",
+                "title": "About app distribution",
+                "retrievedAt": "2026-12-05",
+                "quote": "Must sync certain data with Shopify"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-pcd-approval",
+            "text": "Fields that return a customer's personal data need a separate approval if the app is public.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
+                "title": "About app authentication",
+                "retrievedAt": "2026-12-05",
+                "quote": "Fields that return a customer's personal data need a separate approval if your app is public."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Cannot create apps or dev stores",
+        "journeyState": "S2",
+        "cause": {
+          "id": "b-partner-perms",
+          "text": "Partner staff need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores. The tutorial also needs a Partner account and an app that doesn't use a Shopify app template.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+              "title": "Authorization code grant",
+              "retrievedAt": "2026-12-05",
+              "quote": "You've created a Partner account. You've created an app that doesn't use a Shopify app template."
+            },
+            {
+              "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+              "title": "Shopify Help Center: Building and monetizing apps",
+              "retrievedAt": "2026-12-05",
+              "quote": "Partner staff members need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-partner-perms-fix",
+            "text": "Ask the Partner account owner to grant the missing permissions. Create apps and dev stores from the Dev Dashboard.",
+            "tag": "?",
+            "sources": [
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "The Dev Dashboard is your central hub for creating and managing Shopify apps."
+              },
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Partner staff members need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores."
+              },
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Dev stores let you install and test your apps in realistic Shopify conditions on any plan without risk to a live store."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": {
+              "status": "downgraded",
+              "note": "The cited quotes do not say who grants staff permissions, so 'ask the Partner account owner' is not established."
+            }
+          }
+        ]
+      },
+      {
+        "title": "Redirect URL not allowed",
+        "journeyState": "S4",
+        "cause": {
+          "id": "b-redirect-allowlist",
+          "text": "The complete redirect_uri must be added to the app as an allowed redirection URL in the Partner Dashboard.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+              "title": "Authorization code grant",
+              "retrievedAt": "2026-12-05",
+              "quote": "The complete URL specified here must be added to your app as an allowed redirection URL, as defined in the Partner Dashboard."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-redirect-fix",
+            "text": "Add the exact redirect_uri URL to the app's allowed redirection URLs before starting the flow.",
+            "tag": "I",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "The complete URL specified here must be added to your app as an allowed redirection URL, as defined in the Partner Dashboard."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Callback rejected by security checks",
+        "journeyState": "S6",
+        "cause": {
+          "id": "b-callback-checks",
+          "text": "The callback must be rejected if any check fails: nonce matches the cookie, hmac is valid, and the shop hostname ends in myshopify.com with only a-z, 0-9, periods and hyphens.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+              "title": "Authorization code grant",
+              "retrievedAt": "2026-12-05",
+              "quote": "your app receives a GET request to the App URL path that you specify in the Partner Dashboard. The request includes the shop, timestamp, and hmac query parameters."
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+              "title": "Authorization code grant",
+              "retrievedAt": "2026-12-05",
+              "quote": "The shop parameter is a valid shop hostname, ends with myshopify.com, and doesn't contain characters other than letters (a-z), numbers (0-9), periods, and hyphens."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-hmac-verify",
+            "text": "Verify the hmac with HMAC-SHA256 and the app's client secret on the request to the App URL.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "your app receives a GET request to the App URL path that you specify in the Partner Dashboard. The request includes the shop, timestamp, and hmac query parameters."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Requested scopes not granted or too narrow",
+        "journeyState": "S5",
+        "cause": {
+          "id": "b-scope-change",
+          "text": "A user can change the requested scopes in the URL, and requests fail if the token's scopes don't permit the data.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+              "title": "Authorization code grant",
+              "retrievedAt": "2026-12-05",
+              "quote": "it’s possible for an app user to change the requested scope in the URL during the authorize phase, so the app should ensure that all required scopes are granted"
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+              "title": "Authorization code grant",
+              "retrievedAt": "2026-12-05",
+              "quote": "Your app is requesting data that isn't permitted by the scope of the access_token. Your app uses online tokens and the access_token you're using has expired."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-scope-check",
+            "text": "Check the granted scopes before using the token. If both read and write were requested, check only the write scope.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "it’s possible for an app user to change the requested scope in the URL during the authorize phase, so the app should ensure that all required scopes are granted"
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-scope-all",
+            "text": "Include every scope the app needs in the authorize URL, not only new ones. Write access implies read access.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "You should include every scope your app needs, regardless of any previously requested scopes. Any permission to write a resource includes the permission to read it."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-scope-dashboard",
+            "text": "Some permissions can't be requested in the TOML or .env file and must be requested in the Partner Dashboard.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "in some cases, you must request specific permission to access data from the user in your Partner Dashboard."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-scope-broad",
+            "text": "A third-party guide says requesting broad scopes and protected customer data without need slows review. Request only what you need.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://www.imaddhin.com/blog/shopify-app-development-ai-features",
+                "title": "Shopify app development: public vs custom apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Requesting broad access scopes and protected customer data without needing them, which slows review and increases risk."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Token expired or secret rotated",
+        "journeyState": "S11",
+        "cause": {
+          "id": "b-token-expiry",
+          "text": "Online tokens (access_mode=per-user) last until uninstall or 24 hours, whichever comes first. Offline tokens last as long as the app is installed.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+              "title": "Authorization code grant",
+              "retrievedAt": "2026-12-05",
+              "quote": "An online access token can be used for as long as the app is installed or for the next 24 hours, whichever comes first."
+            }
+          ],
+          "basis": "Shopify authorization code grant docs",
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-rerun-flow",
+            "text": "Re-run the authorization flow when there is no token for the shop, an online token expired, the secret was rotated, or the scopes changed. Redirect to the grant screen when requests fail for scope or expiry.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "Your app is requesting data that isn't permitted by the scope of the access_token. Your app uses online tokens and the access_token you're using has expired."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+                "title": "Authorization code grant",
+                "retrievedAt": "2026-12-05",
+                "quote": "Your app has a token for that shop, but it was created before you rotated the app's secret."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "App Store review rejection",
+        "journeyState": "S8",
+        "cause": {
+          "id": "b-rejection-reasons",
+          "text": "Reported rejections include Billing API non-compliance, a missing onboarding screencast, off platform billing flagged when the reviewer created an account on the developer's platform, and being treated as a marketplace connector.",
+          "tag": "R",
+          "sources": [
+            {
+              "url": "https://community.shopify.com/t/app-rejected-help-needed/36547",
+              "title": "App rejected - help needed - Shopify Community",
+              "retrievedAt": "2026-12-05",
+              "quote": "App was rejected during Shopify review for two main reasons: Billing API compliance and missing onboarding screencast."
+            },
+            {
+              "url": "https://community.shopify.com/t/shopify-app-reviewer-not-following-instructions/675124",
+              "title": "Shopify app reviewer not following instructions",
+              "retrievedAt": "2026-12-05",
+              "quote": "They then reject our app because it has off platform billing."
+            },
+            {
+              "url": "https://community.shopify.dev/t/my-app-was-rejected-because-shopify-considers-it-a-marketplace-connector/35502",
+              "title": "My app was rejected because Shopify considers it a \"marketplace connector\"",
+              "retrievedAt": "2026-12-05",
+              "quote": "Shopify is not currently accepting apps that connect to a marketplace system outside of Shopify."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-rejection-instructions",
+            "text": "Supply clear test instructions and a screencast, because a reviewer reportedly went off the supplied instructions.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://community.shopify.com/t/app-rejected-help-needed/36547",
+                "title": "App rejected - help needed - Shopify Community",
+                "retrievedAt": "2026-12-05",
+                "quote": "App was rejected during Shopify review for two main reasons: Billing API compliance and missing onboarding screencast."
+              },
+              {
+                "url": "https://community.shopify.dev/t/app-review-rejections/39677",
+                "title": "App Review rejections",
+                "retrievedAt": "2026-12-05",
+                "quote": "The reviewer wasn’t following the testing instructions and went off-script."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-rejection-resubmit",
+            "text": "One developer was blocked from resubmitting until a set date after a rejection over an Account UI Extension block that did not appear on the customer account page.",
+            "tag": "R",
+            "sources": [
+              {
+                "url": "https://community.shopify.dev/t/has-anyone-experienced-an-unfair-app-review-process-like-this-with-shopify/39909",
+                "title": "Has anyone experienced an unfair app review process like this with Shopify?",
+                "retrievedAt": "2026-12-05",
+                "quote": "I have now been told that I cannot resubmit my app until November 21."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-audit",
+            "text": "An app can be selected for an audit. Required changes are based on the App Store requirements.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Shopify Help Center: Building and monetizing apps",
+                "retrievedAt": "2026-12-05",
+                "quote": "Your app might be selected for an audit."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      },
+      {
+        "title": "Install on a store in another organization",
+        "journeyState": "S9",
+        "cause": {
+          "id": "b-other-org",
+          "text": "The Dev Dashboard install picker only lists stores in the app's own organization. A client store in a different organization needs custom distribution with an install link. The no_redirect=true link only installs the app and doesn't start OAuth.",
+          "tag": "R",
+          "sources": [
+            {
+              "url": "https://community.shopify.dev/t/help-as-partner-creating-custom-app-for-client/36631",
+              "title": "Help as partner creating custom app for client",
+              "retrievedAt": "2026-12-05",
+              "quote": "The no_redirect=true link only installs the app; it doesn't initiate OAuth."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        "recovery": [
+          {
+            "id": "b-install-link",
+            "text": "For custom distribution, generate an install link, enter the store's myshopify.com or admin.shopify.com domain, click Generate link, and send it to the store owner.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                "title": "Select a distribution method",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you selected Custom distribution, then generate an install link and send it to the store owner."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-multistore-old",
+            "text": "Custom apps created before July 26, 2023 need Shopify Support to enable multi-store installs.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                "title": "Select a distribution method",
+                "retrievedAt": "2026-12-05",
+                "quote": "If you created your custom app before July 26, 2023, then contact Shopify Support to enable multi-store installs."
+              }
+            ],
+            "basis": "Shopify distribution docs",
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          },
+          {
+            "id": "b-distribution-card",
+            "text": "The Distribution card appears in the Dev Dashboard only for apps in a Partner organization. Apps created in a store's own organization are installed from the Installs card.",
+            "tag": "S",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                "title": "Select a distribution method",
+                "retrievedAt": "2026-12-05",
+                "quote": "The Distribution card appears only for apps that belong to a Partner organization."
+              }
+            ],
+            "lastChecked": "2026-12-05",
+            "check": { "status": "confirmed" }
+          }
+        ]
+      }
+    ],
+    "adminKit": {
+      "when": [
+        {
+          "id": "b-admin-custom-install",
+          "text": "With custom distribution, the store owner must open the install link you generate and install the app.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+              "title": "Select a distribution method",
+              "retrievedAt": "2026-12-05",
+              "quote": "If you selected Custom distribution, then generate an install link and send it to the store owner."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-admin-multistore",
+          "text": "A custom app can be installed on multiple stores only if they belong to the same Plus organization. The Allow multi-store installs for one Plus organization checkbox can be cleared to limit the app to one store.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution",
+              "title": "About app distribution",
+              "retrievedAt": "2026-12-05",
+              "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+              "title": "Select a distribution method",
+              "retrievedAt": "2026-12-05",
+              "quote": "Optional: to limit your app to a single store, clear Allow multi-store installs for one Plus organization."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-admin-grant",
+          "text": "The user sees a grant screen to authorize the requested permissions. It may appear before or during the authorization code request.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+              "title": "Authorization code grant",
+              "retrievedAt": "2026-12-05",
+              "quote": "Depending on your app's configuration, the grant screen may display before or during your authorization code request."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        }
+      ],
+      "note": "Hello, we are asking you to install our Shopify app on your store. We will send you an install link. Open it while signed in as the store owner, review the permissions on the grant screen, and approve them. If you are in a Plus organization with several stores, tell us which stores should have the app."
+    },
+    "composio": {
+      "claims": [
+        {
+          "id": "b-composio-managed",
+          "text": "Composio has no managed OAuth app for Shopify. You must create your own OAuth app and add its credentials to a Composio auth config.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/managed-auth",
+              "title": "Composio managed-auth directory",
+              "retrievedAt": "2026-12-05",
+              "quote": "A toolkit appears under Composio-managed OAuth available when Composio manages at least one OAuth method."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-composio-redirect",
+          "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the Shopify app's allowed redirection URLs. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+              "title": "Composio: white-labeling authentication",
+              "retrievedAt": "2026-12-05",
+              "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+              "title": "Authorization code grant",
+              "retrievedAt": "2026-12-05",
+              "quote": "The complete URL specified here must be added to your app as an allowed redirection URL, as defined in the Partner Dashboard."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-composio-legacy",
+          "text": "Composio's Shopify toolkit page shows the legacy callback https://backend.composio.dev/api/v1/auth-apps/add, which still works if you use it in both places.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+              "title": "Composio: white-labeling authentication",
+              "retrievedAt": "2026-12-05",
+              "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": { "status": "confirmed" }
+        },
+        {
+          "id": "b-composio-creds",
+          "text": "In the Composio auth config, choose OAuth2 and your own credentials, paste the Client ID and Client Secret from the Dev Dashboard's Settings page, and keep the redirect URI as the value you registered in Shopify.",
+          "tag": "S",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify",
+              "title": "Composio Shopify toolkit page",
+              "retrievedAt": "2026-12-06",
+              "quote": "Choose **OAuth2** and your own credentials, then paste the Client ID and Client Secret. Keep the redirect URI as the value you registered in Shopify."
+            }
+          ],
+          "lastChecked": "2026-12-05",
+          "check": {
+            "status": "corrected",
+            "note": "Reviewed 2026-12-05: \"The exact field labels are not in the notes\": Composio's Shopify page gives them."
+          }
+        }
+      ],
+      "callbackUri": {
+        "id": "composio.redirect-uri",
+        "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Composio's Shopify toolkit page shows the legacy callback https://backend.composio.dev/api/v1/auth-apps/add, which still works if you use it in both places.",
+        "tag": "S",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+            "title": "Composio: white-labeling authentication",
+            "retrievedAt": "2026-12-05",
+            "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify",
+            "title": "Composio Shopify toolkit page",
+            "retrievedAt": "2026-12-05",
+            "quote": "https://backend.composio.dev/api/v1/auth-apps/add"
+          }
+        ],
+        "lastChecked": "2026-12-05",
+        "check": { "status": "confirmed" }
+      }
+    },
+    "evidence": {
+      "conflicts": [
+        {
+          "topic": "How long App Store review takes",
+          "claims": ["b-review-wait-reported", "b-review-status"]
+        }
+      ],
+      "corrections": [],
+      "unknowns": [
+        {
+          "topic": "No first-hand evidence for Shopify",
+          "howToFindOut": "This guide is built from official docs and reports only: no Shopify app was created hands-on. Expect console labels and timings to differ; check them in the Dev Dashboard."
+        },
+        {
+          "topic": "Exact App Store review duration",
+          "howToFindOut": "Check the status in the Partner or Dev Dashboard after submitting, or ask Shopify Partner Support."
+        },
+        {
+          "topic": "Which data public apps must sync with Shopify",
+          "howToFindOut": "Read the Shopify App Store requirements or ask Partner Support."
+        },
+        {
+          "topic": "Whether the App Store registration fee amount applies in your region and currency",
+          "howToFindOut": "Check the registration step in your Partner Dashboard."
+        },
+        {
+          "topic": "Exact Composio auth config field names for Shopify client ID and secret",
+          "howToFindOut": "Open the Shopify auth config in the Composio dashboard or read the Composio Shopify toolkit page."
+        },
+        {
+          "topic": "review",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "prerequisites",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "test_mode",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "errors",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "consent_screen",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "after_approval",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "wait",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        },
+        {
+          "topic": "cost",
+          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+        }
+      ]
+    }
+  },
+  "probes": [
+    {
+      "url": "https://{shop}/.well-known/openid-configuration",
+      "at": "2026-12-05T20:04:01.619Z",
+      "status": "error",
+      "summary": "Probe inconclusive: no response."
+    },
+    {
+      "url": "https://{shop}/.well-known/oauth-authorization-server",
+      "at": "2026-12-05T20:04:01.642Z",
+      "status": "error",
+      "summary": "Probe inconclusive: no response."
+    },
+    {
+      "url": "https://shopify.dev/.well-known/openid-configuration",
+      "at": "2026-12-05T20:04:01.646Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://shopify.dev/.well-known/oauth-authorization-server",
+      "at": "2026-12-05T20:04:03.164Z",
+      "status": 404,
+      "summary": "No discovery document (HTTP 404)."
+    },
+    {
+      "url": "https://help.shopify.com/.well-known/openid-configuration",
+      "at": "2026-12-05T20:04:04.708Z",
+      "status": 200,
+      "summary": "No discovery document (HTTP 200)."
+    },
+    {
+      "url": "https://help.shopify.com/.well-known/oauth-authorization-server",
+      "at": "2026-12-05T20:04:06.448Z",
+      "status": 200,
+      "summary": "No discovery document (HTTP 200)."
+    },
+    {
+      "url": "https://{shop}/admin/oauth/authorize?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
+      "at": "2026-12-05T20:04:08.155Z",
+      "status": "error",
+      "summary": "Probe inconclusive: no response."
+    }
+  ],
+  "meta": {
+    "generatedAt": "2026-12-05T20:05:39.206Z",
+    "models": {
+      "resolve": "claude-sonnet-5-5",
+      "research": "claude-sonnet-5-5",
+      "draft": "claude-sonnet-5-5",
+      "selfcheck": "claude-opus-5-5"
+    },
+    "stageTimingsMs": {
+      "resolve": 8144,
+      "probes": 6539,
+      "research": 38466,
+      "draft": 33194,
+      "selfcheck": 25911
+    },
+    "tokens": { "input": 208055, "output": 33283 },
+    "sourcesRead": 78,
+    "partial": false,
+    "reviewedBy": "human"
+  }
+}

@@ -23,10 +23,10 @@
         }
       ]
     },
+    "was": "[S] The one-time App Store registration fee is $19 USD.",
     "reason": "The cited glossary tied $19 to the revenue-share programme; Shopify's revenue-share page says it is the App Store registration fee, per Partner account.",
     "evidence": "Shopify revenue-share page",
-    "kind": "citation",
-    "was": "[S] The one-time App Store registration fee is $19 USD."
+    "kind": "citation"
   },
   {
     "claim": "s-app-store-fee",
@@ -41,10 +41,10 @@
         }
       ]
     },
+    "was": "[?] Public distribution requires registering for the Shopify App Store, with a one-time fee of $19 USD.",
     "reason": "Same as SHOPIFY-2.",
     "evidence": "Shopify revenue-share page",
-    "kind": "citation",
-    "was": "[?] Public distribution requires registering for the Shopify App Store, with a one-time fee of $19 USD."
+    "kind": "citation"
   },
   {
     "claim": "b-composio-creds",
@@ -60,9 +60,9 @@
         }
       ]
     },
+    "was": "[?] Put the app's client ID and client secret into the Composio auth config. The exact field labels are not in the notes.",
     "reason": "\"The exact field labels are not in the notes\": Composio's Shopify page gives them.",
     "evidence": "Composio Shopify toolkit page",
-    "kind": "fact",
-    "was": "[?] Put the app's client ID and client secret into the Composio auth config. The exact field labels are not in the notes."
+    "kind": "fact"
   }
 ]

@@ -13,10 +13,10 @@
         }
       ]
     },
+    "was": "[?] Composio offers a managed OAuth app for Outlook (snapshot 2026-12-05), so you can prototype without your own app. Production branding, scopes or quota may still need your own app.",
     "reason": "\"Prototype\" and production caveats were in no source; restated from Composio's directory.",
     "evidence": "Composio managed-auth directory",
-    "kind": "fact",
-    "was": "[?] Composio offers a managed OAuth app for Outlook (snapshot 2026-12-05), so you can prototype without your own app. Production branding, scopes or quota may still need your own app."
+    "kind": "fact"
   },
   {
     "claim": "b-composio-creds",
@@ -29,17 +29,17 @@
         "quote": "Select **OAuth 2.0** and **Your Own Credentials**. Paste the Application (client) ID into **Client id** and the secret value into **Client secret**. Leave **Redirect URI** as shown."
       }
     ],
+    "was": "[?] Your Application (client) ID and client secret go into your Composio auth config. The secret is required for web apps.",
     "reason": "Composio's Outlook page gives the auth-config fields.",
     "evidence": "Composio Outlook toolkit page",
-    "kind": "citation",
-    "was": "[?] Your Application (client) ID and client secret go into your Composio auth config. The secret is required for web apps."
+    "kind": "citation"
   },
   {
     "claim": "b-add-offline-access",
     "set": { "basis": "Example request in Microsoft's auth-v2-user guide" },
+    "was": "[?] Include offline_access in the scope parameter, for example scope=offline_access%20user.read%20mail.read. Replace the old refresh token with each newly returned one.",
     "reason": "The flagged \"number\" is URL encoding (%20) in Microsoft's example; added the basis.",
     "evidence": "Microsoft Graph auth-v2-user guide",
-    "kind": "citation",
-    "was": "[?] Include offline_access in the scope parameter, for example scope=offline_access%20user.read%20mail.read. Replace the old refresh token with each newly returned one."
+    "kind": "citation"
   }
 ]
