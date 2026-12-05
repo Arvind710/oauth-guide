@@ -68,7 +68,10 @@ async function main() {
     console.log(v.length === 0 ? "Invariants: all pass" : `Invariant notes:\n${formatViolations(v)}`);
   }
   // Always keep the last run's raw responses locally (gitignored) for debugging.
-  await writeFile(path.join(process.cwd(), ".ledger", "last-run.json"), scrubTokens(JSON.stringify(rec.recording, null, 1)));
+  await writeFile(
+    path.join(process.cwd(), ".ledger", "last-run.json"),
+    scrubTokens(JSON.stringify(rec.recording, null, 1)),
+  );
   if (recordName) {
     const file = path.join(process.cwd(), "tests", "fixtures", "runs", `${recordName}.json`);
     await writeFile(
