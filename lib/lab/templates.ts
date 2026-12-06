@@ -26,8 +26,9 @@ export function cleanInputs(g: LabGuide, raw: unknown): LabInputs {
 
 /**
  * Everything a {{placeholder}} can name: the reader's fields, a few derived
- * values (origin, homepage, privacyUrl when there is a domain) and the chosen
- * scopes. Computed once per render and passed to `fill`.
+ * values (origin, homepage, privacyUrl when there is a domain), the chosen
+ * scopes ({{scopes}}, {{scopeList}}, {{scopeNames}}) and each answer in words
+ * ({{answer_<question id>}}). Computed once per render and passed to `fill`.
  */
 export interface Filled {
   values: Record<string, string>;
@@ -41,6 +42,18 @@ export function fillValues(g: LabGuide, i: LabInputs, answers: Answers): Filled 
     origin: originOf(i.redirectUri ?? ""),
     scopes: scopes.join(g.oauth.scopeSeparator),
     scopeList: scopes.map((s) => short(g, s)).join(", "),
+    scopeNames: chosenScopes(g, answers)
+      .map((o) => o.label)
+      .join(", "),
+    ...Object.fromEntries(
+      g.questions.map((q) => [
+        `answer_${q.id}`,
+        q.options
+          .filter((o) => answers[q.id]?.includes(o.value))
+          .map((o) => o.text ?? o.label)
+          .join(", "),
+      ]),
+    ),
     ...(i.domain ? { homepage: `https://${i.domain}`, privacyUrl: `https://${i.domain}/privacy` } : {}),
   };
   return { values, scopes };
@@ -163,7 +176,7 @@ const state = randomBytes(16).toString("hex");`;
     ? `    console.log("   Refresh token received:", Boolean(first.refresh_token), "(store it encrypted; it is the long-lived credential)");
     // 2. Refresh, as your agent will whenever the access token (${o.accessTokenLife}) expires.
     const refreshed = first.refresh_token ? await token({ grant_type: "refresh_token", refresh_token: first.refresh_token }) : first;
-    console.log("2. Refreshed. New access token expires in", refreshed.expires_in, "s");`
+    console.log(${o.expiresIn ? `"2. Refreshed. New access token expires in", refreshed.expires_in, "s"` : `"2. Refreshed: new access and refresh tokens received (save both)."`});`
     : `    // 2. No refresh step: ${g.provider} issues no refresh token for this flow. Store the access token encrypted.
     const refreshed = first;`;
   return `// ${i.appName}: ${g.product} OAuth, end to end: consent → tokens${o.refresh ? " → refresh" : ""} → first API call.
@@ -177,7 +190,7 @@ const CLIENT_SECRET = process.env.${SECRET} ?? "";
 if (!CLIENT_ID || !CLIENT_SECRET) throw new Error("Set ${ID} and ${SECRET}");
 
 const REDIRECT_URI = ${JSON.stringify(i.redirectUri)}; // must match ${o.redirectLabel} exactly
-const SCOPES = ${JSON.stringify(f.scopes.join(o.scopeSeparator))};
+${o.scopeParam ? `const SCOPES = ${JSON.stringify(f.scopes.join(o.scopeSeparator))};` : `// No scope parameter: ${o.scopeNote}`}
 
 ${pkceInit}
 
@@ -185,8 +198,7 @@ const auth = new URL(${JSON.stringify(u.authorize)});
 auth.search = new URLSearchParams({
   client_id: CLIENT_ID,
   redirect_uri: REDIRECT_URI,
-  response_type: "code",
-  scope: SCOPES,${params}
+  response_type: "code",${o.scopeParam ? "\n  scope: SCOPES," : ""}${params}
   state,${pkceParams}
 }).toString();
 
@@ -269,7 +281,7 @@ challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest())
   const refresh = o.refresh
     ? `            print("   Refresh token received:", "refresh_token" in first, "(store it encrypted)")
             fresh = token({"grant_type": "refresh_token", "refresh_token": first["refresh_token"]}) if "refresh_token" in first else first
-            print("2. Refreshed. New access token expires in", fresh["expires_in"], "s")`
+            print(${o.expiresIn ? `"2. Refreshed. New access token expires in", fresh["expires_in"], "s"` : `"2. Refreshed: new access and refresh tokens received (save both)."`})`
     : `            fresh = first  # no refresh token for this flow: store the access token encrypted`;
   return `# ${i.appName}: ${g.product} OAuth, end to end: consent -> tokens${o.refresh ? " -> refresh" : ""} -> first API call.
 # Set ${ID} and ${SECRET} in your shell first (never commit the secret), then:
@@ -280,15 +292,14 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 CLIENT_ID = os.environ["${ID}"]
 CLIENT_SECRET = os.environ["${SECRET}"]
 REDIRECT_URI = ${JSON.stringify(i.redirectUri)}  # must match ${o.redirectLabel} exactly
-SCOPES = ${JSON.stringify(f.scopes.join(o.scopeSeparator))}
+${o.scopeParam ? `SCOPES = ${JSON.stringify(f.scopes.join(o.scopeSeparator))}` : `# No scope parameter: ${o.scopeNote}`}
 
 state = secrets.token_hex(16)${pkceInit}
 
 auth_url = ${JSON.stringify(u.authorize)} + "?" + urllib.parse.urlencode({
     "client_id": CLIENT_ID,
     "redirect_uri": REDIRECT_URI,
-    "response_type": "code",
-    "scope": SCOPES,${params}
+    "response_type": "code",${o.scopeParam ? '\n    "scope": SCOPES,' : ""}${params}
     "state": state,${pkceParams}
 })
 
@@ -382,11 +393,11 @@ function curlCode(g: LabGuide, f: Filled): string {
   const n = o.refresh ? 4 : 3;
   return `# ${i.appName}: ${g.product} OAuth by hand. Set ${ID.slice(1)} and ${SECRET.slice(1)} first.
 REDIRECT_URI=${shq(i.redirectUri)}
-SCOPES=${shq(f.scopes.join(o.scopeSeparator))}
+${o.scopeParam ? `SCOPES=${shq(f.scopes.join(o.scopeSeparator))}` : `# No scope parameter: ${o.scopeNote}`}
 
 # 1. Open this URL and consent. The browser then shows "This site can't be reached" (nothing listens
 #    on the redirect URI): that's expected. Copy the "code" parameter from the address bar.
-echo "${u.authorize}?client_id=${ID}&redirect_uri=$(printf %s "$REDIRECT_URI" | jq -sRr @uri)&response_type=code${extra}&scope=$(printf %s "$SCOPES" | jq -sRr @uri)"
+echo "${u.authorize}?client_id=${ID}&redirect_uri=$(printf %s "$REDIRECT_URI" | jq -sRr @uri)&response_type=code${extra}${o.scopeParam ? `&scope=$(printf %s "$SCOPES" | jq -sRr @uri)` : ""}"
 read -r -p "Paste the code: " CODE
 
 # 2. Exchange the code for tokens (within a few minutes; codes are one-time).
@@ -396,7 +407,7 @@ ${post(
     ["redirect_uri", "$REDIRECT_URI"],
     ["grant_type", "authorization_code"],
   ],
-  `tee tokens.json | jq '{scope, expires_in, has_refresh: (.refresh_token != null)}'`,
+  `tee tokens.json | jq '{${[o.grantedScope ? "scope" : "", o.expiresIn ? "expires_in" : "", "has_refresh: (.refresh_token != null)"].filter(Boolean).join(", ")}}'`,
 )}
 ${
   o.refresh
@@ -407,7 +418,7 @@ ${post(
     ["refresh_token", "$(jq -r .refresh_token tokens.json)"],
     ["grant_type", "refresh_token"],
   ],
-  `jq '{expires_in}'`,
+  o.expiresIn ? `jq '{expires_in}'` : `jq '{has_refresh: (.refresh_token != null)}'`,
 )}
 `
     : ""
