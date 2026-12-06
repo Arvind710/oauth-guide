@@ -5,9 +5,10 @@ import { useEffect, useState } from "react";
 import { cn } from "cn";
 import { stepsFor } from "@/lib/lab/path";
 import { useLab } from "./lab-context";
+import { questionsTitle } from "./path-picker";
 
 const TOP = [
-  { id: "path", title: "Three questions" },
+  { id: "path", title: "Questions" },
   { id: "glance", title: "Your steps on one map" },
   { id: "before", title: "Have these ready" },
   { id: "details", title: "Your app's details" },
@@ -43,7 +44,7 @@ export function LabToc() {
           {TOP.map((t) => (
             <li key={t.id}>
               <TocLink href={`#${t.id}`} active={active === t.id}>
-                {t.title}
+                {t.id === "path" ? questionsTitle(guide.questions.length) : t.title}
               </TocLink>
             </li>
           ))}

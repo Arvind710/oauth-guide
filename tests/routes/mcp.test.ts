@@ -1,5 +1,6 @@
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { V1_SLUG, withV1Fixture } from "../fixtures/samples-only";
 
 vi.mock("@/lib/env", async (original) => ({
   ...(await original<typeof import("@/lib/env")>()),
@@ -38,6 +39,8 @@ async function connect(ip: string) {
 
 const textOf = (r: unknown) => ((r as { content: { text: string }[] }).content[0]?.text ?? "") as string;
 
+withV1Fixture();
+
 describe("/api/mcp (A30)", () => {
   let client: Client;
   beforeAll(async () => {
@@ -70,8 +73,8 @@ describe("/api/mcp (A30)", () => {
     expect(github?.markdown).toMatch(/\/guides\/github\.md$/);
   });
 
-  it('get_guide("github") returns the Markdown with evidence tags (AC)', async () => {
-    const md = textOf(await client.callTool({ name: "get_guide", arguments: { slug: "github" } }));
+  it("get_guide returns a v1 guide's Markdown with evidence tags (AC)", async () => {
+    const md = textOf(await client.callTool({ name: "get_guide", arguments: { slug: V1_SLUG } }));
     expect(md).toMatch(/^# GitHub/m);
     expect(md).toMatch(/\[(T|S|R)\]/);
     const missing = await client.callTool({ name: "get_guide", arguments: { slug: "no-such-app" } });

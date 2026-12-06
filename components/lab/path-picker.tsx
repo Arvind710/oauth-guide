@@ -12,6 +12,12 @@ const TONE = {
 
 const COUNT = ["no", "one", "two", "three", "four", "five", "six"];
 
+/** "Three questions": the guide's question count in words, for the contents list. */
+export function questionsTitle(n: number): string {
+  const w = COUNT[n] ?? String(n);
+  return `${w[0].toUpperCase()}${w.slice(1)} question${n === 1 ? "" : "s"}`;
+}
+
 /** The guide's questions, as controls that drive the whole page. */
 export function PathPicker({
   guide,

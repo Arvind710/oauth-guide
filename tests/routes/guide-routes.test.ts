@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { withSamplesOnlyData } from "../fixtures/samples-only";
+import { V1_SLUG, withSamplesOnlyData } from "../fixtures/samples-only";
 
 vi.mock("next/server", async (original) => ({
   ...(await original<typeof import("next/server")>()),
@@ -20,10 +20,10 @@ withSamplesOnlyData();
 
 describe("/guides/{slug}.md", () => {
   it("serves the renderer's Markdown for the guide", async () => {
-    const res = await markdown(new Request("http://x/guides/github/md"), ctx("github"));
+    const res = await markdown(new Request(`http://x/guides/${V1_SLUG}/md`), ctx(V1_SLUG));
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
-    const sample = (await fileGuides()).find((f) => f.guide.slug === "github")!;
+    const sample = (await fileGuides()).find((f) => f.guide.slug === V1_SLUG)!;
     expect(await res.text()).toBe(renderMarkdown(sample.guide, { baseUrl: siteUrl(), source: "sample" }));
   });
 
