@@ -2,6 +2,7 @@
 
 import { ArrowDown, BadgeCheck, MessageCircleQuestion } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { mcpPath } from "@/lib/lab/mcp";
 import { keyFigures } from "@/lib/lab/path";
 import { AgentSetupMenu } from "./agent-setup-menu";
 import { useLab } from "./lab-context";
@@ -20,6 +21,7 @@ const shortDate = (iso: string) =>
  */
 export function LabHeader() {
   const { guide, choice, current, number, steps, goTo, setCopilotOpen } = useLab();
+  const mcp = mcpPath(guide);
   const n = current ? number.get(current) : undefined;
   const started = current !== steps[0]?.id;
   const figures = keyFigures(guide, choice);
@@ -66,6 +68,25 @@ export function LabHeader() {
         ))}
       </dl>
       <p className="mt-5 max-w-prose leading-relaxed">{guide.intro}</p>
+      {mcp && (
+        <aside aria-label="Another path" className="mt-4 max-w-prose rounded-md border bg-muted/40 p-4 text-sm">
+          <p className="font-medium">{mcp.title}</p>
+          <p className="mt-1 leading-relaxed text-muted-foreground">{mcp.body}</p>
+          <ul className="mt-2 list-disc space-y-0.5 pl-5 text-muted-foreground">
+            {mcp.caveats.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+          <a
+            href={mcp.source}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-2 inline-block underline underline-offset-2"
+          >
+            The metadata we read
+          </a>
+        </aside>
+      )}
       {started && current && n && (
         <button
           type="button"

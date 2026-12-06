@@ -412,7 +412,18 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
   if (phases.length === 0) return (void why.push("no steps"), null);
 
   const firstSetup = phases.find((p) => p.id === "setup")?.steps[0];
+  const mcpProbe = g.probes.find((p) => p.mcp);
+  const mcp = mcpProbe?.mcp
+    ? {
+        server: mcpProbe.mcp.server,
+        registrationEndpoint: mcpProbe.mcp.registrationEndpoint,
+        scopes: mcpProbe.mcp.scopes,
+        source: mcpProbe.url,
+        checkedOn: mcpProbe.at.slice(0, 10),
+      }
+    : undefined;
   const candidate = {
+    ...(mcp ? { mcp } : {}),
     schemaVersion: "lab-2" as const,
     slug: g.slug,
     product,

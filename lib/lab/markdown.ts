@@ -1,3 +1,4 @@
+import { mcpPath } from "./mcp";
 import type { LabGuide } from "@/lib/schema/guide-v2";
 import { describeAnswers, fmtDays, fmtMinutes, stepsFor, summarize, type Answers } from "./path";
 import { fill, fillValues, type LabInputs } from "./templates";
@@ -44,6 +45,9 @@ export function renderLabMarkdown(
   } else {
     out.push(...(g.tagline ? [g.tagline, ""] : []), `${g.intro}`, "");
   }
+  const mcp = mcpPath(g);
+  if (mcp)
+    out.push(`> **${mcp.title}.** ${mcp.body}`, ...mcp.caveats.map((c) => `> - ${c}`), `> Source: ${mcp.source}`, "");
   let n = 0;
   for (const p of stepsFor(g, choice)) {
     out.push(`## ${p.title}`, "", p.summary, "");

@@ -196,6 +196,15 @@ export const Guide = z.object({
       at: z.iso.datetime(),
       status: z.union([z.number().int(), z.literal("error")]),
       summary: nonEmpty,
+      /** The MCP probe's finding (A40). */
+      mcp: z
+        .object({
+          server: httpUrl,
+          registrationEndpoint: httpUrl.nullable(),
+          pkce: z.array(z.string()),
+          scopes: z.array(z.string()),
+        })
+        .optional(),
     }),
   ),
   meta: z.object({

@@ -3,6 +3,7 @@ import {
   checkProbeUrl,
   getFollowing,
   isBlockedAddress,
+  mcpHosts,
   ProbeBlockedError,
   runProbes,
   safeLookup,
@@ -102,5 +103,71 @@ describe("runProbes", () => {
     };
     const records = await runProbes({ hosts: ["x.example"] }, { get });
     expect(records.every((r) => !r.conclusive && r.status === "error")).toBe(true);
+  });
+
+  const json = (url: string, body: unknown): ProbeResponse => ({
+    url,
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify(body),
+  });
+
+  it("reads the provider's MCP server and notes self-registration (A40)", async () => {
+    const get = async (url: string): Promise<ProbeResponse> => {
+      if (url === "https://mcp.example.com/.well-known/oauth-protected-resource/mcp")
+        return json(url, {
+          resource: "https://mcp.example.com/mcp",
+          authorization_servers: ["https://mcp.example.com"],
+        });
+      if (url === "https://mcp.example.com/.well-known/oauth-authorization-server")
+        return json(url, {
+          issuer: "https://mcp.example.com",
+          authorization_endpoint: "https://mcp.example.com/authorize",
+          token_endpoint: "https://mcp.example.com/token",
+          registration_endpoint: "https://mcp.example.com/register",
+          code_challenge_methods_supported: ["S256"],
+          scopes_supported: ["read", "write"],
+        });
+      return { url, status: 404, body: "" };
+    };
+    const records = await runProbes({ hosts: ["developers.example.com"] }, { get });
+    const mcp = records.find((r) => r.kind === "mcp")!;
+    expect(mcp).toMatchObject({
+      conclusive: true,
+      url: "https://mcp.example.com/.well-known/oauth-authorization-server",
+    });
+    expect(mcp.mcp).toEqual({
+      server: "https://mcp.example.com/mcp",
+      registrationEndpoint: "https://mcp.example.com/register",
+      pkce: ["S256"],
+      scopes: ["read", "write"],
+    });
+    expect(mcp.excerpt).toContain("registration_endpoint");
+    expect(mcp.summary).toContain("register itself");
+  });
+
+  it("says when an MCP server has no self-registration, and ignores hosts that aren't OAuth servers", async () => {
+    const get = async (url: string): Promise<ProbeResponse> => {
+      if (url === "https://mcp.example.com/.well-known/oauth-authorization-server")
+        return json(url, {
+          authorization_endpoint: "https://mcp.example.com/authorize",
+          token_endpoint: "https://mcp.example.com/token",
+        });
+      if (url.startsWith("https://mcp.other.org/")) return json(url, { hello: "world" });
+      return { url, status: 404, body: "" };
+    };
+    const records = await runProbes({ hosts: ["api.other.org", "example.com"] }, { get });
+    const mcp = records.filter((r) => r.kind === "mcp");
+    expect(mcp).toHaveLength(1);
+    expect(mcp[0].mcp).toMatchObject({ server: "https://mcp.example.com", registrationEndpoint: null });
+    expect(mcp[0].summary).toContain("needs a registered OAuth app");
+  });
+
+  it("guesses MCP hosts from registrable domains", () => {
+    expect(mcpHosts(["developers.notion.com", "api.notion.com", "linear.app", "x.co.uk"])).toEqual([
+      "mcp.notion.com",
+      "mcp.linear.app",
+    ]);
+    expect(mcpHosts(["shop.example.co.uk", "10.0.0.1"])).toEqual(["mcp.example.co.uk"]);
   });
 });

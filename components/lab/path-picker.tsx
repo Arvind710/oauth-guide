@@ -98,7 +98,11 @@ export function PathPicker({
             key={q.id}
             q={q}
             value={choice[q.id] ?? []}
-            onChange={(v) => onChoice({ ...choice, [q.id]: v })}
+            onChange={(v) => {
+              // The first answer marks the questions answered; stay open until "Use these answers".
+              if (editing === null) setEditing(true);
+              onChoice({ ...choice, [q.id]: v });
+            }}
             badge={
               q.id === rating?.question ? (o) => ({ text: o.rating ?? "", className: toneOf(o.rating) }) : undefined
             }

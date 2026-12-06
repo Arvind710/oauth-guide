@@ -294,6 +294,20 @@ export const LabGuide = z.object({
   oauth: OAuthSpec.optional(),
   drafts: z.array(Draft).default([]),
   phases: z.array(Phase).min(1),
+  /**
+   * The provider's MCP server, as our probe read it (A40). With a client
+   * registration endpoint, an agent connecting through that server can skip
+   * creating an OAuth app; the page shows it as another path.
+   */
+  mcp: z
+    .object({
+      server: httpUrl,
+      registrationEndpoint: httpUrl.nullable(),
+      scopes: z.array(z.string()).default([]),
+      source: httpUrl,
+      checkedOn: z.iso.date(),
+    })
+    .optional(),
 });
 export type LabGuide = z.infer<typeof LabGuide>;
 
