@@ -3,6 +3,7 @@ import {
   findErrorTool,
   generateGuideTool,
   getGuideTool,
+  getSetupTasksTool,
   listGuidesTool,
   MCP_INSTRUCTIONS,
   McpInputs,
@@ -52,6 +53,17 @@ const handler = createMcpHandler(
         annotations: READ,
       },
       async (args, ctx) => findErrorTool(args, env(ctx.http?.req)),
+    );
+    server.registerTool(
+      "get_setup_tasks",
+      {
+        title: "Get setup tasks",
+        description:
+          "The ordered setup steps of a timeline guide for one path, filled with the developer's details: owner, actions, agent task and stop points.",
+        inputSchema: McpInputs.get_setup_tasks,
+        annotations: READ,
+      },
+      async (args, ctx) => getSetupTasksTool(args, env(ctx.http?.req)),
     );
     server.registerTool(
       "generate_guide",

@@ -39,7 +39,7 @@
 
 | Prefix | Meaning | Defined in |
 |---|---|---|
-| A1–A35 | Architecture decisions | [§1](#1-decisions) |
+| A1–A36 | Architecture decisions | [§1](#1-decisions) |
 | G1–G9 | Product goals | [product.md §2](product.md#2-goal-scope-constraints) |
 | S0–S12 | States of the developer's journey to an approvable OAuth app | [product.md §4](product.md#4-developer-journey-state-network) |
 | P1–P6 | Provider patterns | [product.md §4](product.md#4-developer-journey-state-network) |
@@ -122,6 +122,7 @@ The single decision log for the system (there is no separate ADR folder). "Trace
 | A19 | **Engineering conventions:** pnpm with a committed lockfile; Node 24 LTS pinned (`engines`, `.nvmrc`); TypeScript `strict`; environment validated with Zod at startup; `.env.example` committed; ESLint + Prettier + Vitest enforced in CI (no pre-commit hooks: CI is the single gate); Conventional Commits; a pull-request template (tests, evidence tags on new claims, no secrets); Dependabot (npm and Actions, weekly); MIT `LICENSE`; `SECURITY.md`. | Standard, reviewable hygiene with no local setup friction. | G8 |
 | A33 | **Scope: every feature in this document is in scope.** The implementation plan sets build order only (core first). The risk against the 6–8 h budget is stated in the README's limitations. | Owner's decision. | G9 (stated risk) |
 | A35 | **Demonstrability:** (a) a demo runbook with rehearsal on the development app set, never the held-out evaluation set (prompt tuning only, nothing pre-cached), a pre-demo health check and defined graceful failure; (b) reviewer-runnable setup: library pages need **zero secrets**, live generation needs **only `ANTHROPIC_API_KEY`**, and Redis is optional with an in-memory fallback labelled "not persisted"; (c) fixed contracts for the README and the "How this was built" page. | A reviewer can run it, watch it and audit it without asking. | G4, G6, G8 |
+| A36 | **Timeline format for library guides.** A library guide with a timeline file (`data/lab/<slug>.json`, built by `scripts/lab/build-<slug>.mjs`) is what `/guides/<slug>`, its `.md`, its link preview, MCP `get_guide` and error lookup serve. Its v1 file stays as the earlier version (`/guides/<slug>/v/<version>`, with the "earlier version" note) and for the eval record. `/lab/<slug>` redirects. Composio content is left out of timeline guides. Live-generated guides stay v1 until the agent is reworked. | Developers asked for one end-to-end path with times, owners and fixes; the reviewed prototype ([guide-format.md](guide-format.md)) does that. | G1, G2, G5 |
 
 **Refinements and reversals.** A32 refines A20. A30 reverses the product step 13 cut of an MCP server (recorded in the [product step 14 update](product.md#14-solution-specification)). M2 refined A22 (typed `facts`, Moderate row, unknown-value handling) and A23 (matching), and made INV-1, INV-3 and INV-8 checkable: see [§4](#4-data-model) and [§5.5](#55-derived-fields-difficulty-do-this-next-error-index).
 

@@ -40,15 +40,17 @@ export type ToolName = keyof typeof ToolInputs;
  * still enforced when `runTool` parses the input with zod.
  */
 export function toolDefinitions() {
-  return (Object.keys(ToolInputs) as ToolName[]).map((name) => {
-    const schema = transformJSONSchema(z.toJSONSchema(ToolInputs[name], { target: "draft-7" })) as Record<
-      string,
-      unknown
-    >;
+  return schemaTools(ToolInputs, DESCRIPTIONS);
+}
+
+/** Strict tool definitions from zod input schemas, for any tool set. */
+export function schemaTools<K extends string>(inputs: Record<K, z.ZodType>, descriptions: Record<K, string>) {
+  return (Object.keys(inputs) as K[]).map((name) => {
+    const schema = transformJSONSchema(z.toJSONSchema(inputs[name], { target: "draft-7" })) as Record<string, unknown>;
     delete schema.$schema;
     return {
       name,
-      description: DESCRIPTIONS[name],
+      description: descriptions[name],
       input_schema: { ...schema, type: "object" as const, additionalProperties: false },
       strict: true,
     };

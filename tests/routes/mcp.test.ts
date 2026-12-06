@@ -47,9 +47,15 @@ describe("/api/mcp (A30)", () => {
     await client.close();
   });
 
-  it("lists the four tools, reads marked read-only", async () => {
+  it("lists the five tools, reads marked read-only", async () => {
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(["find_error", "generate_guide", "get_guide", "list_guides"]);
+    expect(tools.map((t) => t.name).sort()).toEqual([
+      "find_error",
+      "generate_guide",
+      "get_guide",
+      "get_setup_tasks",
+      "list_guides",
+    ]);
     expect(tools.find((t) => t.name === "get_guide")?.annotations?.readOnlyHint).toBe(true);
   });
 
@@ -70,6 +76,12 @@ describe("/api/mcp (A30)", () => {
     expect(md).toMatch(/\[(T|S|R)\]/);
     const missing = await client.callTool({ name: "get_guide", arguments: { slug: "no-such-app" } });
     expect(missing.isError).toBe(true);
+  });
+
+  it('get_guide("gmail") returns the timeline guide', async () => {
+    const md = textOf(await client.callTool({ name: "get_guide", arguments: { slug: "gmail" } }));
+    expect(md).toMatch(/^# Let your users connect their Gmail to your app/);
+    expect(md).toContain("/guides/gmail");
   });
 
   it('find_error("AADSTS16000") finds the Outlook blocker (AC)', async () => {

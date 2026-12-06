@@ -422,6 +422,50 @@ Deviations:
 
 ---
 
+### M10 · Timeline guide prototype, Gmail (lab, after submission scope)
+
+**Context.** A redesign brief asked for one end-to-end timeline per guide, an interactive system diagram, generated grunt work, and no Composio content. It is tried on a copy of the Gmail guide before any wider change. Design and results: [`guide-format.md`](guide-format.md).
+
+**Tasks**
+1. `lab-1` schema (`lib/schema/guide-v2.ts`), path logic (`lib/lab/path.ts`) and templates (`lib/lab/templates.ts`).
+2. `/lab/gmail` (noindex, not linked): path picker, totals, calendar bar, swimlane diagram, timeline, inputs and artifacts.
+3. Builder `scripts/lab/build-gmail.mjs`, which reuses library claims and excludes Composio.
+4. Hands-on run with Claude in Chrome. The maintainer does the policy, account, secret and Allow. Run the generated code in all three languages, then shut the project down.
+5. Fold the findings into the guide; walk the page against the brief.
+
+**AC**
+- `data/library/` and the guide routes are unchanged.
+- The lab data contains no "composio".
+- Every media file exists.
+- Totals are computed per path.
+- The page renders without media.
+- The generated code works end to end.
+
+**Outcome (2026-12-06, branch `lab-gmail-redesign`).** All tasks done. 27 steps, 72 claims, 17 screenshots and 4 GIFs. TypeScript, Python and curl each completed the exchange, refresh and first call (LG11). Revocation was not confirmed (LG13). Tests: 313. Spend $0 (no model runs). Replication to the other guides waits on the maintainer's review.
+
+**Round 2 (2026-12-06), after review.** Added the copilot (paid fallback behind a free pitfall match), "On this page", collapsing steps with "Did it work?", the share menu with the agent runbook, the MCP tool `get_setup_tasks`, and an any-agent hand-off. Error lookup is hidden on `/lab`. The v1 copilot loop is now a shared core (`runLoop`), with v1 behaviour unchanged. Tests: 337. One paid copilot check on the preview (three model calls, grounded answer with five citations, opened the step, filled the pilot brief): about $0.08, estimated from the copilot's per-turn usage. Details: [`guide-format.md` §2a](guide-format.md#2a-round-2-review-feedback-2026-12-06).
+
+**Round 3 (2026-12-06).** Closable side panels (copilot closed by default); the title and intro rewritten for the developer; "Prototype" replaced by the date the guide was last checked; sections renamed and explained; step cards on the map (hover after a pause, or click to pin) with the key always shown; "Have these ready" answers in place; details fold once filled. Tests: 344. No model spend. [`guide-format.md` §2b](guide-format.md#2b-round-3-a-calmer-page-for-a-tired-reader-2026-12-06). **Round 4:** the header becomes a line above the title, the title, a one-line tagline, three actions (copy, hand to your agent, ask), three figures for your answers, and what you need ([§2c](guide-format.md#2c-round-4-a-header-you-take-in-at-a-glance-2026-12-06)).
+
+---
+
+### M11 · Timeline format becomes the library format
+
+**Context.** M10 was approved after four review rounds. The user asked for it to replace the v1 Gmail guide, and for the other four library guides to follow. Copilot and live-agent changes wait.
+
+**Stages**
+1. **A: Gmail on `/guides/gmail`.** Routing, `.md`, link preview, MCP `get_guide`, error lookup and health checks read the timeline guide; `/lab/*` redirects; the v1 guide stays as the earlier version (A36).
+2. **B: generalise the format** (`lab-2`): questions, rating, inputs, OAuth code and drafts come from each guide's data. Gmail must stay identical (answer-parity and code-snapshot tests).
+3. **C: GitHub, Notion, Shopify** with fresh hands-on runs (the user does logins, terms, the secret and Allow; nothing published or submitted); **Outlook** from desk research, labelled as such. One PR per guide, reviewed by the user before merge.
+
+**AC**
+- No Composio text in timeline guides.
+- Every pitfall's claim IDs exist; every answer combination has at least one step.
+- The generated code runs unchanged in each hands-on session.
+- No model spend.
+
+**Outcome.** Stage A done ([guide-format.md §2d](guide-format.md#2d-gmail-becomes-the-main-guide-2026-12-06)). Stage B done: `lab-2` schema; Gmail identical to the golden file for 42 answer combinations, its code and its drafts ([§2e](guide-format.md#2e-the-format-is-no-longer-google-shaped-lab-2-2026-12-06)).
+
 ## 6. Budget and usage ledger
 
 **Allocation** (Anthropic API; prices from architecture [§5.4](architecture.md#54-deadline-latency-and-cost)):

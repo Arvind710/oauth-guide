@@ -260,7 +260,7 @@ export function CopilotPanel({ product }: { product: string }) {
 }
 
 /** Answer text with [claim-id] citations turned into links to the claim on the page. */
-function Cited({ text, citations }: { text: string; citations: Citation[] }) {
+export function Cited({ text, citations }: { text: string; citations: Citation[] }) {
   const known = new Map(citations.map((c, i) => [c.id, i + 1]));
   const parts = text.split(/(\[[a-z0-9][a-z0-9._-]*\])/gi);
   return (
@@ -384,7 +384,7 @@ function ShareProgress({ url }: { url: () => string }) {
   );
 }
 
-function DraftBox({ title, text }: { title: string; text: string }) {
+export function DraftBox({ title, text }: { title: string; text: string }) {
   return (
     <div className="rounded-lg border p-2">
       <div className="flex items-center justify-between gap-2">

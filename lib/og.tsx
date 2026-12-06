@@ -1,7 +1,9 @@
 import { ImageResponse } from "next/og";
+import { defaultAnswers, keyFigures } from "@/lib/lab/path";
 import { collectClaims } from "@/lib/rules/claims";
 import { DIFFICULTY_LABEL } from "@/lib/render/labels";
 import type { Difficulty, Guide } from "@/lib/schema/guide";
+import type { LabGuide } from "@/lib/schema/guide-v2";
 import { PATTERN_LABEL } from "@/lib/share";
 
 /** Open Graph image for a guide (A29, architecture §9): product, pattern, the verdict by stage. */
@@ -98,6 +100,56 @@ export function guideOgImage(g: Guide | null): ImageResponse {
       </div>
       <div style={{ display: "flex", marginTop: 44, fontSize: 22, color: "#737373" }}>
         {evidenceLine(g)} · generated {g.meta.generatedAt.slice(0, 10)}
+      </div>
+    </div>,
+    OG_SIZE,
+  );
+}
+
+/** Open Graph image for a timeline guide: the headline and the three key figures for the default answers. */
+export function timelineOgImage(g: LabGuide): ImageResponse {
+  const figures = keyFigures(g, defaultAnswers(g));
+  return new ImageResponse(
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100%",
+        height: "100%",
+        padding: "48px 64px",
+        background: "#ffffff",
+        color: "#0a0a0a",
+        fontFamily: "sans-serif",
+        textAlign: "center",
+      }}
+    >
+      <div style={{ display: "flex", fontSize: 24, color: "#525252" }}>
+        oauth-path · {g.product} · {g.testedHandsOn ? "tested in" : "checked against"} {g.provider}&apos;s{" "}
+        {g.testedHandsOn ? "console" : "docs"} {g.lastReviewed}
+      </div>
+      <div style={{ display: "flex", marginTop: 18, fontSize: 60, fontWeight: 700, lineHeight: 1.1, maxWidth: 1000 }}>
+        {g.headline ?? `${g.product} OAuth app guide`}
+      </div>
+      <div style={{ display: "flex", marginTop: 44, gap: 24 }}>
+        {figures.map((f) => (
+          <div
+            key={f.note}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              width: 320,
+              padding: "16px 12px",
+              border: "2px solid #e5e5e5",
+              borderRadius: 16,
+            }}
+          >
+            <div style={{ display: "flex", fontSize: 34, fontWeight: 700 }}>{f.value}</div>
+            <div style={{ display: "flex", marginTop: 6, fontSize: 20, color: "#525252" }}>{f.note}</div>
+          </div>
+        ))}
       </div>
     </div>,
     OG_SIZE,

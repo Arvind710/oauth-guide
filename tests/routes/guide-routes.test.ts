@@ -33,6 +33,17 @@ describe("/guides/{slug}.md", () => {
     expect(await res.text()).toContain(`Version ${sample.guide.version}`);
   });
 
+  it("serves a timeline guide's Markdown, and its agent runbook with ?runbook", async () => {
+    const res = await markdown(new Request("http://x/guides/gmail/md"), ctx("gmail"));
+    expect(res.status).toBe(200);
+    const md = await res.text();
+    expect(md).toMatch(/^# Let your users connect their Gmail to your app/);
+    expect(md).toContain("/guides/gmail");
+    expect(md).not.toMatch(/composio/i);
+    const rb = await (await markdown(new Request("http://x/guides/gmail/md?runbook"), ctx("gmail"))).text();
+    expect(rb).toContain("Rules for the agent");
+  });
+
   it("404s for an unknown guide", async () => {
     const res = await markdown(new Request("http://x/guides/nope/md"), ctx("nope"));
     expect(res.status).toBe(404);

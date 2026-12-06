@@ -1,6 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { errorIndexEntries } from "@/lib/agent/derive";
+import { loadLabGuide } from "@/lib/lab/load";
 import { Guide } from "@/lib/schema/guide";
 import { store as defaultStore, type Store } from "@/lib/store";
 import { keys } from "@/lib/store/keys";
@@ -108,7 +109,14 @@ const summary = (g: Guide, source: GuideSource): GuideSummary => ({
 /** Every guide the site can serve, one per slug, by precedence. Tailored variants (slug~hash) are excluded. */
 export async function listGuides(s: Store = defaultStore()): Promise<GuideSummary[]> {
   const bySlug = new Map<string, GuideSummary>();
-  for (const g of await listFileGuides("library")) bySlug.set(g.slug, summary(g, "library"));
+  for (const g of await listFileGuides("library")) {
+    // A timeline guide is what /guides/<slug> shows: list its review date.
+    const timeline = loadLabGuide(g.slug);
+    bySlug.set(g.slug, {
+      ...summary(g, "library"),
+      ...(timeline ? { generatedAt: `${timeline.lastReviewed}T00:00:00.000Z` } : {}),
+    });
+  }
   let liveSlugs: string[] = [];
   try {
     liveSlugs = await s.smembers(keys.guideIndex);
