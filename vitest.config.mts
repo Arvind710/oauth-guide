@@ -5,6 +5,7 @@ export default defineConfig({
   resolve: { alias: { "@": fileURLToPath(new URL("./", import.meta.url)) } },
   test: {
     environment: "node",
+    setupFiles: ["tests/setup.ts"],
     // Tests never write to the real spend ledger (.ledger/usage.jsonl).
     env: { LEDGER: "off" },
     include: ["tests/**/*.test.ts", "tests/**/*.test.tsx"],

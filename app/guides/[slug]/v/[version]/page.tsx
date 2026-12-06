@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import { GuideView } from "@/components/guide/guide-view";
 import { GuideSkeleton } from "@/components/guide/guide-skeleton";
-import { loadGuide, loadGuideVersion } from "@/lib/guides";
+import { guideVersionData } from "@/lib/guide-cache";
 import { loadLabGuide } from "@/lib/lab/load";
 import { shareDescription, shareTitle } from "@/lib/share";
 import { siteUrl } from "@/lib/site";
 
 export async function generateMetadata(props: PageProps<"/guides/[slug]/v/[version]">): Promise<Metadata> {
   const { slug, version } = await props.params;
-  const loaded = await loadGuideVersion(slug, version);
+  const loaded = await guideVersionData(slug, version);
   if (!loaded) return { title: "Guide version not found" };
   const g = loaded.guide;
   return {
@@ -29,9 +28,8 @@ export async function generateMetadata(props: PageProps<"/guides/[slug]/v/[versi
 }
 
 async function Version({ params }: { params: PageProps<"/guides/[slug]/v/[version]">["params"] }) {
-  await connection();
   const { slug, version } = await params;
-  const [loaded, latest] = await Promise.all([loadGuideVersion(slug, version), loadGuide(slug)]);
+  const loaded = await guideVersionData(slug, version);
   if (!loaded) notFound();
   return (
     <GuideView
@@ -39,7 +37,7 @@ async function Version({ params }: { params: PageProps<"/guides/[slug]/v/[versio
       source={loaded.source}
       siteUrl={siteUrl()}
       permalink
-      isLatest={!loadLabGuide(slug) && latest?.guide.version === version}
+      isLatest={!loadLabGuide(slug) && loaded.isLatest}
     />
   );
 }

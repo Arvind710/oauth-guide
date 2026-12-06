@@ -1,3 +1,4 @@
+import { guideChanged } from "@/lib/guide-cache";
 import { z } from "zod";
 import { metered, meter } from "@/lib/copilot/meter";
 import { copilotModel } from "@/lib/copilot/model";
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
     const valid = Guide.safeParse(out.guide);
     if (!valid.success) throw new Error(`invalid guide: ${valid.error.issues[0]?.path.join(".")}`);
     await saveGuideVersion(s, valid.data);
+    guideChanged(valid.data.slug);
     await m.done("done", { slug, version: valid.data.version, claims: out.claimIds.length });
     const fu = valid.data.sections.followUps.at(-1)!;
     return json(
