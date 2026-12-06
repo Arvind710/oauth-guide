@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AgentMenu } from "./agent-menu";
+import { HeaderActions } from "./header-actions";
 import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
@@ -16,10 +16,7 @@ export function SiteHeader() {
           oauth-path
         </Link>
         <nav aria-label="Site" className="flex items-center gap-2 text-sm">
-          <Link href="/how-it-was-built" className="rounded px-2 py-1 text-muted-foreground hover:text-foreground">
-            How it was built
-          </Link>
-          <AgentMenu />
+          <HeaderActions />
           <ThemeToggle />
         </nav>
       </div>

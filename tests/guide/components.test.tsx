@@ -28,7 +28,7 @@ describe("ClaimText", () => {
     });
     const out = html(<ClaimText claim={c} />);
     expect(out).toContain("1 source");
-    expect(out).toContain('href="https://docs.example.com/a"');
+    expect(out).toContain('href="https://docs.example.com/a#:~:text=Exact%20words.&amp;text=Exact%20words."');
     expect(out).toContain('rel="noopener noreferrer"');
     expect(out).toContain("Exact words.");
   });

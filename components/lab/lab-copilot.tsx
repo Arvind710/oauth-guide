@@ -565,8 +565,9 @@ const subscribeXl = (fn: () => void) => {
 };
 
 /**
- * Right column at xl; a bottom sheet below that, opened by the button or by
- * "Ask the copilot". Exactly one panel is mounted, so a request is sent once.
+ * Right column at xl; a bottom sheet below that. Opened from the site
+ * header's "Ask the copilot", a step's "Stuck?" or the guide's "Ask a
+ * question". Exactly one panel is mounted, so a request is sent once.
  */
 export function LabCopilotDock() {
   const { copilotOpen, setCopilotOpen } = useLab();
@@ -599,11 +600,6 @@ export function LabCopilotDock() {
     );
   return (
     <div className="fixed right-4 bottom-4 z-40">
-      {!copilotOpen || !xl ? (
-        <Button className="rounded-full shadow-lg" onClick={() => setCopilotOpen(true)}>
-          <MessageSquare aria-hidden="true" className="size-4" /> Ask the copilot
-        </Button>
-      ) : null}
       {!xl && (
         <Sheet open={copilotOpen} onOpenChange={setCopilotOpen}>
           <SheetContent side="bottom" className="h-[80vh] p-4">

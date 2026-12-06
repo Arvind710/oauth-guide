@@ -109,7 +109,8 @@ describe("Lab page, round 3", () => {
     const out = page();
     expect(out).toContain('aria-label="Close On this page"');
     expect(out).not.toContain('aria-label="Guide copilot"');
-    expect(out).toContain("Ask the copilot");
+    // Opened from the site header's "Ask the copilot" or the guide's "Ask a question"; no floating button.
+    expect(out).toContain("Ask a question");
   });
 
   it("keeps the key to the map's symbols on the page", () => {

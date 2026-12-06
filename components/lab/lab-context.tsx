@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { cleanAnswers, currentStep, stepsFor, type Answers } from "@/lib/lab/path";
 import { cleanInputs, fillValues, type Filled, type LabInputs } from "@/lib/lab/templates";
 import type { LabGuide, LabStep } from "@/lib/schema/guide-v2";
+import { registerCopilotOpener } from "@/components/site/copilot-bridge";
 import { usePersistent } from "./use-persistent";
 
 /**
@@ -127,6 +128,13 @@ export function LabProvider({
     });
     if (next) scrollTo(next);
   };
+
+  // The site header's "Ask the copilot" opens this page's copilot.
+  const uiRef = useRef(ui);
+  useEffect(() => {
+    uiRef.current = ui;
+  });
+  useEffect(() => registerCopilotOpener(() => setUi({ ...uiRef.current, copilot: true })), [setUi]);
 
   // A progress link (?done=a,b) restores progress once, then the URL is cleaned.
   useEffect(() => {

@@ -1,4 +1,5 @@
 import type { Claim } from "@/lib/schema/guide";
+import { quoteLink } from "@/lib/text-fragment";
 import { TagChip } from "./tag-chip";
 
 const STATUS: Record<Exclude<Claim["check"]["status"], "confirmed">, { label: string; className: string }> = {
@@ -11,7 +12,8 @@ const STATUS: Record<Exclude<Claim["check"]["status"], "confirmed">, { label: st
  * One claim: text, basis, evidence tag, sources and self-check status.
  * Every claim shown on the site goes through this component, so no claim is
  * shown without its tag (M4 acceptance). Sources open in a native
- * <details>, so they work without JavaScript and with the keyboard.
+ * <details>, so they work without JavaScript and with the keyboard; each link
+ * opens the source at the quoted words (lib/text-fragment.ts).
  */
 export function ClaimText({ claim, as: Tag = "span" }: { claim: Claim; as?: "span" | "p" | "div" }) {
   const status = claim.check.status === "confirmed" ? null : STATUS[claim.check.status];
@@ -38,7 +40,8 @@ export function ClaimText({ claim, as: Tag = "span" }: { claim: Claim; as?: "spa
             {claim.sources.map((s, i) => (
               <li key={`${i}-${s.url}`}>
                 <a
-                  href={s.url}
+                  href={quoteLink(s.url, s.quote)}
+                  title="Opens the source at this quote"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-medium text-foreground underline underline-offset-2 break-words"
