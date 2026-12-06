@@ -1,7 +1,8 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { errorIndexEntries } from "@/lib/agent/derive";
-import { loadLabGuide } from "@/lib/lab/load";
+import { labSlugs, loadLabGuide } from "@/lib/lab/load";
+import { defaultAnswers, type KeyFigure, keyFigures, summarize } from "@/lib/lab/path";
 import { Guide } from "@/lib/schema/guide";
 import { store as defaultStore, type Store } from "@/lib/store";
 import { keys } from "@/lib/store/keys";
@@ -134,6 +135,47 @@ export async function listGuides(s: Store = defaultStore()): Promise<GuideSummar
   for (const g of await listFileGuides("samples"))
     if (!bySlug.has(g.slug) && !retired.has(g.slug)) bySlug.set(g.slug, summary(g, "sample"));
   return [...bySlug.values()].sort((a, b) => a.product.localeCompare(b.product));
+}
+
+/** A tested library guide as the home page shows it: what it gets you and two figures for the default answers. */
+export interface TestedCard {
+  slug: string;
+  product: string;
+  provider: string;
+  headline: string;
+  lastReviewed: string;
+  testedHandsOn: boolean;
+  /** Minutes to a first working connection for the default answers (lo, hi). */
+  firstMin: [number, number];
+  figures: KeyFigure[];
+}
+
+/** The library's timeline guides (each tested by hand), by product. No store read, so the page can render them at once. */
+export function testedCards(): TestedCard[] {
+  return labSlugs()
+    .map((slug) => loadLabGuide(slug)!)
+    .map((lab) => {
+      const answers = defaultAnswers(lab);
+      return {
+        slug: lab.slug,
+        product: lab.product,
+        provider: lab.provider,
+        headline: lab.headline ?? lab.product,
+        lastReviewed: lab.lastReviewed,
+        testedHandsOn: lab.testedHandsOn,
+        firstMin: summarize(lab, answers).firstConnection.activeMin,
+        figures: keyFigures(lab, answers),
+      };
+    })
+    .sort((a, b) => a.product.localeCompare(b.product));
+}
+
+/** Guides the research agent made (live runs and samples), kept apart from the tested library; newest first. */
+export async function generatedGuides(s: Store = defaultStore()): Promise<GuideSummary[]> {
+  const tested = new Set(labSlugs());
+  return (await listGuides(s))
+    .filter((g) => !tested.has(g.slug) && g.source !== "library")
+    .sort((a, b) => b.generatedAt.localeCompare(a.generatedAt));
 }
 
 /** Guides from files only (library + samples): used where the store must not be read. */

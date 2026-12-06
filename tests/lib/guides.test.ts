@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { fileGuides, listGuides, loadGuide, loadGuideVersion } from "@/lib/guides";
+import { fileGuides, generatedGuides, listGuides, loadGuide, loadGuideVersion, testedCards } from "@/lib/guides";
 import type { Guide } from "@/lib/schema/guide";
 import { keys } from "@/lib/store/keys";
 import { MemoryStore } from "@/lib/store/memory";
@@ -108,5 +108,26 @@ describe("the committed library", () => {
     const list = await listGuides(s);
     expect(list.map((l) => l.slug).sort()).toEqual(["github", "gmail", "notion", "shopify"]);
     expect((await loadGuide("outlook", s))?.source).toBe("library");
+  });
+});
+
+describe("home page lists", () => {
+  it("tested cards are the four timeline guides, each with two figures for the default answers", () => {
+    const cards = testedCards();
+    expect(cards.map((c) => c.slug)).toEqual(["github", "gmail", "notion", "shopify"]);
+    for (const c of cards) {
+      expect(c.figures.length).toBe(3);
+      expect(c.firstMin[1]).toBeGreaterThan(0);
+    }
+  });
+  it("generated guides leave out the tested library and Outlook", async () => {
+    const s = new MemoryStore();
+    const g = await sample("gmail");
+    await persist(s, { ...g, slug: "asana", version: V2, resolved: { ...g.resolved, product: "Asana" } });
+    await persist(s, { ...g, version: V1 });
+    const slugs = (await generatedGuides(s)).map((x) => x.slug);
+    expect(slugs).toContain("asana");
+    expect(slugs).not.toContain("gmail");
+    expect(slugs).not.toContain("outlook");
   });
 });

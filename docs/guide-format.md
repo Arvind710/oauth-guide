@@ -172,6 +172,20 @@ Built by `scripts/lab/build-shopify.mjs` from the reviewed Shopify library guide
 
 Schema additions: `oauth.tokenParams` (extra code-exchange fields, here `expiring=1`), `oauth.callbackHmac` and `oauth.callbackShop` (verify Shopify's signed callback and its shop), and `firstCall.body` with dotted response fields (a GraphQL query). URL templates take the `{{shop}}` field. Gmail, GitHub and Notion are unchanged.
 
+## 2i. The home page (2026-12-06)
+
+A first try put a guide-style header (figures, why-lines, folds) on the home page; on review it read like another guide, not a front page. The version below replaced it, and the error lookup, the OAuth primer and a "How it works" strip were removed (user review).
+
+| Part | Now |
+|---|---|
+| Hero | Centred title "Get your agent's OAuth app set up and approved", one line under it, the search as the main action, and links to the four tested guides |
+| Tested guides | Four tiles: the app, its headline, time to connect and to launch for the default answers (`keyFigures`), "Tested in {provider}'s console" |
+| Other apps | Guides the research agent wrote (live and sample), kept apart from the tested ones: one line each, newest first, five shown and the rest folded |
+| Site header | Logo (home) · How it was built · **Use with your agent** ▾ (Claude Code command, MCP config, what to ask it, llms.txt) · theme. Error lookup left the header (each guide's copilot matches errors), and so did Guides: the logo goes home, where the guides are. |
+| Site footer | None. llms.txt and MCP are in the agent menu; the repo link goes with the submission. |
+
+Checked in Chrome on a local production build: wide and narrow widths, light and dark themes, the agent menu (Claude Code command copied), and a guide page under the new header.
+
 ## 3. Evidence levels
 
 | Level | Steps |

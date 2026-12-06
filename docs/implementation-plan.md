@@ -37,7 +37,7 @@ These decisions apply to the build process; product and system decisions are in 
 | IP8 | **Budget:** $25 total Anthropic spend for development, library generation, evaluation and rehearsal, enforced by a usage ledger with a hard stop ([§6](#6-budget-and-usage-ledger)), plus a spend limit set by the maintainer in the Claude Console. |
 | IP9 | **Accounts:** Vercel (Hobby), Upstash via the Vercel Marketplace, Composio (API key used only to resolve open question Q1). |
 | IP10 | **Runtime:** Node 24 LTS (as in A19), pnpm 9, latest stable Next.js at M1 (App Router). |
-| IP11 | **UI:** Tailwind CSS + shadcn/ui; light and dark themes following the system setting; layout modelled on Composio's docs. |
+| IP11 | **UI:** Tailwind CSS + shadcn/ui; light and dark themes; opens in light (changed 2026-12-06 from following the system setting); layout modelled on Composio's docs. |
 | IP12 | **Library review:** Claude Code checks each generated guide against its hands-on log and cited sources and logs corrections; the maintainer spot-checks in the pull request (verdict, steps, every corrected claim). |
 | IP13 | **Doc order:** `edge-cases.md` and `eval.md` are written **before** building (M0), so tests and the evaluation harness are built against them. |
 | IP14 | **Evidence:** published screenshots have GitHub handles, emails and account names redacted; originals stay outside the repository. The maintainer approves the redacted set. |

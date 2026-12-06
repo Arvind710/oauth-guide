@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: metadataBase(),
   title: { default: "oauth-path", template: "%s · oauth-path" },
   description:
-    "Know the path to an approved OAuth app before you build: review, wait, cost and blockers, with evidence for every claim.",
+    "Step-by-step guides to let your users connect their accounts to your agent: from zero to an approved OAuth app, with times, who does each step, and the fix for each known problem.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -6,11 +6,11 @@ Know the path to an approved OAuth app before you build. For any app your AI age
 
 ## 60-second tour
 
-1. **Open a library guide**, e.g. [Gmail](https://oauth-path-guides.vercel.app/guides/gmail). Answer three questions about your app; the page keeps only the steps you need, with the time to a first connection and to launch, who does each step (you, your agent, the provider, a customer's admin), a map of all steps, and the fix for each known problem. Hand the setup to your agent with one runbook. The four library guides (Gmail, GitHub, Notion, Shopify) use this timeline format, each tested end to end in the provider's console ([format](docs/guide-format.md)). Outlook stays in the earlier format and isn't listed: Microsoft blocked app registration without a tenant.
+1. **Open a tested guide** from the home page (agent-made guides are listed separately below them), e.g. [Gmail](https://oauth-path-guides.vercel.app/guides/gmail). Answer three questions about your app; the page keeps only the steps you need, with the time to a first connection and to launch, who does each step (you, your agent, the provider, a customer's admin), a map of all steps, and the fix for each known problem. Hand the setup to your agent with one runbook. The four library guides (Gmail, GitHub, Notion, Shopify) use this timeline format, each tested end to end in the provider's console ([format](docs/guide-format.md)). Outlook stays in the earlier format and isn't listed: Microsoft blocked app registration without a tenant.
 2. **Check a claim.** Every claim carries a tag: `T` tested hands-on, `T-probe` checked by a live request, `S` official source, `R` developer reports, `I` inferred, `?` unknown. Open one to see the quote and the page it came from.
 3. **Ask the copilot** (right panel) "we submitted three weeks ago, what now?". It answers only from the guide, cites claims, and tracks where you are in the journey. Questions the guide doesn't cover get "not covered" and an offer to research them.
 4. **Generate a guide for any app** from the home page, e.g. "Asana". A live agent researches official docs and developer reports, drafts the guide, and an independent self-check confirms, corrects or hedges each claim (about two minutes).
-5. **Hand it to your coding agent:** every guide is also Markdown (`/guides/gmail.md`), the site has [`llms.txt`](https://oauth-path-guides.vercel.app/llms.txt), and `/api/mcp` serves guides over MCP.
+5. **Hand it to your coding agent:** the header's _Use with your agent_ menu connects it over MCP; every guide is also Markdown (`/guides/gmail.md`), the site has [`llms.txt`](https://oauth-path-guides.vercel.app/llms.txt), and `/api/mcp` serves guides over MCP.
 
 ## Run it
 
@@ -21,11 +21,11 @@ pnpm install
 pnpm dev
 ```
 
-| Mode             | Set in `.env.local` (copy [`.env.example`](.env.example))                                    | What works                                                                   |
-| ---------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Read-only        | nothing                                                                                      | Home, the four library guides, Markdown, `llms.txt`, error lookup, MCP reads |
-| Local generation | `ANTHROPIC_API_KEY`                                                                          | Plus live guides and the copilot; storage in memory                          |
-| Full             | plus Upstash Redis (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`) and `IP_HASH_SALT` | Plus persistence, run replay, permalinks and shared rate limits              |
+| Mode             | Set in `.env.local` (copy [`.env.example`](.env.example))                                    | What works                                                                                        |
+| ---------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Read-only        | nothing                                                                                      | Home, the four library guides, Markdown, `llms.txt`, error lookup (`/api/errors`, MCP), MCP reads |
+| Local generation | `ANTHROPIC_API_KEY`                                                                          | Plus live guides and the copilot; storage in memory                                               |
+| Full             | plus Upstash Redis (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`) and `IP_HASH_SALT` | Plus persistence, run replay, permalinks and shared rate limits                                   |
 
 Checks (as CI runs them): `pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm validate-guides && pnpm build`. Evaluation and upkeep: `pnpm eval --set dev`, `pnpm check-quotes`, `pnpm check-staleness`.
 

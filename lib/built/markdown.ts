@@ -7,7 +7,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
-export const REPO_URL = "https://github.com/Arvind710/oauth-path";
+export { REPO_URL } from "@/lib/site";
+import { REPO_URL } from "@/lib/site";
 const DOCS = path.join(process.cwd(), "docs");
 
 export const readDoc = (rel: string) => readFileSync(path.join(DOCS, rel), "utf8");

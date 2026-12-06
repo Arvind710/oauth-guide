@@ -3,6 +3,9 @@
  * `VERCEL_PROJECT_PRODUCTION_URL` is not used: it names the project's
  * shortest production domain, which is not the published one.
  */
+/** The public source repository. */
+export const REPO_URL = "https://github.com/Arvind710/oauth-path";
+
 export const CANONICAL_URL = "https://oauth-path-guides.vercel.app";
 
 export function siteUrl(): string {

@@ -63,7 +63,7 @@ export function SearchForm() {
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="App name or developer-docs URL, e.g. Asana"
+          placeholder="Name an app, e.g. Asana, or paste its docs URL"
           aria-label="App name or developer-docs URL"
           maxLength={200}
           className="h-11 text-base"

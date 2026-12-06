@@ -1,49 +1,74 @@
+import Link from "next/link";
 import { Suspense } from "react";
-import { ErrorLookup } from "@/components/home/error-lookup";
-import { GuideList } from "@/components/home/guide-list";
-import { OAuthPrimer } from "@/components/home/oauth-primer";
+import { GeneratedList } from "@/components/home/generated-list";
 import { SearchForm } from "@/components/home/search-form";
-
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
-  return (
-    <section aria-labelledby={id} className="space-y-4">
-      <h2 id={id} className="text-lg font-semibold tracking-tight">
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
+import { TestedGuides } from "@/components/home/tested-guides";
+import { testedCards } from "@/lib/guides";
 
 export default function Home() {
+  const cards = testedCards();
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 space-y-14 px-4 py-14 sm:px-6">
-      <div className="space-y-5">
-        <h1 className="text-4xl font-semibold tracking-tight text-balance">
-          Know the path to an approved OAuth app before you build
-        </h1>
-        <p className="text-lg text-muted-foreground">
-          Whether review applies, how long it takes, what it costs and what blocks it, for testers, your own
-          organisation and public launch. Every claim shows its evidence.
-        </p>
-        <Suspense fallback={<div className="h-11 animate-pulse rounded-md bg-muted" />}>
-          <SearchForm />
-        </Suspense>
+    <main className="flex-1">
+      <section className="border-b">
+        <div className="mx-auto max-w-3xl px-4 pt-20 pb-16 text-center sm:px-6">
+          <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+            Get your agent&apos;s OAuth app set up and approved
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-pretty text-muted-foreground">
+            Step-by-step guides from zero to an approved OAuth app: how long it takes, who does each step, and the fix
+            for every known problem.
+          </p>
+          <div className="mx-auto mt-8 max-w-xl text-left">
+            <Suspense fallback={<div className="h-11 animate-pulse rounded-md bg-muted" />}>
+              <SearchForm />
+            </Suspense>
+          </div>
+          <p className="mt-6 text-sm text-muted-foreground">
+            Tested guides:{" "}
+            {cards.map((c, i) => (
+              <span key={c.slug}>
+                {i > 0 && " · "}
+                <Link
+                  href={`/guides/${c.slug}`}
+                  className="font-medium text-foreground underline-offset-2 hover:underline"
+                >
+                  {c.product.replace(/ Admin API$/, "")}
+                </Link>
+              </span>
+            ))}
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto w-full max-w-6xl space-y-20 px-4 py-16 sm:px-6">
+        <section id="guides" aria-labelledby="guides-h" className="scroll-mt-20">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <h2 id="guides-h" className="text-2xl font-semibold tracking-tight">
+              Tested guides
+            </h2>
+            <p className="text-sm text-muted-foreground">Each run end to end in the provider&apos;s console</p>
+          </div>
+          <div className="mt-6">
+            <TestedGuides cards={cards} />
+          </div>
+        </section>
+
+        <section id="generated" aria-labelledby="generated-h" className="scroll-mt-20">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <h2 id="generated-h" className="text-2xl font-semibold tracking-tight">
+              Other apps
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Researched from the provider&apos;s docs and developer reports; not tested by hand
+            </p>
+          </div>
+          <div className="mt-6">
+            <Suspense fallback={<p className="text-sm text-muted-foreground">Loading guides…</p>}>
+              <GeneratedList />
+            </Suspense>
+          </div>
+        </section>
       </div>
-
-      <Section id="guides" title="Guides">
-        <Suspense fallback={<p className="text-sm text-muted-foreground">Loading guides…</p>}>
-          <GuideList />
-        </Suspense>
-      </Section>
-
-      <Section id="errors" title="Stuck on an error?">
-        <ErrorLookup />
-      </Section>
-
-      <Section id="primer" title="How OAuth apps work, in one minute">
-        <OAuthPrimer />
-      </Section>
     </main>
   );
 }
