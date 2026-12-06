@@ -109,13 +109,16 @@ const summary = (g: Guide, source: GuideSource): GuideSummary => ({
 /** Every guide the site can serve, one per slug, by precedence. Tailored variants (slug~hash) are excluded. */
 export async function listGuides(s: Store = defaultStore()): Promise<GuideSummary[]> {
   const bySlug = new Map<string, GuideSummary>();
+  const retired = new Set<string>();
   for (const g of await listFileGuides("library")) {
-    // A timeline guide is what /guides/<slug> shows: list its review date.
+    // A timeline guide is what /guides/<slug> shows: list its review date. Library guides
+    // still in the earlier format (Outlook) aren't listed; their pages stay reachable.
     const timeline = loadLabGuide(g.slug);
-    bySlug.set(g.slug, {
-      ...summary(g, "library"),
-      ...(timeline ? { generatedAt: `${timeline.lastReviewed}T00:00:00.000Z` } : {}),
-    });
+    if (!timeline) {
+      retired.add(g.slug);
+      continue;
+    }
+    bySlug.set(g.slug, { ...summary(g, "library"), generatedAt: `${timeline.lastReviewed}T00:00:00.000Z` });
   }
   let liveSlugs: string[] = [];
   try {
@@ -124,11 +127,12 @@ export async function listGuides(s: Store = defaultStore()): Promise<GuideSummar
     liveSlugs = [];
   }
   for (const slug of liveSlugs) {
-    if (bySlug.has(slug) || slug.includes("~")) continue;
+    if (bySlug.has(slug) || retired.has(slug) || slug.includes("~")) continue;
     const g = await fromStore(s, slug);
     if (g) bySlug.set(slug, summary(g, "live"));
   }
-  for (const g of await listFileGuides("samples")) if (!bySlug.has(g.slug)) bySlug.set(g.slug, summary(g, "sample"));
+  for (const g of await listFileGuides("samples"))
+    if (!bySlug.has(g.slug) && !retired.has(g.slug)) bySlug.set(g.slug, summary(g, "sample"));
   return [...bySlug.values()].sort((a, b) => a.product.localeCompare(b.product));
 }
 

@@ -1,0 +1,1865 @@
+{
+  "schemaVersion": "lab-2",
+  "slug": "shopify",
+  "product": "Shopify Admin API",
+  "provider": "Shopify",
+  "lastReviewed": "2026-12-06",
+  "headline": "Let merchants connect their Shopify store to your app",
+  "tagline": "Create a Shopify app, install it on a free dev store, make your first API call, and get it onto merchants' stores.",
+  "intro": "You need a Shopify login; the guide creates the Partner organization and a dev store with you. Answer the two questions below and the page keeps only the steps you need, each with what to click, what you should see, and the fix if you don't.",
+  "testedHandsOn": true,
+  "prerequisites": [
+    {
+      "id": "login",
+      "need": "A Shopify login",
+      "why": "You create a Partner organization with it; it needs a business address and phone number.",
+      "stepId": "partner"
+    },
+    {
+      "id": "server",
+      "need": "A server URL for the OAuth callback",
+      "why": "Shopify redirects merchants there with the code.",
+      "stepId": "create"
+    },
+    {
+      "id": "merchant",
+      "need": "The merchant's myshopify.com domain",
+      "why": "The install link is made for one store.",
+      "when": {
+        "stores": ["one"]
+      },
+      "stepId": "custom-link"
+    },
+    {
+      "id": "fee",
+      "need": "The one-time App Store registration fee",
+      "why": "Public distribution requires registering for the Shopify App Store.",
+      "when": {
+        "stores": ["many"]
+      },
+      "stepId": "app-store"
+    }
+  ],
+  "questions": [
+    {
+      "id": "stores",
+      "label": "Which stores will install it?",
+      "kind": "single",
+      "options": [
+        {
+          "value": "dev",
+          "label": "Only my dev store, for now"
+        },
+        {
+          "value": "one",
+          "label": "One merchant's store (custom distribution)"
+        },
+        {
+          "value": "many",
+          "label": "Many merchants' stores (public distribution)"
+        }
+      ],
+      "default": ["one"]
+    },
+    {
+      "id": "scopes",
+      "label": "What does your agent need?",
+      "kind": "multi",
+      "options": [
+        {
+          "value": "read_products",
+          "label": "Read products",
+          "detail": "read_products"
+        },
+        {
+          "value": "write_products",
+          "label": "Create and edit products",
+          "detail": "write_products"
+        },
+        {
+          "value": "read_inventory",
+          "label": "Read inventory",
+          "detail": "read_inventory"
+        },
+        {
+          "value": "read_orders",
+          "label": "Read orders (protected customer data)",
+          "detail": "read_orders"
+        },
+        {
+          "value": "read_customers",
+          "label": "Read customers (protected customer data)",
+          "detail": "read_customers"
+        }
+      ],
+      "default": ["read_products"]
+    }
+  ],
+  "scopeQuestion": "scopes",
+  "invalid": [],
+  "launch": {
+    "noneWhen": {
+      "stores": ["dev", "one"]
+    },
+    "none": {
+      "value": "No review",
+      "note": "Dev stores and custom distribution need no Shopify approval"
+    },
+    "as": {
+      "question": "stores",
+      "labels": {
+        "many": "on many merchants' stores"
+      }
+    }
+  },
+  "fields": [
+    {
+      "id": "appName",
+      "label": "App name (it can't contain “Shopify”)",
+      "default": "Acme Agent"
+    },
+    {
+      "id": "shop",
+      "label": "Your dev store (its myshopify.com domain)",
+      "default": "acme-agent-test-store.myshopify.com",
+      "placeholder": "your-store.myshopify.com"
+    },
+    {
+      "id": "domain",
+      "label": "Your domain",
+      "default": "acme-agent.example",
+      "placeholder": "example.com"
+    },
+    {
+      "id": "redirectUri",
+      "label": "Redirect URI (where Shopify sends merchants back to your app)",
+      "default": "http://localhost:8787/oauth/callback"
+    },
+    {
+      "id": "purpose",
+      "label": "What your agent does in the store (one sentence, after the app name)",
+      "default": "keeps product descriptions up to date",
+      "wide": true
+    }
+  ],
+  "oauth": {
+    "authorize": "https://{{shop}}/admin/oauth/authorize",
+    "token": "https://{{shop}}/admin/oauth/access_token",
+    "envPrefix": "SHOPIFY",
+    "filename": "shopify-oauth",
+    "scopeSeparator": ",",
+    "pkce": false,
+    "tokenFormat": "json",
+    "tokenAcceptJson": true,
+    "tokenParams": {
+      "expiring": "1"
+    },
+    "callbackHmac": true,
+    "callbackShop": true,
+    "redirectLabel": "an allowed redirection URL on the app's active version",
+    "firstCall": {
+      "method": "POST",
+      "url": "https://{{shop}}/admin/api/2026-10/graphql.json",
+      "label": "Shopify GraphQL shop { name }",
+      "authHeader": "X-Shopify-Access-Token",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"query\":\"{ shop { name myshopifyDomain } }\"}",
+      "fields": ["data.shop.name", "data.shop.myshopifyDomain"]
+    }
+  },
+  "drafts": [
+    {
+      "key": "config",
+      "lang": "text",
+      "title": "Values for the new app",
+      "use": "Each line is a field on the Dev Dashboard's Create app page and the value to enter.",
+      "body": "Create app\n  App name: {{appName}}  (it can't contain “Shopify”)\n  App URL: https://{{domain}}\n  Embed app in Shopify admin: untick (your agent runs outside the admin)\n  Allowed redirection URL(s): {{redirectUri}}\n  Use legacy install flow: leave unticked\n  Scopes: {{scopeList}}\nThen Create app, and Release in the dialog that follows."
+    },
+    {
+      "key": "merchant-note",
+      "lang": "text",
+      "title": "Note to the store owner, with the install link",
+      "use": "Send to the merchant with the link from Distribution › Generate link. Only the store's owner (or staff with app permissions) can install it.",
+      "body": "Subject: Install {{appName}} on your Shopify store\n\nHi,\n\nHere is the install link for {{appName}}: [paste the link from the Dev Dashboard]\n\n1. Open the link while signed in to your store's admin.\n2. Check the access listed under “This app needs access to:” ({{scopeList}}).\n3. Click Install.\n\n{{appName}} {{purpose}}. Shopify doesn't review apps installed this way, so please check the access before you install. You can uninstall it any time under Settings › Apps.\n\nThank you."
+    }
+  ],
+  "phases": [
+    {
+      "id": "decide",
+      "kind": "core",
+      "title": "Decide what you need",
+      "summary": "Three choices before you open the Dev Dashboard: how your agent connects, which stores will install it, and its scopes. Only installs on many unrelated stores need Shopify's review.",
+      "steps": [
+        {
+          "id": "need-app",
+          "short": "Code grant?",
+          "owner": "you-only",
+          "effort": "low",
+          "title": "Confirm your agent uses the authorization code grant",
+          "why": "An agent that runs outside the Shopify admin is a standalone app: it sends merchants to an authorize URL and gets a code back. Embedded apps use a different flow.",
+          "ownerWhy": "A product decision.",
+          "time": {
+            "activeMin": [2, 5],
+            "basis": "Estimate: a decision, no dashboard work."
+          },
+          "actions": [
+            {
+              "do": "Your agent runs on your own server and calls the Admin API for merchants: that's a standalone app with the authorization code grant. That is this guide."
+            },
+            {
+              "do": "If you're building an app that lives inside the Shopify admin, start from Shopify's app template instead: embedded apps use token exchange."
+            }
+          ],
+          "claims": [
+            {
+              "id": "s-grant-vs-token-exchange",
+              "text": "Embedded apps use token exchange; standalone and API-only apps use the authorization code grant. Apps built with Shopify CLI use Shopify managed installation.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                  "title": "About access tokens",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Standalone apps, running outside the Shopify admin, use this grant to exchange an authorization code"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Shopify no longer says every app should use managed installation."
+              }
+            }
+          ]
+        },
+        {
+          "id": "distribution",
+          "short": "Which stores",
+          "owner": "you-only",
+          "effort": "low",
+          "title": "Choose which stores will install it",
+          "why": "It decides the distribution method, which you can't change later, and whether Shopify reviews the app.",
+          "ownerWhy": "A product decision that can't be undone.",
+          "time": {
+            "activeMin": [2, 5],
+            "basis": "Estimate."
+          },
+          "actions": [
+            {
+              "do": "Only your dev store: nothing to choose yet. Good for building and testing."
+            },
+            {
+              "do": "One merchant's store (or several in one Plus organization): custom distribution. No review; you send the merchant an install link."
+            },
+            {
+              "do": "Many merchants' stores: public distribution. Shopify reviews the app first, listed on the App Store or not."
+            }
+          ],
+          "pitfalls": [
+            {
+              "what": "You chose custom distribution and later want many stores.",
+              "fix": "The distribution method can't be changed: create a separate production app and choose public distribution on it.",
+              "claimIds": ["s-distribution-permanent"]
+            }
+          ],
+          "claims": [
+            {
+              "id": "s-custom-no-approval",
+              "text": "Custom distribution needs no approval. It installs on a single store, on multiple stores in the same Plus organization, or on dev stores. Shopify's billing system cannot be used with it.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution",
+                  "title": "About app distribution",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-public-needs-approval",
+              "text": "Public distribution requires approval. Even an unlisted public app needs review before installation on multiple stores, according to a community answer.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution",
+                  "title": "About app distribution",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Public distribution | Can be installed on multiple Shopify stores | Public | ... | Yes |"
+                },
+                {
+                  "url": "https://community.shopify.dev/t/unlisted-shopify-app-review-required-before-installation/33101",
+                  "title": "Unlisted shopify app - Review Required Before Installation?",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "an app review is required, as the app does need to have a Public distribution status in order to install it on multiple stores"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-distribution-permanent",
+              "text": "The distribution method cannot be changed once selected. If you have separate dev and production apps, choose it on the production app.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution",
+                  "title": "About app distribution",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "You can't change the distribution method after you select it."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "scopes",
+          "short": "Scopes",
+          "owner": "done-for-you",
+          "effort": "none",
+          "title": "Pick the scopes your agent needs",
+          "why": "Merchants see them on the Install screen; orders and customers count as protected customer data for public apps.",
+          "ownerWhy": "Tick them in the questions at the top; the code and form values use them.",
+          "time": {
+            "activeMin": [1, 2],
+            "basis": "Estimate."
+          },
+          "actions": [
+            {
+              "do": "Your selection: {{scopeList}}. Write access includes read access, so don't list both."
+            },
+            {
+              "do": "Merchants can change scopes during install: check the granted scopes before storing a token."
+            }
+          ],
+          "claims": [
+            {
+              "id": "s-scope-list",
+              "text": "The authorize URL takes a comma-separated scope list. Include every scope the app needs, not only new ones. Write access includes read access.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "A comma-separated list of access scopes your app needs."
+                },
+                {
+                  "url": "https://shopify.dev/docs/api/usage/access-scopes",
+                  "title": "Access scopes",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Any scope that writes a resource also grants read access to it, so request the write scope only when your app needs both."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "To request additional scopes later, redirect the merchant to the authorization URL again with the updated scope list."
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+              }
+            },
+            {
+              "id": "s-check-granted-scopes",
+              "text": "Merchants can modify the requested scopes during authorization, so check the granted scopes before storing the token. Because a write scope includes read access, check for the write scope you requested rather than a separate read scope.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Merchants can modify requested scopes during authorization, so always verify before storing the token."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "look for the write scope you requested rather than a separate read scope."
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "kind": "core",
+      "title": "Set up your Partner account, dev store and app",
+      "summary": "About 10 minutes. You create the Partner organization (your address and Shopify's agreement); your agent creates the dev store and the app.",
+      "steps": [
+        {
+          "id": "partner",
+          "short": "Partner org",
+          "owner": "you-only",
+          "effort": "medium",
+          "title": "Create a Shopify Partner organization",
+          "why": "A plain Shopify login can't open the Dev Dashboard; apps and dev stores belong to a Partner organization.",
+          "ownerWhy": "Your business address, phone number and the Partner Program Agreement are yours.",
+          "time": {
+            "activeMin": [3, 6],
+            "basis": "Measured in the hands-on run with an agent driving: about 5 minutes from the 401 page to the Dev Dashboard (LSH1, LSH2)."
+          },
+          "actions": [
+            {
+              "do": "Sign in at dev.shopify.com. If you see “401: Unauthorized”, click Create a new Partner organization and choose your account.",
+              "url": "https://dev.shopify.com/dashboard"
+            },
+            {
+              "do": "Answer the three screens: main focus (Build apps), business location, and business contact information. The business name is what merchants see."
+            },
+            {
+              "do": "Tick “I have read and agree to the Partner Program Agreement” and click Create partner organization.",
+              "expect": "The Dev Dashboard's Home, with Create an app and Create a store."
+            }
+          ],
+          "media": [
+            {
+              "file": "lsh-401.png",
+              "ref": "LSH1",
+              "alt": "The Dev Dashboard's 401: Unauthorized page with a link to Create a new Partner organization",
+              "caption": "What a Shopify login without a Partner organization sees."
+            },
+            {
+              "file": "lsh-partner-form.png",
+              "ref": "LSH2",
+              "alt": "The Partner sign-up's business contact form: business name, job title, address, phone, and the Partner Program Agreement",
+              "caption": "It asks for a business address and phone number. (Email blurred.)"
+            }
+          ],
+          "pitfalls": [
+            {
+              "what": "The Dev Dashboard says your account isn't linked to any stores or organizations.",
+              "error": "401: Unauthorized",
+              "fix": "Create a Partner organization from the link on that page, or accept an invitation to an existing one.",
+              "claimIds": ["lab-401"]
+            },
+            {
+              "what": "You're in someone else's Partner organization and can't create apps or stores.",
+              "fix": "Ask its owner for the Build and manage apps and Development stores permissions.",
+              "claimIds": ["s-partner-permissions"]
+            }
+          ],
+          "claims": [
+            {
+              "id": "lab-401",
+              "text": "Signing in to the Dev Dashboard without a Partner organization showed 401: Unauthorized, saying the account isn't linked to any stores or organizations, with a link to create a Partner organization.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh1",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "isn't linked to any Shopify stores or organizations with access to the Dev Dashboard"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-partner-form",
+              "text": "Creating a Partner organization asked for a main focus, business location, business name, job title, address, city, postal code and phone number, and the Partner Program Agreement; it went straight to the Dev Dashboard with no fee or email check.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh2",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "I have read and agree to the Partner Program Agreement"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-partner-permissions",
+              "text": "Partner staff need the 'Build and manage apps' permission to create apps and the 'Development stores' permission to create dev stores.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                  "title": "Shopify Help Center: Building and monetizing apps",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Partner staff members need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "store",
+          "short": "Dev store",
+          "owner": "your-agent",
+          "effort": "low",
+          "title": "Create a dev store to test on",
+          "why": "You install your app on a free dev store first, with no risk to a real merchant.",
+          "ownerWhy": "Form filling in your signed-in browser.",
+          "time": {
+            "activeMin": [1, 2],
+            "basis": "Measured in the hands-on run with an agent driving: about 1.5 minutes; the store was ready about 10 seconds after Create store (LSH3)."
+          },
+          "actions": [
+            {
+              "do": "Dev Dashboard › Home › Create a store. Choose Dev, a store name and any plan (test plans are free), then Create store.",
+              "expect": "The new store's admin opens. Its domain is the name with dashes, ending .myshopify.com."
+            },
+            {
+              "do": "Put that domain in “Your dev store” at the top of this page: the code uses it."
+            }
+          ],
+          "agentTask": "In Shopify's Dev Dashboard (https://dev.shopify.com/dashboard), signed in as me, click Create a store. Choose Dev, name it “{{appName}} test store”, choose the Basic plan (free for dev stores), leave the other boxes unticked, and click Create store. Tell me the store's myshopify.com domain.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+          "claims": [
+            {
+              "id": "lab-dev-store",
+              "text": "Create a store offered Dev or Client transfer, a store name and a Shopify plan marked Test plan features for free; the dev store's admin opened about 10 seconds after Create store, with a myshopify.com domain made from its name.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh3",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Test plan features for free"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-dev-store",
+              "text": "Dev stores are created from the Dev Dashboard. You can install and test apps on any plan without risk to a live store. The CLI connects with `shopify app dev`.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                  "title": "Shopify Help Center: Building and monetizing apps",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Dev stores let you install and test your apps in realistic Shopify conditions on any plan without risk to a live store."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "create",
+          "short": "Create app",
+          "owner": "your-agent",
+          "effort": "low",
+          "title": "Create the app and release its first version",
+          "why": "The app gives you a client ID and secret; its released version holds your redirect URL and scopes.",
+          "ownerWhy": "Form filling in your signed-in browser; no terms on this form.",
+          "time": {
+            "activeMin": [1, 2],
+            "basis": "Measured in the hands-on run with an agent driving: about 2 minutes including a rename (LSH4, LSH5)."
+          },
+          "actions": [
+            {
+              "do": "Dev Dashboard › Apps › Create app. Fill in the form.",
+              "values": [
+                {
+                  "field": "App name",
+                  "value": "{{appName}}"
+                },
+                {
+                  "field": "Embed app in Shopify admin",
+                  "value": "untick"
+                },
+                {
+                  "field": "Allowed redirection URL(s)",
+                  "value": "{{redirectUri}}"
+                },
+                {
+                  "field": "Scopes",
+                  "value": "{{scopeList}}"
+                }
+              ]
+            },
+            {
+              "do": "Click Create app, then Release in the “Release version” dialog.",
+              "expect": "The Versions page lists your first version as Active."
+            },
+            {
+              "do": "http://localhost redirect URLs are accepted for development. Later changes to URLs or scopes need a new version, released the same way."
+            }
+          ],
+          "artifacts": ["config"],
+          "media": [
+            {
+              "file": "lsh-create.gif",
+              "ref": "LSH4",
+              "alt": "Recording: creating a dev store, then the app form, the name error, and Release version",
+              "caption": "The dev store and the app took about 3.5 minutes with an agent driving. (Name blurred.)"
+            },
+            {
+              "file": "lsh-app-form.png",
+              "ref": "LSH4",
+              "alt": "The Create app form with Embed app unticked, a localhost redirect URL and the read_products scope",
+              "caption": "Untick Embed app: your agent isn't an app inside the Shopify admin."
+            }
+          ],
+          "pitfalls": [
+            {
+              "what": "The app name includes the word Shopify.",
+              "error": "App name can't contain \"Shopify\"",
+              "fix": "Rename the app; Shopify reserves its own name.",
+              "claimIds": ["lab-name-rule"]
+            },
+            {
+              "what": "You changed the redirect URL or scopes but authorization still uses the old ones.",
+              "fix": "Create a new version with the change and release it.",
+              "claimIds": ["lab-release", "s-allowed-redirect"]
+            }
+          ],
+          "agentTask": "In Shopify's Dev Dashboard, Apps › Create app. App name “{{appName}}”; untick Embed app in Shopify admin; Allowed redirection URL(s) {{redirectUri}}; leave Use legacy install flow unticked; Scopes {{scopeList}}. Click Create app, then Release. Don't open Distribution, and don't click the eye or copy icons next to Client secret.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+          "claims": [
+            {
+              "id": "lab-app-form",
+              "text": "The Create app form had App name, App URL, Embed app in Shopify admin (ticked by default), Allowed redirection URL(s), Use legacy install flow, Scopes and a Webhooks API version; it accepted http://localhost:8787/oauth/callback.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh4",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Embed app in Shopify admin"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-name-rule",
+              "text": "Shopify refused an app name containing the word Shopify.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh4",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "App name can't contain \"Shopify\""
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-release",
+              "text": "Create app opened a Release version dialog; after Release, the first version was listed as Active. No terms or review.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh5",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Release version"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-allowed-redirect",
+              "text": "The complete redirect_uri must be added as an allowed redirection URL on an app version in the Dev Dashboard (or in the [auth] section of shopify.app.toml).",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "You've added your app's redirect URI to Allowed redirection URL(s) on an app version in the Dev Dashboard"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Dashboard renamed."
+              }
+            }
+          ]
+        },
+        {
+          "id": "secret",
+          "short": "Client secret",
+          "owner": "you-only",
+          "effort": "low",
+          "title": "Copy the client ID and secret",
+          "why": "Your server exchanges codes with them and checks Shopify's signature on each callback with the secret.",
+          "ownerWhy": "A secret: keep it away from agents that read the page.",
+          "time": {
+            "activeMin": [1, 2],
+            "basis": "Measured in the hands-on run with an agent driving: about 2 minutes, including saving the secret to a local .env file (LSH6)."
+          },
+          "actions": [
+            {
+              "do": "On the app's Overview, Credentials card, use the copy icons: Client ID as SHOPIFY_CLIENT_ID, Client secret as SHOPIFY_CLIENT_SECRET, in your secret store or a local .env file. The copy icon copies the secret without showing it. Never commit it."
+            }
+          ],
+          "claims": [
+            {
+              "id": "lab-credentials",
+              "text": "The app's Overview had Installs, Credentials (Client ID, and a masked Client secret with a copy button that copies it without showing it), Distribution and Versions cards.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh6",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "The copy button copies the secret while it stays masked"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connect",
+      "kind": "core",
+      "title": "Install on your dev store",
+      "summary": "Run the generated code, install the app as a merchant would, and see the first API call succeed.",
+      "steps": [
+        {
+          "id": "code",
+          "short": "Generate code",
+          "owner": "done-for-you",
+          "effort": "none",
+          "title": "Get the OAuth code for your stack",
+          "why": "The authorize URL, Shopify's callback checks, the token exchange with expiring tokens, a refresh and a first GraphQL call, filled with your details.",
+          "ownerWhy": "Generated here from your details; no packages to install.",
+          "time": {
+            "activeMin": [5, 10],
+            "basis": "Estimate: copy, set two environment variables, run."
+          },
+          "actions": [
+            {
+              "do": "Pick a language below, save the file, set SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET, and run it."
+            },
+            {
+              "do": "The code checks three things before using a callback: the state, Shopify's HMAC signature, and that shop is your store. Keep all three in production."
+            }
+          ],
+          "artifacts": ["code"],
+          "claims": [
+            {
+              "id": "s-token-exchange-call",
+              "text": "The code is exchanged with a POST to the shop's access_token endpoint with client_id, client_secret and code. API calls send the token in the X-Shopify-Access-Token header.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Include the access token in the X-Shopify-Access-Token header on all GraphQL Admin API requests."
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+              }
+            },
+            {
+              "id": "s-callback-checks",
+              "text": "Reject the callback if any check fails: the state parameter matches the nonce you stored, the hmac is valid, and shop is a valid hostname ending in myshopify.com.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "If they don't match, reject the request."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "compute an HMAC-SHA256 hash using your client secret."
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. No cookie check is documented, and the shop pattern allows no periods in the shop name."
+              }
+            },
+            {
+              "id": "s-hmac-verify",
+              "text": "The app must verify the hmac with HMAC-SHA256 and the client secret.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "compute an HMAC-SHA256 hash using your client secret."
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+              }
+            }
+          ]
+        },
+        {
+          "id": "install",
+          "short": "Install",
+          "owner": "you-only",
+          "effort": "low",
+          "title": "Click Install on your store's Install app screen",
+          "why": "This is what merchants see. Installing is the consent.",
+          "ownerWhy": "Consent is always the merchant's own click.",
+          "time": {
+            "activeMin": [1, 4],
+            "basis": "Measured in the hands-on run with an agent driving: about 3.5 minutes the first time, including finding the right tab; seconds when already installed (LSH7, LSH8)."
+          },
+          "actions": [
+            {
+              "do": "Open the URL the code prints. The store admin shows “Install app”, your app and Partner organization, and “This app needs access to:”. Click Install.",
+              "expect": "The browser shows “Connected” and the terminal prints the token exchange and the first call."
+            },
+            {
+              "do": "Shopify adds “View staff and contributor data · Store owner” to the list, even with only product scopes."
+            },
+            {
+              "do": "Once installed, later authorizations skip this screen and return straight to your redirect URI."
+            }
+          ],
+          "media": [
+            {
+              "file": "lsh-install.png",
+              "ref": "LSH7",
+              "alt": "Shopify's Install app screen: View staff and contributor data, Store owner; View store data, Products; Cancel and Install",
+              "caption": "What merchants see. No distribution method is needed to install on your own dev store."
+            },
+            {
+              "file": "lsh-redirect-error.png",
+              "ref": "LSH11",
+              "alt": "Shopify's error page: Oops, something went wrong; Oauth error invalid_request: The redirect_uri is not whitelisted",
+              "caption": "What merchants see if your code sends a redirect URI the released version doesn't list."
+            }
+          ],
+          "pitfalls": [
+            {
+              "what": "The redirect URI isn't an allowed redirection URL on the app's active version.",
+              "error": "Oauth error invalid_request: The redirect_uri is not whitelisted",
+              "fix": "Add the exact URI to Allowed redirection URL(s) in a new version and release it.",
+              "claimIds": ["lab-redirect-error", "b-redirect-allowlist"]
+            },
+            {
+              "what": "The merchant clicked Cancel. Shopify keeps them in the admin and sends nothing to your app.",
+              "fix": "Don't wait for an error callback: show a “Try again” link on your side if no callback arrives.",
+              "claimIds": ["lab-cancel"]
+            }
+          ],
+          "claims": [
+            {
+              "id": "lab-install-screen",
+              "text": "The authorize URL opened the store admin's Install app screen, listing View staff and contributor data (Store owner) and View store data (Products) for the read_products scope, with Cancel and Install; no distribution method was needed for the organization's own dev store.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh7",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "View staff and contributor data · Store owner"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-skip-install",
+              "text": "Once the app was installed, a new authorization skipped the Install screen and redirected straight back with a code.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh8",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "this time Shopify skipped the Install screen"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-cancel",
+              "text": "Clicking Cancel showed Installation canceled in the admin and sent nothing to the redirect URI.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh13",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Cancel never reaches the app"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-redirect-error",
+              "text": "Authorizing with a redirect URI the app doesn't allow showed Oauth error invalid_request: The redirect_uri is not whitelisted.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh11",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "The redirect_uri is not whitelisted"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-see-testing",
+              "text": "Shopify presents a permissions prompt listing the requested access, and the merchant approves or denies it.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                  "title": "Shopify Help Center: Building and monetizing apps",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Dev stores let you install and test your apps in realistic Shopify conditions on any plan without risk to a live store."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Shopify presents a permissions prompt, and the merchant approves or denies it."
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. The before/during-request timing is no longer documented."
+              }
+            },
+            {
+              "id": "b-redirect-allowlist",
+              "text": "The complete redirect_uri must be added as an allowed redirection URL on an app version in the Dev Dashboard (or in the [auth] section of shopify.app.toml).",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "You've added your app's redirect URI to Allowed redirection URL(s) on an app version in the Dev Dashboard"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Dashboard renamed."
+              }
+            }
+          ]
+        },
+        {
+          "id": "first-call",
+          "short": "Tokens + first call",
+          "owner": "done-for-you",
+          "effort": "none",
+          "title": "Exchange the code for an expiring token, refresh, and make the first API call",
+          "why": "New apps only get Admin API access with expiring tokens, which come with a refresh token.",
+          "ownerWhy": "The generated code does it.",
+          "time": {
+            "activeMin": [0, 1],
+            "basis": "Measured in the hands-on run with an agent driving: seconds, in the same run as the install (LSH8)."
+          },
+          "actions": [
+            {
+              "do": "The code verifies the callback, exchanges the code with expiring=1, refreshes once and asks GraphQL for the shop's name.",
+              "expect": "1. Code exchanged, scopes granted; refresh token received. 2. New access token expires in about 3600 s. 3. Shopify GraphQL: 200 with your store's name."
+            },
+            {
+              "do": "Store the access token, refresh token and shop for each store, encrypted."
+            }
+          ],
+          "pitfalls": [
+            {
+              "what": "The code exchange left out expiring=1, so the token has no refresh token and the API refuses it.",
+              "error": "Non-expiring access tokens are no longer accepted for the Admin API.",
+              "fix": "Send expiring=1 in the code exchange (the generated code does), and refresh with the refresh token.",
+              "claimIds": ["lab-non-expiring", "s-token-lifetimes"],
+              "blocker": true
+            },
+            {
+              "what": "A callback failed Shopify's signature check.",
+              "error": "hmac mismatch: ignore this callback",
+              "fix": "Ignore it. If every callback fails, check SHOPIFY_CLIENT_SECRET and that you sign every parameter except hmac, host included, sorted.",
+              "claimIds": ["lab-forged", "lab-host-param"]
+            },
+            {
+              "what": "The token request was rejected, and the response is an HTML page.",
+              "error": "Missing or invalid client secret",
+              "fix": "Send Accept: application/json to get a JSON error. Check the client secret; codes work once.",
+              "claimIds": ["lab-token-errors"]
+            }
+          ],
+          "claims": [
+            {
+              "id": "lab-code-works",
+              "text": "The generated TypeScript and Python code, run unchanged, verified the callback, exchanged the code with expiring=1, received a refresh token, refreshed to a token expiring in 3599 seconds, and got 200 from the GraphQL Admin API.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh8",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "New access token expires in 3599 s"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-host-param",
+              "text": "The callback also carried a host parameter, which the HMAC covers.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh8",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "which the docs' example omits"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-non-expiring",
+              "text": "Without expiring=1 the exchange returned a token with no refresh token, and the first API call got HTTP 403: Non-expiring access tokens are no longer accepted for the Admin API.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh9",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Non-expiring access tokens are no longer accepted for the Admin API."
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-token-errors",
+              "text": "Token errors came back as HTML pages: a used or made-up code and a wrong secret gave HTTP 400 invalid_request, a made-up refresh token HTTP 401 invalid_grant; with Accept: application/json they came back as JSON.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh10",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Missing or invalid client secret"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-forged",
+              "text": "A callback with the right state but a made-up hmac was rejected by the generated code.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh12",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "hmac mismatch: ignore this callback"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-token-lifetimes",
+              "text": "Apps created on or after December 1, 2026 must use expiring offline access tokens, which last 1 hour and are renewed with a refresh token. Non-expiring offline tokens (older apps) last until the app is uninstalled or its credentials are revoked. Online tokens expire after 24 hours or when the user logs out of the Shopify admin, whichever comes first.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                  "title": "About access tokens",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "All apps created on or after December 1, 2026 must use expiring offline access tokens."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                  "title": "About access tokens",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "A non-expiring token stays valid until the app is uninstalled or its credentials are revoked."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                  "title": "About access tokens",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "An online token expires after 24 hours or when the user logs out of the Shopify admin, whichever comes first."
+                }
+              ],
+              "basis": "Shopify authorization code grant docs",
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Offline tokens were described as lasting while the app is installed; new apps must now use expiring offline tokens (1 hour, with a refresh token), and online tokens also end at logout."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "kind": "launch",
+      "title": "Install on merchants' stores",
+      "summary": "Custom distribution: an install link, no review. Public distribution: App Store registration and Shopify's review, usually weeks.",
+      "steps": [
+        {
+          "id": "custom-link",
+          "short": "Install link",
+          "owner": "you-only",
+          "effort": "low",
+          "title": "Choose custom distribution and generate an install link",
+          "why": "A merchant's store outside your organization can only install the app through a link you generate.",
+          "ownerWhy": "The distribution method can't be changed: your decision.",
+          "when": {
+            "stores": ["one"]
+          },
+          "time": {
+            "activeMin": [5, 10],
+            "basis": "Estimate."
+          },
+          "actions": [
+            {
+              "do": "On the app's Overview, open Distribution, choose Custom distribution, enter the store's myshopify.com domain and click Generate link."
+            },
+            {
+              "do": "For several stores in one Plus organization, tick “Allow multi-store installs for one Plus organization”."
+            },
+            {
+              "do": "Send the store owner the note below with the link."
+            }
+          ],
+          "artifacts": ["merchant-note"],
+          "pitfalls": [
+            {
+              "what": "The merchant's store doesn't appear in the Dev Dashboard's install picker.",
+              "fix": "The picker only lists stores in your organization: use custom distribution and an install link.",
+              "claimIds": ["b-other-org"]
+            }
+          ],
+          "claims": [
+            {
+              "id": "s-install-link",
+              "text": "For custom distribution, enter the store's myshopify.com or admin.shopify.com domain, click Generate link, and send the link to the store owner.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                  "title": "Select a distribution method",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "If you selected Custom distribution, then generate an install link and send it to the store owner."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "b-distribution-locked",
+              "text": "You can't change the distribution method after you select it.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution",
+                  "title": "About app distribution",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "You can't change the distribution method after you select it."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-multistore-checkbox",
+              "text": "Multi-store installs work only for stores in the same Plus organization. The option is the checkbox 'Allow multi-store installs for one Plus organization', which can be cleared to limit the app to one store.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                  "title": "Select a distribution method",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Optional: to limit your app to a single store, clear Allow multi-store installs for one Plus organization."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "b-other-org",
+              "text": "The Dev Dashboard install picker only lists stores in the app's own organization. A client store in a different organization needs custom distribution with an install link. The no_redirect=true link only installs the app and doesn't start OAuth.",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://community.shopify.dev/t/help-as-partner-creating-custom-app-for-client/36631",
+                  "title": "Help as partner creating custom app for client",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "The no_redirect=true link only installs the app; it doesn't initiate OAuth."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "merchant",
+          "short": "Merchant installs",
+          "owner": "customer-admin",
+          "effort": "low",
+          "title": "The store owner opens the link and installs",
+          "why": "Only someone with app permissions on the store can install it.",
+          "ownerWhy": "It's the merchant's store.",
+          "when": {
+            "stores": ["one"]
+          },
+          "time": {
+            "activeMin": [2, 5],
+            "waitDays": [0, 3],
+            "basis": "Estimate: the install itself took seconds on the dev store (LSH7); the wait depends on the merchant."
+          },
+          "actions": [
+            {
+              "do": "The merchant opens the link, checks “This app needs access to:” and clicks Install. Your redirect URI gets the code as on the dev store."
+            }
+          ],
+          "claims": [
+            {
+              "id": "b-admin-custom-install",
+              "text": "With custom distribution, the store owner must open the install link you generate and install the app.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                  "title": "Select a distribution method",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "If you selected Custom distribution, then generate an install link and send it to the store owner."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "app-store",
+          "short": "App Store setup",
+          "owner": "you-only",
+          "effort": "high",
+          "title": "Register for the App Store and submit the listing",
+          "why": "Public distribution needs Shopify's approval, even if the app is unlisted.",
+          "ownerWhy": "A fee, a listing and a review submission are yours.",
+          "when": {
+            "stores": ["many"]
+          },
+          "time": {
+            "activeMin": [240, 600],
+            "basis": "Estimate: listing, screencast and test instructions."
+          },
+          "actions": [
+            {
+              "do": "Register for the Shopify App Store (a one-time fee) and choose Public distribution on the production app."
+            },
+            {
+              "do": "Create the listing, with a screencast of onboarding and clear test instructions for the reviewer, and submit it."
+            },
+            {
+              "do": "Public apps must also sync certain data with Shopify."
+            }
+          ],
+          "claims": [
+            {
+              "id": "s-app-store-fee",
+              "text": "Public distribution requires registering for the Shopify App Store, with a one-time fee of $19 USD.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share",
+                  "title": "Shopify: revenue share",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "To access the revenue share plan, you need to register with the Shopify App Store for a one-time fee of $19 USD per Partner account."
+                }
+              ],
+              "basis": "Shopify Partner Program glossary",
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed",
+                "note": "Reviewed 2026-12-05: Same as SHOPIFY-2."
+              }
+            },
+            {
+              "id": "s-cl-listing",
+              "text": "With public distribution you create the App Store listing and submit it for review.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                  "title": "Shopify Help Center: Building and monetizing apps",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "During the review process your app changes status: Draft, Submitted, Reviewed, and Published."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-cl-screencast",
+              "text": "Reports describe rejections for a missing onboarding screencast and for reviewers going off the supplied testing instructions, so clear test instructions and a screencast matter.",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://community.shopify.com/t/app-rejected-help-needed/36547",
+                  "title": "App rejected - help needed - Shopify Community",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "App was rejected during Shopify review for two main reasons: Billing API compliance and missing onboarding screencast."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/app-review-rejections/39677",
+                  "title": "App Review rejections",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "The reviewer wasn’t following the testing instructions and went off-script."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-must-sync",
+              "text": "Public apps must sync certain data with Shopify. The page does not say which data.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution",
+                  "title": "About app distribution",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Must sync certain data with Shopify"
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pcd",
+          "short": "Customer data",
+          "owner": "you-only",
+          "effort": "medium",
+          "title": "Request access to protected customer data",
+          "why": "Orders and customers include names, emails and addresses; a public app needs Shopify's approval to read them.",
+          "ownerWhy": "You describe and justify your data use.",
+          "when": {
+            "stores": ["many"],
+            "scopes": ["read_orders", "read_customers"]
+          },
+          "time": {
+            "activeMin": [30, 60],
+            "basis": "Estimate: no source gives a time."
+          },
+          "actions": [
+            {
+              "do": "In the Dev Dashboard, request protected customer data access, and the specific fields (name, email, address, phone) your agent needs."
+            },
+            {
+              "do": "Request only what the agent uses: broad requests reportedly slow the review."
+            }
+          ],
+          "claims": [
+            {
+              "id": "s-protected-data",
+              "text": "Protected customer data places additional requirements on the app. Public apps request access to it, and to protected customer fields such as name, address, email and phone, through the Dev Dashboard.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
+                  "title": "About app authentication",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Fields that return a customer's personal data need a separate approval if your app is public."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+                  "title": "Protected customer data",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Public apps request access to protected customer data and protected customer fields through the Dev Dashboard."
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Access is now requested in the Dev Dashboard."
+              }
+            },
+            {
+              "id": "s-cl-pcd",
+              "text": "Fields that return a customer's personal data need a separate approval if the app is public.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
+                  "title": "About app authentication",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Fields that return a customer's personal data need a separate approval if your app is public."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-broad-scopes-slow",
+              "text": "A third-party guide says requesting broad scopes and protected customer data without need slows review.",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://www.imaddhin.com/blog/shopify-app-development-ai-features",
+                  "title": "Shopify app development: public vs custom apps",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Requesting broad access scopes and protected customer data without needing them, which slows review and increases risk."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "short": "App review",
+          "owner": "provider",
+          "effort": "none",
+          "title": "Wait for Shopify's app review",
+          "why": "Until the review passes, the app can't be installed on other merchants' stores.",
+          "ownerWhy": "Shopify's review team decides.",
+          "when": {
+            "stores": ["many"]
+          },
+          "time": {
+            "activeMin": [0, 0],
+            "waitDays": [14, 45],
+            "basis": "Reported, not stated by Shopify: about 2 weeks to 6 weeks or more (forum reports, February to April 2026)."
+          },
+          "actions": [
+            {
+              "do": "The status goes Draft, Submitted, Reviewed, then Published. Unlisted apps aren't reviewed faster."
+            }
+          ],
+          "pitfalls": [
+            {
+              "what": "The review was rejected.",
+              "fix": "Fix the issues raised; common ones are billing outside Shopify's Billing API, a missing screencast, and reviewers not following your test instructions.",
+              "claimIds": ["s-rejection-reasons"]
+            }
+          ],
+          "claims": [
+            {
+              "id": "s-status-flow",
+              "text": "The app status goes Draft, Submitted, Reviewed, then Published.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                  "title": "Shopify Help Center: Building and monetizing apps",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "During the review process your app changes status: Draft, Submitted, Reviewed, and Published."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-est-review",
+              "text": "Forum reports from February to April 2026 vary: a Shopify staff member said about 30 days; developers reported 1 to 1.5 months, a confirmation email saying up to 2 weeks, and 4-6+ weeks. Shopify's help centre gives no review duration.",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://community.shopify.dev/t/app-submission-submission-delay/32609",
+                  "title": "App Submission - Submission Delay - Shopify Developer Community Forums",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "The current waiting time for submissions is ~30 days, but we’re working on strategies to improve this."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+                  "title": "Longer App Store Review Times: What You Need to Know",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "For example currently it’s 1 to 1.5 month wait."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/shopify-app-review-taking-more-than-2-weeks-is-this-normal/29646",
+                  "title": "Shopify App Review Taking More Than 2 Weeks",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "I received the confirmation email saying that the review process can take up to 2 weeks."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/app-store-review-updates-new-tools-to-speed-up-submissions/33472",
+                  "title": "App Store review updates: New tools to speed up submissions",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "When an app is in review for 4-6+ weeks, it puts developers in a difficult position."
+                },
+                {
+                  "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                  "title": "Shopify Help Center: Building and monetizing apps",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "During the review process your app changes status: Draft, Submitted, Reviewed, and Published."
+                }
+              ],
+              "basis": "community forum posts and a Shopify staff reply",
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Forum posts by developers were attributed to Shopify, and forum-only figures were tagged S."
+              }
+            },
+            {
+              "id": "s-unlisted-no-faster",
+              "text": "Unlisted apps get no faster review than listed apps, and there is no way to speed one up.",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://community.shopify.dev/t/review-timeline-for-unlisted-shopify-app/29152",
+                  "title": "Review Timeline for Unlisted Shopify App",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "There’s currently no process to speed up a review for an unlisted app - these are treated the same as listed apps."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-rejection-reasons",
+              "text": "Reported rejection reasons include Billing API non-compliance, off platform billing, being treated as a marketplace connector, and an Account UI Extension block not appearing.",
+              "tag": "R",
+              "sources": [
+                {
+                  "url": "https://community.shopify.com/t/app-rejected-help-needed/36547",
+                  "title": "App rejected - help needed - Shopify Community",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "App was rejected during Shopify review for two main reasons: Billing API compliance and missing onboarding screencast."
+                },
+                {
+                  "url": "https://community.shopify.com/t/shopify-app-reviewer-not-following-instructions/675124",
+                  "title": "Shopify app reviewer not following instructions",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "They then reject our app because it has off platform billing."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/my-app-was-rejected-because-shopify-considers-it-a-marketplace-connector/35502",
+                  "title": "My app was rejected because Shopify considers it a \"marketplace connector\"",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Shopify is not currently accepting apps that connect to a marketplace system outside of Shopify."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/has-anyone-experienced-an-unfair-app-review-process-like-this-with-shopify/39909",
+                  "title": "Has anyone experienced an unfair app review process like this with Shopify?",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "I have now been told that I cannot resubmit my app until November 21."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "s-audit",
+              "text": "An app can be selected for an audit, and required changes are based on the App Store requirements.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                  "title": "Shopify Help Center: Building and monetizing apps",
+                  "retrievedAt": "2026-12-05",
+                  "quote": "Your app might be selected for an audit."
+                }
+              ],
+              "lastChecked": "2026-12-05",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ongoing",
+      "kind": "ongoing",
+      "title": "Run it in production",
+      "summary": "Refresh tokens every hour, and send merchants back through install when scopes change.",
+      "steps": [
+        {
+          "id": "tokens",
+          "short": "Token upkeep",
+          "owner": "your-agent",
+          "effort": "low",
+          "title": "Refresh tokens before they expire, and save the new pair",
+          "why": "Access tokens last an hour; a refresh returns a new access token and a new refresh token.",
+          "ownerWhy": "Your coding agent writes this into your app.",
+          "time": {
+            "activeMin": [30, 60],
+            "basis": "Estimate: one-off code in your app."
+          },
+          "actions": [
+            {
+              "do": "Refresh with grant_type refresh_token at the store's access_token endpoint, and store both new tokens."
+            },
+            {
+              "do": "A 401 means the token expired; ACCESS_DENIED means a missing scope. Rotating the client secret invalidates every store's tokens."
+            }
+          ],
+          "claims": [
+            {
+              "id": "s-reauth-triggers",
+              "text": "Get a new token when the app has no token for the shop, an online token has expired, the client secret was rotated, or the scopes changed. Expiring offline tokens are renewed with their refresh token instead. Handle 401 Unauthorized and ACCESS_DENIED responses.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                  "title": "About access tokens",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "acquire a new token instead of refreshing one"
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                  "title": "About access tokens",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "You can rotate your app's client secret, which invalidates access tokens tied to the old secret"
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "use the stored refresh_token to get a new one rather than sending the merchant back through authorization"
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "To request additional scopes later, redirect the merchant to the authorization URL again with the updated scope list."
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Expiring offline tokens are refreshed, not re-authorized."
+              }
+            },
+            {
+              "id": "s-request-fail",
+              "text": "A request fails with ACCESS_DENIED when the token lacks the scope a field needs, and with 401 Unauthorized after a token expires. The app should then get a new token.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes",
+                  "title": "Manage access scopes",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "The token making the call doesn't carry the scope that field or mutation needs."
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. No redirect to a grant screen is documented."
+              }
+            },
+            {
+              "id": "s-aa-secret",
+              "text": "Rotating the client secret invalidates access tokens tied to the old secret, so the app must get a new token for each store.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                  "title": "About access tokens",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "You can rotate your app's client secret, which invalidates access tokens tied to the old secret"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+              }
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "short": "Scopes + uninstalls",
+          "owner": "you-only",
+          "effort": "low",
+          "title": "Handle new scopes and uninstalls",
+          "why": "New scopes need the merchant's approval again; an uninstall ends access.",
+          "ownerWhy": "Your product's wording and timing.",
+          "time": {
+            "activeMin": [15, 30],
+            "basis": "Estimate."
+          },
+          "actions": [
+            {
+              "do": "To add scopes, release a version with them and send the merchant through the authorize URL again with the full list."
+            },
+            {
+              "do": "Merchants uninstall under Settings › Apps (Shopify asks them for a reason). Deleting the app in the Dev Dashboard can't be undone."
+            }
+          ],
+          "claims": [
+            {
+              "id": "s-aa-scopes",
+              "text": "To add scopes, redirect the merchant to the authorization URL again with the updated scope list.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "To request additional scopes later, redirect the merchant to the authorization URL again with the updated scope list."
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+              }
+            },
+            {
+              "id": "s-see-reauth",
+              "text": "Merchants are sent back through authorization when the app adds scopes; expiring offline tokens are renewed with the refresh token without the merchant.",
+              "tag": "S",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "To request additional scopes later, redirect the merchant to the authorization URL again with the updated scope list."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "use the stored refresh_token to get a new one rather than sending the merchant back through authorization"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+              }
+            },
+            {
+              "id": "lab-delete",
+              "text": "Uninstalling asked the merchant for a reason and warned that the app's data is deleted; deleting the app in the Dev Dashboard warned it will be permanently deleted from Shopify.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh14",
+                  "title": "Hands-on log: Shopify end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "will be permanently deleted from Shopify"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

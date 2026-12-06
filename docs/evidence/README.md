@@ -15,6 +15,7 @@ The evidence behind the product decisions ([product.md](../product.md)) and behi
 | [hands-on/google-lab.md](hands-on/google-lab.md) | Gmail end to end for the timeline guide: console, consent, generated code | LG1–LG13 |
 | [hands-on/github-lab.md](hands-on/github-lab.md) | GitHub end to end for the timeline guide: registration, consent, generated code, error probes | LGH1–LGH11 |
 | [hands-on/notion-lab.md](hands-on/notion-lab.md) | Notion end to end for the timeline guide: connection, capabilities, consent, generated code, error probes | LNO1–LNO12 |
+| [hands-on/shopify-lab.md](hands-on/shopify-lab.md) | Shopify end to end for the timeline guide: Partner organization, dev store, app, install, generated code, error probes | LSH1–LSH14 |
 | [library-corrections.md](library-corrections.md) | Every correction made while reviewing the library guides | LC# |
 
 **Tags.** `T` = tested hands-on (a finding below), `S` = official source, `R` = reported, `I` = inferred, `?` = unverified or conflicting. A library claim tagged `T` links to the finding's anchor, e.g. `hands-on/google.md#gc4`.

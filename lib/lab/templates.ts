@@ -170,8 +170,36 @@ const state = randomBytes(16).toString("hex");`;
       : `${JSON.stringify(o.firstCall.authHeader)}: refreshed.access_token`,
     ...Object.entries(o.firstCall.headers).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`),
   ].join(", ");
-  const apiInit = `${o.firstCall.method === "POST" ? `method: "POST", ` : ""}headers: { ${apiHeaders} }`;
-  const fields = o.firstCall.fields.map((x) => `${x}: profile.${x}`).join(", ");
+  const apiInit = `${o.firstCall.method === "POST" ? `method: "POST", ` : ""}headers: { ${apiHeaders} }${o.firstCall.body ? `, body: ${JSON.stringify(o.firstCall.body)}` : ""}`;
+  const fields = o.firstCall.fields.map((x) => `${x.split(".").at(-1)}: profile.${x.split(".").join("?.")}`).join(", ");
+  const tokenExtra = Object.entries(o.tokenParams)
+    .map(([k, v]) => `, ${k}: ${JSON.stringify(v)}`)
+    .join("");
+  const shop = f.values.shop ?? "";
+  const callbackChecks = [
+    o.callbackHmac
+      ? `    // ${g.provider} signs the callback: HMAC-SHA256 (hex) of the other parameters, sorted, keyed with the client secret.
+    const signed = [...url.searchParams].filter(([k]) => k !== "hmac").sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    const expected = createHmac("sha256", CLIENT_SECRET).update(signed.map(([k, v]) => \`\${k}=\${v}\`).join("&")).digest("hex");
+    const hmac = url.searchParams.get("hmac") ?? "";
+    if (hmac.length !== expected.length || !timingSafeEqual(Buffer.from(hmac), Buffer.from(expected))) throw new Error("hmac mismatch: ignore this callback");`
+      : "",
+    o.callbackShop
+      ? `    const shop = url.searchParams.get("shop") ?? "";
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9-]*\\.myshopify\\.com$/.test(shop) || shop !== ${JSON.stringify(shop)}) throw new Error(\`unexpected shop: \${shop}\`);`
+      : "",
+  ]
+    .filter(Boolean)
+    .map((x) => x + "\n")
+    .join("");
+  const cryptoImports = [
+    o.pkce ? "createHash" : "",
+    o.callbackHmac ? "createHmac" : "",
+    "randomBytes",
+    o.callbackHmac ? "timingSafeEqual" : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
   const refresh = o.refresh
     ? `    console.log("   Refresh token received:", Boolean(first.refresh_token), "(store it encrypted; it is the long-lived credential)");
     // 2. Refresh, as your agent will whenever the access token (${o.accessTokenLife}) expires.
@@ -183,7 +211,7 @@ const state = randomBytes(16).toString("hex");`;
 // Set ${ID} and ${SECRET} in your shell first (never commit the secret), then:
 //   node ${o.filename}.ts
 import { createServer } from "node:http";
-import { ${o.pkce ? "createHash, " : ""}randomBytes } from "node:crypto";
+import { ${cryptoImports} } from "node:crypto";
 
 const CLIENT_ID = process.env.${ID} ?? "";
 const CLIENT_SECRET = process.env.${SECRET} ?? "";
@@ -219,8 +247,8 @@ const server = createServer(async (req, res) => {
   try {
     if (url.searchParams.get("error")) throw new Error(\`consent: \${url.searchParams.get("error")}\`);
     if (url.searchParams.get("state") !== state) throw new Error("state mismatch: ignore this callback");
-    // 1. Exchange the one-time code for tokens.
-    const first = await token({ grant_type: "authorization_code", code: url.searchParams.get("code") ?? "", redirect_uri: REDIRECT_URI${o.pkce ? ", code_verifier: verifier" : ""} });
+${callbackChecks}    // 1. Exchange the one-time code for tokens.
+    const first = await token({ grant_type: "authorization_code", code: url.searchParams.get("code") ?? "", redirect_uri: REDIRECT_URI${o.pkce ? ", code_verifier: verifier" : ""}${tokenExtra} });
     console.log(${o.grantedScope ? `"1. Code exchanged. Scopes granted:", first.scope` : `"1. Code exchanged."`});
 ${refresh}
     // 3. First API call: ${o.firstCall.label}.
@@ -277,7 +305,47 @@ challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest())
       : `${JSON.stringify(o.firstCall.authHeader)}: fresh["access_token"]`,
     ...Object.entries(o.firstCall.headers).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`),
   ].join(", ");
-  const printFields = o.firstCall.fields.map((x) => `${JSON.stringify(x)}: p.get(${JSON.stringify(x)})`).join(", ");
+  const printFields = o.firstCall.fields
+    .map((x) => {
+      const parts = x.split(".");
+      const get = parts
+        .map((k, n) => (n === parts.length - 1 ? `.get(${JSON.stringify(k)})` : `.get(${JSON.stringify(k)}, {})`))
+        .join("");
+      return `${JSON.stringify(parts.at(-1))}: p${get}`;
+    })
+    .join(", ");
+  const pyTokenExtra = Object.entries(o.tokenParams)
+    .map(([k, v]) => `, ${JSON.stringify(k)}: ${JSON.stringify(v)}`)
+    .join("");
+  const pyChecks = [
+    o.callbackHmac
+      ? `            # ${g.provider} signs the callback: HMAC-SHA256 (hex) of the other parameters, sorted, keyed with the client secret.
+            signed = "&".join(f"{k}={v}" for k, v in sorted(q.items()) if k != "hmac")
+            expected = hmac.new(CLIENT_SECRET.encode(), signed.encode(), hashlib.sha256).hexdigest()
+            if not hmac.compare_digest(expected, q.get("hmac", "")):
+                raise RuntimeError("hmac mismatch: ignore this callback")`
+      : "",
+    o.callbackShop
+      ? `            shop = q.get("shop", "")
+            if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9-]*\\.myshopify\\.com", shop) or shop != ${JSON.stringify(f.values.shop ?? "")}:
+                raise RuntimeError(f"unexpected shop: {shop}")`
+      : "",
+  ]
+    .filter(Boolean)
+    .map((x) => x + "\n")
+    .join("");
+  const pyImports = [
+    "base64",
+    "hashlib",
+    ...(o.callbackHmac ? ["hmac"] : []),
+    "json",
+    "os",
+    ...(o.callbackShop ? ["re"] : []),
+    "secrets",
+    "urllib.error",
+    "urllib.parse",
+    "urllib.request",
+  ].join(", ");
   const refresh = o.refresh
     ? `            print("   Refresh token received:", "refresh_token" in first, "(store it encrypted)")
             fresh = token({"grant_type": "refresh_token", "refresh_token": first["refresh_token"]}) if "refresh_token" in first else first
@@ -286,7 +354,7 @@ challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest())
   return `# ${i.appName}: ${g.product} OAuth, end to end: consent -> tokens${o.refresh ? " -> refresh" : ""} -> first API call.
 # Set ${ID} and ${SECRET} in your shell first (never commit the secret), then:
 #   python3 ${o.filename.replace(/-/g, "_")}.py
-import base64, hashlib, json, os, secrets, urllib.error, urllib.parse, urllib.request
+import ${pyImports}
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 CLIENT_ID = os.environ["${ID}"]
@@ -335,10 +403,10 @@ class Callback(BaseHTTPRequestHandler):
                 raise RuntimeError(f"consent: {q['error']}")
             if q.get("state") != state:
                 raise RuntimeError("state mismatch: ignore this callback")
-            first = token({"grant_type": "authorization_code", "code": q.get("code", ""), "redirect_uri": REDIRECT_URI${o.pkce ? `, "code_verifier": verifier` : ""}})
+${pyChecks}            first = token({"grant_type": "authorization_code", "code": q.get("code", ""), "redirect_uri": REDIRECT_URI${o.pkce ? `, "code_verifier": verifier` : ""}${pyTokenExtra}})
             print(${o.grantedScope ? `"1. Code exchanged. Scopes granted:", first["scope"]` : `"1. Code exchanged."`})
 ${refresh}
-            req = urllib.request.Request(${JSON.stringify(u.api)}, ${o.firstCall.method === "POST" ? `method="POST", ` : ""}headers={${apiHeaders}})
+            req = urllib.request.Request(${JSON.stringify(u.api)}, ${o.firstCall.method === "POST" ? `method="POST", ` : ""}${o.firstCall.body ? `data=${JSON.stringify(o.firstCall.body)}.encode(), ` : ""}headers={${apiHeaders}})
             with urllib.request.urlopen(req) as r:
                 p = json.load(r)
             print("3. ${o.firstCall.label}:", r.status, {${printFields}})
@@ -389,6 +457,7 @@ function curlCode(g: LabGuide, f: Filled): string {
     ...(o.firstCall.method === "POST" ? ["-X POST"] : []),
     authHeader,
     ...Object.entries(o.firstCall.headers).map(([k, v]) => `-H "${k}: ${v}"`),
+    ...(o.firstCall.body ? [`-d ${shq(o.firstCall.body)}`] : []),
   ].join(" ");
   const n = o.refresh ? 4 : 3;
   return `# ${i.appName}: ${g.product} OAuth by hand. Set ${ID.slice(1)} and ${SECRET.slice(1)} first.
@@ -406,6 +475,7 @@ ${post(
     ["code", "$CODE"],
     ["redirect_uri", "$REDIRECT_URI"],
     ["grant_type", "authorization_code"],
+    ...Object.entries(o.tokenParams),
   ],
   `tee tokens.json | jq '{${[o.grantedScope ? "scope" : "", o.expiresIn ? "expires_in" : "", "has_refresh: (.refresh_token != null)"].filter(Boolean).join(", ")}}'`,
 )}
@@ -424,7 +494,7 @@ ${post(
     : ""
 }
 # ${n}. First API call: ${o.firstCall.label}.
-curl -s ${apiHeaders} ${u.api} | jq '{${o.firstCall.fields.join(", ")}}'
+curl -s ${apiHeaders} ${u.api} | jq '{${o.firstCall.fields.map((x) => (x.includes(".") ? `${x.split(".").at(-1)}: .${x}` : x)).join(", ")}}'
 ${u.revoke ? `\n# Done testing? Revoke the grant (expect HTTP 200), then delete tokens.json.\ncurl -s -o /dev/null -w "revoke: HTTP %{http_code}\\n" --data-urlencode "token=$(jq -r ${tokenVar} tokens.json)" ${u.revoke} && rm tokens.json\n` : ""}`;
 }
 

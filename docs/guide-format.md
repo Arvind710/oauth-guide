@@ -1,6 +1,6 @@
 # The timeline guide format
 
-Status: the library guide format since 2026-12-06 (decision A36) · Gmail, GitHub and Notion at `/guides/<slug>`; Shopify and Outlook to follow · `/lab/<slug>` redirects
+Status: the library guide format since 2026-12-06 (decision A36) · Gmail, GitHub, Notion and Shopify at `/guides/<slug>`; Outlook stays in the earlier format, unlisted · `/lab/<slug>` redirects
 
 > **Summary.** This is a new guide format, tried on a copy of the Gmail guide. The library guides, the pipeline and production are unchanged.
 > - It shows one end-to-end timeline, from deciding the path to an approved app, with a system diagram on top.
@@ -156,6 +156,21 @@ Built by `scripts/lab/build-notion.mjs` from the reviewed Notion library guide (
 | Not tested | Marketplace, selected-workspace installs, the template option, curl |
 
 Schema additions: `scopeQuestion` (which question feeds `{{scopeNames}}` when there is no rating), option `text` (how an answer reads in `{{answer_<id>}}`), and `oauth.scopeParam`, `oauth.scopeNote` and `oauth.expiresIn`. Notion's token response has no `expires_in` (LNO7): the code printed "undefined" in TypeScript and would have failed in Python; with `expiresIn: false` it prints that new tokens were received. Gmail and GitHub are unchanged.
+
+## 2h. Shopify, the fourth timeline guide (2026-12-06)
+
+Built by `scripts/lab/build-shopify.mjs` from the reviewed Shopify library guide (Composio excluded) and a hands-on run ([log](evidence/hands-on/shopify-lab.md), LSH1–LSH14). It replaces Outlook as the fourth guide: Outlook couldn't be tested (no Microsoft tenant, M1) and stays in the earlier format, unlisted.
+
+| | |
+|---|---|
+| Questions | Which stores will install it (your dev store; one merchant, custom distribution; many merchants, public distribution); scopes |
+| Review | None for dev stores and custom distribution. Public distribution: App Store registration and Shopify's review (reported 2–6+ weeks); protected customer data needs its own approval |
+| Owners | All five: the merchant installs from your link (customer admin), Shopify reviews (provider) |
+| Tested | Partner organization sign-up, dev store, app and version release, install, the TypeScript and Python code (HMAC and shop checks, expiring token, refresh, GraphQL), a repeat authorization, a token without `expiring=1`, token errors, an unregistered redirect URI, a forged callback, cancel, uninstall and delete |
+| Changed by the run | A plain login gets a 401 until you create a Partner organization (address, phone, agreement); app names can't contain "Shopify"; Embed app is ticked by default; creating an app releases a version; the Install screen adds "View staff and contributor data"; without `expiring=1` the API answers 403; token errors are HTML unless you ask for JSON; the callback carries `host`; Cancel sends nothing to the app |
+| Not tested | Custom and public distribution, the install link, App Store review, protected customer data, curl |
+
+Schema additions: `oauth.tokenParams` (extra code-exchange fields, here `expiring=1`), `oauth.callbackHmac` and `oauth.callbackShop` (verify Shopify's signed callback and its shop), and `firstCall.body` with dotted response fields (a GraphQL query). URL templates take the `{{shop}}` field. Gmail, GitHub and Notion are unchanged.
 
 ## 3. Evidence levels
 

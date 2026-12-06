@@ -464,7 +464,7 @@ Deviations:
 - The generated code runs unchanged in each hands-on session.
 - No model spend.
 
-**Outcome.** Stage A done ([guide-format.md §2d](guide-format.md#2d-gmail-becomes-the-main-guide-2026-12-06)). Stage B done: `lab-2` schema; Gmail identical to the golden file for 42 answer combinations, its code and its drafts ([§2e](guide-format.md#2e-the-format-is-no-longer-google-shaped-lab-2-2026-12-06)). Stage C, GitHub: hands-on LGH1–LGH11, 12 steps and 51 claims ([§2f](guide-format.md#2f-github-the-second-timeline-guide-2026-12-06)). Notion: hands-on LNO1–LNO12, 13 steps and 49 claims ([§2g](guide-format.md#2g-notion-the-third-timeline-guide-2026-12-06)).
+**Outcome.** Stage A done ([guide-format.md §2d](guide-format.md#2d-gmail-becomes-the-main-guide-2026-12-06)). Stage B done: `lab-2` schema; Gmail identical to the golden file for 42 answer combinations, its code and its drafts ([§2e](guide-format.md#2e-the-format-is-no-longer-google-shaped-lab-2-2026-12-06)). Stage C, GitHub: hands-on LGH1–LGH11, 12 steps and 51 claims ([§2f](guide-format.md#2f-github-the-second-timeline-guide-2026-12-06)). Notion: hands-on LNO1–LNO12, 13 steps and 49 claims ([§2g](guide-format.md#2g-notion-the-third-timeline-guide-2026-12-06)). Shopify replaces Outlook as the fourth guide: hands-on LSH1–LSH14, 17 steps and 54 claims ([§2h](guide-format.md#2h-shopify-the-fourth-timeline-guide-2026-12-06)); Outlook stays in the earlier format, unlisted.
 
 ## 6. Budget and usage ledger
 
