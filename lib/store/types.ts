@@ -19,4 +19,5 @@ export interface Store {
   hgetall(key: string): Promise<Record<string, number>>;
   sadd(key: string, member: string): Promise<void>;
   smembers(key: string): Promise<string[]>;
+  srem(key: string, member: string): Promise<void>;
 }
