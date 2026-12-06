@@ -12,7 +12,7 @@ export default function Home() {
       <section className="border-b">
         <div className="mx-auto max-w-3xl px-4 pt-20 pb-16 text-center sm:px-6">
           <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-            Let your users connect their accounts to your agent
+            Get your agent&apos;s OAuth app set up and approved
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-pretty text-muted-foreground">
             Step-by-step guides from zero to an approved OAuth app: how long it takes, who does each step, and the fix

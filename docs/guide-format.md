@@ -178,7 +178,7 @@ A first try put a guide-style header (figures, why-lines, folds) on the home pag
 
 | Part | Now |
 |---|---|
-| Hero | Centred title "Let your users connect their accounts to your agent", one line under it, the search as the main action, and links to the four tested guides |
+| Hero | Centred title "Get your agent's OAuth app set up and approved", one line under it, the search as the main action, and links to the four tested guides |
 | Tested guides | Four tiles: the app, its headline, time to connect and to launch for the default answers (`keyFigures`), "Tested in {provider}'s console" |
 | Other apps | Guides the research agent wrote (live and sample), kept apart from the tested ones: one line each, newest first, five shown and the rest folded |
 | Site header | Logo (home) · How it was built · **Use with your agent** ▾ (Claude Code command, MCP config, what to ask it, llms.txt) · theme. Error lookup left the header (each guide's copilot matches errors), and so did Guides: the logo goes home, where the guides are. |
