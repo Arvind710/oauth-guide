@@ -69,6 +69,11 @@
     {
       "id": "content",
       "label": "What does your agent need to do with pages?",
+      "hint": "Notion has no OAuth scopes: each choice is a capability you turn on in the connection's settings, and users choose which pages to share.",
+      "link": {
+        "label": "All Notion capabilities",
+        "url": "https://developers.notion.com/reference/capabilities"
+      },
       "kind": "multi",
       "options": [
         {

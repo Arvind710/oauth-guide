@@ -48,7 +48,11 @@ export function composeContext(g: Guide): string {
     );
   out.push("", "Known problems:");
   for (const b of s.blockers.filter(noComposio)) out.push(`- ${b.title}`, line(b.cause), ...b.recovery.map(line));
-  out.push("", "Scopes:", ...s.scopes.tiers.filter(noComposio).map((t) => line(t.claim)));
+  out.push(
+    "",
+    "Scopes:",
+    ...s.scopes.tiers.filter(noComposio).map((t) => `- scope ${t.scope}: ${line(t.claim).trim()}`),
+  );
   out.push("", "Probes:", ...g.probes.map((p) => `- ${p.url} → ${p.summary}`));
   return out.join("\n");
 }

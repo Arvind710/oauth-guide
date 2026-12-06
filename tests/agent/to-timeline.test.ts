@@ -194,3 +194,32 @@ describe("MCP path (A40)", () => {
     expect(mcpPath(toTimeline(g)!)).toBeNull();
   });
 });
+
+describe("scope question", () => {
+  it("labels scopes as tasks: compose's label when valid, else a readable scope", async () => {
+    const { scopeLabel } = await import("@/lib/agent/to-timeline");
+    expect(scopeLabel("https://www.googleapis.com/auth/gmail.readonly")).toBe("Gmail readonly");
+    expect(scopeLabel("https://graph.microsoft.com/Mail.Read")).toBe("Mail read");
+    expect(scopeLabel("Directory.ReadWrite.All")).toBe("Directory read write all");
+    expect(scopeLabel("offline_access")).toBe("Offline access");
+
+    const g = sample("github");
+    const [first, second] = g.sections.scopes.tiers;
+    const compose = {
+      headline: "",
+      tagline: "",
+      intro: "",
+      steps: [],
+      oauth: null,
+      scopeTasks: [
+        { scope: first.scope, task: "Read your repositories" },
+        ...(second ? [{ scope: second.scope, task: `Use ${second.scope} 24 times` }] : []),
+      ],
+    };
+    const q = toTimeline(g, compose)!.questions.find((x) => x.id === "scopes")!;
+    expect(q.options[0]).toMatchObject({ label: "Read your repositories" });
+    expect(q.options[0].detail).toContain(first.scope);
+    if (second) expect(q.options[1].label).toBe(scopeLabel(second.scope)); // a number or the scope name: dropped
+    expect(q.hint).toMatch(/OAuth scope/);
+  });
+});

@@ -236,5 +236,7 @@ export const ComposeOutput = z.object({
       claimIds: z.array(z.string()),
     })
     .nullable(),
+  /** Plain task labels for the scope question ("Read mail"); code keeps only labels for listed scopes. */
+  scopeTasks: z.array(z.object({ scope: z.string(), task: z.string() })).optional(),
 });
 export type ComposeOutput = z.infer<typeof ComposeOutput>;

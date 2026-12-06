@@ -704,6 +704,11 @@ const guide = {
     {
       id: "scopes",
       label: "What does your agent need to do on GitHub?",
+      hint: "Each choice is an OAuth scope your app asks for. Pick the fewest you need: users see them on the consent screen.",
+      link: {
+        label: "All GitHub OAuth app scopes",
+        url: "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+      },
       kind: "multi",
       options: [
         ["read:user", "Read the user's profile"],

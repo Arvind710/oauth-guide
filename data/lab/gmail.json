@@ -118,6 +118,11 @@
     {
       "id": "scopes",
       "label": "What does your agent need to do with Gmail?",
+      "hint": "Each choice is an OAuth scope your app asks for. Pick the fewest you need: Google's rating of them decides the review.",
+      "link": {
+        "label": "All Gmail scopes",
+        "url": "https://developers.google.com/workspace/gmail/api/auth/scopes"
+      },
       "kind": "multi",
       "options": [
         {
