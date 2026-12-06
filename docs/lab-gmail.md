@@ -54,6 +54,8 @@ Checked in Chrome on a local production build:
 - a match's "Step 12" link opening the step;
 - the hand-off menu, the step help and the share menu.
 
+On the preview, one paid copilot question ("My testers see a warning that Google has not verified the app…") came back in three model calls. It opened the consent step, filled the pilot-user brief, and answered with five citations, all from this guide. Estimated cost about $0.08.
+
 The v1 copilot, share menu and MCP tools keep their behaviour; their tests pass unchanged, except the tool list, which gains `get_setup_tasks`.
 
 ## 3. Evidence levels
