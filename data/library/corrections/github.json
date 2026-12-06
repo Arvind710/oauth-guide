@@ -70,18 +70,74 @@
   },
   {
     "claim": "pattern and public endUserWarning",
-    "structure": {
-      "pattern": "P1",
-      "stageFacts": {
-        "stage": "public",
-        "set": {
-          "endUserWarning": false
-        }
-      }
-    },
+    "set": {},
+    "structure": { "pattern": "P1", "stageFacts": { "stage": "public", "set": { "endUserWarning": false } } },
     "was": "pattern P2; public.endUserWarning true",
     "reason": "GH4's trust signals ('Not owned or operated by GitHub', 'Created less than a day ago', 'Fewer than 10 GitHub users') are neutral facts GitHub shows for any third-party app; no review removes them, so they are not an unverified-app warning (P2). Matches product step 6 (GitHub = P1). The trust-signal claim itself is unchanged.",
     "evidence": "Hands-on test GH2, GH4 (docs/evidence/hands-on/github.md); product step 6 pattern table",
     "kind": "fact"
+  },
+  {
+    "claim": "v-start-refresh-claim",
+    "set": {
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-06",
+          "quote": "If Expire user access tokens is available, it is enabled by default."
+        }
+      ]
+    },
+    "was": "[S] Expire user access tokens is enabled by default at registration. Uncheck it if your code can't handle refresh tokens yet.",
+    "reason": "GitHub reworded the sentence; same meaning. Re-quoted.",
+    "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
+    "kind": "citation"
+  },
+  {
+    "claim": "s-token-expiry-default",
+    "set": {
+      "sources": [
+        {
+          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh1",
+          "title": "Hands-on test GH1 (2026-12-05)",
+          "retrievedAt": "2026-12-05",
+          "quote": "Observed first-hand: A new OAuth app has \"Expire user access tokens\" ticked by default, so the agent must handle refresh tokens. On screen: \"Expire user access tokens\""
+        },
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-06",
+          "quote": "If Expire user access tokens is available, it is enabled by default."
+        }
+      ]
+    },
+    "was": "[T] Expire user access tokens is ticked by default on a new app, so your agent must handle refresh tokens.",
+    "reason": "GitHub reworded the sentence; same meaning. Re-quoted.",
+    "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
+    "kind": "citation"
+  },
+  {
+    "claim": "b-expiring-default",
+    "set": {
+      "sources": [
+        {
+          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh1",
+          "title": "Hands-on test GH1 (2026-12-05)",
+          "retrievedAt": "2026-12-05",
+          "quote": "Observed first-hand: A new OAuth app has \"Expire user access tokens\" ticked by default, so the agent must handle refresh tokens. On screen: \"Expire user access tokens\""
+        },
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-06",
+          "quote": "If Expire user access tokens is available, it is enabled by default."
+        }
+      ]
+    },
+    "was": "[T] A new OAuth app has Expire user access tokens ticked by default, so the agent must handle refresh tokens. You can untick it if your code cannot handle refresh tokens yet.",
+    "reason": "GitHub reworded the sentence; same meaning. Re-quoted.",
+    "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
+    "kind": "citation"
   }
 ]

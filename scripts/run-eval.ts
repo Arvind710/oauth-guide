@@ -93,7 +93,7 @@ async function runApp(app: string): Promise<{ metrics: AppMetrics; guide: unknow
     app,
     runId,
     guide: outcome?.guide ?? null,
-    drafts: events.flatMap((x) => (x.e.type === "section.ready" ? [x.e.data] : [])),
+    preSelfCheck: outcome?.preSelfCheck ?? null,
     violations: outcome?.violations ?? [],
     startedAt,
     firstSectionAt: at("section.ready"),
@@ -169,13 +169,18 @@ async function main() {
     apps.push(metrics);
     if (guide && metrics.slug)
       await writeFile(path.join(guidesDir, `${metrics.slug}.json`), `${JSON.stringify(guide, null, 1)}\n`);
+    // Saved after every app, so an interrupted run keeps what it paid for.
+    await writeFile(
+      path.join(OUT, `${name}.json`),
+      `${JSON.stringify({ meta: { ...meta, complete: false }, aggregate: aggregate(apps), apps }, null, 1)}\n`,
+    );
     console.log(
       `  ${metrics.outcome} · ${metrics.pattern ?? "–"} · ${metrics.fullGuideS ?? "–"} s · $${metrics.costUsd.toFixed(2)} · ${metrics.numberCandidates.length} number candidates · ${metrics.inventedUrls} invented URLs`,
     );
   }
   await writeFile(
     path.join(OUT, `${name}.json`),
-    `${JSON.stringify({ meta, aggregate: aggregate(apps), apps }, null, 1)}\n`,
+    `${JSON.stringify({ meta: { ...meta, complete: true }, aggregate: aggregate(apps), apps }, null, 1)}\n`,
   );
   await writeFile(path.join(OUT, `${name}.md`), report(apps, meta));
   console.log(`\nWrote docs/eval-results/${name}.{json,md}`);

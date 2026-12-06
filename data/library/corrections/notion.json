@@ -282,5 +282,13 @@
     "reason": "Added the sentence naming the same token endpoint.",
     "evidence": "Notion authorization guide",
     "kind": "citation"
+  },
+  {
+    "claim": "v-public-effort",
+    "set": { "tag": "S" },
+    "reason": "Tagged ? although Notion's Marketplace listing guide states every step it describes; the hedge was unnecessary.",
+    "evidence": "verification sample 2026-12-06 (docs/verification.md), claim #23",
+    "kind": "wording",
+    "was": "[?] To list, go to Listings > Connections in the Marketplace listing dashboard, select Publish a connection under Drafts, fill in the details, save, then submit for review. A listing cannot be edited while its submission waits for review. Rejections can come from brand or trademark issues, quality concerns or unmet baseline criteria; Notion emails the reason and you can resubmit."
   }
 ]

@@ -62,6 +62,8 @@ export interface RunOutcome {
   /** Set when a new guide was persisted: the URLs it may cite (INV-4) and the rule notes left (evaluation, M8). */
   allowedUrls?: string[];
   violations?: Violation[];
+  /** The assembled guide before the self-check (LE-13). */
+  preSelfCheck?: Guide;
 }
 
 /** Hash of the non-default inputs; empty when every input was defaulted. */
@@ -111,6 +113,8 @@ const TIMEOUT = Symbol("timeout");
 export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<RunOutcome> {
   const now = deps.now ?? (() => new Date());
   const started = now().getTime();
+  // The guide as assembled before the self-check (LE-13); set once drafting is done.
+  const snapshot: { preSelfCheck?: Guide } = {};
   const stopAt = deps.stopAt ?? started + DEFAULT_RUN_MS;
   const today = now().toISOString().slice(0, 10);
   const timings: Record<string, number> = {};
@@ -462,7 +466,8 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     meta: meta(partial),
   };
 
-  // P4 self-check
+  // P4 self-check. The guide as drafted is kept for the evaluation's before/after count (LE-13).
+  snapshot.preSelfCheck = structuredClone(guide);
   if (Date.now() < stopAt) {
     await activity("selfcheck", "Checking every claim against its sources…");
     const report = await beforeStop(
@@ -547,7 +552,14 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     }
     await emit({ type: "run.done", slug: g.slug, version: g.version, partial: g.meta.partial });
     await chain;
-    return { guide: parsed.data, usage, timingsMs: timings, allowedUrls: [...allowedUrls], violations };
+    return {
+      guide: parsed.data,
+      usage,
+      timingsMs: timings,
+      allowedUrls: [...allowedUrls],
+      violations,
+      preSelfCheck: snapshot.preSelfCheck,
+    };
   }
 }
 

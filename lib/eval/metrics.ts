@@ -72,15 +72,6 @@ export function officialSourceCited(g: Guide): { verdict: boolean; steps: boolea
   return { verdict: official("sections.verdict"), steps: official("sections.steps") };
 }
 
-/** Claim-shaped objects anywhere in a value: used on `section.ready` payloads (drafts before the self-check). */
-export function claimsIn(value: unknown, path = "draft"): { claim: Claim; path: string }[] {
-  if (!value || typeof value !== "object") return [];
-  const v = value as Record<string, unknown>;
-  if (typeof v.id === "string" && typeof v.text === "string" && typeof v.tag === "string" && Array.isArray(v.sources))
-    return [{ claim: v as unknown as Claim, path }];
-  return Object.entries(v).flatMap(([k, x]) => claimsIn(x, `${path}.${k}`));
-}
-
 export interface AppMetrics {
   app: string;
   runId: string;
@@ -116,12 +107,13 @@ export interface AppMetrics {
   violations: string[];
 }
 
-/** Everything automatic for one run, from its final guide, the drafts it streamed, and its rule notes. */
+/** Everything automatic for one run, from its final guide, the guide before the self-check, and its rule notes. */
 export function scoreRun(input: {
   app: string;
   runId: string;
   guide: Guide | null;
-  drafts: unknown[];
+  /** The guide before the self-check (LE-13); omitted when the run stopped earlier. */
+  preSelfCheck?: Guide | null;
   violations: Violation[];
   startedAt: number;
   firstSectionAt: number | null;
@@ -131,7 +123,7 @@ export function scoreRun(input: {
 }): AppMetrics {
   const g = input.guide;
   const claims = g ? collectClaims(g) : [];
-  const before = input.drafts.flatMap((d, i) => claimsIn(d, `draft[${i}]`));
+  const before = input.preSelfCheck ? collectClaims(input.preSelfCheck) : [];
   const s = (t: number | null) => (t === null ? null : Number(((t - input.startedAt) / 1000).toFixed(1)));
   const status = (st: string) => claims.filter((c) => c.claim.check.status === st).length;
   return {

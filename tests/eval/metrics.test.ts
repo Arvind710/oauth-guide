@@ -1,12 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  aggregate,
-  claimsIn,
-  inventedNumberCandidates,
-  officialSourceCited,
-  rootDomain,
-  scoreRun,
-} from "@/lib/eval/metrics";
+import { aggregate, inventedNumberCandidates, officialSourceCited, rootDomain, scoreRun } from "@/lib/eval/metrics";
 import { claim, p1Guide, p3Guide } from "../fixtures/guides";
 
 const src = (quote: string, url = "https://developers.google.com/x") => ({
@@ -39,19 +32,13 @@ describe("eval metrics (eval.md §4.3)", () => {
     }
   });
 
-  it("finds claims inside streamed section payloads (pre-self-check drafts)", () => {
-    const g = p3Guide();
-    expect(claimsIn(g.sections.steps).length).toBeGreaterThan(0);
-    expect(claimsIn({ x: [1, "a", null] })).toEqual([]);
-  });
-
   it("scores a run and aggregates against the gates", () => {
     const g = p3Guide();
     const m = scoreRun({
       app: "Gmail",
       runId: "r1",
       guide: g,
-      drafts: [g.sections.steps],
+      preSelfCheck: g,
       violations: [{ invariant: "INV-4", path: "x", message: "URL not seen" }],
       startedAt: 0,
       firstSectionAt: 40_000,
@@ -61,7 +48,7 @@ describe("eval metrics (eval.md §4.3)", () => {
     });
     expect(m).toMatchObject({ fullGuideS: 100, firstSectionS: 40, inventedUrls: 1, audienceBranches: true });
     const failed = scoreRun({
-      ...{ app: "X", runId: "r2", guide: null, drafts: [], violations: [] },
+      ...{ app: "X", runId: "r2", guide: null, violations: [] },
       startedAt: 0,
       firstSectionAt: null,
       doneAt: null,

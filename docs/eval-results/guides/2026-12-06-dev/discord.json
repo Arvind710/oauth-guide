@@ -1,0 +1,2732 @@
+{
+ "schemaVersion": 1,
+ "slug": "discord",
+ "version": "01M952N3SWWSVY5QXHHN5B6K6Z",
+ "origin": "live",
+ "resolved": {
+  "product": "Discord",
+  "provider": "Discord",
+  "devDomain": "docs.discord.com",
+  "authType": "oauth2",
+  "alternatives": []
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P5",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "easy",
+     "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": false,
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-testing-trigger",
+       "v-testing-review",
+       "v-testing-effort",
+       "v-testing-wait",
+       "v-testing-cost"
+      ]
+     },
+     "trigger": {
+      "id": "v-testing-trigger",
+      "text": "You register an app in the Discord Developer Portal to get a client ID and client secret. Every app also gets a bot user automatically.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "registering a developer application](https://discord.com/developers/applications) and retrieving your client ID and client secret"
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "Bot users are automatically added to all apps, and are authenticated using the bot token found in your app's settings"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-testing-review",
+      "text": "The sources do not describe any review for registering an app and using it while it is small. Verification is tied to growing past 100 servers.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+        "title": "How Do I Get My App Verified?",
+        "retrievedAt": "2026-12-06",
+        "quote": "the owner of the development team which owns the app will need to verify their identity through Stripe"
+       }
+      ],
+      "basis": "Discord's app verification help page",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-testing-effort",
+      "text": "Register the app, register your redirect_uri exactly as used in requests, and use the fixed Discord authorization and token endpoints.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "registering a developer application](https://discord.com/developers/applications) and retrieving your client ID and client secret"
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "`redirect_uri` is whatever URL you registered when creating your application, url-encoded."
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "https://discord.com/oauth2/authorize | Base authorization URL"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-testing-wait",
+       "text": "No wait is documented for registering an app. Some developers report that app creation was blocked by a verify-email message even after the email was verified. The cause is unconfirmed.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://heyron-ai.github.io/agent-library/tutorials/discord-developer-email-verified-but-cant-create-app.html",
+         "title": "Discord Says Verify Email (But You Already Did)? — heyron",
+         "retrievedAt": "2026-12-06",
+         "quote": "users verify their email, but Discord Developer Portal still blocks app creation"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-testing-cost",
+       "text": "The sources state no fee for registering an app or for verification.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+         "title": "How Do I Get My App Verified?",
+         "retrievedAt": "2026-12-06",
+         "quote": "Verification is required for your app to scale past 100 servers."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "easy",
+     "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": false,
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-private-trigger",
+       "v-private-review",
+       "v-private-effort",
+       "v-private-wait",
+       "v-private-cost"
+      ]
+     },
+     "trigger": {
+      "id": "v-private-trigger",
+      "text": "For bots, leaving Public Bot unchecked means only the app owner can add the bot to guilds. This is the private option.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "If unchecked, only you can add the bot to guilds. If marked as public, anyone with your bot's URL can add it to guilds in which they have proper permissions."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-private-review",
+      "text": "No review is documented for a private bot. Scopes marked approved-partners only still need Discord approval.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "If unchecked, only you can add the bot to guilds. If marked as public, anyone with your bot's URL can add it to guilds in which they have proper permissions."
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "Some scopes require approval from Discord to use. Requesting them from a user without approval from Discord may cause errors or undocumented behavior in the OAuth2 flow."
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "dm\\_channels.read | allows your app to see information about the user's DMs and group DMs - only available to approved partners"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-private-effort",
+      "text": "Users see an authorization prompt for the requested scopes. For the bot flow they add the bot to a guild where they have the proper permissions.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "they will be prompted to authorize your application for the requested scopes."
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "they'll be prompted to add the bot to a guild in which they have proper permissions."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-private-wait",
+       "text": "No wait is documented for this stage.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-private-cost",
+       "text": "The sources state no fee for this stage.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+         "title": "How Do I Get My App Verified?",
+         "retrievedAt": "2026-12-06",
+         "quote": "Verification is required for your app to scale past 100 servers."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "hard",
+     "difficultyReason": "Hard: review required and wait may exceed 1 week, 3 off-console prerequisites.",
+     "facts": {
+      "reviewRequired": true,
+      "reviewKind": "review",
+      "securityAssessment": false,
+      "anyFee": false,
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-stripe"
+       },
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-age"
+       },
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-policy"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-public-trigger",
+       "v-public-review",
+       "v-public-effort",
+       "v-public-wait",
+       "v-public-cost",
+       "v-prereq-stripe",
+       "v-prereq-age",
+       "v-prereq-policy"
+      ]
+     },
+     "trigger": {
+      "id": "v-public-trigger",
+      "text": "A public bot that needs more than 100 servers needs verification. Verified bots have no maximum number of guilds. Privileged intents need review only at 10,000 users, and then the owner has 90 days to apply.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+        "title": "How Do I Get My App Verified?",
+        "retrievedAt": "2026-12-06",
+        "quote": "the owner of the development team which owns the app will need to verify their identity through Stripe"
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "Verified bots](https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified) do not have a maximum number of guilds."
+       },
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/6205754771351-How-do-I-get-Privileged-Intents-for-my-bot",
+        "title": "How do I get Privileged Intents for my bot?",
+        "retrievedAt": "2026-12-06",
+        "quote": "You will have 90 days to apply for Privileged Intents access"
+       }
+      ],
+      "basis": "Discord help pages for verification and privileged intents",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-public-review",
+      "text": "Discord reviews the app for verification. The criteria in the official docs were not readable here. Third-party summaries report rejections for a missing or broken privacy policy URL, a policy that does not match real data practices, unjustified privileged intents, incomplete identity verification and a description that does not match the bot's behavior.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "Verified bots](https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified) do not have a maximum number of guilds."
+       },
+       {
+        "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+        "title": "Discord Bot Privacy Policy Generator — Free Template & URL",
+        "retrievedAt": "2026-12-06",
+        "quote": "a missing or broken privacy policy URL, a policy that doesn't describe the bot's actual data practices, privileged intents enabled without a clear justification"
+       },
+       {
+        "url": "https://community.latenode.com/t/discord-bot-verification-stuck-cant-expand-beyond-100-guilds-despite-multiple-attempts/30918",
+        "title": "Discord bot verification stuck - can't expand beyond 100 guilds despite multiple attempts",
+        "retrievedAt": "2026-12-06",
+        "quote": "clearly outline what information is gathered, the retention period, and user rights"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-public-effort",
+      "text": "Complete the App Verification checklist in the Developer Portal. A forum poster advises a thorough privacy policy stating what data is collected, how long it is kept and users' rights.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://space-node.net/blog/discord-gateway-intents-message-content-2026",
+        "title": "Discord Privileged Intents and MESSAGE_CONTENT in 2026",
+        "retrievedAt": "2026-12-06",
+        "quote": "You do it from the App Verification tab in the Developer Portal, which shows a checklist"
+       },
+       {
+        "url": "https://community.latenode.com/t/discord-bot-verification-stuck-cant-expand-beyond-100-guilds-despite-multiple-attempts/30918",
+        "title": "Discord bot verification stuck - can't expand beyond 100 guilds despite multiple attempts",
+        "retrievedAt": "2026-12-06",
+        "quote": "clearly outline what information is gathered, the retention period, and user rights"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-public-wait",
+       "text": "The wait is not stated in official sources. Reports conflict: about five business days (old, secondhand), a day or two (one anecdote) and 1 to 3 weeks (third-party guide). The range of 1 to 21 days spans these reports. Check the App Verification tab in the Developer Portal for current status.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://gist.github.com/imjuniper/647404a48c7df34aeb21dce2c511b4a0",
+         "title": "Rundown of all the info about Discord's bot verification · GitHub",
+         "retrievedAt": "2026-12-06",
+         "quote": "Verification time should be about a five business day turnaround"
+        },
+        {
+         "url": "https://trydock.ai/templates/build-a-discord-bot/steps",
+         "title": "Build a Discord bot and verify it: every step · Dock",
+         "retrievedAt": "2026-12-06",
+         "quote": "Typical: 1-3 weeks"
+        },
+        {
+         "url": "https://itch.io/post/13169501",
+         "title": "itch.io",
+         "retrievedAt": "2026-12-06",
+         "quote": "we may be left waiting a day or two for someone at Discord to physically press an 'approve' button"
+        }
+       ],
+       "basis": "a community gist, an itch.io post and a third-party guide",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The synthesized '1 to 21 days' range and the advice to check the App Verification tab for current status are not stated in any cited source."
+       }
+      },
+      "lowDays": 1,
+      "highDays": 21,
+      "unknown": false
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-public-cost",
+       "text": "The sources state no fee for verification. The only cost mentioned is the team owner's time for the Stripe ID check.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+         "title": "How Do I Get My App Verified?",
+         "retrievedAt": "2026-12-06",
+         "quote": "Verification is required for your app to scale past 100 servers."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Start now: Write and publish a privacy policy and terms of service.",
+     "S1": "Start now: Write and publish a privacy policy and terms of service.",
+     "S1a": "Start now: Write and publish a privacy policy and terms of service.",
+     "S1b": "Start now: Write and publish a privacy policy and terms of service.",
+     "S2": "Start now: Write and publish a privacy policy and terms of service.",
+     "S3": "Start now: Write and publish a privacy policy and terms of service.",
+     "S4": "Start now: Write and publish a privacy policy and terms of service.",
+     "S5": "Start now: Write and publish a privacy policy and terms of service.",
+     "S6": "Start now: Write and publish a privacy policy and terms of service.",
+     "S7": "Start now: Write and publish a privacy policy and terms of service.",
+     "S8": "Submit for verification and wait.",
+     "S9": "Respond to rejections or reviewer questions.",
+     "S10": "Confirm verification and go live.",
+     "S11": "Let pilot users add the bot or authorize the app.",
+     "S12": "Keep verification and credentials current."
+    },
+    "default": "Start now: Write and publish a privacy policy and terms of service."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": true,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio lists Discord under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-composio",
+     "text": "Composio lists Discord under managed OAuth, so you do not need your own app to connect users through Composio.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-reasons",
+     "text": "You likely need your own Discord app if you want your own branding, your own bot, or control over verification and scopes. The notes do not state this directly.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.discord.com/developers/topics/oauth2",
+       "title": "OAuth2",
+       "retrievedAt": "2026-12-06",
+       "quote": "registering a developer application](https://discord.com/developers/applications) and retrieving your client ID and client secret"
+      },
+      {
+       "url": "https://docs.discord.com/developers/topics/oauth2",
+       "title": "OAuth2",
+       "retrievedAt": "2026-12-06",
+       "quote": "Bot users are automatically added to all apps, and are authenticated using the bot token found in your app's settings"
+      },
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quotes say nothing about branding or control over verification and scopes, so the inference does not follow directly from them."
+     }
+    },
+    {
+     "id": "v-own-redirect",
+     "text": "If you register your own app with Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "identify",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-identify",
+      "text": "identify allows /users/@me without email. The scope table has no approval note for it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "identify | allows [`/users/@me`](https://docs.discord.com/developers/resources/user#get-current-user) without `email`"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "email",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-email",
+      "text": "email adds the user's email to /users/@me. The scope table has no approval note for it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "identify | allows [`/users/@me`](https://docs.discord.com/developers/resources/user#get-current-user) without `email`"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "guilds",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-guilds",
+      "text": "guilds has no approval note in the scope table.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "identify | allows [`/users/@me`](https://docs.discord.com/developers/resources/user#get-current-user) without `email`"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "connections",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-connections",
+      "text": "connections has no approval note in the scope table.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "identify | allows [`/users/@me`](https://docs.discord.com/developers/resources/user#get-current-user) without `email`"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "bot",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-bot",
+      "text": "The bot scope always requires authorization even with prompt=none. The user adds the bot to a guild where they have proper permissions.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "For passthrough scopes, like `bot` and `webhook.incoming`, authorization is always required."
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "they'll be prompted to add the bot to a guild in which they have proper permissions."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "dm_channels.read",
+     "tier": "restricted",
+     "claim": {
+      "id": "v-scope-dm",
+      "text": "dm_channels.read is only available to approved partners. rpc, voice, identify.premium and applications.builds.upload are also approved-partners only.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "dm\\_channels.read | allows your app to see information about the user's DMs and group DMs - only available to approved partners"
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "To inquire about access about scopes that are only available to approved partners, speak to your Discord account representative"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "relationships.read",
+     "tier": "restricted",
+     "claim": {
+      "id": "v-scope-rel",
+      "text": "relationships.read is part of the Social SDK. You submit a request for access and Social SDK Terms apply.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "This scope is part of our Social SDK - [submit for access here]"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "activities.read",
+     "tier": "restricted",
+     "claim": {
+      "id": "v-scope-act",
+      "text": "activities.read and activities.write are not currently available to apps. Requesting a whitelist-only scope is reported to return an invalid_scope error.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "not currently available for apps"
+       },
+       {
+        "url": "https://support-dev.discordapp.com/hc/en-us/community/posts/360056033612-Oauth2-error-invalid-scope-",
+        "title": "Oauth2 error invalid_scope",
+        "retrievedAt": "2026-12-06",
+        "quote": "The requested scope is invalid, unknown, or malformed."
+       }
+      ],
+      "errorStrings": [
+       "invalid_scope"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Use Composio's managed app",
+     "tradeoff": "You skip registering and verification, but you do not control the app or its branding.",
+     "claims": [
+      {
+       "id": "v-opt-managed",
+       "text": "Composio can provide the OAuth app, so you need not register your own or supply a client ID and secret.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.composio.dev/toolkits/managed-auth",
+         "title": "Composio managed-auth directory",
+         "retrievedAt": "2026-12-06",
+         "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Stay on basic user scopes",
+     "tradeoff": "Avoids approval for scopes but limits the agent to identity, email, guilds and connections data.",
+     "claims": [
+      {
+       "id": "v-opt-basic",
+       "text": "identify, email, guilds and connections have no approval note in the scope table, whereas some other scopes require Discord approval.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.discord.com/developers/topics/oauth2",
+         "title": "OAuth2",
+         "retrievedAt": "2026-12-06",
+         "quote": "identify | allows [`/users/@me`](https://docs.discord.com/developers/resources/user#get-current-user) without `email`"
+        },
+        {
+         "url": "https://docs.discord.com/developers/topics/oauth2",
+         "title": "OAuth2",
+         "retrievedAt": "2026-12-06",
+         "quote": "Some scopes require approval from Discord to use. Requesting them from a user without approval from Discord may cause errors or undocumented behavior in the OAuth2 flow."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Keep the bot private",
+     "tradeoff": "No verification is needed for a private bot, but only the app owner can add it to guilds.",
+     "claims": [
+      {
+       "id": "v-opt-private",
+       "text": "If Public Bot is unchecked, only the owner can add the bot to guilds.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.discord.com/developers/topics/oauth2",
+         "title": "OAuth2",
+         "retrievedAt": "2026-12-06",
+         "quote": "If unchecked, only you can add the bot to guilds. If marked as public, anyone with your bot's URL can add it to guilds in which they have proper permissions."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-policy",
+    "item": "Write and publish a privacy policy and terms of service",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-policy-c",
+      "text": "A third-party summary says verification needs a privacy policy URL and terms of service URL. It lists a missing or broken privacy policy URL as a rejection reason.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+        "title": "Discord Bot Privacy Policy Generator — Free Template & URL",
+        "retrievedAt": "2026-12-06",
+        "quote": "justified usage of any enabled privileged intent, and completed Stripe identity verification"
+       },
+       {
+        "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+        "title": "Discord Bot Privacy Policy Generator — Free Template & URL",
+        "retrievedAt": "2026-12-06",
+        "quote": "a missing or broken privacy policy URL, a policy that doesn't describe the bot's actual data practices, privileged intents enabled without a clear justification"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-stripe",
+    "item": "Get the team owner ready for the Stripe identity check",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-stripe-c",
+      "text": "The team owner must verify identity through Stripe, and only documents from people aged 16 or older qualify.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+        "title": "How Do I Get My App Verified?",
+        "retrievedAt": "2026-12-06",
+        "quote": "the owner of the development team which owns the app will need to verify their identity through Stripe"
+       },
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/6275923204375-Bot-Verification-FAQ-for-Parents-Legal-Guardians-and-Other-Sponsors",
+        "title": "Bot Verification FAQ for Parents, Legal Guardians, and Other Sponsors",
+        "retrievedAt": "2026-12-06",
+        "quote": "only the identity documents of those 16 and older will qualify for verification, regardless of region."
+       }
+      ],
+      "basis": "Discord help pages on verification",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-intents",
+    "item": "Prepare justifications for privileged intents",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-intents-c",
+      "text": "Connecting with an unapproved privileged intent closes the gateway connection with code 4014. A third-party summary says each enabled intent needs a justification for verification.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://discord.com/developers/docs/topics/gateway",
+        "title": "Gateway - Documentation - Discord",
+        "retrievedAt": "2026-12-06",
+        "quote": "a privileged intent that hasn't been configured or approved for your app (4014 close code)"
+       },
+       {
+        "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+        "title": "Discord Bot Privacy Policy Generator — Free Template & URL",
+        "retrievedAt": "2026-12-06",
+        "quote": "justified usage of any enabled privileged intent, and completed Stripe identity verification"
+       }
+      ],
+      "errorStrings": [
+       "4014"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-stripe",
+    "item": "Verify team owner identity with Stripe",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-stripe",
+      "text": "To grow past 100 servers, the owner of the team that owns the app must verify their identity through Stripe. Discord may ask for periodic re-verification.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+        "title": "How Do I Get My App Verified?",
+        "retrievedAt": "2026-12-06",
+        "quote": "the owner of the development team which owns the app will need to verify their identity through Stripe"
+       }
+      ],
+      "basis": "Discord's app verification help page",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-age",
+    "item": "Use an identity document from an eligible person",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-age",
+      "text": "Only identity documents from people aged 16 or older qualify for verification. Younger developers need an older team owner or sponsor.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/6275923204375-Bot-Verification-FAQ-for-Parents-Legal-Guardians-and-Other-Sponsors",
+        "title": "Bot Verification FAQ for Parents, Legal Guardians, and Other Sponsors",
+        "retrievedAt": "2026-12-06",
+        "quote": "only the identity documents of those 16 and older will qualify for verification, regardless of region."
+       }
+      ],
+      "basis": "Discord's help article for parents and sponsors",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-policy",
+    "item": "Publish a privacy policy and terms of service",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-policy",
+      "text": "A third-party summary says the verification checklist needs a valid Privacy Policy URL and Terms of Service URL under General Information. It also needs an accurate bot description and a justification for each enabled privileged intent.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+        "title": "Discord Bot Privacy Policy Generator — Free Template & URL",
+        "retrievedAt": "2026-12-06",
+        "quote": "justified usage of any enabled privileged intent, and completed Stripe identity verification"
+       },
+       {
+        "url": "https://space-node.net/blog/discord-gateway-intents-message-content-2026",
+        "title": "Discord Privileged Intents and MESSAGE_CONTENT in 2026",
+        "retrievedAt": "2026-12-06",
+        "quote": "You do it from the App Verification tab in the Developer Portal, which shows a checklist"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-create-account",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Sign in to the Discord Developer Portal",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-account-terms",
+      "text": "Developers must follow the Developer Terms of Service, which prohibit automating normal user accounts (self-bots) outside the OAuth2/bot API.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "refraining from automating standard user accounts (generally called \"self-bots\") outside of the OAuth2/bot API."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-account-email-block",
+      "text": "Developers report the Developer Portal can block app creation with a verify-email message even after the email is verified. The cause is unconfirmed and described as a session mismatch, stale state or an account-trust delay.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://heyron-ai.github.io/agent-library/tutorials/discord-developer-email-verified-but-cant-create-app.html",
+        "title": "Discord Says Verify Email (But You Already Did)? — heyron",
+        "retrievedAt": "2026-12-06",
+        "quote": "users verify their email, but Discord Developer Portal still blocks app creation"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.discord.com/developers/topics/oauth2"
+   },
+   {
+    "id": "s-register-app",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Register the app and get client credentials",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-register-creds",
+      "text": "You register the app in the Discord Developer Portal. That gives you the client ID and client secret.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "registering a developer application](https://discord.com/developers/applications) and retrieving your client ID and client secret"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-register-bot",
+      "text": "Every app automatically gets a bot user. The bot token is in the app's settings.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "Bot users are automatically added to all apps, and are authenticated using the bot token found in your app's settings"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-register-composio-alt",
+      "text": "Composio lists Discord under managed OAuth, so it can provide the OAuth app your users authorize. You do not need to register your own app or supply a client ID and secret to connect users.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-06",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-register-endpoints",
+      "text": "The authorization URL is https://discord.com/oauth2/authorize and the revocation URL is https://discord.com/api/oauth2/token/revoke. The discovery document lists the token endpoint as https://discord.com/api/oauth2/token and PKCE method S256.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "https://discord.com/oauth2/authorize | Base authorization URL"
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "https://discord.com/api/oauth2/token/revoke | [Token Revocation](https://tools.ietf.org/html/rfc7009) URL"
+       },
+       {
+        "url": "https://discord.com/.well-known/openid-configuration",
+        "title": "Probe of discord.com",
+        "retrievedAt": "2026-12-06",
+        "quote": "{ \"issuer\": \"https://discord.com\", \"authorization_endpoint\": \"https://discord.com/api/oauth2/authorize\", \"token_endpoint\": \"https://discord.com/api/oauth2/token\", \"token_endpoint_auth_methods_supported\": [ \"client_secret_basic\", \"client_secret_post\", \"none\" ], \"userinfo_endpoint\""
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.discord.com/developers/topics/oauth2"
+   },
+   {
+    "id": "s-register-redirect",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Register the Composio redirect URI in the Discord console",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-redirect-composio",
+      "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-legacy",
+      "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-match",
+      "text": "The redirect_uri in the authorization request must be a URL you registered when creating the app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "`redirect_uri` is whatever URL you registered when creating your application, url-encoded."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.composio.dev/docs/authentication/white-labeling-authentication"
+   },
+   {
+    "id": "s-choose-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Choose scopes that need no approval",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-scopes-common",
+      "text": "The common user scopes identify, email, guilds and connections have no approval note in the scope table. identify returns /users/@me without email, and email adds the email.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "identify | allows [`/users/@me`](https://docs.discord.com/developers/resources/user#get-current-user) without `email`"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-approval",
+      "text": "Some scopes need Discord approval. Requesting them without approval may cause errors or undocumented behavior.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "Some scopes require approval from Discord to use. Requesting them from a user without approval from Discord may cause errors or undocumented behavior in the OAuth2 flow."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-partner",
+      "text": "The scopes rpc, voice, dm_channels.read, identify.premium and applications.builds.upload are marked approved-partners only. Access is arranged through a Discord account representative, and the docs give no self-serve form.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "To inquire about access about scopes that are only available to approved partners, speak to your Discord account representative"
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "dm\\_channels.read | allows your app to see information about the user's DMs and group DMs - only available to approved partners"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-social",
+      "text": "The relationships.read scope is part of the Social SDK. You submit a request for access, and Social SDK Terms apply.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "This scope is part of our Social SDK - [submit for access here]"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-unavailable",
+      "text": "activities.read and activities.write are not currently available to apps.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "not currently available for apps"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-invalid",
+      "text": "A forum report says requesting a whitelist-only scope such as activities.read returns an invalid_scope error.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://support-dev.discordapp.com/hc/en-us/community/posts/360056033612-Oauth2-error-invalid-scope-",
+        "title": "Oauth2 error invalid_scope",
+        "retrievedAt": "2026-12-06",
+        "quote": "The requested scope is invalid, unknown, or malformed."
+       }
+      ],
+      "errorStrings": [
+       "invalid_scope"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-team",
+      "text": "Team-owned apps using the client credentials grant are limited to the identify and applications.commands.update scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "Team applications are limited to the `identify` and `applications.commands.update` scope, because teams are not bound to a specific user."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.discord.com/developers/topics/oauth2"
+   },
+   {
+    "id": "s-test-own",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Test the connection with your own account",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-test-private-bot",
+      "text": "If Public Bot is left unchecked, only the app owner can add the bot to guilds.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "If unchecked, only you can add the bot to guilds. If marked as public, anyone with your bot's URL can add it to guilds in which they have proper permissions."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-form",
+      "text": "The token and revocation endpoints accept only application/x-www-form-urlencoded bodies. JSON content returns an error, and the docs give no error text.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "will **only** accept a content type of `application/x-www-form-urlencoded`. JSON content is not permitted and will return an error."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-auth-methods",
+      "text": "Token endpoint authentication supports client_secret_basic, client_secret_post and none. The none method needs an S256 PKCE code_verifier for code exchange.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "Any application can use `none` for an authorization code exchange, as long as the request includes an S256 PKCE `code_verifier`."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-state",
+      "text": "The state parameter is optional for Discord but recommended against CSRF. Authorization responses include an iss parameter of https://discord.com.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "While Discord does not require the use of the `state` parameter, we support it and highly recommend that you implement it"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-tokens",
+      "text": "The docs example access token response has expires_in 604800 seconds and includes a refresh_token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "\"expires_in\": 604800,   \"refresh_token\": \"D43f5y0ahjqew82jZ4NViEr2YafMKhue\""
+       }
+      ],
+      "basis": "Discord OAuth2 docs example response (604800 seconds, 7 days)",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.discord.com/developers/topics/oauth2"
+   },
+   {
+    "id": "s-private-bot",
+    "stage": "private",
+    "journeyState": "S11",
+    "title": "Let pilot users add the bot or authorize the app",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-private-gate",
+      "text": "For the bot flow, users add the bot to a guild where they have the proper permissions. The user, not Discord, is the gate.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "they'll be prompted to add the bot to a guild in which they have proper permissions."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-private-cap",
+      "text": "Verification is required to grow past 100 servers.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+        "title": "How Do I Get My App Verified?",
+        "retrievedAt": "2026-12-06",
+        "quote": "the owner of the development team which owns the app will need to verify their identity through Stripe"
+       }
+      ],
+      "basis": "Discord verification help page",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.discord.com/developers/topics/oauth2"
+   },
+   {
+    "id": "s-prepare-verification",
+    "stage": "public",
+    "journeyState": "S7",
+    "title": "Prepare the verification package",
+    "owner": "developer",
+    "environment": "prod",
+    "checklist": [
+     {
+      "item": "Privacy Policy URL under General Information",
+      "claim": {
+       "id": "s-chk-privacy",
+       "text": "The App Verification checklist reportedly needs a valid Privacy Policy URL under General Information. This is a third-party summary.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+         "title": "Discord Bot Privacy Policy Generator — Free Template & URL",
+         "retrievedAt": "2026-12-06",
+         "quote": "justified usage of any enabled privileged intent, and completed Stripe identity verification"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Terms of Service URL under General Information",
+      "claim": {
+       "id": "s-chk-tos",
+       "text": "The checklist reportedly needs a valid Terms of Service URL under General Information.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+         "title": "Discord Bot Privacy Policy Generator — Free Template & URL",
+         "retrievedAt": "2026-12-06",
+         "quote": "justified usage of any enabled privileged intent, and completed Stripe identity verification"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Accurate bot description",
+      "claim": {
+       "id": "s-chk-desc",
+       "text": "The checklist reportedly needs an accurate bot description.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+         "title": "Discord Bot Privacy Policy Generator — Free Template & URL",
+         "retrievedAt": "2026-12-06",
+         "quote": "justified usage of any enabled privileged intent, and completed Stripe identity verification"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Justification for each enabled privileged intent",
+      "claim": {
+       "id": "s-chk-intents",
+       "text": "The checklist reportedly needs a justification for each enabled privileged intent.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+         "title": "Discord Bot Privacy Policy Generator — Free Template & URL",
+         "retrievedAt": "2026-12-06",
+         "quote": "justified usage of any enabled privileged intent, and completed Stripe identity verification"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Team owner identity verification through Stripe",
+      "claim": {
+       "id": "s-chk-stripe",
+       "text": "The owner of the team that owns the app must verify their identity through Stripe.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+         "title": "How Do I Get My App Verified?",
+         "retrievedAt": "2026-12-06",
+         "quote": "the owner of the development team which owns the app will need to verify their identity through Stripe"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-prep-tab",
+      "text": "The Developer Portal's App Verification tab reportedly shows a checklist.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://space-node.net/blog/discord-gateway-intents-message-content-2026",
+        "title": "Discord Privileged Intents and MESSAGE_CONTENT in 2026",
+        "retrievedAt": "2026-12-06",
+        "quote": "You do it from the App Verification tab in the Developer Portal, which shows a checklist"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prep-age",
+      "text": "Only identity documents from people aged 16 or older qualify for verification. Younger developers need an older team owner or sponsor.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/6275923204375-Bot-Verification-FAQ-for-Parents-Legal-Guardians-and-Other-Sponsors",
+        "title": "Bot Verification FAQ for Parents, Legal Guardians, and Other Sponsors",
+        "retrievedAt": "2026-12-06",
+        "quote": "only the identity documents of those 16 and older will qualify for verification, regardless of region."
+       }
+      ],
+      "basis": "Discord sponsor FAQ (age 16)",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prep-cost",
+      "text": "The sources read state no fee for app verification. The only cost mentioned is the team owner's time for the Stripe ID check.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+        "title": "How Do I Get My App Verified?",
+        "retrievedAt": "2026-12-06",
+        "quote": "Verification is required for your app to scale past 100 servers."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prep-intents",
+      "text": "Privileged intents need review only at 10,000 users. Once the threshold is reached, the owner has 90 days to apply.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/6205754771351-How-do-I-get-Privileged-Intents-for-my-bot",
+        "title": "How do I get Privileged Intents for my bot?",
+        "retrievedAt": "2026-12-06",
+        "quote": "You will have 90 days to apply for Privileged Intents access"
+       }
+      ],
+      "basis": "Discord privileged intents help page (10,000 users, 90 days)",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prep-criteria",
+      "text": "Verification is required to grow past 100 servers. The owner of the team that owns the app must verify their identity through Stripe, and Discord may ask for periodic re-verification.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+        "title": "How Do I Get My App Verified?",
+        "retrievedAt": "2026-12-06",
+        "quote": "the owner of the development team which owns the app will need to verify their identity through Stripe"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "corrected",
+       "note": "Note n29 was read from that same verification article, so its requirements are not wholly unknown."
+      }
+     }
+    ],
+    "officialLink": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified"
+   },
+   {
+    "id": "s-wait-review",
+    "stage": "public",
+    "journeyState": "S8",
+    "title": "Submit for verification and wait",
+    "owner": "provider",
+    "estTime": {
+     "id": "s-wait-est",
+     "text": "The wait for verification is unclear. Reports conflict: about five business days (old, secondhand), one to three weeks (third-party guide), and a day or two (one anecdote). Discord publishes no figure in the sources read.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://gist.github.com/imjuniper/647404a48c7df34aeb21dce2c511b4a0",
+       "title": "Rundown of all the info about Discord's bot verification · GitHub",
+       "retrievedAt": "2026-12-06",
+       "quote": "Verification time should be about a five business day turnaround"
+      },
+      {
+       "url": "https://trydock.ai/templates/build-a-discord-bot/steps",
+       "title": "Build a Discord bot and verify it: every step · Dock",
+       "retrievedAt": "2026-12-06",
+       "quote": "Typical: 1-3 weeks"
+      },
+      {
+       "url": "https://itch.io/post/13169501",
+       "title": "itch.io",
+       "retrievedAt": "2026-12-06",
+       "quote": "we may be left waiting a day or two for someone at Discord to physically press an 'approve' button"
+      }
+     ],
+     "basis": "a community gist citing 2020 staff statements, a third-party guide and one itch.io post",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-wait-reject",
+      "text": "Reported rejection reasons are a missing or broken privacy policy URL and a policy that does not match the bot's real data practices. Others are unjustified privileged intents, incomplete identity verification and a description that does not match the bot's behavior.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+        "title": "Discord Bot Privacy Policy Generator — Free Template & URL",
+        "retrievedAt": "2026-12-06",
+        "quote": "a missing or broken privacy policy URL, a policy that doesn't describe the bot's actual data practices, privileged intents enabled without a clear justification"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified"
+   },
+   {
+    "id": "s-reviewer-feedback",
+    "stage": "public",
+    "journeyState": "S9",
+    "title": "Respond to rejections or reviewer questions",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-feedback-policy",
+      "text": "A forum poster reports repeated rejections with terse reasons. The advice was to write a thorough privacy policy stating what data is collected, how long it is kept and users' rights.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.latenode.com/t/discord-bot-verification-stuck-cant-expand-beyond-100-guilds-despite-multiple-attempts/30918",
+        "title": "Discord bot verification stuck - can't expand beyond 100 guilds despite multiple attempts",
+        "retrievedAt": "2026-12-06",
+        "quote": "clearly outline what information is gathered, the retention period, and user rights"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-feedback-4014",
+      "text": "Connecting with an unapproved privileged intent closes the gateway connection with code 4014. Invalid intents give 4013.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://discord.com/developers/docs/topics/gateway",
+        "title": "Gateway - Documentation - Discord",
+        "retrievedAt": "2026-12-06",
+        "quote": "a privileged intent that hasn't been configured or approved for your app (4014 close code)"
+       }
+      ],
+      "errorStrings": [
+       "4014",
+       "4013"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.discord.com/developers/topics/oauth2"
+   },
+   {
+    "id": "s-approved",
+    "stage": "public",
+    "journeyState": "S10",
+    "title": "Confirm verification and go live",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-approved-nocap",
+      "text": "Verified bots do not have a maximum number of guilds.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "Verified bots](https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified) do not have a maximum number of guilds."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-approved-install",
+      "text": "The installation context (guild or user install) must be enabled in the Developer Portal. integration_type 0 is GUILD_INSTALL and 1 is USER_INSTALL.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "The application must be configured in the Developer Portal to support the provided `integration_type`."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.discord.com/developers/topics/oauth2"
+   },
+   {
+    "id": "s-ongoing",
+    "stage": "after_approval",
+    "journeyState": "S12",
+    "title": "Keep verification and credentials current",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-ongoing-reverify",
+      "text": "Discord may ask for periodic re-verification of the team owner's identity.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+        "title": "How Do I Get My App Verified?",
+        "retrievedAt": "2026-12-06",
+        "quote": "the owner of the development team which owns the app will need to verify their identity through Stripe"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified"
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Complete re-verification of the team owner's identity if Discord asks",
+    "recurrence": "periodic, interval not stated",
+    "claims": [
+     {
+      "id": "s-aa-reverify",
+      "text": "Discord may ask for periodic re-verification. The interval is not stated in the sources read.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+        "title": "How Do I Get My App Verified?",
+        "retrievedAt": "2026-12-06",
+        "quote": "the owner of the development team which owns the app will need to verify their identity through Stripe"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Refresh user access tokens before they expire",
+    "recurrence": "before each token expiry",
+    "claims": [
+     {
+      "id": "s-aa-refresh",
+      "text": "The docs example access token has expires_in 604800 seconds and comes with a refresh_token. Client credentials tokens come without a refresh token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "\"expires_in\": 604800,   \"refresh_token\": \"D43f5y0ahjqew82jZ4NViEr2YafMKhue\""
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "In return, you will receive an access token (without a refresh token):"
+       }
+      ],
+      "basis": "Discord OAuth2 docs example response (604800 seconds, 7 days)",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Apply for privileged intents when the user threshold is reached",
+    "recurrence": "when the threshold is reached",
+    "claims": [
+     {
+      "id": "s-aa-intents",
+      "text": "Privileged intents need review only at 10,000 users. Once the threshold is reached, the owner has 90 days to apply.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/6205754771351-How-do-I-get-Privileged-Intents-for-my-bot",
+        "title": "How do I get Privileged Intents for my bot?",
+        "retrievedAt": "2026-12-06",
+        "quote": "You will have 90 days to apply for Privileged Intents access"
+       }
+      ],
+      "basis": "Discord privileged intents help page (10,000 users, 90 days)",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Revoke tokens when users disconnect",
+    "claims": [
+     {
+      "id": "s-aa-revoke",
+      "text": "A token revocation endpoint exists at https://discord.com/api/oauth2/token/revoke.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "https://discord.com/api/oauth2/token/revoke | [Token Revocation](https://tools.ietf.org/html/rfc7009) URL"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Rotate the client secret",
+    "claims": [
+     {
+      "id": "s-aa-rotate",
+      "text": "The sources read give no rotation schedule for the client secret or bot token. This is unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "s-us-test-prompt",
+       "text": "Users see an authorization prompt for the requested scopes. The prompt parameter controls whether it re-appears for prior authorizations.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.discord.com/developers/topics/oauth2",
+         "title": "OAuth2",
+         "retrievedAt": "2026-12-06",
+         "quote": "they will be prompted to authorize your application for the requested scopes."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-us-test-owner",
+       "text": "With Public Bot unchecked, only the app owner can add the bot to guilds.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.discord.com/developers/topics/oauth2",
+         "title": "OAuth2",
+         "retrievedAt": "2026-12-06",
+         "quote": "If unchecked, only you can add the bot to guilds. If marked as public, anyone with your bot's URL can add it to guilds in which they have proper permissions."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "s-us-private-guild",
+       "text": "For the bot flow, users are prompted to add the bot to a guild where they have proper permissions.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.discord.com/developers/topics/oauth2",
+         "title": "OAuth2",
+         "retrievedAt": "2026-12-06",
+         "quote": "they'll be prompted to add the bot to a guild in which they have proper permissions."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-us-private-none",
+       "text": "With prompt=none the consent screen is skipped for existing authorizations. Scopes like bot and webhook.incoming always require authorization.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.discord.com/developers/topics/oauth2",
+         "title": "OAuth2",
+         "retrievedAt": "2026-12-06",
+         "quote": "For passthrough scopes, like `bot` and `webhook.incoming`, authorization is always required."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "s-us-public-prompt",
+       "text": "Users see the same authorization prompt for the requested scopes. The sources read describe no separate admin approval prompt.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.discord.com/developers/topics/oauth2",
+         "title": "OAuth2",
+         "retrievedAt": "2026-12-06",
+         "quote": "they will be prompted to authorize your application for the requested scopes."
+        },
+        {
+         "url": "https://docs.discord.com/developers/topics/oauth2",
+         "title": "OAuth2",
+         "retrievedAt": "2026-12-06",
+         "quote": "they'll be prompted to add the bot to a guild in which they have proper permissions."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-us-public-warning",
+       "text": "What users see for an unverified app past the server cap is not described in the sources read. It is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "after_approval",
+     "claims": [
+      {
+       "id": "s-us-after",
+       "text": "The sources read describe no change to the user-facing prompt after verification. This is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "When you connect Discord, you will see a Discord screen asking you to authorize the app for the listed permissions (scopes). If the app adds a bot, you will be asked to pick a server where you have the right permissions. Check the permissions listed before you approve. You can revoke access later."
+  },
+  "blockers": [
+   {
+    "title": "Unapproved restricted scope requested",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-scope-invalid",
+     "text": "Some scopes need Discord approval. Requesting one without approval may cause errors or undocumented behavior. A forum report says a whitelist-only scope such as activities.read returns an invalid_scope error.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.discord.com/developers/topics/oauth2",
+       "title": "OAuth2",
+       "retrievedAt": "2026-12-06",
+       "quote": "Some scopes require approval from Discord to use. Requesting them from a user without approval from Discord may cause errors or undocumented behavior in the OAuth2 flow."
+      },
+      {
+       "url": "https://support-dev.discordapp.com/hc/en-us/community/posts/360056033612-Oauth2-error-invalid-scope-",
+       "title": "Oauth2 error invalid_scope",
+       "retrievedAt": "2026-12-06",
+       "quote": "The requested scope is invalid, unknown, or malformed."
+      }
+     ],
+     "errorStrings": [
+      "invalid_scope"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-scope-partner",
+      "text": "For approved-partner scopes (rpc, voice, dm_channels.read, identify.premium, applications.builds.upload), speak to your Discord account representative. The docs give no self-serve form.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "To inquire about access about scopes that are only available to approved partners, speak to your Discord account representative"
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "dm\\_channels.read | allows your app to see information about the user's DMs and group DMs - only available to approved partners"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-scope-social",
+      "text": "relationships.read is part of the Social SDK. You submit a request for access, and Social SDK Terms apply.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "This scope is part of our Social SDK - [submit for access here]"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-scope-unavail",
+      "text": "activities.read and activities.write are not currently available to apps, so remove them from the request.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "not currently available for apps"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Bot capped before verification",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-verify-required",
+     "text": "Verification is required for an app to grow past 100 servers. The owner of the team that owns the app must verify their identity through Stripe, and Discord may ask for periodic re-verification.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+       "title": "How Do I Get My App Verified?",
+       "retrievedAt": "2026-12-06",
+       "quote": "the owner of the development team which owns the app will need to verify their identity through Stripe"
+      },
+      {
+       "url": "https://docs.discord.com/developers/topics/oauth2",
+       "title": "OAuth2",
+       "retrievedAt": "2026-12-06",
+       "quote": "Verified bots](https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified) do not have a maximum number of guilds."
+      }
+     ],
+     "basis": "Discord's app verification help article",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-verify-checklist",
+      "text": "Reported: open the App Verification tab in the Developer Portal and finish the checklist. A third-party summary says it needs a valid Privacy Policy URL and Terms of Service URL under General Information, an accurate bot description, a justification for each enabled privileged intent, and completed Stripe identity verification.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://space-node.net/blog/discord-gateway-intents-message-content-2026",
+        "title": "Discord Privileged Intents and MESSAGE_CONTENT in 2026",
+        "retrievedAt": "2026-12-06",
+        "quote": "You do it from the App Verification tab in the Developer Portal, which shows a checklist"
+       },
+       {
+        "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+        "title": "Discord Bot Privacy Policy Generator — Free Template & URL",
+        "retrievedAt": "2026-12-06",
+        "quote": "justified usage of any enabled privileged intent, and completed Stripe identity verification"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-verify-age",
+      "text": "Only identity documents from people aged 16 or older qualify. Younger developers need an older team owner or sponsor.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/6275923204375-Bot-Verification-FAQ-for-Parents-Legal-Guardians-and-Other-Sponsors",
+        "title": "Bot Verification FAQ for Parents, Legal Guardians, and Other Sponsors",
+        "retrievedAt": "2026-12-06",
+        "quote": "only the identity documents of those 16 and older will qualify for verification, regardless of region."
+       }
+      ],
+      "basis": "Discord's verification FAQ for sponsors",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Verification rejected",
+    "journeyState": "S9",
+    "cause": {
+     "id": "b-reject-reasons",
+     "text": "Reported rejection reasons, from a third-party summary: a missing or broken privacy policy URL, a policy that does not match the bot's real data practices, unjustified privileged intents, incomplete identity verification, and a description that does not match the bot's behavior. A forum poster reports terse rejection reasons.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+       "title": "Discord Bot Privacy Policy Generator — Free Template & URL",
+       "retrievedAt": "2026-12-06",
+       "quote": "a missing or broken privacy policy URL, a policy that doesn't describe the bot's actual data practices, privileged intents enabled without a clear justification"
+      },
+      {
+       "url": "https://community.latenode.com/t/discord-bot-verification-stuck-cant-expand-beyond-100-guilds-despite-multiple-attempts/30918",
+       "title": "Discord bot verification stuck - can't expand beyond 100 guilds despite multiple attempts",
+       "retrievedAt": "2026-12-06",
+       "quote": "clearly outline what information is gathered, the retention period, and user rights"
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-reject-policy",
+      "text": "Forum advice: write a thorough privacy policy that states what data is collected, how long it is kept and users' rights.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.latenode.com/t/discord-bot-verification-stuck-cant-expand-beyond-100-guilds-despite-multiple-attempts/30918",
+        "title": "Discord bot verification stuck - can't expand beyond 100 guilds despite multiple attempts",
+        "retrievedAt": "2026-12-06",
+        "quote": "clearly outline what information is gathered, the retention period, and user rights"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Privileged intent not approved",
+    "journeyState": "S10",
+    "cause": {
+     "id": "b-intent-4014",
+     "text": "Connecting with a privileged intent that is not configured or approved for the app closes the gateway connection with code 4014. Invalid intents give 4013.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://discord.com/developers/docs/topics/gateway",
+       "title": "Gateway - Documentation - Discord",
+       "retrievedAt": "2026-12-06",
+       "quote": "a privileged intent that hasn't been configured or approved for your app (4014 close code)"
+      }
+     ],
+     "errorStrings": [
+      "4014",
+      "4013"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-intent-review",
+      "text": "Privileged intents need review only at 10,000 users. Once the threshold is reached, the owner has 90 days to apply.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support-dev.discord.com/hc/en-us/articles/6205754771351-How-do-I-get-Privileged-Intents-for-my-bot",
+        "title": "How do I get Privileged Intents for my bot?",
+        "retrievedAt": "2026-12-06",
+        "quote": "You will have 90 days to apply for Privileged Intents access"
+       }
+      ],
+      "basis": "Discord's privileged intents help article",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Cannot create the app in the Developer Portal",
+    "journeyState": "S2",
+    "cause": {
+     "id": "b-create-email",
+     "text": "Developers report the Developer Portal can block app creation with a verify-email message even after the email is verified. A blog describes the cause as a session mismatch, stale state or an account-trust delay. This is not a confirmed cause.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://heyron-ai.github.io/agent-library/tutorials/discord-developer-email-verified-but-cant-create-app.html",
+       "title": "Discord Says Verify Email (But You Already Did)? — heyron",
+       "retrievedAt": "2026-12-06",
+       "quote": "users verify their email, but Discord Developer Portal still blocks app creation"
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": []
+   },
+   {
+    "title": "Token request rejected for JSON body",
+    "journeyState": "S6",
+    "cause": {
+     "id": "b-json-body",
+     "text": "The token and revocation endpoints accept only application/x-www-form-urlencoded. JSON content is not permitted and returns an error. The docs give no error text.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.discord.com/developers/topics/oauth2",
+       "title": "OAuth2",
+       "retrievedAt": "2026-12-06",
+       "quote": "will **only** accept a content type of `application/x-www-form-urlencoded`. JSON content is not permitted and will return an error."
+      }
+     ],
+     "errorStrings": [
+      "application/x-www-form-urlencoded"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-form-body",
+      "text": "Send the token and revocation requests as form-encoded bodies.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "will **only** accept a content type of `application/x-www-form-urlencoded`. JSON content is not permitted and will return an error."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Redirect URI or install context mismatch",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-redirect-install",
+     "text": "The redirect_uri in the authorization request must be a URL you registered when creating the app. The installation context must also be enabled in the Developer Portal: integration_type 0 is GUILD_INSTALL and 1 is USER_INSTALL.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.discord.com/developers/topics/oauth2",
+       "title": "OAuth2",
+       "retrievedAt": "2026-12-06",
+       "quote": "`redirect_uri` is whatever URL you registered when creating your application, url-encoded."
+      },
+      {
+       "url": "https://docs.discord.com/developers/topics/oauth2",
+       "title": "OAuth2",
+       "retrievedAt": "2026-12-06",
+       "quote": "The application must be configured in the Developer Portal to support the provided `integration_type`."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-redirect-fix",
+      "text": "Register the exact redirect URL in the Developer Portal and enable the install context you request.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "`redirect_uri` is whatever URL you registered when creating your application, url-encoded."
+       },
+       {
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "title": "OAuth2",
+        "retrievedAt": "2026-12-06",
+        "quote": "The application must be configured in the Developer Portal to support the provided `integration_type`."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-guild",
+     "text": "For the bot flow, the user adds the bot to a guild where they have the proper permissions. Discord does not gate it; the user does.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.discord.com/developers/topics/oauth2",
+       "title": "OAuth2",
+       "retrievedAt": "2026-12-06",
+       "quote": "they'll be prompted to add the bot to a guild in which they have proper permissions."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-admin-private",
+     "text": "If Public Bot is unchecked, only the app owner can add the bot to guilds. If it is public, anyone with the bot's URL can add it to guilds where they have proper permissions.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.discord.com/developers/topics/oauth2",
+       "title": "OAuth2",
+       "retrievedAt": "2026-12-06",
+       "quote": "If unchecked, only you can add the bot to guilds. If marked as public, anyone with your bot's URL can add it to guilds in which they have proper permissions."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "note": "Adding this bot to a Discord server needs a member with the proper permissions in that server (for example Manage Server). There is no separate tenant-wide admin approval step in the Discord docs."
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "Composio lists Discord under managed OAuth, so it can provide the OAuth app your users authorize. You do not need to register your own or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "If you use your own app, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the Developer Portal. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://docs.discord.com/developers/topics/oauth2",
+       "title": "OAuth2",
+       "retrievedAt": "2026-12-06",
+       "quote": "`redirect_uri` is whatever URL you registered when creating your application, url-encoded."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-legacy",
+     "text": "Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-creds",
+     "text": "Your own app's client ID and client secret come from the Discord Developer Portal.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.discord.com/developers/topics/oauth2",
+       "title": "OAuth2",
+       "retrievedAt": "2026-12-06",
+       "quote": "registering a developer application](https://discord.com/developers/applications) and retrieving your client ID and client secret"
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [],
+   "corrections": [
+    {
+     "claimId": "s-prep-criteria",
+     "before": "The full verification criteria are in a separate support article that could not be fetched, so they are unknown here.",
+     "after": "Verification is required to grow past 100 servers. The owner of the team that owns the app must verify their identity through Stripe, and Discord may ask for periodic re-verification.",
+     "reason": "Note n29 was read from that same verification article, so its requirements are not wholly unknown."
+    }
+   ],
+   "unknowns": [
+    {
+     "topic": "Official verification criteria and approval wait",
+     "howToFindOut": "Read Discord's 'How Do I Get My App Verified' article in a browser and check the App Verification tab in the Developer Portal. Ask Discord developer support."
+    },
+    {
+     "topic": "Exact error text when a JSON body is sent to the token endpoint",
+     "howToFindOut": "Send a test request with a JSON body and read the response."
+    },
+    {
+     "topic": "Whether any fee applies to verification",
+     "howToFindOut": "Check the verification help article. The sources read state no fee, only the team owner's time for the Stripe check."
+    },
+    {
+     "topic": "Exact cause of the verify-email block on app creation",
+     "howToFindOut": "Try a fresh login session or contact Discord developer support."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Open the Discord support article 'How Do I Get My App Verified' (support-dev.discord.com). Check the verification criteria, such as the server-count threshold, ID check and wait time. Fetching it failed here."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "The docs fetched do not state a tester or user cap for unverified apps. Check the Developer Portal app settings and the support-dev.discord.com help center for unverified-app limits, such as the guild cap for unverified bots."
+    },
+    {
+     "topic": "consent_screen",
+     "howToFindOut": "The docs give no branding or consent-screen review process. Check the Developer Portal General Information page for the name, icon, ToS and privacy policy fields."
+    },
+    {
+     "topic": "prerequisites",
+     "howToFindOut": "The docs list no fees, a business verification step or domain verification. Check the Developer Portal and the Developer Policy at support-dev.discord.com."
+    },
+    {
+     "topic": "errors",
+     "howToFindOut": "The OAuth2 page lists no error codes. Check the Discord API 'Response Codes' and OAuth2 error pages, or test invalid requests."
+    },
+    {
+     "topic": "admin_gate",
+     "howToFindOut": "The docs give no org-level admin approval gate. Test whether a server admin must hold Manage Server to install the bot in a known customer's guild."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "cost",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "probes": [
+  {
+   "url": "https://discord.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:03:52.893Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://discord.com/api/oauth2/authorize; PKCE methods: S256."
+  },
+  {
+   "url": "https://docs.discord.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:03:53.119Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://docs.discord.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-06T07:03:54.081Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://discord.com/oauth2/authorize?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
+   "at": "2026-12-06T07:03:55.009Z",
+   "status": 200,
+   "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-06T07:05:45.660Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "repair": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 7856,
+   "probes": 2578,
+   "research": 49510,
+   "draft": 36150,
+   "selfcheck": 27087
+  },
+  "tokens": {
+   "input": 218770,
+   "output": 33383
+  },
+  "sourcesRead": 63,
+  "partial": false
+ }
+}
