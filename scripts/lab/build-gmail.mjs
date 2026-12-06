@@ -48,6 +48,10 @@ const SRC = {
     "Control which third-party & internal apps access Google Workspace data",
   ],
   HO: ["https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md", "Hands-on log: Google"],
+  LAB: [
+    "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md",
+    "Hands-on log: Gmail end to end",
+  ],
 };
 /** A new claim with one source. `src` is a SRC key; `anchor` appends #anchor (hands-on). */
 function claim(id, text, tag, src, quote, anchor) {
@@ -352,7 +356,7 @@ const phases = [
     kind: "core",
     title: "Set up the Google Cloud project",
     summary:
-      "About 15 minutes of forms. Your own agent (Claude in Chrome, for example) can fill every one in your signed-in browser; you step in for terms and the client secret.",
+      "About 7 minutes of forms when an agent drives (measured), plus about 2 minutes of yours. Your own agent (Claude in Chrome, for example) can fill every form in your signed-in browser; you step in for the policy and the client secret.",
     steps: [
       {
         id: "project",
@@ -1090,6 +1094,425 @@ const phases = [
     ],
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Hands-on session, 2026-12-06 (docs/evidence/hands-on/google-lab.md, LG1–LG13):
+// measured times, screenshots and GIFs, tested claims, and corrections.
+// ---------------------------------------------------------------------------
+const step = (id) => {
+  const s = phases.flatMap((p) => p.steps).find((x) => x.id === id);
+  if (!s) throw new Error(`no step ${id}`);
+  for (const k of ["actions", "media", "pitfalls", "claims"]) s[k] ??= [];
+  return s;
+};
+const lab = (id, text, quote, anchor) => claim(id, text, "T", "LAB", quote, anchor);
+const measured = (lo, hi, note) => ({
+  activeMin: [lo, hi],
+  basis: `Measured in the hands-on run with an agent driving: ${note}.`,
+});
+
+{
+  const s = step("project");
+  s.time = measured(1, 2, "53 s (LG1)");
+  s.media = [
+    media(
+      "lg-project-create.gif",
+      "LG1",
+      "Recording: naming the project and clicking Create",
+      "Naming the project and creating it. The ID follows the name and can't be changed later.",
+    ),
+    media(
+      "lg-project-select.png",
+      "LG2",
+      "Notifications panel with Select Project for the new project",
+      "After Create, the console showed a different project. Use “Select Project” in the notification.",
+    ),
+  ];
+  s.actions.push({
+    do: "After Create, check the project picker at the top shows {{appName}}. If it shows another project, open the notifications bell and click “Select Project”.",
+    expect: "The picker shows {{appName}}.",
+  });
+  s.pitfalls.push({
+    what: "After Create, the console opened a different existing project, so the next steps land in the wrong project.",
+    fix: "Switch with “Select Project” in the notification; every console link in this guide works for whichever project is selected.",
+    claimIds: ["lab-wrong-project"],
+  });
+  s.claims.push(
+    lab(
+      "lab-project-id",
+      "Typing the project name set the project ID from it, with a numeric suffix, marked as permanent.",
+      "It cannot be changed later",
+      "lg1",
+    ),
+  );
+  s.claims.push(
+    lab(
+      "lab-wrong-project",
+      "After creating the project, the console switched to a different existing project; the new one was reachable from the notification's Select Project.",
+      "Select Project",
+      "lg2",
+    ),
+  );
+}
+{
+  const s = step("enable-api");
+  s.time = measured(1, 1, "57 s, of which about 15 s waiting (LG3)");
+  s.media = [
+    media(
+      "lg-enable-api.gif",
+      "LG3",
+      "Recording: enabling the Gmail API",
+      "Enable, about 15 seconds, then the API's service page.",
+    ),
+    media(
+      "lg-enable-done.png",
+      "LG3",
+      "Gmail API service page showing Status Enabled",
+      "Done when the page shows Status: Enabled and a Disable API button.",
+    ),
+  ];
+  s.claims.push(
+    lab(
+      "lab-enable",
+      "Enabling the Gmail API took about 15 seconds and ended on its service page with Status Enabled.",
+      "Status",
+      "lg3",
+    ),
+  );
+}
+{
+  const s = step("branding");
+  s.time = measured(2, 4, "86 s for the wizard plus about a minute for the policy step (LG4–LG6)");
+  s.actions = [
+    {
+      do: "Open Google Auth platform › Branding and click Get started.",
+      url: "https://console.cloud.google.com/auth/branding",
+    },
+    {
+      do: "App information: type the app name; for User support email pick your Google account (or a Google Group you manage) from the dropdown.",
+      values: [{ field: "App name", value: "{{appName}}" }],
+      expect:
+        "A plain address like {{supportEmail}} can't be typed here; make it a Google Group if you want a shared inbox.",
+    },
+    {
+      do: "Audience: External for testers or the public. Internal works only with a Workspace account; for a personal account it looks selectable but is disabled.",
+    },
+    {
+      do: "Contact information: type the address and press Enter so it becomes a chip.",
+      values: [{ field: "Email addresses", value: "{{supportEmail}}" }],
+    },
+    {
+      do: "Finish: tick “I agree to the Google API Services: User Data Policy”, click Continue, then Create.",
+      expect: "“OAuth configuration created!” and the Overview page.",
+    },
+  ];
+  s.agentTask = task(
+    "In Google Cloud console for project “{{appName}}”, open Google Auth platform › Branding › Get started. App name: {{appName}}. User support email: pick my Google account from the dropdown. Audience: External, unless I said the app is for my organisation only (then Internal). Contact email: {{supportEmail}}, then press Enter. Stop at the Finish step so I can read and accept the User Data Policy myself.",
+  );
+  s.media = [
+    media(
+      "lg-support-email.png",
+      "LG4",
+      "User support email dropdown listing only the account and Google Groups",
+      "The support email is a dropdown: your account or a Google Group you manage. (Address replaced.)",
+    ),
+    media(
+      "lg-audience.png",
+      "LG5",
+      "Audience step with Internal and External",
+      "For a personal account, Internal is disabled although it looks selectable.",
+    ),
+    media(
+      "lg-finish-policy.png",
+      "LG6",
+      "Finish step with the User Data Policy checkbox",
+      "Finish needs you to agree to the User Data Policy.",
+    ),
+  ];
+  s.pitfalls.push({
+    what: "You want users to see a shared support address, but the field only offers your own account.",
+    fix: "Create a Google Group (for example support@ on your Workspace domain) and pick it; you can change it later under Branding.",
+    claimIds: ["lab-support-email"],
+  });
+  s.claims.push(
+    lab(
+      "lab-support-email",
+      "The user support email is chosen from a dropdown of the signed-in account and Google Groups the user manages; it can't be typed.",
+      "Google Groups managed by you",
+      "lg4",
+    ),
+  );
+  s.claims.push(
+    lab(
+      "lab-internal-disabled",
+      "For a personal account, the wizard's Internal option is disabled though it looks selectable.",
+      "Internal",
+      "lg5",
+    ),
+  );
+  s.claims.push(
+    lab(
+      "lab-policy",
+      "The wizard's Finish step requires agreeing to the Google API Services User Data Policy.",
+      "I agree to the Google API Services: User Data Policy",
+      "lg6",
+    ),
+  );
+}
+{
+  const s = step("data-access");
+  s.time = measured(1, 2, "71 s (LG7)");
+  s.actions = [
+    { do: "Open Data access and click Add or remove scopes.", url: "https://console.cloud.google.com/auth/scopes" },
+    {
+      do: "In the panel, type each scope in Filter, tick it, then click Update.",
+      values: [{ field: "Scopes", value: "{{scopes}}" }],
+    },
+    {
+      do: "Back on the page, scroll down and click Save. Update alone doesn't save.",
+      expect: "Each scope listed under “Your sensitive scopes” or “Your restricted scopes”, and Save greyed out.",
+    },
+  ];
+  s.media = [
+    media(
+      "lg-scopes.gif",
+      "LG7",
+      "Recording: filtering, ticking and saving gmail.readonly",
+      "Filter, tick, Update, then Save.",
+    ),
+    media(
+      "lg-scopes-saved.png",
+      "LG7",
+      "Data Access page listing gmail.readonly under restricted scopes",
+      "gmail.readonly lands under “Your restricted scopes”.",
+    ),
+    ...s.media,
+  ];
+  s.agentTask = task(
+    "In Google Cloud console for project “{{appName}}”, open Google Auth platform › Data access › Add or remove scopes, add exactly these scopes: {{scopes}}. Click Update, then click Save at the bottom of the page. Tell me which tier (sensitive or restricted) the console shows for each.",
+  );
+  s.pitfalls.push({
+    what: "The scopes vanish after you leave the page.",
+    fix: "Click Save at the bottom of Data access after Update.",
+    claimIds: ["lab-two-saves"],
+  });
+  s.claims.push(
+    lab(
+      "lab-two-saves",
+      "Adding a scope takes Update in the panel and then a separate Save on the page; gmail.readonly was listed as restricted.",
+      "Your restricted scopes",
+      "lg7",
+    ),
+  );
+}
+{
+  const s = step("test-users");
+  s.time = measured(1, 1, "47 s (LG8)");
+  s.actions = [
+    {
+      do: "Open Audience, scroll to Test users and click Add users.",
+      url: "https://console.cloud.google.com/auth/audience",
+    },
+    { do: "Type each tester's Google address and press Enter so it becomes a chip, then click Save once." },
+    {
+      do: "The panel may stay open after a successful Save: close it and check the table.",
+      expect: "The address listed under User information; the counter shows the users against the 100-user cap.",
+    },
+  ];
+  s.media = [
+    media(
+      "lg-test-cap.png",
+      "LG8",
+      "Audience page with the 100 user cap counter and the Add users button",
+      "The user cap counter and Add users.",
+    ),
+    media(
+      "lg-test-ineligible.png",
+      "LG8",
+      "Ineligible accounts not added dialog while the table lists the user",
+      "A second Save says “Ineligible accounts not added”, but the first one worked. (Addresses replaced.)",
+    ),
+  ];
+  s.pitfalls = [
+    {
+      what: "After Save, the panel stays open; saving again shows an error for an address that was in fact added.",
+      error: "Ineligible accounts not added",
+      fix: "Save once, close the panel and check the Test users table.",
+      claimIds: ["lab-test-save"],
+    },
+    {
+      what: "Test users count toward a 100-user cap for the app's lifetime; removing one doesn't free the slot.",
+      fix: "Add only real testers.",
+      claimIds: ["s-test-cap"],
+    },
+  ];
+  s.claims.push(
+    lab(
+      "lab-test-save",
+      "The first Save added the test user but left the panel open; a second Save reported 'Ineligible accounts not added' for the listed user.",
+      "Ineligible accounts not added",
+      "lg8",
+    ),
+  );
+}
+{
+  const s = step("client");
+  s.time = measured(1, 2, "about a minute (LG9)");
+  s.actions.splice(2, 0, {
+    do: "Note: the domains of your redirect URIs are added to Branding › Authorized domains automatically.",
+  });
+  s.media = [
+    media(
+      "lg-client.gif",
+      "LG9",
+      "Recording: creating the Web application client with the redirect URI",
+      "Type, name, redirect URI, Create.",
+    ),
+    media(
+      "lg-client-form.png",
+      "LG9",
+      "Client form with the localhost redirect URI",
+      "The redirect URI exactly as your code sends it.",
+    ),
+    ...s.media,
+  ];
+  s.agentTask = task(
+    "In Google Cloud console for project “{{appName}}”, open Google Auth platform › Clients › Create client. Application type: Web application. Name: {{appName}} web. Authorized redirect URIs: {{redirectUri}}. Leave the AI-powered agent box unticked. Click Create, then stop without reading the dialog that opens: its buttons contain the client secret, which I will copy myself.",
+  );
+  s.pitfalls.push({
+    what: "A browser agent reads the “OAuth client created” dialog: its copy buttons' labels contain the client ID and secret.",
+    fix: "Tell your agent to stop at Create, as the task above does; copy the secret yourself.",
+    claimIds: ["lab-secret-dialog"],
+  });
+  s.claims.push(
+    lab(
+      "lab-secret-dialog",
+      "The client-created dialog has copy buttons whose accessible names include the client ID and secret, plus Download JSON.",
+      "OAuth client created",
+      "lg9",
+    ),
+  );
+}
+{
+  const s = step("secret");
+  s.time = measured(1, 3, "about 3 minutes including opening an editor");
+  s.actions = [
+    {
+      do: "In the “OAuth client created” dialog, use the copy buttons for Client ID and Client secret, and paste them into your secret store or a git-ignored .env file.",
+      values: [
+        { field: "GOOGLE_CLIENT_ID", value: "…apps.googleusercontent.com" },
+        { field: "GOOGLE_CLIENT_SECRET", value: "(from the dialog)" },
+      ],
+    },
+    { do: "Click Download JSON too and keep it with the same care." },
+    { do: "Click OK." },
+  ];
+}
+{
+  const s = step("code");
+  s.claims.push(
+    lab(
+      "lab-pkce",
+      "Google accepted PKCE (code_verifier) together with the client secret on a Web application client.",
+      "code_verifier",
+      "lg11",
+    ),
+  );
+}
+{
+  const s = step("consent");
+  s.time = measured(1, 3, "about a minute of clicks (LG10)");
+  s.actions = [
+    {
+      do: "Open the printed link. The account chooser names your app: “to continue to {{appName}}”. Choose an account on your test-user list.",
+    },
+    { do: "On “Google hasn't verified this app”, click Continue (not the highlighted “Back to safety”)." },
+    {
+      do: "On the permissions screen, scroll down: Allow is below the fold. Click Allow.",
+      expect: "Your callback page says “Connected”, and the terminal prints three numbered lines.",
+    },
+  ];
+  s.media = [
+    media(
+      "lg-chooser.png",
+      "LG10",
+      "Account chooser saying to continue to Inbox Pilot",
+      "With your own redirect URI, users see your app's name.",
+    ),
+    media(
+      "lg-unverified.png",
+      "LG10",
+      "Google hasn't verified this app warning",
+      "Testers see this until verification. Continue is the less prominent button.",
+    ),
+    media(
+      "lg-consent.png",
+      "LG10",
+      "Consent screen listing View your email messages and settings",
+      "The permissions screen. Without policy links in Branding, Google says so to the user. (Address replaced.)",
+    ),
+  ];
+  const mm = s.pitfalls.find((p) => p.error === "Error 400: redirect_uri_mismatch");
+  mm.fix =
+    "Click “error details” on Google's page: it shows the redirect_uri it received. Make it match the console exactly.";
+  mm.claimIds = ["lab-mismatch"];
+  s.claims.push(
+    lab(
+      "lab-consent",
+      "The consent flow showed the app's name in the account chooser, the unverified-app warning, and a note about missing privacy policy links; Allow was below the fold.",
+      "Learn why you're not seeing links to Inbox Pilot's Privacy Policy or Terms of Service",
+      "lg10",
+    ),
+  );
+  s.claims.push(
+    lab(
+      "lab-mismatch",
+      "redirect_uri_mismatch shows 'Access blocked: This app's request is invalid'; its error details show the redirect_uri Google received.",
+      "Request details: redirect_uri=http://localhost:8787/callback",
+      "lg12",
+    ),
+  );
+  s.media.push(
+    media(
+      "lg-mismatch-details.png",
+      "LG12",
+      "Error 400 redirect_uri_mismatch details dialog",
+      "If you hit redirect_uri_mismatch, “error details” shows the URI Google received.",
+    ),
+  );
+}
+{
+  const s = step("tokens");
+  s.claims.push(
+    lab(
+      "lab-end-to-end",
+      "The generated TypeScript, Python and curl code each completed the code exchange with a refresh token, a refresh (3599 s access token) and users.getProfile with HTTP 200.",
+      "Called `users.getProfile`, which returned HTTP 200",
+      "lg11",
+    ),
+  );
+  s.media = [
+    media(
+      "lg-connected.png",
+      "LG11",
+      "Callback page saying Connected",
+      "The callback page when it worked; the terminal shows the three results.",
+    ),
+  ];
+  s.pitfalls.push({
+    what: "With the curl version, the browser shows “This site can't be reached” after Allow.",
+    fix: "Expected: nothing listens on the redirect URI. Copy the code parameter from the address bar.",
+    claimIds: ["lab-curl-code"],
+  });
+  s.claims.push(
+    lab(
+      "lab-curl-code",
+      "With no server on the redirect URI, the code had to be copied from the browser's address bar.",
+      "This site can't be reached",
+      "lg13",
+    ),
+  );
+}
 
 const guide = {
   schemaVersion: "lab-1",

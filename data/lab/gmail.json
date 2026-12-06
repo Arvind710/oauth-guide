@@ -761,7 +761,7 @@
       "id": "console",
       "kind": "core",
       "title": "Set up the Google Cloud project",
-      "summary": "About 15 minutes of forms. Your own agent (Claude in Chrome, for example) can fill every one in your signed-in browser; you step in for terms and the client secret.",
+      "summary": "About 7 minutes of forms when an agent drives (measured), plus about 2 minutes of yours. Your own agent (Claude in Chrome, for example) can fill every form in your signed-in browser; you step in for the policy and the client secret.",
       "steps": [
         {
           "id": "project",
@@ -772,8 +772,8 @@
           "why": "The project holds the API, the consent screen and the OAuth client.",
           "ownerWhy": "On a first visit, you accept the Google Cloud terms yourself.",
           "time": {
-            "activeMin": [2, 5],
-            "basis": "Estimate."
+            "activeMin": [1, 2],
+            "basis": "Measured in the hands-on run with an agent driving: 53 s (LG1)."
           },
           "actions": [
             {
@@ -793,6 +793,10 @@
             },
             {
               "do": "Choose the organisation as Location if you use Workspace; otherwise leave “No organisation”. Click Create."
+            },
+            {
+              "do": "After Create, check the project picker at the top shows {{appName}}. If it shows another project, open the notifications bell and click “Select Project”.",
+              "expect": "The picker shows {{appName}}."
             }
           ],
           "agentTask": "In Google Cloud console (console.cloud.google.com/projectcreate), create a project named “{{appName}}”. Use my Workspace organisation as the location if one is offered. Tell me the project ID when done.\n\nStop and ask me before you accept any terms or policy, click Allow on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
@@ -801,6 +805,11 @@
               "what": "The project ID is permanent.",
               "fix": "Pick it before clicking Create; to change it later you need a new project.",
               "claimIds": ["project-id"]
+            },
+            {
+              "what": "After Create, the console opened a different existing project, so the next steps land in the wrong project.",
+              "fix": "Switch with “Select Project” in the notification; every console link in this guide works for whichever project is selected.",
+              "claimIds": ["lab-wrong-project"]
             }
           ],
           "claims": [
@@ -820,6 +829,54 @@
               "check": {
                 "status": "confirmed"
               }
+            },
+            {
+              "id": "lab-project-id",
+              "text": "Typing the project name set the project ID from it, with a numeric suffix, marked as permanent.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg1",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "It cannot be changed later"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-wrong-project",
+              "text": "After creating the project, the console switched to a different existing project; the new one was reachable from the notification's Select Project.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg2",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Select Project"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ],
+          "media": [
+            {
+              "file": "lg-project-create.gif",
+              "ref": "LG1",
+              "alt": "Recording: naming the project and clicking Create",
+              "caption": "Naming the project and creating it. The ID follows the name and can't be changed later."
+            },
+            {
+              "file": "lg-project-select.png",
+              "ref": "LG2",
+              "alt": "Notifications panel with Select Project for the new project",
+              "caption": "After Create, the console showed a different project. Use “Select Project” in the notification."
             }
           ]
         },
@@ -831,8 +888,8 @@
           "title": "Enable the Gmail API",
           "why": "Gmail scopes only appear on the Data access page once the API is enabled.",
           "time": {
-            "activeMin": [1, 2],
-            "basis": "Estimate."
+            "activeMin": [1, 1],
+            "basis": "Measured in the hands-on run with an agent driving: 57 s, of which about 15 s waiting (LG3)."
           },
           "actions": [
             {
@@ -859,8 +916,40 @@
               "check": {
                 "status": "confirmed"
               }
+            },
+            {
+              "id": "lab-enable",
+              "text": "Enabling the Gmail API took about 15 seconds and ended on its service page with Status Enabled.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg3",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Status"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
             }
-          ]
+          ],
+          "media": [
+            {
+              "file": "lg-enable-api.gif",
+              "ref": "LG3",
+              "alt": "Recording: enabling the Gmail API",
+              "caption": "Enable, about 15 seconds, then the API's service page."
+            },
+            {
+              "file": "lg-enable-done.png",
+              "ref": "LG3",
+              "alt": "Gmail API service page showing Status Enabled",
+              "caption": "Done when the page shows Status: Enabled and a Disable API button."
+            }
+          ],
+          "pitfalls": []
         },
         {
           "id": "branding",
@@ -871,8 +960,8 @@
           "why": "Every OAuth app needs one; it is what users see when they connect.",
           "ownerWhy": "Your agent fills the wizard; you agree to the Google API Services User Data Policy yourself.",
           "time": {
-            "activeMin": [3, 8],
-            "basis": "Estimate."
+            "activeMin": [2, 4],
+            "basis": "Measured in the hands-on run with an agent driving: 86 s for the wizard plus about a minute for the policy step (LG4–LG6)."
           },
           "actions": [
             {
@@ -880,23 +969,20 @@
               "url": "https://console.cloud.google.com/auth/branding"
             },
             {
-              "do": "App information.",
+              "do": "App information: type the app name; for User support email pick your Google account (or a Google Group you manage) from the dropdown.",
               "values": [
                 {
                   "field": "App name",
                   "value": "{{appName}}"
-                },
-                {
-                  "field": "User support email",
-                  "value": "{{supportEmail}}"
                 }
-              ]
+              ],
+              "expect": "A plain address like {{supportEmail}} can't be typed here; make it a Google Group if you want a shared inbox."
             },
             {
-              "do": "Audience: External for testers or the public; Internal only if you chose “My organisation only” with a Workspace account."
+              "do": "Audience: External for testers or the public. Internal works only with a Workspace account; for a personal account it looks selectable but is disabled."
             },
             {
-              "do": "Contact information.",
+              "do": "Contact information: type the address and press Enter so it becomes a chip.",
               "values": [
                 {
                   "field": "Email addresses",
@@ -905,16 +991,21 @@
               ]
             },
             {
-              "do": "Finish: read and agree to the Google API Services User Data Policy, then click Create.",
-              "expect": "The Overview page of Google Auth platform."
+              "do": "Finish: tick “I agree to the Google API Services: User Data Policy”, click Continue, then Create.",
+              "expect": "“OAuth configuration created!” and the Overview page."
             }
           ],
-          "agentTask": "In Google Cloud console for project “{{appName}}”, open Google Auth platform › Branding › Get started. App name: {{appName}}. User support email: {{supportEmail}}. Audience: External, unless I said the app is for my organisation only (then Internal). Contact email: {{supportEmail}}. Stop at the Finish step so I can read and accept the User Data Policy myself.\n\nStop and ask me before you accept any terms or policy, click Allow on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+          "agentTask": "In Google Cloud console for project “{{appName}}”, open Google Auth platform › Branding › Get started. App name: {{appName}}. User support email: pick my Google account from the dropdown. Audience: External, unless I said the app is for my organisation only (then Internal). Contact email: {{supportEmail}}, then press Enter. Stop at the Finish step so I can read and accept the User Data Policy myself.\n\nStop and ask me before you accept any terms or policy, click Allow on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
           "pitfalls": [
             {
               "what": "The consent screen can't be deleted once created.",
               "fix": "Placeholder values are fine during testing; fix them before publishing.",
               "claimIds": ["s-consent-permanent"]
+            },
+            {
+              "what": "You want users to see a shared support address, but the field only offers your own account.",
+              "fix": "Create a Google Group (for example support@ on your Workspace domain) and pick it; you can change it later under Branding.",
+              "claimIds": ["lab-support-email"]
             }
           ],
           "claims": [
@@ -974,6 +1065,77 @@
               "check": {
                 "status": "confirmed"
               }
+            },
+            {
+              "id": "lab-support-email",
+              "text": "The user support email is chosen from a dropdown of the signed-in account and Google Groups the user manages; it can't be typed.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg4",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Google Groups managed by you"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-internal-disabled",
+              "text": "For a personal account, the wizard's Internal option is disabled though it looks selectable.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg5",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Internal"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-policy",
+              "text": "The wizard's Finish step requires agreeing to the Google API Services User Data Policy.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg6",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "I agree to the Google API Services: User Data Policy"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ],
+          "media": [
+            {
+              "file": "lg-support-email.png",
+              "ref": "LG4",
+              "alt": "User support email dropdown listing only the account and Google Groups",
+              "caption": "The support email is a dropdown: your account or a Google Group you manage. (Address replaced.)"
+            },
+            {
+              "file": "lg-audience.png",
+              "ref": "LG5",
+              "alt": "Audience step with Internal and External",
+              "caption": "For a personal account, Internal is disabled although it looks selectable."
+            },
+            {
+              "file": "lg-finish-policy.png",
+              "ref": "LG6",
+              "alt": "Finish step with the User Data Policy checkbox",
+              "caption": "Finish needs you to agree to the User Data Policy."
             }
           ]
         },
@@ -985,8 +1147,8 @@
           "title": "Add your scopes (Google Auth platform › Data access)",
           "why": "Requested scopes must be registered on the consent screen; the console labels each one's tier.",
           "time": {
-            "activeMin": [2, 5],
-            "basis": "Estimate."
+            "activeMin": [1, 2],
+            "basis": "Measured in the hands-on run with an agent driving: 71 s (LG7)."
           },
           "actions": [
             {
@@ -994,17 +1156,32 @@
               "url": "https://console.cloud.google.com/auth/scopes"
             },
             {
-              "do": "Filter for each scope below, tick it, click Update, then Save.",
+              "do": "In the panel, type each scope in Filter, tick it, then click Update.",
               "values": [
                 {
                   "field": "Scopes",
                   "value": "{{scopes}}"
                 }
-              ],
-              "expect": "Each scope listed under “Your sensitive scopes” or “Your restricted scopes”."
+              ]
+            },
+            {
+              "do": "Back on the page, scroll down and click Save. Update alone doesn't save.",
+              "expect": "Each scope listed under “Your sensitive scopes” or “Your restricted scopes”, and Save greyed out."
             }
           ],
           "media": [
+            {
+              "file": "lg-scopes.gif",
+              "ref": "LG7",
+              "alt": "Recording: filtering, ticking and saving gmail.readonly",
+              "caption": "Filter, tick, Update, then Save."
+            },
+            {
+              "file": "lg-scopes-saved.png",
+              "ref": "LG7",
+              "alt": "Data Access page listing gmail.readonly under restricted scopes",
+              "caption": "gmail.readonly lands under “Your restricted scopes”."
+            },
             {
               "file": "gc5.png",
               "ref": "GC5",
@@ -1012,7 +1189,7 @@
               "caption": "While in Testing, the Verification Center says verification is not required, even with a restricted scope configured. It doesn't warn what publishing will need."
             }
           ],
-          "agentTask": "In Google Cloud console for project “{{appName}}”, open Google Auth platform › Data access › Add or remove scopes, add exactly these scopes: {{scopes}}. Click Update, then Save. Tell me which tier (sensitive or restricted) the console shows for each.\n\nStop and ask me before you accept any terms or policy, click Allow on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+          "agentTask": "In Google Cloud console for project “{{appName}}”, open Google Auth platform › Data access › Add or remove scopes, add exactly these scopes: {{scopes}}. Click Update, then click Save at the bottom of the page. Tell me which tier (sensitive or restricted) the console shows for each.\n\nStop and ask me before you accept any terms or policy, click Allow on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
           "claims": [
             {
               "id": "s-test-no-verification",
@@ -1048,6 +1225,30 @@
               "check": {
                 "status": "confirmed"
               }
+            },
+            {
+              "id": "lab-two-saves",
+              "text": "Adding a scope takes Update in the panel and then a separate Save on the page; gmail.readonly was listed as restricted.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg7",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Your restricted scopes"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ],
+          "pitfalls": [
+            {
+              "what": "The scopes vanish after you leave the page.",
+              "fix": "Click Save at the bottom of Data access after Update.",
+              "claimIds": ["lab-two-saves"]
             }
           ]
         },
@@ -1062,34 +1263,43 @@
           "title": "Add test users (Google Auth platform › Audience)",
           "why": "While in Testing, only listed accounts can connect; everyone else gets a 403.",
           "time": {
-            "activeMin": [2, 5],
-            "basis": "Estimate; the hands-on run hit the chip quirk."
+            "activeMin": [1, 1],
+            "basis": "Measured in the hands-on run with an agent driving: 47 s (LG8)."
           },
           "actions": [
             {
-              "do": "Open Audience › Test users › Add users.",
+              "do": "Open Audience, scroll to Test users and click Add users.",
               "url": "https://console.cloud.google.com/auth/audience"
             },
             {
-              "do": "Type each tester's Google address and press Enter so it becomes a chip, then click Save.",
-              "expect": "The address appears in the Test users table."
+              "do": "Type each tester's Google address and press Enter so it becomes a chip, then click Save once."
+            },
+            {
+              "do": "The panel may stay open after a successful Save: close it and check the table.",
+              "expect": "The address listed under User information; the counter shows the users against the 100-user cap."
             }
           ],
           "media": [
             {
-              "file": "gc10.png",
-              "ref": "GC10",
-              "alt": "Add users dialog with the email chip",
-              "caption": "Press Enter to turn the address into a chip before Save works."
+              "file": "lg-test-cap.png",
+              "ref": "LG8",
+              "alt": "Audience page with the 100 user cap counter and the Add users button",
+              "caption": "The user cap counter and Add users."
+            },
+            {
+              "file": "lg-test-ineligible.png",
+              "ref": "LG8",
+              "alt": "Ineligible accounts not added dialog while the table lists the user",
+              "caption": "A second Save says “Ineligible accounts not added”, but the first one worked. (Addresses replaced.)"
             }
           ],
           "agentTask": "In Google Cloud console for project “{{appName}}”, open Google Auth platform › Audience › Test users › Add users. Add these addresses one by one, pressing Enter after each so it becomes a chip, then Save: [tester emails].\n\nStop and ask me before you accept any terms or policy, click Allow on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
           "pitfalls": [
             {
-              "what": "Save does nothing, or shows “Ineligible accounts not added”.",
+              "what": "After Save, the panel stays open; saving again shows an error for an address that was in fact added.",
               "error": "Ineligible accounts not added",
-              "fix": "Press Enter after typing each address; reload the table to check whether it was actually added.",
-              "claimIds": ["s-test-chip"]
+              "fix": "Save once, close the panel and check the Test users table.",
+              "claimIds": ["lab-test-save"]
             },
             {
               "what": "Test users count toward a 100-user cap for the app's lifetime; removing one doesn't free the slot.",
@@ -1150,6 +1360,23 @@
               "check": {
                 "status": "confirmed"
               }
+            },
+            {
+              "id": "lab-test-save",
+              "text": "The first Save added the test user but left the panel open; a second Save reported 'Ineligible accounts not added' for the listed user.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg8",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Ineligible accounts not added"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
             }
           ]
         },
@@ -1161,8 +1388,8 @@
           "title": "Create the OAuth client (Google Auth platform › Clients)",
           "why": "The client ID identifies your app on every request; the redirect URI is where Google sends users back.",
           "time": {
-            "activeMin": [2, 5],
-            "basis": "Estimate."
+            "activeMin": [1, 2],
+            "basis": "Measured in the hands-on run with an agent driving: about a minute (LG9)."
           },
           "actions": [
             {
@@ -1187,6 +1414,9 @@
               ]
             },
             {
+              "do": "Note: the domains of your redirect URIs are added to Branding › Authorized domains automatically."
+            },
+            {
               "do": "Leave “Use this client for an AI-powered agent” unticked unless you use Google's MCP tools; Google advises a separate client for agent features."
             },
             {
@@ -1196,6 +1426,18 @@
           ],
           "media": [
             {
+              "file": "lg-client.gif",
+              "ref": "LG9",
+              "alt": "Recording: creating the Web application client with the redirect URI",
+              "caption": "Type, name, redirect URI, Create."
+            },
+            {
+              "file": "lg-client-form.png",
+              "ref": "LG9",
+              "alt": "Client form with the localhost redirect URI",
+              "caption": "The redirect URI exactly as your code sends it."
+            },
+            {
               "file": "gc2.png",
               "ref": "GC2",
               "alt": "Client form showing the AI-powered agent option and the propagation note",
@@ -1203,7 +1445,7 @@
             }
           ],
           "artifacts": ["config"],
-          "agentTask": "In Google Cloud console for project “{{appName}}”, open Google Auth platform › Clients › Create client. Application type: Web application. Name: {{appName}} web. Authorized redirect URIs: {{redirectUri}}. Leave the AI-powered agent box unticked. Click Create, then stop: I will copy the client secret myself.\n\nStop and ask me before you accept any terms or policy, click Allow on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+          "agentTask": "In Google Cloud console for project “{{appName}}”, open Google Auth platform › Clients › Create client. Application type: Web application. Name: {{appName}} web. Authorized redirect URIs: {{redirectUri}}. Leave the AI-powered agent box unticked. Click Create, then stop without reading the dialog that opens: its buttons contain the client secret, which I will copy myself.\n\nStop and ask me before you accept any terms or policy, click Allow on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
           "pitfalls": [
             {
               "what": "The redirect URI sent by your code differs from the registered one by scheme, case, port or a trailing slash.",
@@ -1215,6 +1457,11 @@
               "what": "A just-saved change doesn't work yet.",
               "fix": "Settings can take 5 minutes to a few hours to apply; retry before changing anything else.",
               "claimIds": ["propagation"]
+            },
+            {
+              "what": "A browser agent reads the “OAuth client created” dialog: its copy buttons' labels contain the client ID and secret.",
+              "fix": "Tell your agent to stop at Create, as the task above does; copy the secret yourself.",
+              "claimIds": ["lab-secret-dialog"]
             }
           ],
           "claims": [
@@ -1268,6 +1515,23 @@
               "check": {
                 "status": "confirmed"
               }
+            },
+            {
+              "id": "lab-secret-dialog",
+              "text": "The client-created dialog has copy buttons whose accessible names include the client ID and secret, plus Download JSON.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg9",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "OAuth client created"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
             }
           ]
         },
@@ -1281,11 +1545,11 @@
           "ownerWhy": "A secret should pass only from Google's dialog to your secret store, never through an agent's chat.",
           "time": {
             "activeMin": [1, 3],
-            "basis": "Estimate."
+            "basis": "Measured in the hands-on run with an agent driving: about 3 minutes including opening an editor."
           },
           "actions": [
             {
-              "do": "From the creation dialog, copy the Client ID and Client secret into your secret store or a local .env file that is git-ignored.",
+              "do": "In the “OAuth client created” dialog, use the copy buttons for Client ID and Client secret, and paste them into your secret store or a git-ignored .env file.",
               "values": [
                 {
                   "field": "GOOGLE_CLIENT_ID",
@@ -1298,7 +1562,10 @@
               ]
             },
             {
-              "do": "Download the JSON too, and store it the same way: the full secret may not be shown again."
+              "do": "Click Download JSON too and keep it with the same care."
+            },
+            {
+              "do": "Click OK."
             }
           ],
           "pitfalls": [
@@ -1308,7 +1575,8 @@
               "claimIds": []
             }
           ],
-          "claims": []
+          "claims": [],
+          "media": []
         }
       ]
     },
@@ -1357,8 +1625,27 @@
               "check": {
                 "status": "confirmed"
               }
+            },
+            {
+              "id": "lab-pkce",
+              "text": "Google accepted PKCE (code_verifier) together with the client secret on a Web application client.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg11",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "code_verifier"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
             }
-          ]
+          ],
+          "media": [],
+          "pitfalls": []
         },
         {
           "id": "consent",
@@ -1370,26 +1657,44 @@
           "ownerWhy": "Granting access to a mailbox is the account owner's decision.",
           "time": {
             "activeMin": [1, 3],
-            "basis": "Estimate."
+            "basis": "Measured in the hands-on run with an agent driving: about a minute of clicks (LG10)."
           },
           "actions": [
             {
-              "do": "Open the printed link and choose a Google account that is on your test-user list."
+              "do": "Open the printed link. The account chooser names your app: “to continue to {{appName}}”. Choose an account on your test-user list."
             },
             {
-              "do": "On “Google hasn't verified this app”, check the app name and click Continue (not the highlighted “Back to safety”)."
+              "do": "On “Google hasn't verified this app”, click Continue (not the highlighted “Back to safety”)."
             },
             {
-              "do": "Review the permissions and click Allow.",
+              "do": "On the permissions screen, scroll down: Allow is below the fold. Click Allow.",
               "expect": "Your callback page says “Connected”, and the terminal prints three numbered lines."
             }
           ],
           "media": [
             {
-              "file": "gc11.png",
-              "ref": "GC11",
-              "alt": "Google hasn't verified this app warning with Continue and Back to safety buttons",
-              "caption": "Even invited testers see this warning. The default button is “Back to safety”."
+              "file": "lg-chooser.png",
+              "ref": "LG10",
+              "alt": "Account chooser saying to continue to Inbox Pilot",
+              "caption": "With your own redirect URI, users see your app's name."
+            },
+            {
+              "file": "lg-unverified.png",
+              "ref": "LG10",
+              "alt": "Google hasn't verified this app warning",
+              "caption": "Testers see this until verification. Continue is the less prominent button."
+            },
+            {
+              "file": "lg-consent.png",
+              "ref": "LG10",
+              "alt": "Consent screen listing View your email messages and settings",
+              "caption": "The permissions screen. Without policy links in Branding, Google says so to the user. (Address replaced.)"
+            },
+            {
+              "file": "lg-mismatch-details.png",
+              "ref": "LG12",
+              "alt": "Error 400 redirect_uri_mismatch details dialog",
+              "caption": "If you hit redirect_uri_mismatch, “error details” shows the URI Google received."
             }
           ],
           "pitfalls": [
@@ -1409,8 +1714,8 @@
             {
               "what": "The redirect URI doesn't match.",
               "error": "Error 400: redirect_uri_mismatch",
-              "fix": "See step “Create the OAuth client”.",
-              "claimIds": []
+              "fix": "Click “error details” on Google's page: it shows the redirect_uri it received. Make it match the console exactly.",
+              "claimIds": ["lab-mismatch"]
             }
           ],
           "claims": [
@@ -1441,6 +1746,40 @@
                   "title": "Unverified apps",
                   "retrievedAt": "2026-12-06",
                   "quote": "The app or script might display an \"unverified app\" screen before it displays the consent screen."
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-consent",
+              "text": "The consent flow showed the app's name in the account chooser, the unverified-app warning, and a note about missing privacy policy links; Allow was below the fold.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg10",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Learn why you're not seeing links to Inbox Pilot's Privacy Policy or Terms of Service"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-mismatch",
+              "text": "redirect_uri_mismatch shows 'Access blocked: This app's request is invalid'; its error details show the redirect_uri Google received.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg12",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Request details: redirect_uri=http://localhost:8787/callback"
                 }
               ],
               "lastChecked": "2026-12-06",
@@ -1485,6 +1824,11 @@
               "error": "invalid_grant",
               "fix": "Reconnect while testing; the expiry ends when the app is In production (or Internal).",
               "claimIds": ["s-test-refresh-expiry"]
+            },
+            {
+              "what": "With the curl version, the browser shows “This site can't be reached” after Allow.",
+              "fix": "Expected: nothing listens on the redirect URI. Copy the code parameter from the address bar.",
+              "claimIds": ["lab-curl-code"]
             }
           ],
           "claims": [
@@ -1522,6 +1866,48 @@
               "check": {
                 "status": "confirmed"
               }
+            },
+            {
+              "id": "lab-end-to-end",
+              "text": "The generated TypeScript, Python and curl code each completed the code exchange with a refresh token, a refresh (3599 s access token) and users.getProfile with HTTP 200.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg11",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Called `users.getProfile`, which returned HTTP 200"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-curl-code",
+              "text": "With no server on the redirect URI, the code had to be copied from the browser's address bar.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg13",
+                  "title": "Hands-on log: Gmail end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "This site can't be reached"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ],
+          "media": [
+            {
+              "file": "lg-connected.png",
+              "ref": "LG11",
+              "alt": "Callback page saying Connected",
+              "caption": "The callback page when it worked; the terminal shows the three results."
             }
           ]
         },

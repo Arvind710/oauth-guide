@@ -422,6 +422,29 @@ Deviations:
 
 ---
 
+### M10 · Timeline guide prototype, Gmail (lab, after submission scope)
+
+**Context.** A redesign brief asked for one end-to-end timeline per guide, an interactive system diagram, generated grunt work, and no Composio content. It is tried on a copy of the Gmail guide before any wider change. Design and results: [`lab-gmail.md`](lab-gmail.md).
+
+**Tasks**
+1. `lab-1` schema (`lib/schema/guide-v2.ts`), path logic (`lib/lab/path.ts`) and templates (`lib/lab/templates.ts`).
+2. `/lab/gmail` (noindex, not linked): path picker, totals, calendar bar, swimlane diagram, timeline, inputs and artifacts.
+3. Builder `scripts/lab/build-gmail.mjs`, which reuses library claims and excludes Composio.
+4. Hands-on run with Claude in Chrome. The maintainer does the policy, account, secret and Allow. Run the generated code in all three languages, then shut the project down.
+5. Fold the findings into the guide; walk the page against the brief.
+
+**AC**
+- `data/library/` and the guide routes are unchanged.
+- The lab data contains no "composio".
+- Every media file exists.
+- Totals are computed per path.
+- The page renders without media.
+- The generated code works end to end.
+
+**Outcome (2026-12-06, branch `lab-gmail-redesign`).** All tasks done. 27 steps, 72 claims, 17 screenshots and 4 GIFs. TypeScript, Python and curl each completed the exchange, refresh and first call (LG11). Revocation was not confirmed (LG13). Tests: 313. Spend $0 (no model runs). Replication to the other guides waits on the maintainer's review.
+
+---
+
 ## 6. Budget and usage ledger
 
 **Allocation** (Anthropic API; prices from architecture [§5.4](architecture.md#54-deadline-latency-and-cost)):

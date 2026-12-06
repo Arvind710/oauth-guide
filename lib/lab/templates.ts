@@ -258,8 +258,8 @@ function curlCode(g: LabGuide, i: LabInputs): string {
 REDIRECT_URI=${shq(i.redirectUri)}
 SCOPES=${shq(i.scopes.join(" "))}
 
-# 1. Open this URL, consent, then copy the "code" parameter from the address bar it redirects to.
-#    (Nothing listens on the redirect URI here, so the page fails to load; the code is still in the URL.)
+# 1. Open this URL and consent. The browser then shows "This site can't be reached" (nothing listens
+#    on the redirect URI): that's expected. Copy the "code" parameter from the address bar.
 echo "${g.endpoints.authorize}?client_id=$GOOGLE_CLIENT_ID&redirect_uri=$(printf %s "$REDIRECT_URI" | jq -sRr @uri)&response_type=code&access_type=offline&prompt=consent&scope=$(printf %s "$SCOPES" | jq -sRr @uri)"
 read -r -p "Paste the code: " CODE
 
@@ -280,7 +280,7 @@ curl -s ${g.endpoints.token} \\
 
 # 4. First API call: ${g.endpoints.firstCall.label}.
 curl -s -H "Authorization: Bearer $(jq -r .access_token tokens.json)" ${g.endpoints.firstCall.url} | jq '{messagesTotal, threadsTotal}'
-${g.endpoints.revoke ? `\n# Done testing? Revoke the grant and delete tokens.json.\ncurl -s -X POST "${g.endpoints.revoke}?token=$(jq -r .refresh_token tokens.json)" && rm tokens.json\n` : ""}`;
+${g.endpoints.revoke ? `\n# Done testing? Revoke the grant (expect HTTP 200), then delete tokens.json.\ncurl -s -o /dev/null -w "revoke: HTTP %{http_code}\\n" --data-urlencode "token=$(jq -r .refresh_token tokens.json)" ${g.endpoints.revoke} && rm tokens.json\n` : ""}`;
 }
 
 const shq = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`;
@@ -298,11 +298,11 @@ export function textArtifact(key: Exclude<ArtifactKey, "code">, g: LabGuide, i: 
         body: [
           "Branding",
           `  App name: ${i.appName}`,
-          `  User support email: ${i.supportEmail}`,
+          `  User support email: pick your Google account, or a Google Group you manage (it is a dropdown)`,
           `  App home page: https://${i.domain}`,
           `  App privacy policy link: https://${i.domain}/privacy`,
           `  Authorized domains: ${i.domain}`,
-          `  Developer contact email: ${i.supportEmail}`,
+          `  Developer contact email: ${i.supportEmail}   (press Enter to make it a chip)`,
           "Data access (scopes)",
           ...scopes.map((s) => `  ${s.scope}   (${s.tier})`),
           "Clients › Create client",

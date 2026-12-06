@@ -78,7 +78,7 @@ function Step({
   const f = (t: string) => fill(t, inputs);
   const byId = new Map(step.claims.map((c) => [c.id, c]));
   return (
-    <li id={`step-${step.id}`} className="relative scroll-mt-20 pb-8 pl-6 last:pb-2">
+    <li id={`step-${step.id}`} className="relative scroll-mt-32 pb-8 pl-6 last:pb-2">
       <span
         className={cn(
           "absolute top-0 -left-[13px] flex size-6 items-center justify-center rounded-full border-2 bg-background text-xs font-semibold",
