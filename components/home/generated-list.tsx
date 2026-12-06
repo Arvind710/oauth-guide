@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { connection } from "next/server";
-import { generatedGuides } from "@/lib/guides";
+import { generatedGuideList } from "@/lib/guide-cache";
+import type { GuideSummary } from "@/lib/guides";
 
 const SHOWN = 5;
 
-function Row({ g }: { g: Awaited<ReturnType<typeof generatedGuides>>[number] }) {
+function Row({ g }: { g: GuideSummary }) {
   return (
     <li>
       <Link
@@ -28,8 +28,7 @@ function Row({ g }: { g: Awaited<ReturnType<typeof generatedGuides>>[number] }) 
  * library: newest first, five shown, the rest one click away.
  */
 export async function GeneratedList() {
-  await connection();
-  const guides = await generatedGuides();
+  const guides = await generatedGuideList();
   if (guides.length === 0)
     return (
       <p className="text-sm text-muted-foreground">

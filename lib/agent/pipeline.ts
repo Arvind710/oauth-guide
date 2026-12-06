@@ -13,6 +13,7 @@ import type { Store } from "@/lib/store";
 import { ModelStopError, seenUrls, type ModelClient, type ModelResult } from "./anthropic";
 import { collectClaims } from "@/lib/rules/claims";
 import { assemble, ClaimFactory, draftGroup, GROUP_SECTIONS, type Drafts } from "./draft";
+import { guideChanged } from "@/lib/guide-cache";
 import { saveGuideVersion } from "@/lib/guides";
 import { derive } from "./derive";
 import { addUsage, emptyUsage, type ModelId, type StageName, type Usage } from "./models";
@@ -603,6 +604,7 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
       );
     try {
       await saveGuideVersion(deps.store, parsed.data);
+      guideChanged(g.slug);
       await deps.store.set(
         keys.runMeta(req.runId),
         { status: "done", slug: g.slug, version: g.version, startedAt: new Date(started).toISOString() },

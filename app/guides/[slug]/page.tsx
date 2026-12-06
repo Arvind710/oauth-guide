@@ -1,21 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import { GuideView } from "@/components/guide/guide-view";
 import { GuideSkeleton } from "@/components/guide/guide-skeleton";
 import { TimelinePage } from "@/components/lab/timeline-page";
-import { loadLabGuide } from "@/lib/lab/load";
-import { loadGuide, loadTimeline, timelineOf } from "@/lib/guides";
+import { guidePageData } from "@/lib/guide-cache";
+import { labSlugs } from "@/lib/lab/load";
 import { shareDescription, shareTitle } from "@/lib/share";
 import { siteUrl } from "@/lib/site";
 
+/** Tested guides are built ahead; other guides are built on their first visit, then cached until a new version is saved (A41). */
+export function generateStaticParams() {
+  return labSlugs().map((slug) => ({ slug }));
+}
+
 export async function generateMetadata(props: PageProps<"/guides/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const timeline = loadLabGuide(slug) ?? (await loadTimeline(slug));
-  if (timeline) {
-    const title = timeline.headline ?? `${timeline.product} OAuth app guide`;
-    const description = timeline.tagline ?? timeline.intro;
+  const data = await guidePageData(slug);
+  if (!data) return { title: "Guide not found" };
+  if (data.kind === "timeline") {
+    const t = data.timeline;
+    const title = t.headline ?? `${t.product} OAuth app guide`;
+    const description = t.tagline ?? t.intro;
     return {
       title,
       description,
@@ -24,9 +30,7 @@ export async function generateMetadata(props: PageProps<"/guides/[slug]">): Prom
       alternates: { types: { "text/markdown": `/guides/${slug}.md` } },
     };
   }
-  const loaded = await loadGuide(slug);
-  if (!loaded) return { title: "Guide not found" };
-  const g = loaded.guide;
+  const g = data.guide;
   return {
     title: `${g.resolved.product} OAuth app path`,
     description: shareDescription(g),
@@ -38,16 +42,11 @@ export async function generateMetadata(props: PageProps<"/guides/[slug]">): Prom
 
 async function Latest({ params }: { params: PageProps<"/guides/[slug]">["params"] }) {
   const { slug } = await params;
-  // Library guides in the timeline format come from the bundle; the rest load per request.
-  const bundled = loadLabGuide(slug);
-  if (bundled) return <TimelinePage guide={bundled} />;
-  await connection();
-  const loaded = await loadGuide(slug);
-  if (!loaded) notFound();
+  const data = await guidePageData(slug);
+  if (!data) notFound();
   // Generated guides show in the timeline format too (A37); Outlook and non-OAuth 2.0 guides keep the earlier one.
-  const timeline = loaded.source !== "library" ? timelineOf(loaded.guide) : undefined;
-  if (timeline) return <TimelinePage guide={timeline} />;
-  return <GuideView guide={loaded.guide} source={loaded.source} siteUrl={siteUrl()} permalink={false} isLatest />;
+  if (data.kind === "timeline") return <TimelinePage guide={data.timeline} />;
+  return <GuideView guide={data.guide} source={data.source} siteUrl={siteUrl()} permalink={false} isLatest />;
 }
 
 export default function GuidePage(props: PageProps<"/guides/[slug]">) {

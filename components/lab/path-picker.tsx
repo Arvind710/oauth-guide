@@ -159,6 +159,10 @@ function QuestionControl({
                 type={multi ? "checkbox" : "radio"}
                 name={q.id}
                 checked={value.includes(o.value)}
+                // A page streamed in after the shell can leave radios unticked while React thinks they're ticked; re-sync on every render.
+                ref={(el) => {
+                  if (el) el.checked = value.includes(o.value);
+                }}
                 onChange={() => toggle(o.value)}
                 className="size-4 accent-foreground"
               />
