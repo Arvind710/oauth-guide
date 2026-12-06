@@ -4,9 +4,12 @@ import { PanelLeftOpen } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
-import { LabCopilotDock } from "./lab-copilot";
+import dynamic from "next/dynamic";
 import { useLab } from "./lab-context";
 import { LabToc } from "./lab-toc";
+
+// The copilot starts closed and renders nothing until opened: load its code then, not with the page.
+const LabCopilotDock = dynamic(() => import("./lab-copilot").then((m) => m.LabCopilotDock), { ssr: false });
 
 /**
  * The page's columns: "On this page" · the guide · the copilot. Either side
@@ -39,7 +42,7 @@ export function LabLayout({ children }: { children: ReactNode }) {
         )}
         {children}
       </article>
-      <LabCopilotDock />
+      {copilotOpen && <LabCopilotDock />}
     </div>
   );
 }

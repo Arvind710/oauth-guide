@@ -11,7 +11,8 @@ import type { ChatMessage, Citation, CopilotEvent } from "@/lib/copilot/loop";
 import { matchState, STATE_INFO } from "@/lib/copilot/navigator";
 import type { CopilotAction } from "@/lib/copilot/tools";
 import type { ErrorHit } from "@/lib/error-lookup";
-import { JOURNEY_STATES, type JourneyState } from "@/lib/schema/guide";
+import { JOURNEY_STATES } from "@/lib/schema/constants";
+import type { JourneyState } from "@/lib/schema/guide";
 import { useNavigator } from "./navigator-context";
 
 /**

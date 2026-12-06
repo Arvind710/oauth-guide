@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { JOURNEY_STATES } from "./constants";
+
+export { JOURNEY_STATES };
 
 /**
  * The guide contract (architecture §4). Every persisted or transmitted guide
@@ -10,10 +13,6 @@ export const TAGS = ["T", "T-probe", "S", "R", "I", "?"] as const;
 export const CONFIDENT_TAGS = ["T", "T-probe", "S", "R"] as const;
 export const STAGES = ["testing", "private", "public", "after_approval"] as const;
 export const AUDIENCE_STAGES = ["testing", "private", "public"] as const;
-/** Journey states in path order (product.md §4). Order matters for Do this next. */
-export const JOURNEY_STATES = [
-  "S0", "S1", "S1a", "S1b", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12",
-] as const; // prettier-ignore
 export const OWNERS = ["agent", "developer", "provider", "customer_admin"] as const;
 export const DIFFICULTIES = ["easy", "moderate", "hard", "very_hard", "blocked"] as const;
 export const ACCOUNT_TYPES = ["personal", "company", "enterprise"] as const;

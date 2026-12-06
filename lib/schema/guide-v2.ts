@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { LAB_OWNERS } from "./constants";
 import { Claim } from "./guide";
 
 /**
@@ -13,7 +14,7 @@ import { Claim } from "./guide";
  */
 
 /** Who does the step. "done-for-you" means the guide generates it. */
-export const OWNERS = ["done-for-you", "your-agent", "you-only", "provider", "customer-admin"] as const;
+export const OWNERS = LAB_OWNERS;
 export const LabOwner = z.enum(OWNERS);
 export type LabOwner = z.infer<typeof LabOwner>;
 

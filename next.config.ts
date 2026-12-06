@@ -2,7 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  partialPrefetching: true,
+  // Off: with it on, each page embedded a second copy of its data (Gmail: 383 KB of HTML, 224 KB of React data,
+  // the guide twice). Off, the guide ships once (271 KB, 112 KB) and links prefetch per link as before.
+  partialPrefetching: false,
   // Guide JSON is read at request time; make sure it ships with every server route.
   outputFileTracingIncludes: {
     "/*": ["./data/library/*.json", "./data/samples/*.json"],
