@@ -172,6 +172,20 @@ Built by `scripts/lab/build-shopify.mjs` from the reviewed Shopify library guide
 
 Schema additions: `oauth.tokenParams` (extra code-exchange fields, here `expiring=1`), `oauth.callbackHmac` and `oauth.callbackShop` (verify Shopify's signed callback and its shop), and `firstCall.body` with dotted response fields (a GraphQL query). URL templates take the `{{shop}}` field. Gmail, GitHub and Notion are unchanged.
 
+## 2i. The home page in the same style (2026-12-06)
+
+| Part | Now |
+|---|---|
+| Header | Eyebrow, title "Let your users connect their accounts to your agent", one-line tagline, then three figures: tested apps, time to a first connection (the range of the guides' own rounded figures), and about 2 min for a researched guide for any other app. Computed from the guides, not typed. |
+| Tested guides | One card per timeline guide: headline, "Tested in {provider}'s console, date", and two figures for the default answers (`keyFigures`). |
+| Need a different app? | The search form, with a line saying a research agent writes the guide and that it isn't tested by hand. |
+| Made by the research agent | Live and sample guides, kept apart from the tested ones: one line each, newest first, five shown and the rest folded. |
+| Error lookup and OAuth primer | One line each until opened (`<details>`); `/#errors` opens the lookup. |
+| Site header | Guides · **Use with your agent** ▾ (Claude Code command, MCP config, what to ask it, llms.txt) · theme. Error lookup left the header (home page and guide copilots cover it). |
+| Site footer | How it was built · Source on GitHub · llms.txt · MCP endpoint. "How it was built" is for readers of the process, not developers setting up OAuth, so it left the main nav. |
+
+Checked in Chrome on a local production build: wide and narrow widths, light and dark themes, the agent menu (Claude Code command copied), `/#errors` opening the lookup, a pasted error matched to the Shopify and GitHub guides, and a guide page under the new header.
+
 ## 3. Evidence levels
 
 | Level | Steps |
