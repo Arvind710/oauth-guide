@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { collectClaims } from "@/lib/rules/claims";
+import { LabGuide } from "@/lib/schema/guide-v2";
 import { Guide } from "@/lib/schema/guide";
 
 const LIBRARY = ["gmail", "github", "notion", "outlook", "shopify"];
@@ -65,9 +66,15 @@ async function main() {
   const root = process.cwd();
   const rows: { guide: string; claimId: string; tag: string; url: string; status: QuoteStatus }[] = [];
   const pages = new Map<string, Promise<string | null>>();
+  const lab = args.includes("--lab"); // timeline-format prototypes in data/lab/
   for (const slug of only ? [only] : LIBRARY) {
-    const g = Guide.parse(JSON.parse(readFileSync(path.join(root, "data", "library", `${slug}.json`), "utf8")));
-    for (const { claim } of collectClaims(g))
+    const file = path.join(root, "data", lab ? "lab" : "library", `${slug}.json`);
+    const claims = lab
+      ? LabGuide.parse(JSON.parse(readFileSync(file, "utf8"))).phases.flatMap((p) =>
+          p.steps.flatMap((s) => s.claims.map((claim) => ({ claim }))),
+        )
+      : collectClaims(Guide.parse(JSON.parse(readFileSync(file, "utf8"))));
+    for (const { claim } of claims)
       for (const s of claim.sources) {
         const key = s.url.split("#")[0];
         if (!pages.has(key)) pages.set(key, fetchText(key));
