@@ -13,6 +13,14 @@ const { copy, claim, measured, write } = builder("github", D, {
   ],
 });
 
+// Corrections after review (2026-12-07): GitHub's docs announce two 2027 changes.
+const later = builder("github", "2026-12-07", {
+  AUTH: [
+    "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+    "Authorizing OAuth apps - GitHub Docs",
+  ],
+});
+
 const ORGS = { orgs: ["org"] };
 
 const DRAFTS = [
@@ -198,6 +206,11 @@ const phases = [
             claimIds: ["lab-redirect-warning", "b-redirect-mismatch-fix"],
           },
           {
+            what: "A redirect URI with a fragment (#…): from 1 February 2027 GitHub rejects authorization requests that use one, and won't register it.",
+            fix: "Use a redirect URI without a # part; put any state in the state parameter instead.",
+            claimIds: ["s-redirect-fragment-2027"],
+          },
+          {
             what: "Wildcard matching sends codes to every subdomain and path under the redirect URI.",
             fix: "Leave “Allow wildcard matching” off unless you control every possible match.",
             claimIds: ["lab-redirect-list"],
@@ -227,6 +240,13 @@ const phases = [
           copy("s-branding-visible"),
           copy("s-register-noreview"),
           copy("s-redirect-exact"),
+          later.claim(
+            "s-redirect-fragment-2027",
+            "Starting 1 February 2027, GitHub.com rejects authorization requests whose redirect URL contains a URL fragment, and such callback URLs can't be registered.",
+            "S",
+            "AUTH",
+            "Starting February 1, 2027, GitHub.com will reject authorization requests that use a redirect URL containing a URL fragment",
+          ),
           claim(
             "lab-redirect-warning",
             "Authorizing with a redirect URI the app doesn't list showed a warning page: the redirect_uri is not associated with this application. The browser didn't show the redirect_uri_mismatch code.",
@@ -536,7 +556,7 @@ const phases = [
           },
           { do: "Reuse a user's existing token instead of starting a new authorization on each sign-in." },
           {
-            do: "To stop expiring tokens later (not recommended), open the app's Optional features › Token expiration › Opt-out. Existing tokens aren't affected.",
+            do: "From 5 January 2027, newly registered OAuth apps on GitHub.com only support expiring tokens, so build refresh in from the start. An app registered before then can still opt out under Optional features › Token expiration › Opt-out (not recommended); existing tokens aren't affected.",
           },
         ],
         media: [
@@ -555,6 +575,13 @@ const phases = [
           },
         ],
         claims: [
+          later.claim(
+            "s-expiring-only-2027",
+            "Starting 5 January 2027, newly registered GitHub Apps and OAuth apps on GitHub.com only support expiring user access tokens.",
+            "S",
+            "AUTH",
+            "Starting January 5, 2027, newly registered GitHub Apps and OAuth apps on GitHub.com will only support expiring user access tokens.",
+          ),
           copy("s-aa-idle"),
           copy("b-token-limit"),
           copy("b-token-limit-fix"),

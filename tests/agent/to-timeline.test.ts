@@ -110,7 +110,9 @@ describe("toTimeline with compose", () => {
   };
 
   it("leaves code out when an endpoint isn't in the evidence", () => {
-    expect(toTimeline(g, { ...base, oauth })!.oauth).toBeUndefined();
+    // URLs no source can contain, so the test doesn't depend on what the recorded research found.
+    const unseen = { ...oauth, authorize: "https://auth.example.invalid/authorize" };
+    expect(toTimeline(g, { ...base, oauth: unseen })!.oauth).toBeUndefined();
   });
 
   it("generates code without a first call when only the endpoints are grounded", () => {
@@ -119,7 +121,10 @@ describe("toTimeline with compose", () => {
       ...grounded.sections.steps[0].claims[0],
       text: "Exchange the code at https://github.com/login/oauth/access_token.",
     };
-    const t = toTimeline(grounded, { ...base, oauth })!;
+    const t = toTimeline(grounded, {
+      ...base,
+      oauth: { ...oauth, firstCall: { ...oauth.firstCall, url: "https://api.example.invalid/me" } },
+    })!;
     expect(t.oauth?.firstCall).toBeUndefined();
     const code = codeArtifacts(t, {
       values: { appName: "A", redirectUri: "http://localhost:8787/oauth/callback" },

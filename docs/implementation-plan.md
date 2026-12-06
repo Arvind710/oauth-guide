@@ -521,6 +521,8 @@ A full guide costs **~$0.70**, not $0.45: about 55 % more, mostly the Opus self-
 
 **Deployed-run metering (2026-12-06).** Runs on Vercel are not in the local ledger. Each run now logs one `run.summary` JSON line (cost, tokens, calls, stage timings) to the function logs; deployed spend is added to the ledger from those lines. The first deployed run (Calendly, dev set, preview verification) predates the log and is entered as a $0.55 estimate.
 
+**Review round (2026-12-07).** Re-recorded the GitHub and Gmail fixtures after the exact-label (g1) and forum (h) changes: $0.73 + $0.84 = $1.56. Local ledger total $25.48 of $35 (budget raised by the user). Gmail now cites 11 dated developer reports; GitHub's console labels appear quoted in the action text ("Click "New OAuth App""), not as separate paths.
+
 ---
 
 ## 7. Definition of done

@@ -68,8 +68,10 @@ describe.each(fixtures)("replay: $name", (fx) => {
     const t = LabGuide.parse(g.timeline);
     expect(labGuideProblems(t)).toEqual([]);
     expect(JSON.stringify(t)).not.toMatch(/composio/i);
-    // Compose wrote the instructions: at least one step cites a time or a place in the console.
-    expect(t.phases.flatMap((p) => p.steps).some((s) => s.actions.some((a) => a.where))).toBe(true);
+    // Compose wrote the instructions: at least one action names a place in the console, as a path or a quoted label.
+    expect(
+      t.phases.flatMap((p) => p.steps).some((s) => s.actions.some((a) => a.where || /["“][^"”]{3,}["”]/.test(a.do))),
+    ).toBe(true);
     console.log(
       `${fx.name}: ${t.phases.flatMap((p) => p.steps).length} steps; code ${t.oauth ? (t.oauth.firstCall ? "with first call" : "without first call") : "left out"}`,
     );
