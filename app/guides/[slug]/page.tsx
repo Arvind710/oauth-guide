@@ -5,13 +5,20 @@ import { GuideView } from "@/components/guide/guide-view";
 import { GuideSkeleton } from "@/components/guide/guide-skeleton";
 import { TimelinePage } from "@/components/lab/timeline-page";
 import { guidePageData } from "@/lib/guide-cache";
+import { generatedGuides } from "@/lib/guides";
 import { labSlugs } from "@/lib/lab/load";
 import { shareDescription, shareTitle } from "@/lib/share";
 import { siteUrl } from "@/lib/site";
 
-/** Tested guides are built ahead; other guides are built on their first visit, then cached until a new version is saved (A41). */
-export function generateStaticParams() {
-  return labSlugs().map((slug) => ({ slug }));
+/**
+ * Every guide known at deploy time is built in full: the tested guides and the
+ * generated ones in storage. A guide generated later renders from cached data
+ * until the next deploy (A41).
+ */
+export async function generateStaticParams() {
+  const generated = await generatedGuides().catch(() => []);
+  const slugs = new Set([...labSlugs(), ...generated.map((g) => g.slug)]);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata(props: PageProps<"/guides/[slug]">): Promise<Metadata> {
