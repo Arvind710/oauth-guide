@@ -535,7 +535,15 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
       });
       if (out && out !== TIMEOUT) composed = out.data;
     }
-    const timeline = (composed && toTimeline(g, composed)) || toTimeline(g);
+    const why: string[] = [];
+    const timeline = (composed && toTimeline(g, composed, why)) || toTimeline(g, undefined, why);
+    // A failed conversion used to be silent (the page fell back to the earlier format): say why.
+    if (!timeline)
+      await activity(
+        "compose",
+        "Couldn't build the timeline; the guide uses the earlier format.",
+        why.join("; ").slice(0, 300),
+      );
     if (timeline)
       await emit({
         type: "progress",

@@ -157,3 +157,14 @@ describe("exact labels only from the sources (g1)", () => {
     expect(expectGrounded("A green banner says the app was created", src)).toBe(false);
   });
 });
+
+describe("generated slugs", () => {
+  it("converts a guide whose slug has an underscore (microsoft_teams fell back to the earlier format)", () => {
+    const g = structuredClone(sample("github"));
+    g.slug = "microsoft_teams";
+    const why: string[] = [];
+    const t = toTimeline(g, undefined, why);
+    expect(why).toEqual([]);
+    expect(t?.slug).toBe("microsoft_teams");
+  });
+});

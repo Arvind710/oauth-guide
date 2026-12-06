@@ -137,8 +137,15 @@ export function RunView({ runId }: { runId: string }) {
         <p className="text-sm text-muted-foreground">
           {view.error ? "Stopped" : view.done ? "Done" : connection === "error" ? "Reconnecting…" : "Building a guide"}{" "}
           · <span className="tabular-nums">{secs(elapsed)}</span>
-          {!finished && " · usually about 2 minutes"}
+          {!finished && " · usually 2 to 4 minutes"}
         </p>
+        {!finished && elapsed > 120_000 && (
+          <p className="mt-2 rounded-md border bg-muted/50 px-3 py-2 text-sm" role="status">
+            {elapsed > 240_000
+              ? "This is taking longer than usual. It's still working; if it stops, you'll see why here, and the parts it finished are kept."
+              : "Taking longer than 2 minutes: this app has more to read or check than most. Usually done within 4."}
+          </p>
+        )}
         <h1 className="mt-1 text-3xl font-bold tracking-tight">{query}</h1>
         <p className="sr-only" aria-live="polite">
           {view.done

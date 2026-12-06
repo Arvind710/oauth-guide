@@ -51,11 +51,11 @@ export function SearchForm() {
           className="h-11 text-base"
         />
         <Button type="submit" size="lg" className="h-11" disabled={busy || query.trim() === ""}>
-          {busy ? "Starting…" : "Get the path"}
+          {busy ? "Starting…" : "Get the guide"}
         </Button>
       </div>
       <p id="search-help" className="text-xs text-muted-foreground">
-        Takes about two minutes for a new app; a guide made for the same app in the last 7 days opens at once.
+        Takes 2 to 4 minutes for a new app; a guide made for the same app in the last 7 days opens at once.
       </p>
       {error && (
         <p role="alert" className="text-sm text-destructive">

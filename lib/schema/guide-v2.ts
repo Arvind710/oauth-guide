@@ -261,7 +261,8 @@ export const Prerequisite = z.object({
 export const LabGuide = z.object({
   schemaVersion: z.literal("lab-2"),
   /** Library slugs, or a generated guide's slug with its inputs hash (asana~1a2b3c4d). */
-  slug: z.string().regex(/^[a-z0-9-]+(~[0-9a-f]{8,12})?$/),
+  // Same rule as the research record (guide.ts): generated slugs can contain "_" (microsoft_teams).
+  slug: z.string().regex(/^[a-z0-9][a-z0-9_-]*(~[0-9a-f]{8,12})?$/),
   product: nonEmpty,
   provider: nonEmpty,
   lastReviewed: z.iso.date(),
