@@ -67,5 +67,21 @@
     "reason": "The hands-on test requested read:user, so its profile-only screen does not show what an omitted scope looks like; dropped that sentence.",
     "evidence": "hands-on GH3 (scope=read:user); GitHub docs",
     "kind": "fact"
+  },
+  {
+    "claim": "pattern and public endUserWarning",
+    "structure": {
+      "pattern": "P1",
+      "stageFacts": {
+        "stage": "public",
+        "set": {
+          "endUserWarning": false
+        }
+      }
+    },
+    "was": "pattern P2; public.endUserWarning true",
+    "reason": "GH4's trust signals ('Not owned or operated by GitHub', 'Created less than a day ago', 'Fewer than 10 GitHub users') are neutral facts GitHub shows for any third-party app; no review removes them, so they are not an unverified-app warning (P2). Matches product step 6 (GitHub = P1). The trust-signal claim itself is unchanged.",
+    "evidence": "Hands-on test GH2, GH4 (docs/evidence/hands-on/github.md); product step 6 pattern table",
+    "kind": "fact"
   }
 ]

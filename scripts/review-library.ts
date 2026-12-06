@@ -15,7 +15,8 @@ import { z } from "zod";
 import { composioClaims, toolkitStatus } from "@/lib/composio/snapshot";
 import { collectClaims } from "@/lib/rules/claims";
 import { checkInvariants, formatViolations } from "@/lib/rules/invariants";
-import { Claim, Guide } from "@/lib/schema/guide";
+import { derive } from "@/lib/agent/derive";
+import { Claim, Guide, Pattern, Stage, StageFacts } from "@/lib/schema/guide";
 
 /** Any repo path: resolveConfig finds the repo's Prettier config from it. */
 const ROOT_FILE = `${process.cwd()}/package.json`;
@@ -28,6 +29,17 @@ const Correction = z.object({
   /** Add `claim` as a new claim in this list instead of editing an existing one. */
   addTo: z.enum(["composio.claims"]).optional(),
   new: Claim.optional(),
+  /**
+   * Correct a structured field instead of a claim (claim is then a label):
+   * the pattern, or one stage's verdict facts. Difficulty and Do this next are
+   * re-derived from the corrected facts by the pipeline's own rules.
+   */
+  structure: z
+    .object({
+      pattern: Pattern.optional(),
+      stageFacts: z.object({ stage: Stage, set: StageFacts.partial() }).optional(),
+    })
+    .optional(),
   /** Add an entry to evidence.unknowns instead of changing a claim (claim is then a label). */
   unknown: z.object({ topic: z.string(), howToFindOut: z.string() }).optional(),
   /** Sources added to the claim's existing ones. */
@@ -61,7 +73,34 @@ async function main() {
   guide.sections.composio.callbackUri = fresh.redirect;
 
   const rows: string[] = [];
+  let restructured = false;
   for (const [i, k] of list.entries()) {
+    if (k.structure) {
+      const before: string[] = [];
+      const after: string[] = [];
+      if (k.structure.pattern) {
+        before.push(`pattern ${guide.pattern}`);
+        guide.pattern = k.structure.pattern;
+        after.push(`pattern ${guide.pattern}`);
+      }
+      const sf = k.structure.stageFacts;
+      if (sf) {
+        const v = guide.sections.verdict.byStage.find((x) => x.stage === sf.stage);
+        if (!v) throw new Error(`${slug}: no ${sf.stage} verdict.`);
+        for (const [key, value] of Object.entries(sf.set)) {
+          before.push(`${sf.stage}.${key} ${JSON.stringify(v.facts[key as keyof typeof v.facts])}`);
+          after.push(`${sf.stage}.${key} ${JSON.stringify(value)}`);
+        }
+        Object.assign(v.facts, sf.set);
+      }
+      k.was ??= before.join("; ");
+      restructured = true;
+      const cell = (t: string) => t.replace(/\|/g, "\\|");
+      rows.push(
+        `| ${slug.toUpperCase()}-${i + 1} | ${slug} | ${k.claim} | ${cell(k.was)} | ${cell(`${after.join("; ")}. ${k.reason}`)} | ${cell(k.evidence)} | ${k.kind} |`,
+      );
+      continue;
+    }
     if (k.unknown) {
       const u = guide.sections.evidence.unknowns;
       if (!u.some((x) => x.topic === k.unknown!.topic)) u.unshift(k.unknown);
@@ -81,15 +120,21 @@ async function main() {
     if (!c) throw new Error(`${slug}: no claim "${k.claim}" in the draft.`);
     k.was ??= `[${c.tag}] ${c.text}`;
     const before = k.was;
+    // A correction applied on an earlier run keeps its review date.
+    const reviewed = /^Reviewed (\d{4}-\d{2}-\d{2}): /.exec(c.check.note ?? "");
+    const date = reviewed && c.check.note!.endsWith(`: ${k.reason}`) ? reviewed[1] : today;
     Object.assign(c, k.set);
-    if (k.addSources) c.sources = [...c.sources, ...k.addSources];
-    c.check = { status: k.kind === "citation" ? "confirmed" : "corrected", note: `Reviewed ${today}: ${k.reason}` };
-    c.lastChecked = today;
+    if (k.addSources && date === today) c.sources = [...c.sources, ...k.addSources];
+    c.check = { status: k.kind === "citation" ? "confirmed" : "corrected", note: `Reviewed ${date}: ${k.reason}` };
+    c.lastChecked = date;
     const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
     rows.push(
       `| ${slug.toUpperCase()}-${i + 1} | ${slug} | \`${k.claim}\` | ${cell(before)} | ${cell(`[${c.tag}] ${c.text}`)} | ${cell(k.evidence)} | ${k.kind} |`,
     );
   }
+
+  // Structured corrections change verdict facts: re-derive difficulty and Do this next.
+  if (restructured) derive(guide);
 
   await writeFile(
     correctionsFile,

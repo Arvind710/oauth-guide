@@ -27,7 +27,7 @@
       "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
     ]
   },
-  "pattern": "P2",
+  "pattern": "P1",
   "sections": {
     "verdict": {
       "byStage": [
@@ -233,8 +233,8 @@
         },
         {
           "stage": "public",
-          "difficulty": "moderate",
-          "difficultyReason": "Moderate: no review, but end users see an unverified-app warning.",
+          "difficulty": "easy",
+          "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
           "facts": {
             "reviewRequired": false,
             "reviewKind": "listing",
@@ -242,7 +242,7 @@
             "anyFee": "unknown",
             "oneOffCostUsd": null,
             "prerequisites": [],
-            "endUserWarning": true,
+            "endUserWarning": false,
             "ineligibleAccountTypes": [],
             "claimIds": ["v-public-trigger", "v-public-review", "v-public-effort", "v-public-wait", "v-public-cost"]
           },
