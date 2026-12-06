@@ -215,6 +215,7 @@ export type Stage = z.infer<typeof Stage>;
 export type AudienceStage = z.infer<typeof AudienceStage>;
 export type JourneyState = z.infer<typeof JourneyState>;
 export type Owner = z.infer<typeof Owner>;
+export type Pattern = z.infer<typeof Pattern>;
 export type Difficulty = z.infer<typeof Difficulty>;
 export type AccountType = z.infer<typeof AccountType>;
 export type Source = z.infer<typeof Source>;

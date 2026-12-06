@@ -1,8 +1,8 @@
-import { FileText } from "lucide-react";
 import Link from "next/link";
 import { CopilotDock } from "@/components/copilot/copilot-panel";
 import { NavigatorProvider } from "@/components/copilot/navigator-context";
 import { CopyButton } from "@/components/site/copy-button";
+import { ShareMenu } from "./share-menu";
 import type { GuideSource } from "@/lib/guides";
 import { PARTIAL_BANNER, TAG_LABEL } from "@/lib/render/labels";
 import type { Guide, Tag } from "@/lib/schema/guide";
@@ -137,16 +137,7 @@ export function GuideView({
             )}
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <CopyButton label="Copy link" text={permalink ? versionUrl : latestUrl} />
-              <CopyButton
-                label="Copy as Markdown"
-                fetchUrl={`/guides/${guide.slug}.md${permalink ? `?v=${guide.version}` : ""}`}
-              />
-              <a
-                href={`/guides/${guide.slug}.md${permalink ? `?v=${guide.version}` : ""}`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
-              >
-                <FileText aria-hidden="true" className="size-4" /> View Markdown
-              </a>
+              <ShareMenu siteUrl={siteUrl} slug={guide.slug} version={guide.version} permalink={permalink} />
               {source !== "library" && <RegenerateButton query={guide.resolved.product} inputs={inputs} />}
             </div>
             <details className="text-xs text-muted-foreground">

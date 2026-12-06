@@ -5,14 +5,24 @@ import { Suspense } from "react";
 import { GuideView } from "@/components/guide/guide-view";
 import { GuideSkeleton } from "@/components/guide/guide-skeleton";
 import { loadGuide, loadGuideVersion } from "@/lib/guides";
+import { shareDescription, shareTitle } from "@/lib/share";
 import { siteUrl } from "@/lib/site";
 
 export async function generateMetadata(props: PageProps<"/guides/[slug]/v/[version]">): Promise<Metadata> {
   const { slug, version } = await props.params;
   const loaded = await loadGuideVersion(slug, version);
   if (!loaded) return { title: "Guide version not found" };
+  const g = loaded.guide;
   return {
-    title: `${loaded.guide.resolved.product} OAuth app path (version ${version.slice(-6)})`,
+    title: `${g.resolved.product} OAuth app path (version ${version.slice(-6)})`,
+    description: shareDescription(g),
+    openGraph: {
+      title: shareTitle(g),
+      description: shareDescription(g),
+      type: "article",
+      url: `/guides/${slug}/v/${version}`,
+    },
+    twitter: { card: "summary_large_image", title: shareTitle(g), description: shareDescription(g) },
     alternates: { canonical: `/guides/${slug}` },
   };
 }

@@ -23,6 +23,7 @@ export interface GuideSummary {
   slug: string;
   product: string;
   provider: string;
+  pattern: Guide["pattern"];
   version: string;
   generatedAt: string;
   source: GuideSource;
@@ -98,6 +99,7 @@ const summary = (g: Guide, source: GuideSource): GuideSummary => ({
   slug: g.slug,
   product: g.resolved.product,
   provider: g.resolved.provider,
+  pattern: g.pattern,
   version: g.version,
   generatedAt: g.meta.generatedAt,
   source,
