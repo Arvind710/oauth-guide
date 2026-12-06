@@ -102,6 +102,18 @@ describe("copilot loop (A20)", () => {
     expect(kinds).toEqual(["research", "retailor"]);
   });
 
+  it("offers research once when the model already proposed it", async () => {
+    const { model } = scripted(
+      [use("research_followup", { question: "Can an extension reuse a web client?" })],
+      [use("answer", { text: "Not covered.", notCovered: true, draft: null })],
+    );
+    const events = await collect(model, "Can my extension reuse my web client?");
+    expect(events.filter((e) => e.type === "action" && e.action.kind === "research")).toHaveLength(1);
+    const answer = events.at(-1);
+    expect(answer).toMatchObject({ type: "answer", notCovered: true });
+    expect(answer).not.toHaveProperty("offerResearch");
+  });
+
   it("stops after four tool calls and forces an answer", async () => {
     const { model, calls } = scripted([use("find_error", { text: "Error 403" })]);
     const events = await collect(model, "Error 403");
@@ -124,6 +136,11 @@ describe("tool schemas", () => {
       expect(t.strict).toBe(true);
       expect(t.input_schema).toMatchObject({ type: "object", additionalProperties: false });
     }
+  });
+
+  it("use no keywords strict tool use rejects (a live 400 in M6)", () => {
+    const unsupported = /"(maxItems|minItems|maxLength|minLength|minimum|maximum|pattern|format)":/;
+    for (const t of toolDefinitions()) expect(JSON.stringify(t.input_schema)).not.toMatch(unsupported);
   });
 
   it("parses cited IDs", () => {

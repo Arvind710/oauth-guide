@@ -1,3 +1,4 @@
+import { transformJSONSchema } from "@anthropic-ai/sdk/lib/transform-json-schema";
 import { z } from "zod";
 import type { ErrorHit } from "@/lib/error-lookup";
 import { renderAdminNote } from "@/lib/render/notes";
@@ -32,10 +33,18 @@ export const ToolInputs = {
 };
 export type ToolName = keyof typeof ToolInputs;
 
-/** Tool definitions for the Messages API: strict JSON schemas, no extra properties. */
+/**
+ * Tool definitions for the Messages API: strict JSON schemas, no extra
+ * properties. Strict mode rejects keywords such as `maxItems`, so the schema
+ * goes through the SDK's transform (as structured outputs do); the limits are
+ * still enforced when `runTool` parses the input with zod.
+ */
 export function toolDefinitions() {
   return (Object.keys(ToolInputs) as ToolName[]).map((name) => {
-    const schema = z.toJSONSchema(ToolInputs[name], { target: "draft-7" }) as Record<string, unknown>;
+    const schema = transformJSONSchema(z.toJSONSchema(ToolInputs[name], { target: "draft-7" })) as Record<
+      string,
+      unknown
+    >;
     delete schema.$schema;
     return {
       name,

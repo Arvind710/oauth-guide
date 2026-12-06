@@ -73,6 +73,7 @@ export function groundAnswer(
   a: { text: string; notCovered: boolean; draft: string | null },
   question: string,
   actionOnly: boolean,
+  researchProposed = false,
 ): Extract<CopilotEvent, { type: "answer" }> {
   const index = claimIndex(guide);
   const ids = citedIds(`${a.text}\n${a.draft ?? ""}`);
@@ -84,7 +85,8 @@ export function groundAnswer(
       text: NOT_COVERED,
       citations: [],
       notCovered: true,
-      offerResearch: question.slice(0, 200),
+      // One "Research it?" per turn: skip the offer if the model already proposed research.
+      ...(researchProposed ? {} : { offerResearch: question.slice(0, 200) }),
     };
   return {
     type: "answer",
@@ -116,6 +118,7 @@ export async function* runCopilot(guide: Guide, chat: ChatMessage[], deps: Copil
   const env: ToolEnv = { ...deps, guide };
   let toolCalls = 0;
   let actionOnly = false;
+  let researchProposed = false;
 
   for (let turn = 0; turn <= MAX_TOOL_CALLS; turn++) {
     const lastTurn = toolCalls >= MAX_TOOL_CALLS;
@@ -138,6 +141,7 @@ export async function* runCopilot(guide: Guide, chat: ChatMessage[], deps: Copil
       if (out.action) {
         actionOnly = true;
         if (out.action.kind === "set_state") env.state = out.action.state;
+        if (out.action.kind === "research") researchProposed = true;
         yield { type: "action", action: out.action };
       }
       toolResults.push({ type: "tool_result", tool_use_id: u.id, content: out.result });
@@ -146,7 +150,7 @@ export async function* runCopilot(guide: Guide, chat: ChatMessage[], deps: Copil
     if (answerUse) {
       const parsed = ToolInputs.answer.safeParse(answerUse.input);
       if (!parsed.success) break;
-      yield groundAnswer(guide, parsed.data, question, actionOnly);
+      yield groundAnswer(guide, parsed.data, question, actionOnly, researchProposed);
       return;
     }
     if (uses.length === 0) {
@@ -156,11 +160,12 @@ export async function* runCopilot(guide: Guide, chat: ChatMessage[], deps: Copil
         { text: textOf(result.final.content), notCovered: false, draft: null },
         question,
         actionOnly,
+        researchProposed,
       );
       return;
     }
     messages.push({ role: "assistant", content: result.final.content as BetaContentBlockParam[] });
     messages.push({ role: "user", content: toolResults });
   }
-  yield groundAnswer(guide, { text: "", notCovered: true, draft: null }, question, false);
+  yield groundAnswer(guide, { text: "", notCovered: true, draft: null }, question, false, researchProposed);
 }

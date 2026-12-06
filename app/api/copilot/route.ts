@@ -56,6 +56,7 @@ export async function POST(request: Request) {
       const send = (e: { type: string }) =>
         controller.enqueue(encoder.encode(`event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`));
       let outcome = "answered";
+      let error: string | undefined;
       try {
         for await (const e of runCopilot(guide, messages, {
           model: metered(copilotModel(), m.onUsage),
@@ -66,15 +67,17 @@ export async function POST(request: Request) {
           if (e.type === "answer" && e.notCovered) outcome = "not_covered";
           send(e);
         }
-      } catch {
+      } catch (e) {
         outcome = "error";
+        // The error's own message (model or store), never the chat text.
+        error = e instanceof Error ? `${e.name}: ${e.message}`.slice(0, 300) : "unknown";
         send({
           type: "error",
           message: "The copilot couldn't answer just now. The guide is unaffected; try again.",
         } as never);
       } finally {
         controller.close();
-        await m.done(outcome, { slug });
+        await m.done(outcome, { slug, ...(error ? { error } : {}) });
       }
     },
   });
