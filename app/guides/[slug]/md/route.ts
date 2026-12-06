@@ -2,8 +2,8 @@ import { connection } from "next/server";
 import { loadGuide, loadGuideVersion } from "@/lib/guides";
 import { loadLabGuide } from "@/lib/lab/load";
 import { renderLabMarkdown } from "@/lib/lab/markdown";
-import { DEFAULT_CHOICE, tierOf } from "@/lib/lab/path";
-import { DEFAULT_INPUTS } from "@/lib/lab/templates";
+import { defaultAnswers } from "@/lib/lab/path";
+import { defaultInputs } from "@/lib/lab/templates";
 import { renderMarkdown } from "@/lib/render/markdown";
 import { siteUrl } from "@/lib/site";
 
@@ -19,12 +19,10 @@ export async function GET(request: Request, ctx: RouteContext<"/guides/[slug]/md
   const timeline = version ? undefined : loadLabGuide(slug);
   if (timeline)
     return new Response(
-      renderLabMarkdown(
-        timeline,
-        { ...DEFAULT_CHOICE, tier: tierOf(timeline, DEFAULT_INPUTS.scopes) },
-        DEFAULT_INPUTS,
-        { url: `${siteUrl()}/guides/${slug}`, runbook: new URL(request.url).searchParams.has("runbook") },
-      ),
+      renderLabMarkdown(timeline, defaultAnswers(timeline), defaultInputs(timeline), {
+        url: `${siteUrl()}/guides/${slug}`,
+        runbook: new URL(request.url).searchParams.has("runbook"),
+      }),
       {
         headers: {
           "Content-Type": "text/markdown; charset=utf-8",

@@ -3,12 +3,11 @@ import { beginRun } from "@/lib/agent/begin-run";
 import { lookupError } from "@/lib/error-lookup";
 import { labSlugs, loadLabGuide } from "@/lib/lab/load";
 import { renderLabMarkdown } from "@/lib/lab/markdown";
-import { applies, DEFAULT_CHOICE, tierOf, validChoice } from "@/lib/lab/path";
-import { DEFAULT_INPUTS, fill } from "@/lib/lab/templates";
+import { applies, cleanAnswers, defaultAnswers, invalidReason } from "@/lib/lab/path";
+import { cleanInputs, defaultInputs, fill, fillValues } from "@/lib/lab/templates";
 import { listGuides, loadGuide, loadGuideVersion } from "@/lib/guides";
 import { renderMarkdown } from "@/lib/render/markdown";
 import { AccountType, AudienceStage } from "@/lib/schema/guide";
-import { ACCOUNT_TYPES, AUDIENCES } from "@/lib/schema/guide-v2";
 import { markdownUrl } from "@/lib/share";
 import type { Store } from "@/lib/store";
 
@@ -33,13 +32,16 @@ export const McpInputs = {
   find_error: z.object({ text: z.string().min(1).max(2000).describe("The OAuth error message or code, as shown.") }),
   get_setup_tasks: z.object({
     slug: z.string().min(1).max(80).describe("A timeline guide, e.g. 'gmail'."),
-    account: z.enum(ACCOUNT_TYPES).default("personal").describe("The Google account that owns the project."),
-    audience: z.enum(AUDIENCES).default("public").describe("testing (up to 100 users), internal, or public."),
-    scopes: z.array(z.string().max(200)).max(20).optional().describe("Full scope URLs; default gmail.readonly."),
-    appName: z.string().max(80).optional(),
-    domain: z.string().max(120).optional(),
-    supportEmail: z.string().max(120).optional(),
-    redirectUri: z.string().max(300).optional(),
+    answers: z
+      .record(z.string().max(40), z.array(z.string().max(300)).max(20))
+      .optional()
+      .describe(
+        'Answers by question ID, e.g. {"audience": ["testing"]}. Omitted questions use their defaults. Call without answers to see the questions and options.',
+      ),
+    details: z
+      .record(z.string().max(40), z.string().max(300))
+      .optional()
+      .describe('The developer\'s details by field ID, e.g. {"appName": "Inbox Pilot", "redirectUri": "…"}.'),
     stepId: z.string().max(80).optional().describe("Return only this step."),
   }),
   generate_guide: z.object({
@@ -84,8 +86,11 @@ export async function getGuideTool(i: z.infer<typeof McpInputs.get_guide>, env: 
   const timeline = i.version ? undefined : loadLabGuide(i.slug);
   if (timeline) {
     if (i.format === "json") return json({ source: "library", format: "timeline", guide: timeline });
-    const choice = { ...DEFAULT_CHOICE, tier: tierOf(timeline, DEFAULT_INPUTS.scopes) };
-    return text(renderLabMarkdown(timeline, choice, DEFAULT_INPUTS, { url: `${env.base}/guides/${i.slug}` }));
+    return text(
+      renderLabMarkdown(timeline, defaultAnswers(timeline), defaultInputs(timeline), {
+        url: `${env.base}/guides/${i.slug}`,
+      }),
+    );
   }
   const loaded = i.version ? await loadGuideVersion(i.slug, i.version, env.store) : await loadGuide(i.slug, env.store);
   if (!loaded) return text(`No guide for "${i.slug}". Call list_guides, or generate_guide for a new app.`, true);
@@ -117,18 +122,12 @@ export async function findErrorTool(i: z.infer<typeof McpInputs.find_error>, env
 export function getSetupTasksTool(i: z.infer<typeof McpInputs.get_setup_tasks>, env: Pick<McpEnv, "base">): Text {
   const g = loadLabGuide(i.slug);
   if (!g) return text(`No timeline guide for "${i.slug}". Available: ${labSlugs().join(", ")}.`, true);
-  const inputs = {
-    ...DEFAULT_INPUTS,
-    ...(i.scopes?.length ? { scopes: i.scopes } : {}),
-    ...(i.appName ? { appName: i.appName } : {}),
-    ...(i.domain ? { domain: i.domain } : {}),
-    ...(i.supportEmail ? { supportEmail: i.supportEmail } : {}),
-    ...(i.redirectUri ? { redirectUri: i.redirectUri } : {}),
-  };
-  const choice = { account: i.account, audience: i.audience, tier: tierOf(g, inputs.scopes) };
-  const valid = validChoice(choice);
-  if (!valid.ok) return text(valid.reason, true);
-  const f = (t: string) => fill(t, inputs);
+  const choice = cleanAnswers(g, { ...defaultAnswers(g), ...(i.answers ?? {}) });
+  const inputs = cleanInputs(g, { ...defaultInputs(g), ...(i.details ?? {}) });
+  const invalid = invalidReason(g, choice);
+  if (invalid) return text(invalid, true);
+  const filled = fillValues(g, inputs, choice);
+  const f = (t: string) => fill(t, filled);
   const steps = g.phases
     .flatMap((p) => p.steps.map((s) => ({ s, phase: p.title })))
     .filter(({ s }) => applies(s.when, choice))
@@ -153,7 +152,14 @@ export function getSetupTasksTool(i: z.infer<typeof McpInputs.get_setup_tasks>, 
   if (i.stepId && !picked.length) return text(`No step "${i.stepId}" on this path.`, true);
   return json({
     guide: `${env.base}/guides/${g.slug}`,
-    path: choice,
+    answers: choice,
+    questions: g.questions.map((q) => ({
+      id: q.id,
+      label: q.label,
+      kind: q.kind,
+      options: q.options.map((o) => ({ value: o.value, label: o.label })),
+    })),
+    details: g.fields.map((x) => ({ id: x.id, label: x.label, value: inputs[x.id] })),
     rules:
       "Do steps whose owner is your-agent, in order. Where stop is true, stop and hand back to the developer. Never accept terms, click Allow, publish, submit for review, enable billing, or read or store a client secret.",
     steps: picked,

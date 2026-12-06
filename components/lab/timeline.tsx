@@ -12,7 +12,7 @@ import type { LabStep } from "@/lib/schema/guide-v2";
 import { AgentHandoff } from "./agent-handoff";
 import { Artifacts } from "./artifacts";
 import { useLab } from "./lab-context";
-import { OWNER, OwnerChip } from "./owner";
+import { OWNER, OwnerChip, ownerLabel } from "./owner";
 import { StepHelp } from "./step-help";
 
 /**
@@ -48,7 +48,8 @@ export function Timeline() {
 function Step({ step }: { step: LabStep }) {
   const {
     guide,
-    inputs,
+    choice,
+    filled,
     number,
     done: doneIds,
     isOpen,
@@ -62,7 +63,7 @@ function Step({ step }: { step: LabStep }) {
   const n = number.get(step.id)!;
   const done = doneIds.includes(step.id);
   const open = isOpen(step.id);
-  const f = (t: string) => fill(t, inputs);
+  const f = (t: string) => fill(t, filled);
   const byId = new Map(step.claims.map((c) => [c.id, c]));
   const expect = [...step.actions].reverse().find((a) => a.expect)?.expect;
   const blockers = step.pitfalls.filter((p) => p.blocker).length;
@@ -103,7 +104,7 @@ function Step({ step }: { step: LabStep }) {
         </button>
       </h4>
       <div className="mt-1.5 flex flex-wrap items-center gap-2 pl-5 text-xs">
-        <OwnerChip owner={step.owner} />
+        <OwnerChip owner={step.owner} provider={guide.provider} />
         <span className="rounded-full border px-2 py-0.5">{fmtMinutes(step.time.activeMin)}</span>
         {step.time.waitDays?.[1] ? (
           <span className="rounded-full border border-sky-600 px-2 py-0.5">wait {fmtDays(step.time.waitDays)}</span>
@@ -129,7 +130,7 @@ function Step({ step }: { step: LabStep }) {
           <p className="mt-2 max-w-prose text-sm">{step.why}</p>
           {step.ownerWhy && (
             <p className="mt-0.5 max-w-prose text-xs text-muted-foreground">
-              Why {OWNER[step.owner].label.toLowerCase()}: {step.ownerWhy}
+              Why {ownerLabel(OWNER[step.owner].label, guide.provider).toLowerCase()}: {step.ownerWhy}
             </p>
           )}
 
@@ -222,7 +223,7 @@ function Step({ step }: { step: LabStep }) {
 
           {step.artifacts.length > 0 && (
             <div className="mt-3 max-w-3xl">
-              <Artifacts keys={step.artifacts} guide={guide} inputs={inputs} />
+              <Artifacts keys={step.artifacts} guide={guide} filled={filled} answers={choice} />
             </div>
           )}
 

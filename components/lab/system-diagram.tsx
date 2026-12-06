@@ -4,10 +4,10 @@ import { AlertTriangle, Info, ListChecks, X } from "lucide-react";
 import { Popover } from "radix-ui";
 import { useRef, useState } from "react";
 import { cn } from "cn";
-import { fmtDays, fmtMinutes, stepsFor, summarize, type PathChoice } from "@/lib/lab/path";
+import { fmtDays, fmtMinutes, stepsFor, summarize, type Answers } from "@/lib/lab/path";
 import { OWNERS, type LabGuide, type LabOwner, type LabStep } from "@/lib/schema/guide-v2";
 import { useLab } from "./lab-context";
-import { OWNER } from "./owner";
+import { OWNER, ownerLabel } from "./owner";
 
 const EFFORT_DOTS = { none: 0, low: 1, medium: 2, high: 3 } as const;
 /** Working minutes per day, to put hands-on time and waiting on one calendar axis. */
@@ -19,7 +19,7 @@ const WORKDAY_MIN = 6 * 60;
  * time goes. Selecting a node shows its time, effort and blockers; "Go to
  * step" jumps to it in the timeline. Everything is computed from the steps.
  */
-export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: PathChoice }) {
+export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Answers }) {
   const phases = stepsFor(guide, choice);
   const sum = summarize(guide, choice);
   const lanes = OWNERS.filter((o) => sum.byOwner[o] > 0);
@@ -107,7 +107,7 @@ export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Path
         </p>
       </div>
 
-      <Legend owners={lanes} />
+      <Legend owners={lanes} provider={guide.provider} />
       <div className="overflow-x-auto rounded-lg border">
         <table className="w-full min-w-[46rem] border-collapse text-sm">
           <caption className="sr-only">
@@ -133,7 +133,7 @@ export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Path
                   <th scope="row" className="p-2 text-left align-top text-xs font-medium">
                     <span className="inline-flex items-center gap-1">
                       <o.Icon className="size-3.5" aria-hidden="true" />
-                      {o.lane}
+                      {ownerLabel(o.lane, guide.provider)}
                     </span>
                   </th>
                   {phases.map((p) => (
@@ -282,13 +282,14 @@ function Effort({ level }: { level: LabStep["effort"] }) {
 }
 
 function Detail({ step, n, onClose }: { step: LabStep; n: number; onClose: () => void }) {
-  const { goTo } = useLab();
+  const { goTo, guide } = useLab();
+  const provider = guide.provider;
   const blockers = step.pitfalls.filter((p) => p.blocker);
   return (
     <div className={cn("rounded-lg border-l-4 p-3 text-sm", OWNER[step.owner].node)}>
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs text-muted-foreground">
-          Step {n} · {OWNER[step.owner].label}
+          Step {n} · {ownerLabel(OWNER[step.owner].label, provider)}
           {step.ownerWhy ? `: ${step.ownerWhy}` : ""}
         </p>
         <button
@@ -334,7 +335,7 @@ function Detail({ step, n, onClose }: { step: LabStep; n: number; onClose: () =>
   );
 }
 
-function Legend({ owners }: { owners: LabOwner[] }) {
+function Legend({ owners, provider }: { owners: LabOwner[]; provider: string }) {
   return (
     <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
       <span className="font-medium text-foreground">Key:</span>
@@ -343,7 +344,7 @@ function Legend({ owners }: { owners: LabOwner[] }) {
         return (
           <span key={o} className="inline-flex items-center gap-1">
             <span className={cn("size-3 rounded-sm border-l-4", x.node)} />
-            {x.label}
+            {ownerLabel(x.label, provider)}
           </span>
         );
       })}

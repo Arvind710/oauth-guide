@@ -1,133 +1,112 @@
 "use client";
 
 import { cn } from "cn";
-import { short, type LabInputs } from "@/lib/lab/templates";
-import { validChoice, type PathChoice } from "@/lib/lab/path";
-import type { LabGuide } from "@/lib/schema/guide-v2";
+import { invalidReason, type Answers } from "@/lib/lab/path";
+import type { LabGuide, Question } from "@/lib/schema/guide-v2";
 
-const TIER_STYLE = {
-  "non-sensitive": "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200",
-  sensitive: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
-  restricted: "bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-200",
+const TONE = {
+  low: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200",
+  medium: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
+  high: "bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-200",
 } as const;
 
-const TIER_MEANS = {
-  "non-sensitive": "No scope review.",
-  sensitive: "Public launch needs Google's verification.",
-  restricted: "Public launch needs verification and a yearly third-party security assessment.",
-} as const;
+const COUNT = ["no", "one", "two", "three", "four", "five", "six"];
 
-/** The four path decisions (step 1–4 of the timeline), as controls that drive the whole page. */
+/** The guide's questions, as controls that drive the whole page. */
 export function PathPicker({
   guide,
   choice,
-  inputs,
   onChoice,
-  onInputs,
 }: {
   guide: LabGuide;
-  choice: PathChoice;
-  inputs: LabInputs;
-  onChoice: (c: PathChoice) => void;
-  onInputs: (i: LabInputs) => void;
+  choice: Answers;
+  onChoice: (a: Answers) => void;
 }) {
-  const valid = validChoice(choice);
-  const toggle = (scope: string) => {
-    const scopes = inputs.scopes.includes(scope) ? inputs.scopes.filter((s) => s !== scope) : [...inputs.scopes, scope];
-    onInputs({ ...inputs, scopes }); // the tier follows from the scopes (computed by the parent)
-  };
+  const invalid = invalidReason(guide, choice);
+  const rating = guide.rating;
+  const level = rating?.levels.find((l) => l.value === choice.rating?.[0]);
+  const toneOf = (value?: string) => TONE[rating?.levels.find((l) => l.value === value)?.tone ?? "low"];
+  const n = guide.questions.length;
   return (
     <section aria-labelledby="path-h" className="rounded-lg border bg-muted/30 p-4">
       <h2 id="path-h" className="text-lg font-semibold">
-        Start here: three questions about your app
+        Start here: {COUNT[n] ?? n} question{n === 1 ? "" : "s"} about your app
       </h2>
       <p className="text-sm text-muted-foreground">
         Your answers decide which steps you need. The map, the times and the step list below all change to match.
       </p>
-      <div className="mt-3 grid gap-4 md:grid-cols-3">
-        <Radio
-          legend="Whose Google account will own the app?"
-          value={choice.account}
-          onChange={(account) => onChoice({ ...choice, account })}
-          options={[
-            ["personal", "Personal Google account"],
-            ["workspace", "Google Workspace account"],
-          ]}
-        />
-        <Radio
-          legend="Who will connect?"
-          value={choice.audience}
-          onChange={(audience) => onChoice({ ...choice, audience })}
-          options={[
-            ["testing", "Testers only (up to 100)"],
-            ["internal", "My organisation only"],
-            ["public", "Anyone (public launch)"],
-          ]}
-        />
-        <fieldset>
-          <legend className="text-sm font-medium">What does your agent need to do with Gmail?</legend>
-          <div className="mt-1.5 space-y-1">
-            {guide.scopes.map((s) => (
-              <label key={s.scope} className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={inputs.scopes.includes(s.scope)}
-                  onChange={() => toggle(s.scope)}
-                  className="size-4 accent-foreground"
-                />
-                <span>{s.label}</span>
-                <code className="text-xs text-muted-foreground">{short(s.scope)}</code>
-                <span className={cn("ml-auto rounded px-1.5 text-[11px] font-medium", TIER_STYLE[s.tier])}>
-                  {s.tier}
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
+      <div className={cn("mt-3 grid gap-4", n >= 3 ? "md:grid-cols-3" : n === 2 ? "md:grid-cols-2" : "")}>
+        {guide.questions.map((q) => (
+          <QuestionControl
+            key={q.id}
+            q={q}
+            value={choice[q.id] ?? []}
+            onChange={(v) => onChoice({ ...choice, [q.id]: v })}
+            badge={
+              q.id === rating?.question ? (o) => ({ text: o.rating ?? "", className: toneOf(o.rating) }) : undefined
+            }
+          />
+        ))}
       </div>
       <p className="mt-3 text-sm" aria-live="polite">
-        {!valid.ok ? (
-          <span className="font-medium text-rose-700 dark:text-rose-300">{valid.reason}</span>
-        ) : (
+        {invalid ? (
+          <span className="font-medium text-rose-700 dark:text-rose-300">{invalid}</span>
+        ) : rating && level ? (
           <>
-            Google rates this access as{" "}
-            <span className={cn("rounded px-1.5 font-medium", TIER_STYLE[choice.tier])}>{choice.tier}</span>.{" "}
-            {TIER_MEANS[choice.tier]}
-            {choice.audience !== "public" && choice.tier !== "non-sensitive" && " It doesn't apply to your audience."}
+            {rating.label} <span className={cn("rounded px-1.5 font-medium", TONE[level.tone])}>{level.value}</span>.{" "}
+            {level.means}
+            {rating.outside &&
+              level.value !== rating.levels[0].value &&
+              !Object.entries(rating.outside.when).every(([k, vs]) => (choice[k] ?? []).some((v) => vs.includes(v))) &&
+              ` ${rating.outside.text}`}
           </>
-        )}
+        ) : null}
       </p>
     </section>
   );
 }
 
-function Radio<T extends string>({
-  legend,
+function QuestionControl({
+  q,
   value,
-  options,
   onChange,
+  badge,
 }: {
-  legend: string;
-  value: T;
-  options: [T, string][];
-  onChange: (v: T) => void;
+  q: Question;
+  value: string[];
+  onChange: (v: string[]) => void;
+  badge?: (o: Question["options"][number]) => { text: string; className: string };
 }) {
+  const multi = q.kind === "multi";
+  const toggle = (v: string) =>
+    onChange(
+      multi
+        ? value.includes(v)
+          ? value.filter((x) => x !== v)
+          : q.options.map((o) => o.value).filter((x) => x === v || value.includes(x))
+        : [v],
+    );
   return (
     <fieldset>
-      <legend className="text-sm font-medium">{legend}</legend>
+      <legend className="text-sm font-medium">{q.label}</legend>
       <div className="mt-1.5 space-y-1">
-        {options.map(([v, label]) => (
-          <label key={v} className="flex items-center gap-2 text-sm">
-            <input
-              type="radio"
-              name={legend}
-              checked={value === v}
-              onChange={() => onChange(v)}
-              className="size-4 accent-foreground"
-            />
-            {label}
-          </label>
-        ))}
+        {q.options.map((o) => {
+          const b = badge?.(o);
+          return (
+            <label key={o.value} className="flex items-center gap-2 text-sm">
+              <input
+                type={multi ? "checkbox" : "radio"}
+                name={q.id}
+                checked={value.includes(o.value)}
+                onChange={() => toggle(o.value)}
+                className="size-4 accent-foreground"
+              />
+              <span>{o.label}</span>
+              {o.detail && <code className="text-xs text-muted-foreground">{o.detail}</code>}
+              {b && <span className={cn("ml-auto rounded px-1.5 text-[11px] font-medium", b.className)}>{b.text}</span>}
+            </label>
+          );
+        })}
       </div>
     </fieldset>
   );

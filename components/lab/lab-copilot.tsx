@@ -30,7 +30,7 @@ const SUGGESTIONS = ["What should I do next?", "Why does this step need me?", "D
 
 export function LabCopilotPanel() {
   const lab = useLab();
-  const { guide, choice, inputs, steps, number, current, goTo } = lab;
+  const { guide, choice, inputs, filled, steps, number, current, goTo } = lab;
   const [items, setItems] = useState<Item[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
@@ -95,7 +95,7 @@ export function LabCopilotPanel() {
         body: JSON.stringify({
           slug: guide.slug,
           messages: history(q),
-          choice: { account: choice.account, audience: choice.audience },
+          answers: choice,
           inputs,
           ...(at ? { stepId: at } : {}),
         }),
@@ -195,7 +195,7 @@ export function LabCopilotPanel() {
             <ItemView
               item={item}
               busy={!!busy}
-              fillText={(t) => fill(t, inputs)}
+              fillText={(t) => fill(t, filled)}
               number={number}
               onGo={goTo}
               onAsk={(q, at) => void callModel(q, at)}

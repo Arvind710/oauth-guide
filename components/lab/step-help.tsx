@@ -13,7 +13,7 @@ import { useLab } from "./lab-context";
  * Only when nothing matches does "Ask the copilot" send it, with the step.
  */
 export function StepHelp({ stepId }: { stepId: string }) {
-  const { guide, choice, inputs, number, goTo, ask, setHelpFor } = useLab();
+  const { guide, choice, filled, number, goTo, ask, setHelpFor } = useLab();
   const [text, setText] = useState("");
   const [hits, setHits] = useState<PitfallHit[] | null>(null);
   const n = number.get(stepId);
@@ -77,7 +77,7 @@ export function StepHelp({ stepId }: { stepId: string }) {
                       <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-rose-600" aria-label="blocker" />
                     )}
                     <span>
-                      {fill(h.what, inputs)}
+                      {fill(h.what, filled)}
                       {h.error && (
                         <>
                           {" "}
@@ -87,7 +87,7 @@ export function StepHelp({ stepId }: { stepId: string }) {
                     </span>
                   </p>
                   <p className="mt-1 text-muted-foreground">
-                    <strong className="text-foreground">Fix:</strong> {fill(h.fix, inputs)}
+                    <strong className="text-foreground">Fix:</strong> {fill(h.fix, filled)}
                   </p>
                   {h.stepId !== stepId && (
                     <button

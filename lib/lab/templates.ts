@@ -1,4 +1,5 @@
-import type { ArtifactKey, LabGuide } from "@/lib/schema/guide-v2";
+import type { LabGuide, OAuthSpec } from "@/lib/schema/guide-v2";
+import { chosenScopes, scopesOf, type Answers } from "./path";
 
 /**
  * Everything the guide writes for the developer, filled from their inputs.
@@ -6,43 +7,52 @@ import type { ArtifactKey, LabGuide } from "@/lib/schema/guide-v2";
  * templates use only each language's standard library so they run with no
  * install; the TypeScript one was run end to end in the hands-on session.
  */
-export interface LabInputs {
-  appName: string;
-  domain: string;
-  supportEmail: string;
-  redirectUri: string;
+/** The reader's details, by field ID (appName, redirectUri and whatever else the guide asks for). */
+export type LabInputs = Record<string, string>;
+
+export const defaultInputs = (g: LabGuide): LabInputs => Object.fromEntries(g.fields.map((f) => [f.id, f.default]));
+
+/** Keep only the guide's fields, as strings; fill gaps with the defaults. */
+export function cleanInputs(g: LabGuide, raw: unknown): LabInputs {
+  const base = defaultInputs(g);
+  if (!raw || typeof raw !== "object") return base;
+  return Object.fromEntries(
+    g.fields.map((f) => {
+      const v = (raw as Record<string, unknown>)[f.id];
+      return [f.id, typeof v === "string" ? v.slice(0, 500) : base[f.id]];
+    }),
+  );
+}
+
+/**
+ * Everything a {{placeholder}} can name: the reader's fields, a few derived
+ * values (origin, homepage, privacyUrl when there is a domain) and the chosen
+ * scopes. Computed once per render and passed to `fill`.
+ */
+export interface Filled {
+  values: Record<string, string>;
   scopes: string[];
-  /** What the agent does with the data, one sentence ("triages my inbox and drafts replies"). */
-  purpose: string;
 }
 
-export const DEFAULT_INPUTS: LabInputs = {
-  appName: "Acme Agent",
-  domain: "acme-agent.example",
-  supportEmail: "support@acme-agent.example",
-  redirectUri: "http://localhost:8787/oauth/callback",
-  scopes: ["https://www.googleapis.com/auth/gmail.readonly"],
-  purpose: "reads the user's recent email to summarise it and suggest replies",
-};
-
-/** Fill {{placeholders}} in step text and agent tasks. */
-export function fill(text: string, i: LabInputs): string {
+export function fillValues(g: LabGuide, i: LabInputs, answers: Answers): Filled {
+  const scopes = scopesOf(g, answers);
   const values: Record<string, string> = {
-    appName: i.appName,
-    domain: i.domain,
-    supportEmail: i.supportEmail,
-    redirectUri: i.redirectUri,
-    origin: originOf(i.redirectUri),
-    scopes: i.scopes.join(" "),
-    scopeList: i.scopes.map(short).join(", "),
-    homepage: `https://${i.domain}`,
-    privacyUrl: `https://${i.domain}/privacy`,
-    purpose: i.purpose,
+    ...i,
+    origin: originOf(i.redirectUri ?? ""),
+    scopes: scopes.join(g.oauth.scopeSeparator),
+    scopeList: scopes.map((s) => short(g, s)).join(", "),
+    ...(i.domain ? { homepage: `https://${i.domain}`, privacyUrl: `https://${i.domain}/privacy` } : {}),
   };
-  return text.replace(/\{\{(\w+)\}\}/g, (m, k: string) => values[k] ?? m);
+  return { values, scopes };
 }
 
-export const short = (scope: string) => scope.replace("https://www.googleapis.com/auth/", "");
+/** Fill {{placeholders}} in step text, agent tasks and URLs. Unknown names are left as they are. */
+export function fill(text: string, f: Filled): string {
+  return text.replace(/\{\{(\w+)\}\}/g, (m, k: string) => f.values[k] ?? m);
+}
+
+export const short = (g: LabGuide, scope: string) =>
+  g.oauth.scopePrefix ? scope.replace(g.oauth.scopePrefix, "") : scope;
 
 function originOf(uri: string): string {
   try {
@@ -63,7 +73,7 @@ function listenPort(uri: string): { port: number; path: string; local: boolean }
 }
 
 export interface Artifact {
-  key: ArtifactKey | `code-${string}`;
+  key: string;
   title: string;
   /** Who it's for and what to do with it. */
   use: string;
@@ -72,80 +82,122 @@ export interface Artifact {
   filename?: string;
 }
 
-export function codeArtifacts(g: LabGuide, i: LabInputs): Artifact[] {
+export function codeArtifacts(g: LabGuide, f: Filled): Artifact[] {
+  const stem = g.oauth.filename;
   return [
     {
       key: "code-ts",
       title: "TypeScript (Node 22.18+)",
       lang: "ts",
-      filename: "gmail-oauth.ts",
-      body: tsCode(g, i),
-      use: "Run with `node gmail-oauth.ts`. Node runs TypeScript directly; no packages to install.",
+      filename: `${stem}.ts`,
+      body: tsCode(g, f),
+      use: `Run with \`node ${stem}.ts\`. Node runs TypeScript directly; no packages to install.`,
     },
     {
       key: "code-python",
       title: "Python 3",
       lang: "python",
-      filename: "gmail_oauth.py",
-      body: pyCode(g, i),
-      use: "Run with `python3 gmail_oauth.py`. Standard library only.",
+      filename: `${stem.replace(/-/g, "_")}.py`,
+      body: pyCode(g, f),
+      use: `Run with \`python3 ${stem.replace(/-/g, "_")}.py\`. Standard library only.`,
     },
     {
       key: "code-curl",
       title: "curl",
       lang: "bash",
-      filename: "gmail-oauth.sh",
-      body: curlCode(g, i),
+      filename: `${stem}.sh`,
+      body: curlCode(g, f),
       use: "Each request by hand, to see exactly what goes over the wire.",
     },
   ];
 }
 
-function tsCode(g: LabGuide, i: LabInputs): string {
+/** The provider's endpoints with the reader's details filled in (e.g. a shop domain). */
+function urls(o: OAuthSpec, f: Filled) {
+  return {
+    authorize: fill(o.authorize, f),
+    token: fill(o.token, f),
+    revoke: o.revoke ? fill(o.revoke, f) : undefined,
+    api: fill(o.firstCall.url, f),
+  };
+}
+
+function tsCode(g: LabGuide, f: Filled): string {
+  const o = g.oauth;
+  const u = urls(o, f);
+  const i = f.values;
   const { port, path, local } = listenPort(i.redirectUri);
-  const extra = Object.entries(g.endpoints.extraAuthParams)
-    .map(([k, v]) => `\n  ${k}: ${JSON.stringify(v)},`)
+  const ID = `${o.envPrefix}_CLIENT_ID`;
+  const SECRET = `${o.envPrefix}_CLIENT_SECRET`;
+  const params = o.authParams
+    .map((p) => `\n  ${p.key}: ${JSON.stringify(p.value)},${p.comment ? ` // ${p.comment}` : ""}`)
     .join("");
-  return `// ${i.appName}: ${g.product} OAuth, end to end: consent → tokens → refresh → first API call.
-// Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in your shell first (never commit the secret), then:
-//   node gmail-oauth.ts
-import { createServer } from "node:http";
-import { createHash, randomBytes } from "node:crypto";
-
-const CLIENT_ID = process.env.GOOGLE_CLIENT_ID ?? "";
-const CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET ?? "";
-if (!CLIENT_ID || !CLIENT_SECRET) throw new Error("Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET");
-
-const REDIRECT_URI = ${JSON.stringify(i.redirectUri)}; // must match the client's Authorized redirect URI exactly
-const SCOPES = ${JSON.stringify(i.scopes.join(" "))};
-
-// state protects against forged callbacks; PKCE (verifier/challenge) protects the code in transit.
+  const pkceInit = o.pkce
+    ? `// state protects against forged callbacks; PKCE (verifier/challenge) protects the code in transit.
 const state = randomBytes(16).toString("hex");
 const verifier = randomBytes(32).toString("base64url");
-const challenge = createHash("sha256").update(verifier).digest("base64url");
+const challenge = createHash("sha256").update(verifier).digest("base64url");`
+    : `// state protects against forged callbacks.
+const state = randomBytes(16).toString("hex");`;
+  const pkceParams = o.pkce ? `\n  code_challenge: challenge,\n  code_challenge_method: "S256",` : "";
+  const tokenHeaders = [
+    `"Content-Type": ${o.tokenFormat === "json" ? `"application/json"` : `"application/x-www-form-urlencoded"`}`,
+    ...(o.tokenAcceptJson ? [`Accept: "application/json"`] : []),
+    ...(o.clientAuth === "basic"
+      ? [`Authorization: \`Basic \${Buffer.from(\`\${CLIENT_ID}:\${CLIENT_SECRET}\`).toString("base64")}\``]
+      : []),
+  ].join(", ");
+  const tokenFields =
+    o.clientAuth === "body" ? "client_id: CLIENT_ID, client_secret: CLIENT_SECRET, ...params" : "...params";
+  const tokenBody =
+    o.tokenFormat === "json" ? `JSON.stringify({ ${tokenFields} })` : `new URLSearchParams({ ${tokenFields} })`;
+  const apiHeaders = [
+    o.firstCall.authHeader === "Authorization"
+      ? "Authorization: `Bearer ${refreshed.access_token}`"
+      : `${JSON.stringify(o.firstCall.authHeader)}: refreshed.access_token`,
+    ...Object.entries(o.firstCall.headers).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`),
+  ].join(", ");
+  const apiInit = `${o.firstCall.method === "POST" ? `method: "POST", ` : ""}headers: { ${apiHeaders} }`;
+  const fields = o.firstCall.fields.map((x) => `${x}: profile.${x}`).join(", ");
+  const refresh = o.refresh
+    ? `    console.log("   Refresh token received:", Boolean(first.refresh_token), "(store it encrypted; it is the long-lived credential)");
+    // 2. Refresh, as your agent will whenever the access token (about an hour) expires.
+    const refreshed = first.refresh_token ? await token({ grant_type: "refresh_token", refresh_token: first.refresh_token }) : first;
+    console.log("2. Refreshed. New access token expires in", refreshed.expires_in, "s");`
+    : `    // 2. No refresh step: ${g.provider} issues no refresh token for this flow. Store the access token encrypted.
+    const refreshed = first;`;
+  return `// ${i.appName}: ${g.product} OAuth, end to end: consent → tokens${o.refresh ? " → refresh" : ""} → first API call.
+// Set ${ID} and ${SECRET} in your shell first (never commit the secret), then:
+//   node ${o.filename}.ts
+import { createServer } from "node:http";
+import { ${o.pkce ? "createHash, " : ""}randomBytes } from "node:crypto";
 
-const auth = new URL(${JSON.stringify(g.endpoints.authorize)});
+const CLIENT_ID = process.env.${ID} ?? "";
+const CLIENT_SECRET = process.env.${SECRET} ?? "";
+if (!CLIENT_ID || !CLIENT_SECRET) throw new Error("Set ${ID} and ${SECRET}");
+
+const REDIRECT_URI = ${JSON.stringify(i.redirectUri)}; // must match the client's Authorized redirect URI exactly
+const SCOPES = ${JSON.stringify(f.scopes.join(o.scopeSeparator))};
+
+${pkceInit}
+
+const auth = new URL(${JSON.stringify(u.authorize)});
 auth.search = new URLSearchParams({
   client_id: CLIENT_ID,
   redirect_uri: REDIRECT_URI,
   response_type: "code",
-  scope: SCOPES,
-  access_type: "offline", // ask for a refresh token
-  prompt: "consent", // a refresh token comes only with a consent screen
-  include_granted_scopes: "true",
-  state,
-  code_challenge: challenge,
-  code_challenge_method: "S256",${extra}
+  scope: SCOPES,${params}
+  state,${pkceParams}
 }).toString();
 
 async function token(params: Record<string, string>) {
-  const res = await fetch(${JSON.stringify(g.endpoints.token)}, {
+  const res = await fetch(${JSON.stringify(u.token)}, {
     method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ client_id: CLIENT_ID, client_secret: CLIENT_SECRET, ...params }),
+    headers: { ${tokenHeaders} },
+    body: ${tokenBody},
   });
   const body = await res.json();
-  if (!res.ok) throw new Error(\`token endpoint: \${body.error}: \${body.error_description ?? ""}\`);
+  if (${o.tokenAcceptJson ? "!res.ok || body.error" : "!res.ok"}) throw new Error(\`token endpoint: \${body.error}: \${body.error_description ?? ""}\`);
   return body as { access_token: string; refresh_token?: string; expires_in: number; scope: string };
 }
 
@@ -156,16 +208,13 @@ const server = createServer(async (req, res) => {
     if (url.searchParams.get("error")) throw new Error(\`consent: \${url.searchParams.get("error")}\`);
     if (url.searchParams.get("state") !== state) throw new Error("state mismatch: ignore this callback");
     // 1. Exchange the one-time code for tokens.
-    const first = await token({ grant_type: "authorization_code", code: url.searchParams.get("code") ?? "", redirect_uri: REDIRECT_URI, code_verifier: verifier });
-    console.log("1. Code exchanged. Scopes granted:", first.scope);
-    console.log("   Refresh token received:", Boolean(first.refresh_token), "(store it encrypted; it is the long-lived credential)");
-    // 2. Refresh, as your agent will whenever the access token (about an hour) expires.
-    const refreshed = first.refresh_token ? await token({ grant_type: "refresh_token", refresh_token: first.refresh_token }) : first;
-    console.log("2. Refreshed. New access token expires in", refreshed.expires_in, "s");
-    // 3. First API call: ${g.endpoints.firstCall.label}.
-    const api = await fetch(${JSON.stringify(g.endpoints.firstCall.url)}, { headers: { Authorization: \`Bearer \${refreshed.access_token}\` } });
+    const first = await token({ grant_type: "authorization_code", code: url.searchParams.get("code") ?? "", redirect_uri: REDIRECT_URI${o.pkce ? ", code_verifier: verifier" : ""} });
+    console.log(${o.grantedScope ? `"1. Code exchanged. Scopes granted:", first.scope` : `"1. Code exchanged."`});
+${refresh}
+    // 3. First API call: ${o.firstCall.label}.
+    const api = await fetch(${JSON.stringify(u.api)}, { ${apiInit} });
     const profile = await api.json();
-    console.log("3. ${g.endpoints.firstCall.label}:", api.status, api.ok ? { messagesTotal: profile.messagesTotal, threadsTotal: profile.threadsTotal } : profile);
+    console.log("3. ${o.firstCall.label}:", api.status, api.ok ? { ${fields} } : profile);
     res.writeHead(200, { "Content-Type": "text/plain" }).end("Connected. You can close this tab; see the terminal.");
   } catch (e) {
     console.error(String(e));
@@ -178,44 +227,73 @@ ${local ? `server.listen(${port}, () => console.log("Open this URL to connect:\\
 `;
 }
 
-function pyCode(g: LabGuide, i: LabInputs): string {
+function pyCode(g: LabGuide, f: Filled): string {
+  const o = g.oauth;
+  const u = urls(o, f);
+  const i = f.values;
   const { port, path } = listenPort(i.redirectUri);
-  const extra = Object.entries(g.endpoints.extraAuthParams)
-    .map(([k, v]) => `\n    ${JSON.stringify(k)}: ${JSON.stringify(v)},`)
+  const ID = `${o.envPrefix}_CLIENT_ID`;
+  const SECRET = `${o.envPrefix}_CLIENT_SECRET`;
+  const params = o.authParams
+    .map((p) => `\n    ${JSON.stringify(p.key)}: ${JSON.stringify(p.value)},${p.comment ? `  # ${p.comment}` : ""}`)
     .join("");
-  return `# ${i.appName}: ${g.product} OAuth, end to end: consent -> tokens -> refresh -> first API call.
-# Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in your shell first (never commit the secret), then:
-#   python3 gmail_oauth.py
+  const pkceInit = o.pkce
+    ? `\nverifier = secrets.token_urlsafe(32)
+challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()`
+    : "";
+  const pkceParams = o.pkce ? `\n    "code_challenge": challenge,\n    "code_challenge_method": "S256",` : "";
+  const fields =
+    o.clientAuth === "body" ? `{"client_id": CLIENT_ID, "client_secret": CLIENT_SECRET, **params}` : "params";
+  const data =
+    o.tokenFormat === "json" ? `json.dumps(${fields}).encode()` : `urllib.parse.urlencode(${fields}).encode()`;
+  const headers = [
+    ...(o.tokenFormat === "json" ? [`"Content-Type": "application/json"`] : []),
+    ...(o.tokenAcceptJson ? [`"Accept": "application/json"`] : []),
+    ...(o.clientAuth === "basic"
+      ? [`"Authorization": "Basic " + base64.b64encode(f"{CLIENT_ID}:{CLIENT_SECRET}".encode()).decode()`]
+      : []),
+  ];
+  const req = headers.length
+    ? `urllib.request.Request(${JSON.stringify(u.token)}, data=data, headers={${headers.join(", ")}})`
+    : `urllib.request.Request(${JSON.stringify(u.token)}, data=data)`;
+  const apiHeaders = [
+    o.firstCall.authHeader === "Authorization"
+      ? `"Authorization": f"Bearer {fresh['access_token']}"`
+      : `${JSON.stringify(o.firstCall.authHeader)}: fresh["access_token"]`,
+    ...Object.entries(o.firstCall.headers).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`),
+  ].join(", ");
+  const printFields = o.firstCall.fields.map((x) => `${JSON.stringify(x)}: p.get(${JSON.stringify(x)})`).join(", ");
+  const refresh = o.refresh
+    ? `            print("   Refresh token received:", "refresh_token" in first, "(store it encrypted)")
+            fresh = token({"grant_type": "refresh_token", "refresh_token": first["refresh_token"]}) if "refresh_token" in first else first
+            print("2. Refreshed. New access token expires in", fresh["expires_in"], "s")`
+    : `            fresh = first  # no refresh token for this flow: store the access token encrypted`;
+  return `# ${i.appName}: ${g.product} OAuth, end to end: consent -> tokens${o.refresh ? " -> refresh" : ""} -> first API call.
+# Set ${ID} and ${SECRET} in your shell first (never commit the secret), then:
+#   python3 ${o.filename.replace(/-/g, "_")}.py
 import base64, hashlib, json, os, secrets, urllib.error, urllib.parse, urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-CLIENT_ID = os.environ["GOOGLE_CLIENT_ID"]
-CLIENT_SECRET = os.environ["GOOGLE_CLIENT_SECRET"]
+CLIENT_ID = os.environ["${ID}"]
+CLIENT_SECRET = os.environ["${SECRET}"]
 REDIRECT_URI = ${JSON.stringify(i.redirectUri)}  # must match the client's Authorized redirect URI exactly
-SCOPES = ${JSON.stringify(i.scopes.join(" "))}
+SCOPES = ${JSON.stringify(f.scopes.join(o.scopeSeparator))}
 
-state = secrets.token_hex(16)
-verifier = secrets.token_urlsafe(32)
-challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+state = secrets.token_hex(16)${pkceInit}
 
-auth_url = ${JSON.stringify(g.endpoints.authorize)} + "?" + urllib.parse.urlencode({
+auth_url = ${JSON.stringify(u.authorize)} + "?" + urllib.parse.urlencode({
     "client_id": CLIENT_ID,
     "redirect_uri": REDIRECT_URI,
     "response_type": "code",
-    "scope": SCOPES,
-    "access_type": "offline",  # ask for a refresh token
-    "prompt": "consent",  # a refresh token comes only with a consent screen
-    "include_granted_scopes": "true",
-    "state": state,
-    "code_challenge": challenge,
-    "code_challenge_method": "S256",${extra}
+    "scope": SCOPES,${params}
+    "state": state,${pkceParams}
 })
 
 
 def token(params):
-    data = urllib.parse.urlencode({"client_id": CLIENT_ID, "client_secret": CLIENT_SECRET, **params}).encode()
+    data = ${data}
     try:
-        with urllib.request.urlopen(urllib.request.Request(${JSON.stringify(g.endpoints.token)}, data=data)) as r:
+        with urllib.request.urlopen(${req}) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         body = json.load(e)
@@ -233,15 +311,13 @@ class Callback(BaseHTTPRequestHandler):
                 raise RuntimeError(f"consent: {q['error']}")
             if q.get("state") != state:
                 raise RuntimeError("state mismatch: ignore this callback")
-            first = token({"grant_type": "authorization_code", "code": q.get("code", ""), "redirect_uri": REDIRECT_URI, "code_verifier": verifier})
-            print("1. Code exchanged. Scopes granted:", first["scope"])
-            print("   Refresh token received:", "refresh_token" in first, "(store it encrypted)")
-            fresh = token({"grant_type": "refresh_token", "refresh_token": first["refresh_token"]}) if "refresh_token" in first else first
-            print("2. Refreshed. New access token expires in", fresh["expires_in"], "s")
-            req = urllib.request.Request(${JSON.stringify(g.endpoints.firstCall.url)}, headers={"Authorization": f"Bearer {fresh['access_token']}"})
+            first = token({"grant_type": "authorization_code", "code": q.get("code", ""), "redirect_uri": REDIRECT_URI${o.pkce ? `, "code_verifier": verifier` : ""}})
+            print(${o.grantedScope ? `"1. Code exchanged. Scopes granted:", first["scope"]` : `"1. Code exchanged."`})
+${refresh}
+            req = urllib.request.Request(${JSON.stringify(u.api)}, ${o.firstCall.method === "POST" ? `method="POST", ` : ""}headers={${apiHeaders}})
             with urllib.request.urlopen(req) as r:
                 p = json.load(r)
-            print("3. ${g.endpoints.firstCall.label}:", r.status, {"messagesTotal": p.get("messagesTotal"), "threadsTotal": p.get("threadsTotal")})
+            print("3. ${o.firstCall.label}:", r.status, {${printFields}})
             self.send_response(200); self.end_headers(); self.wfile.write(b"Connected. See the terminal.")
         except Exception as e:  # noqa: BLE001
             print(e)
@@ -253,196 +329,116 @@ HTTPServer(("localhost", ${port}), Callback).handle_request()
 `;
 }
 
-function curlCode(g: LabGuide, i: LabInputs): string {
-  return `# ${i.appName}: ${g.product} OAuth by hand. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET first.
+function curlCode(g: LabGuide, f: Filled): string {
+  const o = g.oauth;
+  const u = urls(o, f);
+  const i = f.values;
+  const ID = `$${o.envPrefix}_CLIENT_ID`;
+  const SECRET = `$${o.envPrefix}_CLIENT_SECRET`;
+  const extra = o.authParams
+    .filter((p) => p.curl)
+    .map((p) => `&${p.key}=${encodeURIComponent(p.value)}`)
+    .join("");
+  const post = (pairs: [string, string][], out: string) => {
+    const head = [
+      `curl -s ${u.token}`,
+      ...(o.tokenAcceptJson ? [`-H "Accept: application/json"`] : []),
+      ...(o.clientAuth === "basic" ? [`-u "${ID}:${SECRET}"`] : []),
+    ];
+    const all: [string, string][] =
+      o.clientAuth === "body" ? [pairs[0], ["client_id", ID], ["client_secret", SECRET], ...pairs.slice(1)] : pairs;
+    const body =
+      o.tokenFormat === "json"
+        ? [
+            `-H "Content-Type: application/json"`,
+            `-d "$(jq -n ${all.map(([k, v]) => `--arg ${k} "${v}"`).join(" ")} '{${all.map(([k]) => `${k}: $${k}`).join(", ")}}')"`,
+          ]
+        : all.map(([k, v]) => `--data-urlencode "${k}=${v}"`);
+    return `${[...head, ...body].join(" \\\n  ")} | ${out}`;
+  };
+  const tokenVar = o.refresh ? ".refresh_token" : ".access_token";
+  const authHeader =
+    o.firstCall.authHeader === "Authorization"
+      ? `-H "Authorization: Bearer $(jq -r .access_token tokens.json)"`
+      : `-H "${o.firstCall.authHeader}: $(jq -r .access_token tokens.json)"`;
+  const apiHeaders = [
+    ...(o.firstCall.method === "POST" ? ["-X POST"] : []),
+    authHeader,
+    ...Object.entries(o.firstCall.headers).map(([k, v]) => `-H "${k}: ${v}"`),
+  ].join(" ");
+  const n = o.refresh ? 4 : 3;
+  return `# ${i.appName}: ${g.product} OAuth by hand. Set ${ID.slice(1)} and ${SECRET.slice(1)} first.
 REDIRECT_URI=${shq(i.redirectUri)}
-SCOPES=${shq(i.scopes.join(" "))}
+SCOPES=${shq(f.scopes.join(o.scopeSeparator))}
 
 # 1. Open this URL and consent. The browser then shows "This site can't be reached" (nothing listens
 #    on the redirect URI): that's expected. Copy the "code" parameter from the address bar.
-echo "${g.endpoints.authorize}?client_id=$GOOGLE_CLIENT_ID&redirect_uri=$(printf %s "$REDIRECT_URI" | jq -sRr @uri)&response_type=code&access_type=offline&prompt=consent&scope=$(printf %s "$SCOPES" | jq -sRr @uri)"
+echo "${u.authorize}?client_id=${ID}&redirect_uri=$(printf %s "$REDIRECT_URI" | jq -sRr @uri)&response_type=code${extra}&scope=$(printf %s "$SCOPES" | jq -sRr @uri)"
 read -r -p "Paste the code: " CODE
 
 # 2. Exchange the code for tokens (within a few minutes; codes are one-time).
-curl -s ${g.endpoints.token} \\
-  --data-urlencode "code=$CODE" \\
-  --data-urlencode "client_id=$GOOGLE_CLIENT_ID" \\
-  --data-urlencode "client_secret=$GOOGLE_CLIENT_SECRET" \\
-  --data-urlencode "redirect_uri=$REDIRECT_URI" \\
-  --data-urlencode "grant_type=authorization_code" | tee tokens.json | jq '{scope, expires_in, has_refresh: (.refresh_token != null)}'
-
+${post(
+  [
+    ["code", "$CODE"],
+    ["redirect_uri", "$REDIRECT_URI"],
+    ["grant_type", "authorization_code"],
+  ],
+  `tee tokens.json | jq '{scope, expires_in, has_refresh: (.refresh_token != null)}'`,
+)}
+${
+  o.refresh
+    ? `
 # 3. Refresh.
-curl -s ${g.endpoints.token} \\
-  --data-urlencode "refresh_token=$(jq -r .refresh_token tokens.json)" \\
-  --data-urlencode "client_id=$GOOGLE_CLIENT_ID" \\
-  --data-urlencode "client_secret=$GOOGLE_CLIENT_SECRET" \\
-  --data-urlencode "grant_type=refresh_token" | jq '{expires_in}'
-
-# 4. First API call: ${g.endpoints.firstCall.label}.
-curl -s -H "Authorization: Bearer $(jq -r .access_token tokens.json)" ${g.endpoints.firstCall.url} | jq '{messagesTotal, threadsTotal}'
-${g.endpoints.revoke ? `\n# Done testing? Revoke the grant (expect HTTP 200), then delete tokens.json.\ncurl -s -o /dev/null -w "revoke: HTTP %{http_code}\\n" --data-urlencode "token=$(jq -r .refresh_token tokens.json)" ${g.endpoints.revoke} && rm tokens.json\n` : ""}`;
+${post(
+  [
+    ["refresh_token", "$(jq -r .refresh_token tokens.json)"],
+    ["grant_type", "refresh_token"],
+  ],
+  `jq '{expires_in}'`,
+)}
+`
+    : ""
+}
+# ${n}. First API call: ${o.firstCall.label}.
+curl -s ${apiHeaders} ${u.api} | jq '{${o.firstCall.fields.join(", ")}}'
+${u.revoke ? `\n# Done testing? Revoke the grant (expect HTTP 200), then delete tokens.json.\ncurl -s -o /dev/null -w "revoke: HTTP %{http_code}\\n" --data-urlencode "token=$(jq -r ${tokenVar} tokens.json)" ${u.revoke} && rm tokens.json\n` : ""}`;
 }
 
 const shq = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`;
 
-/** The non-code artifacts, by key. Text the developer reviews, edits and sends or pastes. */
-export function textArtifact(key: Exclude<ArtifactKey, "code">, g: LabGuide, i: LabInputs): Artifact {
-  const scopes = g.scopes.filter((s) => i.scopes.includes(s.scope));
-  switch (key) {
-    case "config":
-      return {
-        key,
-        lang: "text",
-        title: "Values to paste into the console",
-        use: "Each line is a console field and the exact value to enter.",
-        body: [
-          "Branding",
-          `  App name: ${i.appName}`,
-          `  User support email: pick your Google account, or a Google Group you manage (it is a dropdown)`,
-          `  App home page: https://${i.domain}`,
-          `  App privacy policy link: https://${i.domain}/privacy`,
-          `  Authorized domains: ${i.domain}`,
-          `  Developer contact email: ${i.supportEmail}   (press Enter to make it a chip)`,
-          "Data access (scopes)",
-          ...scopes.map((s) => `  ${s.scope}   (${s.tier})`),
-          "Clients › Create client",
-          "  Application type: Web application",
-          `  Name: ${i.appName} web`,
-          `  Authorized JavaScript origins: (leave empty for a server-side flow)`,
-          `  Authorized redirect URIs: ${i.redirectUri}`,
-        ].join("\n"),
-      };
-    case "limited-use":
-      return {
-        key,
-        lang: "text",
-        title: "Limited Use disclosure",
-        use: "Put this on your homepage or privacy policy, where users can see it. Google's pages read do not prescribe exact wording; this is the wording developers commonly use.",
-        body: `${i.appName}'s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy (https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.`,
-      };
-    case "privacy-section":
-      return {
-        key,
-        lang: "markdown",
-        title: "Privacy policy section: Google user data",
-        use: "Add to the privacy policy hosted on your homepage's domain. Google rejects generic policies that never mention Google user data. Have it reviewed; this is a starting draft, not legal advice.",
-        body: `## Google user data
-
-${i.appName} accesses your Gmail data only after you connect your Google account and grant permission.
-
-**What we access.** ${scopes.map((s) => `${s.label} (\`${short(s.scope)}\`)`).join("; ")}.
-
-**How we use it.** ${i.appName} ${i.purpose}. We use Google user data only to provide and improve these user-facing features.
-
-**Storage.** We store OAuth tokens encrypted at rest. We keep message content only as long as needed to provide the feature, and delete it when you disconnect.
-
-**Sharing.** We do not sell Google user data, use it for advertising, or let humans read it, except with your consent, for security purposes, to comply with law, or when aggregated and anonymised for internal operations.
-
-**Your control.** Disconnect at any time in ${i.appName}'s settings or at https://myaccount.google.com/permissions; we then delete your tokens and stored Gmail data.
-
-${i.appName}'s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.
-
-Contact: ${i.supportEmail}`,
-      };
-    case "justification":
-      return {
-        key,
-        lang: "text",
-        title: "Scope justifications for the verification form",
-        use: "One per scope. Google asks why each scope is needed and why a narrower one won't do. Edit the feature names to match your app.",
-        body: scopes
-          .map((s) => {
-            const narrower = g.scopes.filter(
-              (o) => o.tier !== "restricted" && o.scope !== s.scope && rank(o.tier) < rank(s.tier),
-            );
-            return `${short(s.scope)} (${s.tier})
-Feature: ${i.appName} ${i.purpose}. This feature ${s.use}.
-Why narrower scopes are not enough: ${narrower.length ? narrower.map((n) => `${short(n.scope)} only ${n.use}`).join("; ") : "no narrower Gmail scope provides this access"}, which does not cover this feature.
+/** The guide's drafts, filled: {{field}} placeholders plus lists computed from the chosen scopes. */
+export function textArtifact(key: string, g: LabGuide, f: Filled, answers: Answers): Artifact | undefined {
+  const d = g.drafts.find((x) => x.key === key);
+  if (!d) return undefined;
+  const chosen = chosenScopes(g, answers);
+  const levels = g.rating?.levels.map((l) => l.value) ?? [];
+  const rank = (r?: string) => levels.indexOf(r ?? "");
+  const top = levels.at(-1);
+  const sh = (v: string) => short(g, v);
+  const lists: Record<string, (arg?: number) => string> = {
+    scopeShortList: () => chosen.map((s) => sh(s.value)).join(", "),
+    scopeLabelList: () => chosen.map((s) => `${s.label} (\`${sh(s.value)}\`)`).join("; "),
+    scopeConfigLines: () => chosen.map((s) => `  ${s.value}   (${s.rating})`).join("\n"),
+    scopeDemoSteps: (start = 1) =>
+      chosen.map((s, n) => `${start + n}. Show the feature that uses \`${sh(s.value)}\`: ${s.use}.`).join("\n"),
+    afterScopeDemo: (start = 1) => String(start + chosen.length),
+    scopeJustifications: () => {
+      const all = g.questions.find((q) => q.id === g.rating?.question)?.options ?? [];
+      return chosen
+        .map((s) => {
+          const narrower = all.filter(
+            (o) => o.rating !== top && o.value !== s.value && rank(o.rating) < rank(s.rating),
+          );
+          return `${sh(s.value)} (${s.rating})
+Feature: ${f.values.appName} ${f.values.purpose}. This feature ${s.use}.
+Why narrower scopes are not enough: ${narrower.length ? narrower.map((x) => `${sh(x.value)} only ${x.use}`).join("; ") : `no narrower ${g.product} scope provides this access`}, which does not cover this feature.
 Where it appears in the demo video: [timestamp]`;
-          })
-          .join("\n\n"),
-      };
-    case "video-script":
-      return {
-        key,
-        lang: "markdown",
-        title: "Demo video shot list",
-        use: "Record in English, show the real app, upload as an unlisted video and paste the link into the form.",
-        body: `1. Open https://${i.domain} and show the app name **${i.appName}** and the privacy policy link.
-2. Start "Connect Gmail" in the app.
-3. Show the browser address bar on Google's consent screen (it carries your client ID), then the full consent screen with the app name and every requested scope.
-4. Grant access.
-${scopes.map((s, n) => `${5 + n}. Show the feature that uses \`${short(s.scope)}\`: ${s.use}.`).join("\n")}
-${5 + scopes.length}. Show where a user disconnects, and say what happens to their data.`,
-      };
-    case "pilot-brief":
-      return {
-        key,
-        lang: "text",
-        title: "Message to pilot users (before they connect)",
-        use: "Send to each test user. Without it, many click 'Back to safety' on Google's warning.",
-        body: `Hi,
-
-Thanks for trying ${i.appName}. When you click "Connect Gmail", Google will show a screen saying "Google hasn't verified this app" because we're still in testing. That's expected for apps in testing.
-
-To continue: check the app name says ${i.appName}, click "Continue", then review and allow the permissions. ${i.appName} ${i.purpose}.
-
-Access expires after 7 days while we're in testing, so you may be asked to reconnect. You can remove access any time at https://myaccount.google.com/permissions.
-
-Questions: ${i.supportEmail}`,
-      };
-    case "admin-note":
-      return {
-        key,
-        lang: "text",
-        title: "Note to a customer's Google Workspace admin",
-        use: "Forward to a customer whose users get admin_policy_enforced or can't connect.",
-        body: `Subject: Allow ${i.appName} to access Gmail for your users
-
-Hi,
-
-Some of your users want to connect ${i.appName} to Gmail. Your Google Workspace settings currently block it. To allow it:
-
-1. Admin console › Security › Access and data control › API controls › Manage App Access.
-2. Find ${i.appName} by name or by OAuth client ID [paste your client ID].
-3. Set access to Trusted (or Limited, if your policy allows unrestricted services only).
-
-What ${i.appName} accesses: ${scopes.map((s) => short(s.scope)).join(", ")}. It ${i.purpose}. Privacy policy: https://${i.domain}/privacy.
-
-Questions: ${i.supportEmail}`,
-      };
-    case "reviewer-reply":
-      return {
-        key,
-        lang: "text",
-        title: "Reply to a Google reviewer",
-        use: "Reply on the same email thread. Answer each point they raise, in order; change only what they asked about.",
-        body: `Hello,
-
-Thank you for reviewing ${i.appName} (project [project ID]). Point by point:
-
-1. [Their point]: [what you changed, with the exact URL or timestamp]
-2. [Their point]: [...]
-
-Scopes requested: ${scopes.map((s) => short(s.scope)).join(", ")}. Each is used as shown in the demo video at [timestamps]; we chose them because ${i.appName} ${i.purpose} and no narrower scope supports this.
-
-Homepage: https://${i.domain} · Privacy policy: https://${i.domain}/privacy
-
-Best regards,
-[Name], ${i.appName}`,
-      };
-    case "dns-record":
-      return {
-        key,
-        lang: "text",
-        title: "DNS record for domain verification",
-        use: "Search Console gives you the exact token; add it as a TXT record at your DNS provider, then click Verify.",
-        body: `Type: TXT
-Host / name: @ (the root of ${i.domain})
-Value: google-site-verification=<token from Search Console>
-TTL: default`,
-      };
-  }
+        })
+        .join("\n\n");
+    },
+  };
+  const body = d.body.replace(/\{\{(\w+)(?::(\d+))?\}\}/g, (m, k: string, arg?: string) =>
+    lists[k] ? lists[k](arg ? Number(arg) : undefined) : (f.values[k] ?? m),
+  );
+  return { key: d.key, lang: d.lang, title: d.title, use: d.use, body };
 }
-
-const rank = (t: string) => ["non-sensitive", "sensitive", "restricted"].indexOf(t);

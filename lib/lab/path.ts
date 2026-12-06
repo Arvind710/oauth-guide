@@ -1,38 +1,73 @@
-import type { ACCOUNT_TYPES, AUDIENCES, LabGuide, LabOwner, LabStep, PathFilter, TIERS } from "@/lib/schema/guide-v2";
+import type { LabGuide, LabOwner, LabStep, PathFilter } from "@/lib/schema/guide-v2";
 
-export interface PathChoice {
-  account: (typeof ACCOUNT_TYPES)[number];
-  audience: (typeof AUDIENCES)[number];
-  tier: (typeof TIERS)[number];
+/**
+ * The reader's answers, by question ID (single-choice answers hold one
+ * value), plus the derived `rating`: the strictest level among the options
+ * chosen in the guide's rated question.
+ */
+export type Answers = Record<string, string[]>;
+
+/** The answers each question starts with, with the rating derived. */
+export function defaultAnswers(guide: LabGuide): Answers {
+  return withRating(guide, Object.fromEntries(guide.questions.map((q) => [q.id, q.default])));
 }
 
-export const DEFAULT_CHOICE: PathChoice = { account: "personal", audience: "public", tier: "restricted" };
-
-/** Highest tier among the chosen scopes; non-sensitive when none are chosen. */
-export function tierOf(guide: LabGuide, scopes: string[]): PathChoice["tier"] {
-  const order = ["non-sensitive", "sensitive", "restricted"] as const;
+/** Add (or recompute) the derived rating. */
+export function withRating(guide: LabGuide, answers: Answers): Answers {
+  const r = guide.rating;
+  if (!r) return answers;
+  const order = r.levels.map((l) => l.value);
+  const q = guide.questions.find((x) => x.id === r.question);
   let best = 0;
-  for (const s of guide.scopes) if (scopes.includes(s.scope)) best = Math.max(best, order.indexOf(s.tier));
-  return order[best];
+  for (const o of q?.options ?? [])
+    if (answers[r.question]?.includes(o.value)) best = Math.max(best, order.indexOf(o.rating ?? order[0]));
+  return { ...answers, rating: [order[best]] };
 }
 
-export function applies(when: PathFilter | undefined, c: PathChoice): boolean {
+/** The values chosen in the rated question (usually scopes), in option order. */
+export function scopesOf(guide: LabGuide, answers: Answers): string[] {
+  const q = guide.rating?.question;
+  return q ? (answers[q] ?? []) : [];
+}
+
+/** The chosen options of the rated question, with their details. */
+export function chosenScopes(guide: LabGuide, answers: Answers) {
+  const q = guide.questions.find((x) => x.id === guide.rating?.question);
+  return (q?.options ?? []).filter((o) => answers[q!.id]?.includes(o.value));
+}
+
+/** The answers in words: "Who will connect? Anyone (public launch) · …", plus the rating. */
+export function describeAnswers(guide: LabGuide, a: Answers): string {
+  const parts = guide.questions.map((q) => {
+    const labels = q.options.filter((o) => a[q.id]?.includes(o.value)).map((o) => o.detail ?? o.label);
+    return `${q.label} ${labels.length ? labels.join(", ") : "none"}`;
+  });
+  if (guide.rating && a.rating?.[0]) parts.push(`${guide.rating.label}: ${a.rating[0]}`);
+  return parts.join(" · ");
+}
+
+export function applies(when: PathFilter | undefined, a: Answers): boolean {
   if (!when) return true;
-  return (
-    (!when.account || when.account.includes(c.account)) &&
-    (!when.audience || when.audience.includes(c.audience)) &&
-    (!when.tier || when.tier.includes(c.tier))
-  );
+  return Object.entries(when).every(([k, vs]) => (a[k] ?? []).some((v) => vs.includes(v)));
 }
 
-/** A personal account has no Internal path (GC7): the internal audience needs a Workspace. */
-export function validChoice(c: PathChoice): { ok: true } | { ok: false; reason: string } {
-  if (c.audience === "internal" && c.account === "personal")
-    return {
-      ok: false,
-      reason: "Internal apps need a Google Workspace organisation; a personal account can't make the app internal.",
-    };
-  return { ok: true };
+/** Why this combination of answers can't happen, if it can't (e.g. a personal Google account has no Internal option). */
+export function invalidReason(guide: LabGuide, a: Answers): string | undefined {
+  return guide.invalid.find((r) => applies(r.when, a))?.reason;
+}
+
+/** Keep only known questions and options; fill gaps with the defaults. Used for stored and posted answers. */
+export function cleanAnswers(guide: LabGuide, raw: unknown): Answers {
+  const base = defaultAnswers(guide);
+  if (!raw || typeof raw !== "object") return base;
+  const out: Answers = {};
+  for (const q of guide.questions) {
+    const v = (raw as Record<string, unknown>)[q.id];
+    const ok = Array.isArray(v) ? v.filter((x): x is string => q.options.some((o) => o.value === x)) : null;
+    out[q.id] =
+      ok && (q.kind === "multi" || ok.length === 1) ? (q.kind === "single" ? ok.slice(0, 1) : ok) : base[q.id];
+  }
+  return withRating(guide, out);
 }
 
 interface Span {
@@ -58,7 +93,7 @@ export interface PathSummary {
   blockers: { stepId: string; title: string; what: string; fix: string }[];
 }
 
-export function stepsFor(guide: LabGuide, c: PathChoice) {
+export function stepsFor(guide: LabGuide, c: Answers) {
   return guide.phases
     .map((p) => ({ ...p, steps: p.steps.filter((s) => applies(s.when, c)) }))
     .filter((p) => p.steps.length > 0);
@@ -66,7 +101,7 @@ export function stepsFor(guide: LabGuide, c: PathChoice) {
 
 const add = (a: [number, number], b: readonly [number, number]): [number, number] => [a[0] + b[0], a[1] + b[1]];
 
-export function summarize(guide: LabGuide, c: PathChoice): PathSummary {
+export function summarize(guide: LabGuide, c: Answers): PathSummary {
   const phases = stepsFor(guide, c);
   const steps: LabStep[] = phases.flatMap((p) => p.steps);
   const span = (kinds: string[]): Span => {
@@ -158,25 +193,26 @@ export interface KeyFigure {
 }
 
 /** The three figures at the top of a guide: time to a first connection, time to launch, and the share only you can do. */
-export function keyFigures(guide: LabGuide, c: PathChoice): KeyFigure[] {
+export function keyFigures(guide: LabGuide, c: Answers): KeyFigure[] {
   const sum = summarize(guide, c);
   const first: KeyFigure = {
     value: aboutMinutes(sum.firstConnection.activeMin),
     note: "to your first working connection",
     exact: `${fmtMinutes(sum.firstConnection.activeMin)} hands-on, no waiting`,
   };
+  const as = guide.launch.as.labels[c[guide.launch.as.question]?.[0] ?? ""] ?? "";
   const launch: KeyFigure =
-    c.audience === "testing"
-      ? { value: "No review", note: "testers only: Google doesn't review the app" }
+    guide.launch.none && guide.launch.noneWhen && applies(guide.launch.noneWhen, c)
+      ? { ...guide.launch.none }
       : sum.launch.waitDays[1]
         ? {
             value: fmtDaysLong(sum.launch.waitDays),
-            note: `to launch ${c.audience === "public" ? "publicly" : "to your organisation"}, mostly waiting on ${guide.provider}`,
+            note: `to launch ${as}, mostly waiting on ${guide.provider}`,
             exact: `${fmtDays(sum.launch.waitDays)} waiting, plus ${fmtMinutes(sum.launch.activeMin)} of work`,
           }
         : {
             value: fmtMinutes(sum.launch.activeMin),
-            note: `to launch ${c.audience === "public" ? "publicly" : "to your organisation"}; no ${guide.provider} review`,
+            note: `to launch ${as}; no ${guide.provider} review`,
           };
   const you: KeyFigure = {
     value: `${sum.byOwner["you-only"]} of ${sum.steps} steps`,

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { applies, fmtMinutes } from "@/lib/lab/path";
-import { DEFAULT_INPUTS, fill } from "@/lib/lab/templates";
+import { fill } from "@/lib/lab/templates";
 import { OwnerChip } from "./owner";
 import { useLab } from "./lab-context";
 import { PathPicker } from "./path-picker";
@@ -17,12 +17,12 @@ import { Timeline } from "./timeline";
  * details → where you are → every step. State lives in LabProvider.
  */
 export function LabGuideView() {
-  const { guide, choice, setChoice, inputs, setInputs } = useLab();
+  const { guide, choice, setChoice } = useLab();
 
   return (
     <div className="space-y-10">
       <div id="path" className="scroll-mt-20">
-        <PathPicker guide={guide} choice={choice} inputs={inputs} onChoice={setChoice} onInputs={setInputs} />
+        <PathPicker guide={guide} choice={choice} onChoice={setChoice} />
       </div>
 
       <div id="glance" className="scroll-mt-20">
@@ -42,7 +42,7 @@ export function LabGuideView() {
 
 /** What to have before starting; each item explains in place how to get it, without leaving the page. */
 function HaveReady() {
-  const { guide, choice, inputs, steps, number, done, goTo } = useLab();
+  const { guide, choice, filled, steps, number, done, goTo } = useLab();
   const prereqs = guide.prerequisites.filter((p) => applies(p.when, choice));
   return (
     <section id="before" aria-labelledby="before-h" className="scroll-mt-20">
@@ -73,12 +73,12 @@ function HaveReady() {
                     <div className="rounded-md border p-2">
                       <p className="flex flex-wrap items-center gap-2 text-xs">
                         <span className="font-medium">How to get it: step {number.get(step.id)}</span>
-                        <OwnerChip owner={step.owner} />
+                        <OwnerChip owner={step.owner} provider={guide.provider} />
                         <span className="text-muted-foreground">{fmtMinutes(step.time.activeMin)}</span>
                       </p>
                       <p className="mt-1">{step.title}</p>
                       {step.actions[0] && (
-                        <p className="mt-1 text-muted-foreground">{fill(step.actions[0].do, inputs)}</p>
+                        <p className="mt-1 text-muted-foreground">{fill(step.actions[0].do, filled)}</p>
                       )}
                       <button
                         type="button"
@@ -99,17 +99,15 @@ function HaveReady() {
   );
 }
 
-const EXAMPLE_FIELDS = ["appName", "domain", "supportEmail", "redirectUri", "purpose"] as const;
-
 /**
  * The developer's app details, typed once and used everywhere. Open while
  * they are still the examples; once changed, folded to one line so the
  * steps move up.
  */
 function AppDetails() {
-  const { inputs, setInputs } = useLab();
+  const { guide, inputs, setInputs } = useLab();
   const [editing, setEditing] = useState(false);
-  const isExample = EXAMPLE_FIELDS.every((k) => inputs[k] === DEFAULT_INPUTS[k]);
+  const isExample = guide.fields.every((f) => inputs[f.id] === f.default);
   const open = editing || isExample;
   return (
     <section id="details" aria-labelledby="inputs-h" className="scroll-mt-20 rounded-lg border p-4">
@@ -143,35 +141,25 @@ function AppDetails() {
             </p>
           )}
           <div className="mt-3 grid gap-3 sm:grid-cols-2" onFocus={() => setEditing(true)}>
-            <Field label="App name" value={inputs.appName} onChange={(appName) => setInputs({ ...inputs, appName })} />
-            <Field
-              label="Your domain"
-              value={inputs.domain}
-              onChange={(domain) => setInputs({ ...inputs, domain })}
-              placeholder="example.com"
-            />
-            <Field
-              label="Support email"
-              value={inputs.supportEmail}
-              onChange={(supportEmail) => setInputs({ ...inputs, supportEmail })}
-            />
-            <Field
-              label="Redirect URI (where Google sends users back to your app)"
-              value={inputs.redirectUri}
-              onChange={(redirectUri) => setInputs({ ...inputs, redirectUri })}
-            />
-            <div className="sm:col-span-2">
-              <Field
-                label="What your agent does with Gmail (one sentence, after the app name)"
-                value={inputs.purpose}
-                onChange={(purpose) => setInputs({ ...inputs, purpose })}
-              />
-            </div>
+            {guide.fields.map((f) => (
+              <div key={f.id} className={f.wide ? "sm:col-span-2" : undefined}>
+                <Field
+                  label={f.label}
+                  value={inputs[f.id] ?? ""}
+                  placeholder={f.placeholder}
+                  onChange={(v) => setInputs({ ...inputs, [f.id]: v })}
+                />
+              </div>
+            ))}
           </div>
         </>
       ) : (
         <p className="mt-2 truncate font-mono text-xs text-muted-foreground">
-          {[inputs.appName, inputs.domain, inputs.supportEmail, inputs.redirectUri].filter(Boolean).join(" · ")}
+          {guide.fields
+            .filter((f) => !f.wide)
+            .map((f) => inputs[f.id])
+            .filter(Boolean)
+            .join(" · ")}
         </p>
       )}
     </section>

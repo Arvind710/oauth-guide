@@ -1,6 +1,6 @@
 import type { LabGuide } from "@/lib/schema/guide-v2";
-import { fmtDays, fmtMinutes, stepsFor, summarize, type PathChoice } from "./path";
-import { fill, type LabInputs } from "./templates";
+import { describeAnswers, fmtDays, fmtMinutes, stepsFor, summarize, type Answers } from "./path";
+import { fill, fillValues, type LabInputs } from "./templates";
 
 /**
  * The timeline guide as Markdown, for one path and one set of details: what
@@ -18,11 +18,12 @@ const OWNER_MD: Record<string, string> = {
 
 export function renderLabMarkdown(
   g: LabGuide,
-  choice: PathChoice,
+  choice: Answers,
   inputs: LabInputs,
   opts: { url?: string; runbook?: boolean } = {},
 ): string {
-  const f = (t: string) => fill(t, inputs);
+  const filled = fillValues(g, inputs, choice);
+  const f = (t: string) => fill(t, filled);
   const sum = summarize(g, choice);
   const out: string[] = [];
   out.push(
@@ -30,9 +31,7 @@ export function renderLabMarkdown(
   );
   out.push("");
   if (opts.url) out.push(`Source: ${opts.url} (reviewed ${g.lastReviewed})`, "");
-  out.push(
-    `Path: ${choice.account} account · ${choice.audience} · ${choice.tier} scopes (${inputs.scopes.join(", ")}). App: ${inputs.appName}. Redirect URI: ${inputs.redirectUri}.`,
-  );
+  out.push(`Your answers: ${describeAnswers(g, choice)}. App: ${inputs.appName}. Redirect URI: ${inputs.redirectUri}.`);
   out.push(
     `Totals: first working connection ${fmtMinutes(sum.firstConnection.activeMin)}; launch ${fmtMinutes(sum.launch.activeMin)} of work and ${fmtDays(sum.launch.waitDays)} of waiting; ${sum.steps} steps, ${sum.byOwner["you-only"]} only you can do.`,
   );

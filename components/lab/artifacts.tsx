@@ -4,27 +4,42 @@ import { Download } from "lucide-react";
 import { CopyButton } from "@/components/site/copy-button";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { codeArtifacts, textArtifact, type Artifact, type LabInputs } from "@/lib/lab/templates";
-import type { ArtifactKey, LabGuide } from "@/lib/schema/guide-v2";
+import type { Answers } from "@/lib/lab/path";
+import { codeArtifacts, textArtifact, type Artifact, type Filled } from "@/lib/lab/templates";
+import type { LabGuide } from "@/lib/schema/guide-v2";
 
 /** Generated work for one step: code in tabs, every other artifact as a copyable block. */
-export function Artifacts({ keys, guide, inputs }: { keys: ArtifactKey[]; guide: LabGuide; inputs: LabInputs }) {
+export function Artifacts({
+  keys,
+  guide,
+  filled,
+  answers,
+}: {
+  keys: string[];
+  guide: LabGuide;
+  filled: Filled;
+  answers: Answers;
+}) {
   if (keys.length === 0) return null;
   return (
     <div className="space-y-3">
       {keys.map((k) =>
         k === "code" ? (
-          <Code key={k} guide={guide} inputs={inputs} />
+          <Code key={k} guide={guide} filled={filled} />
         ) : (
-          <Block key={k} a={textArtifact(k, guide, inputs)} />
+          <Draft key={k} a={textArtifact(k, guide, filled, answers)} />
         ),
       )}
     </div>
   );
 }
 
-function Code({ guide, inputs }: { guide: LabGuide; inputs: LabInputs }) {
-  const all = codeArtifacts(guide, inputs);
+function Draft({ a }: { a: Artifact | undefined }) {
+  return a ? <Block a={a} /> : null;
+}
+
+function Code({ guide, filled }: { guide: LabGuide; filled: Filled }) {
+  const all = codeArtifacts(guide, filled);
   return (
     <div className="rounded-lg border">
       <p className="border-b px-3 py-2 text-sm font-medium">Generated: OAuth code for your inputs</p>

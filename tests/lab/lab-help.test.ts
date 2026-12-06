@@ -6,13 +6,14 @@ import { claudeCodeCommand, mcpAsk, shellQuote } from "@/lib/lab/handoff";
 import { matchPitfall } from "@/lib/lab/help";
 import { loadLabGuide } from "@/lib/lab/load";
 import { renderLabMarkdown } from "@/lib/lab/markdown";
-import { currentStep, DEFAULT_CHOICE, stepsFor, tierOf, type PathChoice } from "@/lib/lab/path";
-import { DEFAULT_INPUTS } from "@/lib/lab/templates";
+import { currentStep, defaultAnswers, stepsFor, type Answers } from "@/lib/lab/path";
+import { defaultInputs } from "@/lib/lab/templates";
 import { getSetupTasksTool } from "@/lib/mcp/tools";
 import { message } from "../fixtures/messages";
 
 const g = loadLabGuide("gmail")!;
-const choice: PathChoice = { ...DEFAULT_CHOICE, tier: tierOf(g, DEFAULT_INPUTS.scopes) };
+const choice: Answers = defaultAnswers(g);
+const DEFAULT_INPUTS = defaultInputs(g);
 const steps = stepsFor(g, choice).flatMap((p) => p.steps);
 
 describe("step focus", () => {
@@ -141,7 +142,7 @@ describe("lab copilot", () => {
   });
 
   it("won't open a step that isn't on the developer's path", async () => {
-    const testers: PathChoice = { ...choice, audience: "testing" };
+    const testers: Answers = { ...choice, audience: ["testing"] };
     const offPath = stepsFor(g, choice)
       .flatMap((p) => p.steps)
       .find(
@@ -195,13 +196,13 @@ describe("hand-off helpers", () => {
 describe("MCP get_setup_tasks", () => {
   const call = (args: Record<string, unknown>) =>
     JSON.parse(
-      getSetupTasksTool({ slug: "gmail", account: "personal", audience: "public", ...args } as never, {
+      getSetupTasksTool({ slug: "gmail", ...args } as never, {
         base: "https://x",
       }).content[0].text,
     );
 
   it("returns the path's steps in order, filled, with stop points", () => {
-    const out = call({ appName: "Inbox Pilot" });
+    const out = call({ details: { appName: "Inbox Pilot" } });
     expect(out.steps.map((s: { id: string }) => s.id)).toEqual(steps.map((s) => s.id));
     expect(out.steps.find((s: { owner: string }) => s.owner === "you-only").stop).toBe(true);
     expect(out.steps.find((s: { owner: string }) => s.owner === "your-agent").stop).toBe(false);
@@ -211,16 +212,19 @@ describe("MCP get_setup_tasks", () => {
 
   it("filters to one step, and to a smaller path for testers", () => {
     expect(call({ stepId: "client" }).steps).toHaveLength(1);
-    expect(call({ audience: "testing" }).steps.length).toBeLessThan(steps.length);
+    expect(call({ answers: { audience: ["testing"] } }).steps.length).toBeLessThan(steps.length);
+    const out = call({});
+    expect(out.questions.map((q: { id: string }) => q.id)).toEqual(["account", "audience", "scopes"]);
+    expect(out.details.find((d: { id: string }) => d.id === "redirectUri")).toBeTruthy();
   });
 
   it("refuses an impossible path and an unknown guide", () => {
     expect(
-      getSetupTasksTool({ slug: "gmail", account: "personal", audience: "internal" } as never, { base: "" }).isError,
+      getSetupTasksTool({ slug: "gmail", answers: { account: ["personal"], audience: ["internal"] } } as never, {
+        base: "",
+      }).isError,
     ).toBe(true);
-    expect(
-      getSetupTasksTool({ slug: "nope", account: "personal", audience: "public" } as never, { base: "" }).isError,
-    ).toBe(true);
+    expect(getSetupTasksTool({ slug: "nope" } as never, { base: "" }).isError).toBe(true);
   });
 });
 
@@ -231,9 +235,9 @@ describe("key figures", () => {
     expect(aboutMinutes([10, 20])).toBe("About 15 min");
     expect(fmtDaysLong([35, 98])).toBe("5–14 weeks");
     expect(fmtDaysLong([3, 10])).toBe("3–10 days");
-    const pub = keyFigures(g, { account: "personal", audience: "public", tier: "restricted" });
+    const pub = keyFigures(g, choice);
     expect(pub[1].note).toContain("waiting on Google");
-    const testers = keyFigures(g, { account: "personal", audience: "testing", tier: "restricted" });
+    const testers = keyFigures(g, { ...choice, audience: ["testing"] });
     expect(testers[1].value).toBe("No review");
   });
 });

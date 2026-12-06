@@ -20,20 +20,64 @@ export type LabOwner = z.infer<typeof LabOwner>;
 export const EFFORTS = ["none", "low", "medium", "high"] as const;
 export const Effort = z.enum(EFFORTS);
 
-/** The reader's path. A step without `when` applies to every path. */
-export const ACCOUNT_TYPES = ["personal", "workspace"] as const;
-export const AUDIENCES = ["testing", "internal", "public"] as const;
-export const TIERS = ["non-sensitive", "sensitive", "restricted"] as const;
-
-export const PathFilter = z.object({
-  account: z.array(z.enum(ACCOUNT_TYPES)).optional(),
-  audience: z.array(z.enum(AUDIENCES)).optional(),
-  tier: z.array(z.enum(TIERS)).optional(),
-});
-export type PathFilter = z.infer<typeof PathFilter>;
-
 const nonEmpty = z.string().trim().min(1);
 const httpUrl = z.url({ protocol: /^https?$/ });
+const id = z.string().regex(/^[a-z][a-zA-Z0-9-]*$/);
+/** A URL that may contain {{field}} placeholders filled from the reader's details (e.g. a Shopify shop). */
+const urlTemplate = z.string().regex(/^https:\/\/\S+$/);
+
+/**
+ * The reader's answers decide which steps apply. Each guide defines its own
+ * questions; `rating` is derived from the rated multi-choice question (the
+ * strictest level among the chosen options). A filter matches when, for every
+ * key, the reader's answer includes one of the listed values. A step without
+ * `when` applies to every reader.
+ */
+export const PathFilter = z.record(id, z.array(z.string().min(1)).min(1));
+export type PathFilter = z.infer<typeof PathFilter>;
+
+export const QuestionOption = z.object({
+  value: z.string().min(1),
+  label: nonEmpty,
+  /** Shown in monospace after the label (e.g. a scope's short name). */
+  detail: nonEmpty.optional(),
+  /** Level in the guide's rating (multi-choice rated question only). */
+  rating: z.string().min(1).optional(),
+  /** What this option lets the app do (scope justifications, demo script). */
+  use: nonEmpty.optional(),
+  claimId: nonEmpty.optional(),
+});
+export const Question = z.object({
+  id,
+  label: nonEmpty,
+  kind: z.enum(["single", "multi"]),
+  options: z.array(QuestionOption).min(1),
+  default: z.array(z.string()),
+});
+export type Question = z.infer<typeof Question>;
+
+export const Rating = z.object({
+  /** The multi-choice question whose options carry a rating (usually the scopes). */
+  question: id,
+  /** "Google rates this access as" */
+  label: nonEmpty,
+  /** Lowest to strictest. */
+  levels: z
+    .array(z.object({ value: z.string().min(1), means: nonEmpty, tone: z.enum(["low", "medium", "high"]) }))
+    .min(1),
+  /** When the reader's answers don't match `when`, ratings above the lowest add `text` (e.g. "It doesn't apply to your audience."). */
+  outside: z.object({ when: PathFilter, text: nonEmpty }).optional(),
+});
+
+/** A detail the reader types once; every value, code sample and draft uses it as {{id}}. */
+export const Field = z.object({
+  id,
+  label: nonEmpty,
+  default: z.string(),
+  placeholder: nonEmpty.optional(),
+  /** Spans both columns. */
+  wide: z.boolean().default(false),
+});
 
 /** Minutes of hands-on work and days of waiting (a range; 0 when none). */
 export const StepTime = z.object({
@@ -73,19 +117,8 @@ export const Pitfall = z.object({
   blocker: z.boolean().default(false),
 });
 
-export const ARTIFACTS = [
-  "config",
-  "code",
-  "limited-use",
-  "privacy-section",
-  "justification",
-  "video-script",
-  "pilot-brief",
-  "admin-note",
-  "reviewer-reply",
-  "dns-record",
-] as const;
-export const ArtifactKey = z.enum(ARTIFACTS);
+/** "code" (the generated OAuth code) or the key of one of the guide's drafts. */
+export const ArtifactKey = z.string().regex(/^[a-z][a-z0-9-]*$/);
 export type ArtifactKey = z.infer<typeof ArtifactKey>;
 
 export const LabStep = z.object({
@@ -128,13 +161,67 @@ export const Phase = z.object({
 });
 export type Phase = z.infer<typeof Phase>;
 
-export const ScopeOption = z.object({
-  scope: nonEmpty,
-  label: nonEmpty,
-  tier: z.enum(TIERS),
+/**
+ * A text the guide writes for the reader: {{field}} placeholders, plus lists
+ * computed from the rated question's chosen options: {{scopeShortList}},
+ * {{scopeLabelList}}, {{scopeConfigLines}}, {{scopeJustifications}},
+ * {{scopeDemoSteps:N}} and {{afterScopeDemo:N}} (numbered from N).
+ */
+export const Draft = z.object({
+  key: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  title: nonEmpty,
+  /** Who it's for and what to do with it. */
   use: nonEmpty,
-  claimId: nonEmpty,
+  lang: z.enum(["text", "markdown"]),
+  body: nonEmpty,
 });
+export type Draft = z.infer<typeof Draft>;
+
+const AuthParam = z.object({
+  key: nonEmpty,
+  value: z.string(),
+  /** Inline comment in the generated code. */
+  comment: nonEmpty.optional(),
+  /** Also in the hand-built curl URL. */
+  curl: z.boolean().default(false),
+});
+
+/** What the generated code needs: endpoints and the provider's OAuth details. */
+export const OAuthSpec = z.object({
+  authorize: urlTemplate,
+  token: urlTemplate,
+  revoke: urlTemplate.optional(),
+  /** Environment variable prefix: GOOGLE → GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET. */
+  envPrefix: z.string().regex(/^[A-Z][A-Z0-9_]*$/),
+  /** File name stem, e.g. "gmail-oauth" (gmail-oauth.ts, gmail_oauth.py, gmail-oauth.sh). */
+  filename: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  /** Stripped from scope values for short names. */
+  scopePrefix: z.string().default(""),
+  scopeSeparator: z.string().default(" "),
+  pkce: z.boolean().default(true),
+  /** How the client authenticates at the token endpoint. */
+  clientAuth: z.enum(["body", "basic"]).default("body"),
+  /** Token request body encoding. */
+  tokenFormat: z.enum(["form", "json"]).default("form"),
+  /** Send Accept: application/json to the token endpoint (GitHub answers form-encoded otherwise). */
+  tokenAcceptJson: z.boolean().default(false),
+  /** The token response includes the granted scope. */
+  grantedScope: z.boolean().default(true),
+  /** The provider issues refresh tokens for this flow. */
+  refresh: z.boolean().default(true),
+  authParams: z.array(AuthParam).default([]),
+  firstCall: z.object({
+    method: z.enum(["GET", "POST"]),
+    url: urlTemplate,
+    label: nonEmpty,
+    /** Header carrying the access token; "Authorization" sends "Bearer <token>". */
+    authHeader: nonEmpty.default("Authorization"),
+    headers: z.record(z.string(), z.string()).default({}),
+    /** Response fields to print. */
+    fields: z.array(nonEmpty).min(1),
+  }),
+});
+export type OAuthSpec = z.infer<typeof OAuthSpec>;
 
 /** What the developer needs before starting, for the chosen path. */
 export const Prerequisite = z.object({
@@ -147,7 +234,7 @@ export const Prerequisite = z.object({
 });
 
 export const LabGuide = z.object({
-  schemaVersion: z.literal("lab-1"),
+  schemaVersion: z.literal("lab-2"),
   slug: z.string().regex(/^[a-z0-9-]+$/),
   product: nonEmpty,
   provider: nonEmpty,
@@ -159,15 +246,58 @@ export const LabGuide = z.object({
   /** What you need to start and how the page works, in a sentence or two. */
   intro: nonEmpty,
   prerequisites: z.array(Prerequisite).min(1),
-  scopes: z.array(ScopeOption).min(1),
-  /** Provider endpoints the generated code uses. */
-  endpoints: z.object({
-    authorize: httpUrl,
-    token: httpUrl,
-    revoke: httpUrl.optional(),
-    firstCall: z.object({ method: z.enum(["GET", "POST"]), url: httpUrl, label: nonEmpty }),
-    extraAuthParams: z.record(z.string(), z.string()).default({}),
+  /** "Tested in {provider}'s console" when true; otherwise "Checked against {provider}'s docs". */
+  testedHandsOn: z.boolean(),
+  questions: z.array(Question).min(1),
+  rating: Rating.optional(),
+  /** Answer combinations that can't happen, with why. */
+  invalid: z.array(z.object({ when: PathFilter, reason: nonEmpty })).default([]),
+  /** The time-to-launch figure: when `noneWhen` matches there is nothing to launch. */
+  launch: z.object({
+    noneWhen: PathFilter.optional(),
+    none: z.object({ value: nonEmpty, note: nonEmpty }).optional(),
+    /** The question whose answer names the launch ("publicly", "to your organisation"). */
+    as: z.object({ question: id, labels: z.record(z.string(), nonEmpty) }),
   }),
+  fields: z.array(Field).min(1),
+  oauth: OAuthSpec,
+  drafts: z.array(Draft).default([]),
   phases: z.array(Phase).min(1),
 });
 export type LabGuide = z.infer<typeof LabGuide>;
+
+/** Cross-references the schema alone can't express. */
+export function labGuideProblems(g: LabGuide): string[] {
+  const out: string[] = [];
+  const qs = new Map(g.questions.map((q) => [q.id, q]));
+  const keys = new Set([...qs.keys(), ...(g.rating ? ["rating"] : [])]);
+  const values = (k: string) =>
+    k === "rating" ? new Set(g.rating?.levels.map((l) => l.value)) : new Set(qs.get(k)?.options.map((o) => o.value));
+  const checkFilter = (where: string, f: PathFilter | undefined) => {
+    for (const [k, vs] of Object.entries(f ?? {})) {
+      if (!keys.has(k)) out.push(`${where}: unknown question "${k}"`);
+      else for (const v of vs) if (!values(k).has(v)) out.push(`${where}: "${k}" has no option "${v}"`);
+    }
+  };
+  for (const q of g.questions)
+    for (const d of q.default) if (!q.options.some((o) => o.value === d)) out.push(`question ${q.id}: default "${d}"`);
+  if (g.rating) {
+    const q = qs.get(g.rating.question);
+    if (!q || q.kind !== "multi") out.push("rating.question must be a multi-choice question");
+    const levels = new Set(g.rating.levels.map((l) => l.value));
+    for (const o of q?.options ?? []) if (!o.rating || !levels.has(o.rating)) out.push(`option ${o.value}: rating`);
+    checkFilter("rating.outside", g.rating.outside?.when);
+  }
+  for (const r of g.invalid) checkFilter("invalid", r.when);
+  checkFilter("launch.noneWhen", g.launch.noneWhen);
+  if (!qs.has(g.launch.as.question)) out.push("launch.as.question");
+  for (const f of ["appName", "redirectUri"]) if (!g.fields.some((x) => x.id === f)) out.push(`field ${f} is required`);
+  const drafts = new Set(g.drafts.map((d) => d.key));
+  for (const p of g.prerequisites) checkFilter(`prerequisite ${p.id}`, p.when);
+  for (const ph of g.phases)
+    for (const st of ph.steps) {
+      checkFilter(`step ${st.id}`, st.when);
+      for (const a of st.artifacts) if (a !== "code" && !drafts.has(a)) out.push(`step ${st.id}: no draft "${a}"`);
+    }
+  return out;
+}

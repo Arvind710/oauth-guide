@@ -2,6 +2,12 @@ import { Bot, Building2, Sparkles, User, Users } from "lucide-react";
 import { cn } from "cn";
 import type { LabOwner } from "@/lib/schema/guide-v2";
 
+/** Stands for the guide's provider in the "provider" owner's label; replaced by `ownerLabel`. */
+const PROVIDER = "{provider}";
+
+/** An owner's label or lane name, with the provider named ("Google", "GitHub"). */
+export const ownerLabel = (text: string, provider: string) => text.replace(PROVIDER, provider);
+
 /** Owner labels, colours and icons: one vocabulary for the diagram, the timeline and the legend. */
 export const OWNER: Record<LabOwner, { label: string; lane: string; Icon: typeof Bot; chip: string; node: string }> = {
   "done-for-you": {
@@ -26,8 +32,8 @@ export const OWNER: Record<LabOwner, { label: string; lane: string; Icon: typeof
     node: "border-amber-600 bg-amber-50 dark:bg-amber-950/60",
   },
   provider: {
-    label: "Google",
-    lane: "Google",
+    label: PROVIDER,
+    lane: PROVIDER,
     Icon: Building2,
     chip: "bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-200",
     node: "border-sky-600 bg-sky-50 dark:bg-sky-950/60",
@@ -41,12 +47,12 @@ export const OWNER: Record<LabOwner, { label: string; lane: string; Icon: typeof
   },
 };
 
-export function OwnerChip({ owner, className }: { owner: LabOwner; className?: string }) {
+export function OwnerChip({ owner, provider, className }: { owner: LabOwner; provider: string; className?: string }) {
   const o = OWNER[owner];
   return (
     <span className={cn("inline-flex h-6 items-center gap-1 rounded-full px-2 text-xs font-medium", o.chip, className)}>
       <o.Icon className="size-3.5" aria-hidden="true" />
-      {o.label}
+      {ownerLabel(o.label, provider)}
     </span>
   );
 }

@@ -74,7 +74,145 @@ const task = (body) => `${body}\n\n${STOP}`;
 
 const PUBLIC = { audience: ["public"] };
 const EXTERNAL = { audience: ["testing", "public"] };
-const REVIEWED = { audience: ["public"], tier: ["sensitive", "restricted"] };
+const REVIEWED = { audience: ["public"], rating: ["sensitive", "restricted"] };
+
+/** Gmail's drafts: {{placeholders}} are the reader's details; {{scope…}} lists come from the chosen scopes. */
+const DRAFTS = [
+  {
+    key: "config",
+    lang: "text",
+    title: "Values to paste into the console",
+    use: "Each line is a console field and the exact value to enter.",
+    body: [
+      "Branding",
+      "  App name: {{appName}}",
+      "  User support email: pick your Google account, or a Google Group you manage (it is a dropdown)",
+      "  App home page: https://{{domain}}",
+      "  App privacy policy link: https://{{domain}}/privacy",
+      "  Authorized domains: {{domain}}",
+      "  Developer contact email: {{supportEmail}}   (press Enter to make it a chip)",
+      "Data access (scopes)",
+      "{{scopeConfigLines}}",
+      "Clients › Create client",
+      "  Application type: Web application",
+      "  Name: {{appName}} web",
+      "  Authorized JavaScript origins: (leave empty for a server-side flow)",
+      "  Authorized redirect URIs: {{redirectUri}}",
+    ].join("\n"),
+  },
+  {
+    key: "limited-use",
+    lang: "text",
+    title: "Limited Use disclosure",
+    use: "Put this on your homepage or privacy policy, where users can see it. Google's pages read do not prescribe exact wording; this is the wording developers commonly use.",
+    body: "{{appName}}'s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy (https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.",
+  },
+  {
+    key: "privacy-section",
+    lang: "markdown",
+    title: "Privacy policy section: Google user data",
+    use: "Add to the privacy policy hosted on your homepage's domain. Google rejects generic policies that never mention Google user data. Have it reviewed; this is a starting draft, not legal advice.",
+    body: `## Google user data
+
+{{appName}} accesses your Gmail data only after you connect your Google account and grant permission.
+
+**What we access.** {{scopeLabelList}}.
+
+**How we use it.** {{appName}} {{purpose}}. We use Google user data only to provide and improve these user-facing features.
+
+**Storage.** We store OAuth tokens encrypted at rest. We keep message content only as long as needed to provide the feature, and delete it when you disconnect.
+
+**Sharing.** We do not sell Google user data, use it for advertising, or let humans read it, except with your consent, for security purposes, to comply with law, or when aggregated and anonymised for internal operations.
+
+**Your control.** Disconnect at any time in {{appName}}'s settings or at https://myaccount.google.com/permissions; we then delete your tokens and stored Gmail data.
+
+{{appName}}'s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.
+
+Contact: {{supportEmail}}`,
+  },
+  {
+    key: "justification",
+    lang: "text",
+    title: "Scope justifications for the verification form",
+    use: "One per scope. Google asks why each scope is needed and why a narrower one won't do. Edit the feature names to match your app.",
+    body: "{{scopeJustifications}}",
+  },
+  {
+    key: "video-script",
+    lang: "markdown",
+    title: "Demo video shot list",
+    use: "Record in English, show the real app, upload as an unlisted video and paste the link into the form.",
+    body: `1. Open https://{{domain}} and show the app name **{{appName}}** and the privacy policy link.
+2. Start "Connect Gmail" in the app.
+3. Show the browser address bar on Google's consent screen (it carries your client ID), then the full consent screen with the app name and every requested scope.
+4. Grant access.
+{{scopeDemoSteps:5}}
+{{afterScopeDemo:5}}. Show where a user disconnects, and say what happens to their data.`,
+  },
+  {
+    key: "pilot-brief",
+    lang: "text",
+    title: "Message to pilot users (before they connect)",
+    use: "Send to each test user. Without it, many click 'Back to safety' on Google's warning.",
+    body: `Hi,
+
+Thanks for trying {{appName}}. When you click "Connect Gmail", Google will show a screen saying "Google hasn't verified this app" because we're still in testing. That's expected for apps in testing.
+
+To continue: check the app name says {{appName}}, click "Continue", then review and allow the permissions. {{appName}} {{purpose}}.
+
+Access expires after 7 days while we're in testing, so you may be asked to reconnect. You can remove access any time at https://myaccount.google.com/permissions.
+
+Questions: {{supportEmail}}`,
+  },
+  {
+    key: "admin-note",
+    lang: "text",
+    title: "Note to a customer's Google Workspace admin",
+    use: "Forward to a customer whose users get admin_policy_enforced or can't connect.",
+    body: `Subject: Allow {{appName}} to access Gmail for your users
+
+Hi,
+
+Some of your users want to connect {{appName}} to Gmail. Your Google Workspace settings currently block it. To allow it:
+
+1. Admin console › Security › Access and data control › API controls › Manage App Access.
+2. Find {{appName}} by name or by OAuth client ID [paste your client ID].
+3. Set access to Trusted (or Limited, if your policy allows unrestricted services only).
+
+What {{appName}} accesses: {{scopeShortList}}. It {{purpose}}. Privacy policy: https://{{domain}}/privacy.
+
+Questions: {{supportEmail}}`,
+  },
+  {
+    key: "reviewer-reply",
+    lang: "text",
+    title: "Reply to a Google reviewer",
+    use: "Reply on the same email thread. Answer each point they raise, in order; change only what they asked about.",
+    body: `Hello,
+
+Thank you for reviewing {{appName}} (project [project ID]). Point by point:
+
+1. [Their point]: [what you changed, with the exact URL or timestamp]
+2. [Their point]: [...]
+
+Scopes requested: {{scopeShortList}}. Each is used as shown in the demo video at [timestamps]; we chose them because {{appName}} {{purpose}} and no narrower scope supports this.
+
+Homepage: https://{{domain}} · Privacy policy: https://{{domain}}/privacy
+
+Best regards,
+[Name], {{appName}}`,
+  },
+  {
+    key: "dns-record",
+    lang: "text",
+    title: "DNS record for domain verification",
+    use: "Search Console gives you the exact token; add it as a TXT record at your DNS provider, then click Verify.",
+    body: `Type: TXT
+Host / name: @ (the root of {{domain}})
+Value: google-site-verification=<token from Search Console>
+TTL: default`,
+  },
+];
 
 const phases = [
   {
@@ -327,7 +465,7 @@ const phases = [
         short: "Line up assessor",
         owner: "you-only",
         effort: "medium",
-        when: { audience: ["public"], tier: ["restricted"] },
+        when: { audience: ["public"], rating: ["restricted"] },
         title: "Line up a security assessor (restricted scopes)",
         why: "Restricted Gmail scopes need a yearly CASA security assessment by an authorized lab; Google charges nothing, the lab does.",
         ownerWhy: "You choose and pay the lab.",
@@ -987,7 +1125,7 @@ const phases = [
         short: "Security assessment",
         owner: "provider",
         effort: "high",
-        when: { audience: ["public"], tier: ["restricted"] },
+        when: { audience: ["public"], rating: ["restricted"] },
         title: "Pass the security assessment (restricted scopes)",
         why: "Required for restricted Gmail scopes when data is stored on or passes through your servers.",
         ownerWhy: "An authorized lab assesses; you fix findings and pay the lab.",
@@ -1081,7 +1219,7 @@ const phases = [
         short: "Yearly re-verify",
         owner: "you-only",
         effort: "medium",
-        when: { audience: ["public"], tier: ["restricted"] },
+        when: { audience: ["public"], rating: ["restricted"] },
         title: "Re-verify every year (restricted scopes)",
         why: "Restricted-scope apps must be re-verified and re-assessed annually.",
         ownerWhy: "Same submission and assessment as the first time.",
@@ -1515,7 +1653,7 @@ const measured = (lo, hi, note) => ({
 }
 
 const guide = {
-  schemaVersion: "lab-1",
+  schemaVersion: "lab-2",
   slug: "gmail",
   product: "Gmail",
   provider: "Google",
@@ -1570,65 +1708,122 @@ const guide = {
       id: "demo",
       need: "A working build of the feature that uses each scope",
       why: "The demo video must show each scope in use.",
-      when: { audience: ["public"], tier: ["sensitive", "restricted"] },
+      when: { audience: ["public"], rating: ["sensitive", "restricted"] },
       stepId: "submit",
     },
     {
       id: "budget",
       need: "Budget and weeks for a security assessor",
       why: "Restricted scopes need a yearly third-party assessment; Google charges nothing, the lab does.",
-      when: { audience: ["public"], tier: ["restricted"] },
+      when: { audience: ["public"], rating: ["restricted"] },
       stepId: "assessor",
     },
   ],
-  scopes: [
+  testedHandsOn: true,
+  questions: [
     {
-      scope: "https://www.googleapis.com/auth/gmail.labels",
-      label: "Manage labels",
-      tier: "non-sensitive",
-      use: "creates and edits labels, without reading mail",
-      claimId: "s-scope-tiers",
+      id: "account",
+      label: "Whose Google account will own the app?",
+      kind: "single",
+      options: [
+        { value: "personal", label: "Personal Google account" },
+        { value: "workspace", label: "Google Workspace account" },
+      ],
+      default: ["personal"],
     },
     {
-      scope: "https://www.googleapis.com/auth/gmail.send",
-      label: "Send email",
-      tier: "sensitive",
-      use: "sends mail as the user, without reading the mailbox",
-      claimId: "s-scope-tiers",
+      id: "audience",
+      label: "Who will connect?",
+      kind: "single",
+      options: [
+        { value: "testing", label: "Testers only (up to 100)" },
+        { value: "internal", label: "My organisation only" },
+        { value: "public", label: "Anyone (public launch)" },
+      ],
+      default: ["public"],
     },
     {
-      scope: "https://www.googleapis.com/auth/gmail.readonly",
-      label: "Read email",
-      tier: "restricted",
-      use: "reads messages and settings",
-      claimId: "s-scope-tiers",
-    },
-    {
-      scope: "https://www.googleapis.com/auth/gmail.compose",
-      label: "Drafts and send",
-      tier: "restricted",
-      use: "creates drafts and sends them",
-      claimId: "s-scope-tiers",
-    },
-    {
-      scope: "https://www.googleapis.com/auth/gmail.modify",
-      label: "Read, label, archive",
-      tier: "restricted",
-      use: "reads, labels, archives and trashes messages",
-      claimId: "s-scope-tiers",
+      id: "scopes",
+      label: "What does your agent need to do with Gmail?",
+      kind: "multi",
+      options: [
+        ["gmail.labels", "Manage labels", "non-sensitive", "creates and edits labels, without reading mail"],
+        ["gmail.send", "Send email", "sensitive", "sends mail as the user, without reading the mailbox"],
+        ["gmail.readonly", "Read email", "restricted", "reads messages and settings"],
+        ["gmail.compose", "Drafts and send", "restricted", "creates drafts and sends them"],
+        ["gmail.modify", "Read, label, archive", "restricted", "reads, labels, archives and trashes messages"],
+      ].map(([s, label, rating, use]) => ({
+        value: `https://www.googleapis.com/auth/${s}`,
+        label,
+        detail: s,
+        rating,
+        use,
+        claimId: "s-scope-tiers",
+      })),
+      default: ["https://www.googleapis.com/auth/gmail.readonly"],
     },
   ],
-  endpoints: {
+  rating: {
+    question: "scopes",
+    label: "Google rates this access as",
+    levels: [
+      { value: "non-sensitive", means: "No scope review.", tone: "low" },
+      { value: "sensitive", means: "Public launch needs Google's verification.", tone: "medium" },
+      {
+        value: "restricted",
+        means: "Public launch needs verification and a yearly third-party security assessment.",
+        tone: "high",
+      },
+    ],
+    outside: { when: { audience: ["public"] }, text: "It doesn't apply to your audience." },
+  },
+  invalid: [
+    {
+      when: { account: ["personal"], audience: ["internal"] },
+      reason: "Internal apps need a Google Workspace organisation; a personal account can't make the app internal.",
+    },
+  ],
+  launch: {
+    noneWhen: { audience: ["testing"] },
+    none: { value: "No review", note: "testers only: Google doesn't review the app" },
+    as: { question: "audience", labels: { public: "publicly", internal: "to your organisation" } },
+  },
+  fields: [
+    { id: "appName", label: "App name", default: "Acme Agent" },
+    { id: "domain", label: "Your domain", default: "acme-agent.example", placeholder: "example.com" },
+    { id: "supportEmail", label: "Support email", default: "support@acme-agent.example" },
+    {
+      id: "redirectUri",
+      label: "Redirect URI (where Google sends users back to your app)",
+      default: "http://localhost:8787/oauth/callback",
+    },
+    {
+      id: "purpose",
+      label: "What your agent does with Gmail (one sentence, after the app name)",
+      default: "reads the user's recent email to summarise it and suggest replies",
+      wide: true,
+    },
+  ],
+  oauth: {
     authorize: "https://accounts.google.com/o/oauth2/v2/auth",
     token: "https://oauth2.googleapis.com/token",
     revoke: "https://oauth2.googleapis.com/revoke",
+    envPrefix: "GOOGLE",
+    filename: "gmail-oauth",
+    scopePrefix: "https://www.googleapis.com/auth/",
+    authParams: [
+      { key: "access_type", value: "offline", comment: "ask for a refresh token", curl: true },
+      { key: "prompt", value: "consent", comment: "a refresh token comes only with a consent screen", curl: true },
+      { key: "include_granted_scopes", value: "true" },
+    ],
     firstCall: {
       method: "GET",
       url: "https://gmail.googleapis.com/gmail/v1/users/me/profile",
       label: "Gmail users.getProfile",
+      fields: ["messagesTotal", "threadsTotal"],
     },
-    extraAuthParams: {},
   },
+  drafts: DRAFTS,
   phases,
 };
 

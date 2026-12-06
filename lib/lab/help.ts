@@ -1,6 +1,6 @@
 import { matchError } from "@/lib/rules/errors";
 import type { LabGuide } from "@/lib/schema/guide-v2";
-import { stepsFor, type PathChoice } from "./path";
+import { stepsFor, type Answers } from "./path";
 
 /**
  * Built-in help, free first: what the developer pastes ("Error 400:
@@ -26,7 +26,7 @@ export function matchPitfall(
   text: string,
   guide: LabGuide,
   /** The reader's answers; null searches every step in the guide (site-wide error lookup). */
-  choice: PathChoice | null,
+  choice: Answers | null,
   stepId?: string,
   limit = 5,
 ): PitfallHit[] {

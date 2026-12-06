@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-import { DEFAULT_CHOICE, keyFigures, tierOf } from "@/lib/lab/path";
-import { DEFAULT_INPUTS } from "@/lib/lab/templates";
+import { defaultAnswers, keyFigures } from "@/lib/lab/path";
 import { collectClaims } from "@/lib/rules/claims";
 import { DIFFICULTY_LABEL } from "@/lib/render/labels";
 import type { Difficulty, Guide } from "@/lib/schema/guide";
@@ -109,7 +108,7 @@ export function guideOgImage(g: Guide | null): ImageResponse {
 
 /** Open Graph image for a timeline guide: the headline and the three key figures for the default answers. */
 export function timelineOgImage(g: LabGuide): ImageResponse {
-  const figures = keyFigures(g, { ...DEFAULT_CHOICE, tier: tierOf(g, DEFAULT_INPUTS.scopes) });
+  const figures = keyFigures(g, defaultAnswers(g));
   return new ImageResponse(
     <div
       style={{
@@ -127,7 +126,8 @@ export function timelineOgImage(g: LabGuide): ImageResponse {
       }}
     >
       <div style={{ display: "flex", fontSize: 24, color: "#525252" }}>
-        oauth-path · {g.product} · tested in {g.provider}&apos;s console {g.lastReviewed}
+        oauth-path · {g.product} · {g.testedHandsOn ? "tested in" : "checked against"} {g.provider}&apos;s{" "}
+        {g.testedHandsOn ? "console" : "docs"} {g.lastReviewed}
       </div>
       <div style={{ display: "flex", marginTop: 18, fontSize: 60, fontWeight: 700, lineHeight: 1.1, maxWidth: 1000 }}>
         {g.headline ?? `${g.product} OAuth app guide`}

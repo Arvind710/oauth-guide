@@ -32,7 +32,8 @@ export function LabHeader() {
         <span aria-hidden="true">·</span>
         <span className="inline-flex items-center gap-1">
           <BadgeCheck className="size-4 text-emerald-600" aria-hidden="true" />
-          Tested in {guide.provider}&apos;s console, {shortDate(guide.lastReviewed)}
+          {guide.testedHandsOn ? "Tested in" : "Checked against"} {guide.provider}&apos;s{" "}
+          {guide.testedHandsOn ? "console" : "docs"}, {shortDate(guide.lastReviewed)}
         </span>
       </p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-balance">

@@ -106,6 +106,29 @@ Checked in Chrome on a local production build: the header, the agent menu, "Ask 
 | Health job | Staleness and quote checks read the timeline guide's claims when one exists (`--v1` forces the old file). |
 | Gap | The v1 per-section feedback buttons have no equivalent yet on timeline pages. |
 
+## 2e. The format is no longer Google-shaped (`lab-2`, 2026-12-06)
+
+Each guide's data now defines what was hard-coded for Google, so GitHub, Notion, Shopify and Outlook can use the same page.
+
+| Was fixed in code | Now in each guide's data |
+|---|---|
+| Three questions: Google account, audience, scopes | `questions`: any number, single or multiple choice; step filters (`when`) name question IDs |
+| Scope tiers (non-sensitive, sensitive, restricted) | `rating`: the rated question, its levels in order, what each means, and when it doesn't apply |
+| "Internal needs a Workspace" rule | `invalid`: answer combinations that can't happen, with why |
+| "No review" for testers; "to launch publicly" | `launch`: when there is nothing to launch, and how the launch is named |
+| App name, domain, support email, redirect URI, purpose | `fields`: the details the guide asks for (appName and redirectUri required) |
+| Google OAuth code (TypeScript, Python, curl) | `oauth`: endpoints (with `{{field}}` placeholders, e.g. a shop domain), env prefix, PKCE, client authentication (body or Basic), form or JSON token body, refresh tokens, extra authorize parameters, the first API call |
+| Nine Google drafts in code | `drafts`: text templates with `{{field}}` placeholders and scope lists |
+| "Google" lane and "Tested in Google's console" | The provider's name; `testedHandsOn` switches to "Checked against {provider}'s docs" |
+
+**Gmail is unchanged.** A golden file written by the old code (`tests/lab/golden/gmail.json`) is compared with the new code for:
+- all 42 answer combinations (steps, totals, figures);
+- two sets of details (all three code files and all nine drafts, byte for byte).
+
+All match. The loader also checks cross-references (filters name real questions and options, every step's drafts exist, and so on), so a bad guide fails the build.
+
+The browser keeps answers and details under new keys, so details typed into the prototype before this change show the examples once.
+
 ## 3. Evidence levels
 
 | Level | Steps |

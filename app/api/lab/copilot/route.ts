@@ -4,10 +4,9 @@ import { copilotModel } from "@/lib/copilot/model";
 import { hasAnthropic } from "@/lib/env";
 import { runLabCopilot } from "@/lib/lab/copilot";
 import { loadLabGuide } from "@/lib/lab/load";
-import { tierOf, validChoice } from "@/lib/lab/path";
-import { DEFAULT_INPUTS } from "@/lib/lab/templates";
+import { cleanAnswers, invalidReason } from "@/lib/lab/path";
+import { cleanInputs } from "@/lib/lab/templates";
 import { clientIp, hashIp, rateLimiter } from "@/lib/ratelimit";
-import { ACCOUNT_TYPES, AUDIENCES } from "@/lib/schema/guide-v2";
 import { store } from "@/lib/store";
 
 /**
@@ -27,17 +26,10 @@ const Body = z.object({
     .min(1)
     .max(24)
     .refine((m) => m.at(-1)?.role === "user", "The last message must be the developer's."),
-  choice: z.object({ account: z.enum(ACCOUNT_TYPES), audience: z.enum(AUDIENCES) }),
-  inputs: z
-    .object({
-      appName: text(80),
-      domain: text(120),
-      supportEmail: text(120),
-      redirectUri: text(300),
-      scopes: z.array(text(200)).max(20),
-      purpose: text(300),
-    })
-    .default(DEFAULT_INPUTS),
+  /** Answers by question ID; checked against the guide's own questions below. */
+  answers: z.record(z.string().max(40), z.array(text(300)).max(20)),
+  /** Details by field ID; unknown fields are dropped. */
+  inputs: z.record(z.string().max(40), text(300)).default({}),
   stepId: z.string().max(80).optional(),
 });
 
@@ -47,11 +39,12 @@ const json = (body: unknown, status: number, headers: Record<string, string> = {
 export async function POST(request: Request) {
   const parsed = Body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return json({ error: parsed.error.issues[0]?.message ?? "Invalid request." }, 400);
-  const { slug, messages, inputs, stepId } = parsed.data;
+  const { slug, messages, stepId } = parsed.data;
   const guide = loadLabGuide(slug);
   if (!guide) return json({ error: "Unknown guide." }, 404);
-  const choice = { ...parsed.data.choice, tier: tierOf(guide, inputs.scopes) };
-  if (!validChoice(choice).ok) return json({ error: "That path isn't possible." }, 400);
+  const choice = cleanAnswers(guide, parsed.data.answers);
+  const inputs = cleanInputs(guide, parsed.data.inputs);
+  if (invalidReason(guide, choice)) return json({ error: "That combination of answers isn't possible." }, 400);
   if (!hasAnthropic()) return json({ error: "The copilot is not configured on this deployment." }, 503);
 
   const s = store();

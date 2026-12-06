@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { currentStep, DEFAULT_CHOICE, stepsFor, tierOf, type PathChoice } from "@/lib/lab/path";
-import { DEFAULT_INPUTS, type LabInputs } from "@/lib/lab/templates";
+import { cleanAnswers, currentStep, stepsFor, type Answers } from "@/lib/lab/path";
+import { cleanInputs, fillValues, type Filled, type LabInputs } from "@/lib/lab/templates";
 import type { LabGuide, LabStep } from "@/lib/schema/guide-v2";
 import { usePersistent } from "./use-persistent";
 
@@ -13,7 +13,7 @@ import { usePersistent } from "./use-persistent";
  * anywhere unless the developer asks the copilot.
  */
 const NO_DONE: string[] = [];
-const STORED_CHOICE = { account: DEFAULT_CHOICE.account, audience: DEFAULT_CHOICE.audience };
+const NOTHING_STORED = null;
 /** Side panels: "On this page" starts open, the copilot closed, so the guide gets the room. */
 const DEFAULT_UI = { toc: true, copilot: false };
 
@@ -26,10 +26,13 @@ export interface CopilotRequest {
 
 interface LabState {
   guide: LabGuide;
-  choice: PathChoice;
-  setChoice: (c: Pick<PathChoice, "account" | "audience">) => void;
+  /** The reader's answers to the guide's questions, with the derived rating. */
+  choice: Answers;
+  setChoice: (a: Answers) => void;
   inputs: LabInputs;
   setInputs: (i: LabInputs) => void;
+  /** Values for {{placeholders}}: the inputs plus derived values and the chosen scopes. */
+  filled: Filled;
   /** Steps on the chosen path, in order. */
   steps: LabStep[];
   number: Map<string, number>;
@@ -77,8 +80,8 @@ export function LabProvider({
   /** Open every step at first (tests, print); otherwise only the current one. */
   defaultOpen?: boolean;
 }) {
-  const [stored, setStored] = usePersistent(`lab:${guide.slug}:choice`, STORED_CHOICE);
-  const [inputs, setInputs] = usePersistent<LabInputs>(`lab:${guide.slug}:inputs`, DEFAULT_INPUTS);
+  const [storedAnswers, setStored] = usePersistent<unknown>(`lab:${guide.slug}:answers`, NOTHING_STORED);
+  const [storedInputs, setInputs] = usePersistent<unknown>(`lab:${guide.slug}:fields`, NOTHING_STORED);
   const [done, setDone] = usePersistent<string[]>(`lab:${guide.slug}:done`, NO_DONE);
   /** Explicit open/closed per step; otherwise only the current step is open. */
   const [override, setOverride] = useState<Record<string, boolean>>({});
@@ -97,10 +100,10 @@ export function LabProvider({
     };
   }, []);
 
-  const choice: PathChoice = useMemo(
-    () => ({ ...stored, tier: tierOf(guide, inputs.scopes) }),
-    [stored, guide, inputs.scopes],
-  );
+  // Stored values are checked against the guide, so an old or edited entry can't break the page.
+  const choice = useMemo(() => cleanAnswers(guide, storedAnswers), [guide, storedAnswers]);
+  const inputs = useMemo(() => cleanInputs(guide, storedInputs), [guide, storedInputs]);
+  const filled = useMemo(() => fillValues(guide, inputs, choice), [guide, inputs, choice]);
   const steps = useMemo(() => stepsFor(guide, choice).flatMap((p) => p.steps), [guide, choice]);
   const number = useMemo(() => new Map(steps.map((s, i) => [s.id, i + 1])), [steps]);
   const current = currentStep(steps, done);
@@ -163,9 +166,11 @@ export function LabProvider({
   const value: LabState = {
     guide,
     choice,
-    setChoice: (c) => setStored({ account: c.account, audience: c.audience }),
+    // The rating is derived, so only the answers themselves are stored.
+    setChoice: (a) => setStored(Object.fromEntries(Object.entries(a).filter(([k]) => k !== "rating"))),
     inputs,
     setInputs,
+    filled,
     steps,
     number,
     done,
