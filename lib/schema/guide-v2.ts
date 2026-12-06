@@ -45,6 +45,8 @@ export const QuestionOption = z.object({
   rating: z.string().min(1).optional(),
   /** What this option lets the app do (scope justifications, demo script). */
   use: nonEmpty.optional(),
+  /** How the answer reads in filled text, {{answer_<question>}} (default: the label). */
+  text: nonEmpty.optional(),
   claimId: nonEmpty.optional(),
 });
 export const Question = z.object({
@@ -198,6 +200,10 @@ export const OAuthSpec = z.object({
   /** Stripped from scope values for short names. */
   scopePrefix: z.string().default(""),
   scopeSeparator: z.string().default(" "),
+  /** Send a scope parameter. Off where permissions are set in the provider's console (Notion's capabilities). */
+  scopeParam: z.boolean().default(true),
+  /** Why there's no scope parameter, for the code's comments (when scopeParam is false). */
+  scopeNote: z.string().default(""),
   pkce: z.boolean().default(true),
   /** How the client authenticates at the token endpoint. */
   clientAuth: z.enum(["body", "basic"]).default("body"),
