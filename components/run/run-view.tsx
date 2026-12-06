@@ -114,6 +114,35 @@ export function RunView({ runId }: { runId: string }) {
         </p>
       )}
       {view.error?.type === "run.error" && <p className="text-sm text-destructive">{view.error.message}</p>}
+
+      <Card aria-label="Guide copilot">
+        <CardHeader>
+          <CardTitle>Guide copilot</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-2 text-sm">
+          <p aria-live="polite">
+            {view.done?.type === "run.done"
+              ? "The guide is ready. Open it to ask questions, say where you are, or have notes drafted."
+              : view.error
+                ? "The run stopped, so there's no guide to ask about yet."
+                : `Narrating: ${latestActivity(view.activity) ?? "starting…"}`}
+          </p>
+          <label htmlFor="run-copilot-input" className="sr-only">
+            Message the guide copilot
+          </label>
+          <input
+            id="run-copilot-input"
+            disabled
+            placeholder={view.done ? "Ask on the guide page" : "Questions open when the guide is ready"}
+            className="h-9 w-full rounded-md border bg-muted/40 px-2 text-sm"
+          />
+        </CardContent>
+      </Card>
     </div>
   );
+}
+
+function latestActivity(activity: RunEvent[]): string | undefined {
+  const last = activity.at(-1);
+  return last?.type === "activity" ? last.message : undefined;
 }

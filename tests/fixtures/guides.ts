@@ -110,6 +110,7 @@ export function p1Guide(): Guide {
     inputs: { assumedDefaults: ["audience: public", "use case: typical agent use"] },
     pattern: "P1",
     sections: {
+      followUps: [],
       verdict: { byStage: [verdict("testing"), verdict("private"), verdict("public", true)] },
       needOwnApp: {
         managedAvailable: false,
@@ -207,6 +208,7 @@ export function p3Guide(): Guide {
     pattern: "P3",
     providerPathRef: "example-cloud@2026-12-05",
     sections: {
+      followUps: [],
       verdict: {
         byStage: [
           {

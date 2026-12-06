@@ -2,6 +2,7 @@ import { OWNER_LABEL, STAGE_LABEL } from "@/lib/render/labels";
 import { renderAdminNote, renderBriefingNote } from "@/lib/render/notes";
 import type { Guide, Owner, Step } from "@/lib/schema/guide";
 import { CopyButton } from "@/components/site/copy-button";
+import { DoneItem, DoThisNextText } from "@/components/copilot/journey";
 import { ClaimList, ClaimText } from "./claim-text";
 import { VerdictCard } from "./verdict-card";
 
@@ -18,7 +19,12 @@ export interface SectionDef {
 
 export function SectionShell({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-20 border-t pt-8 first:border-t-0 first:pt-0">
+    <section
+      id={id}
+      data-section
+      aria-labelledby={`${id}-h`}
+      className="scroll-mt-20 border-t pt-8 first:border-t-0 first:pt-0 data-[highlight=true]:-mx-3 data-[highlight=true]:rounded-xl data-[highlight=true]:border-l-4 data-[highlight=true]:border-l-primary/60 data-[highlight=true]:px-3"
+    >
       <h2 id={`${id}-h`} className="mb-4 text-xl font-semibold tracking-tight">
         <a href={`#${id}`} className="hover:underline focus-visible:underline">
           {title}
@@ -43,7 +49,9 @@ function Verdict({ guide, feedback }: { guide: Guide; feedback: boolean }) {
     <>
       <div className="rounded-xl border-2 border-primary/20 bg-primary/5 p-4" role="note" aria-label="Do this next">
         <p className="text-xs font-semibold tracking-wide text-foreground/80 uppercase">Do this next</p>
-        <p className="mt-1 text-base font-medium">{v.doThisNext.default}</p>
+        <p className="mt-1 text-base font-medium" aria-live="polite">
+          <DoThisNextText fallback={v.doThisNext.default} />
+        </p>
       </div>
       {v.byStage.length === 0 ? (
         <Empty>No stage verdicts: see the notes above.</Empty>
@@ -133,18 +141,18 @@ function StartNow({ guide }: { guide: Guide }) {
   return (
     <ul className="space-y-3">
       {guide.sections.startNow.map((n) => (
-        <li key={n.id} className="rounded-lg border p-3">
+        <DoneItem key={n.id} id={n.id} className="rounded-lg border p-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-medium">{n.item}</span>
             <OwnerBadge owner={n.owner} />
           </div>
           {n.leadTime && (
-            <p className="mt-1 text-sm">
+            <div className="mt-1 text-sm">
               Lead time: <ClaimText claim={n.leadTime} />
-            </p>
+            </div>
           )}
           <ClaimList claims={n.claims} className="mt-2 list-disc space-y-1.5 pl-5 text-sm" />
-        </li>
+        </DoneItem>
       ))}
     </ul>
   );
@@ -152,7 +160,7 @@ function StartNow({ guide }: { guide: Guide }) {
 
 function StepItem({ step, n }: { step: Step; n: number }) {
   return (
-    <li id={`step-${step.id}`} className="relative scroll-mt-20 rounded-lg border p-4">
+    <DoneItem id={step.id} journeyState={step.journeyState} className="relative scroll-mt-20 rounded-lg border p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h4 className="font-medium">
           <span className="mr-2 text-muted-foreground">{n}.</span>
@@ -168,9 +176,9 @@ function StepItem({ step, n }: { step: Step; n: number }) {
         </div>
       </div>
       {step.estTime && (
-        <p className="mt-1 text-sm">
+        <div className="mt-1 text-sm">
           Time: <ClaimText claim={step.estTime} />
-        </p>
+        </div>
       )}
       <ClaimList claims={step.claims} className="mt-2 list-disc space-y-1.5 pl-5 text-sm" />
       {step.checklist && step.checklist.length > 0 && (
@@ -198,7 +206,7 @@ function StepItem({ step, n }: { step: Step; n: number }) {
           Official page ↗
         </a>
       )}
-    </li>
+    </DoneItem>
   );
 }
 
@@ -268,9 +276,9 @@ function Blockers({ guide }: { guide: Guide }) {
       {guide.sections.blockers.map((b) => (
         <li key={b.cause.id} className="rounded-lg border p-4">
           <p className="font-medium">{b.title}</p>
-          <p className="mt-1 text-sm">
+          <div className="mt-1 text-sm">
             <ClaimText claim={b.cause} />
-          </p>
+          </div>
           {b.cause.errorStrings && b.cause.errorStrings.length > 0 && (
             <p className="mt-2 flex flex-wrap gap-1.5 text-xs">
               <span className="text-muted-foreground">Error text:</span>
@@ -317,10 +325,29 @@ function Composio({ guide }: { guide: Guide }) {
     <>
       <ClaimList claims={c.claims} />
       {c.callbackUri && (
-        <p>
+        <div>
           Callback URI: <ClaimText claim={c.callbackUri} />
-        </p>
+        </div>
       )}
+    </>
+  );
+}
+
+function FollowUps({ guide }: { guide: Guide }) {
+  return (
+    <>
+      <p className="text-sm text-muted-foreground">
+        Answers to questions asked in the guide copilot: researched and self-checked by the agent, not reviewed by a
+        person.
+      </p>
+      {guide.sections.followUps.map((f) => (
+        <div key={f.id} id={f.id} className="scroll-mt-20">
+          <h3 className="font-semibold">
+            {f.topic} <span className="text-xs font-normal text-muted-foreground">({f.answeredAt})</span>
+          </h3>
+          <ClaimList claims={f.claims} className="mt-2 list-disc space-y-1.5 pl-5 text-sm" />
+        </div>
+      ))}
     </>
   );
 }
@@ -430,5 +457,6 @@ export const SECTIONS: SectionDef[] = [
     Component: AdminKit,
   },
   { id: "composio", title: "Composio", show: (g) => g.sections.composio.claims.length > 0, Component: Composio },
+  { id: "follow-ups", title: "Follow-up research", show: (g) => g.sections.followUps.length > 0, Component: FollowUps },
   { id: "evidence", title: "Evidence", show: () => true, Component: Evidence },
 ];

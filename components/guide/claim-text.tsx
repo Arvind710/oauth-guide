@@ -35,8 +35,8 @@ export function ClaimText({ claim, as: Tag = "span" }: { claim: Claim; as?: "spa
             {claim.sources.length === 1 ? "1 source" : `${claim.sources.length} sources`}
           </summary>
           <ul className="mt-1 space-y-1.5 border-l-2 border-border pl-3">
-            {claim.sources.map((s) => (
-              <li key={s.url}>
+            {claim.sources.map((s, i) => (
+              <li key={`${i}-${s.url}`}>
                 <a
                   href={s.url}
                   target="_blank"

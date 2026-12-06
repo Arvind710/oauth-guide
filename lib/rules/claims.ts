@@ -45,6 +45,7 @@ export function collectClaims(guide: Guide): LocatedClaim[] {
   addAll(s.adminKit.when, "sections.adminKit.when");
   addAll(s.composio.claims, "sections.composio.claims");
   add(s.composio.callbackUri, "sections.composio.callbackUri");
+  s.followUps.forEach((f, i) => addAll(f.claims, `sections.followUps[${i}].claims`));
   return out;
 }
 

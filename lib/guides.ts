@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { errorIndexEntries } from "@/lib/agent/derive";
 import { Guide } from "@/lib/schema/guide";
 import { store as defaultStore, type Store } from "@/lib/store";
 import { keys } from "@/lib/store/keys";
@@ -66,7 +67,12 @@ async function fromStore(s: Store, slug: string, version?: string): Promise<Guid
 export async function loadGuide(slug: string, s: Store = defaultStore()): Promise<LoadedGuide | null> {
   if (!isSlug(slug)) return null;
   const library = await readFileGuide("library", slug);
-  if (library) return { guide: library, source: "library" };
+  if (library) {
+    // A follow-up research version of the library guide supersedes it (A32).
+    const extended = await fromStore(s, slug);
+    if (extended?.meta.followUpOf === library.version) return { guide: extended, source: "library" };
+    return { guide: library, source: "library" };
+  }
   const live = await fromStore(s, slug);
   if (live) return { guide: live, source: "live" };
   const sample = await readFileGuide("samples", slug);
@@ -123,4 +129,19 @@ export async function fileGuides(): Promise<LoadedGuide[]> {
     .filter((g) => !library.some((l) => l.guide.slug === g.slug))
     .map((guide) => ({ guide, source: "sample" as const }));
   return [...library, ...samples];
+}
+
+/**
+ * Write a guide version and make it the slug's latest (architecture §8).
+ * Versions are immutable; the error index gains the version's error strings.
+ */
+export async function saveGuideVersion(s: Store, g: Guide): Promise<void> {
+  await s.set(keys.guideVersion(g.slug, g.version), g);
+  await s.set(keys.guideLatest(g.slug), g.version);
+  await s.append(keys.guideVersions(g.slug), { version: g.version, at: g.meta.generatedAt });
+  await s.sadd(keys.guideIndex, g.slug);
+  for (const e of errorIndexEntries(g)) {
+    await s.sadd(keys.errorIndex(e.key), JSON.stringify(e.ref));
+    await s.sadd(keys.errorCorpus, JSON.stringify({ error: e.error, ...e.ref }));
+  }
 }
