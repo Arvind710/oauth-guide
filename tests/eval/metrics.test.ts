@@ -9,7 +9,12 @@ import {
 } from "@/lib/eval/metrics";
 import { claim, p1Guide, p3Guide } from "../fixtures/guides";
 
-const src = (quote: string, url = "https://developers.google.com/x") => ({ url, quote, title: "Docs", retrievedAt: "2026-12-05" });
+const src = (quote: string, url = "https://developers.google.com/x") => ({
+  url,
+  quote,
+  title: "Docs",
+  retrievedAt: "2026-12-05",
+});
 
 describe("eval metrics (eval.md §4.3)", () => {
   it("LE-2: a number in neither quote nor basis is a candidate; sourced, ranged and '?' numbers are not", () => {
