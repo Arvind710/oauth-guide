@@ -21,11 +21,11 @@ pnpm install
 pnpm dev
 ```
 
-| Mode             | Set in `.env.local` (copy [`.env.example`](.env.example))                                    | What works                                                                   |
-| ---------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Read-only        | nothing                                                                                      | Home, the four library guides, Markdown, `llms.txt`, error lookup, MCP reads |
-| Local generation | `ANTHROPIC_API_KEY`                                                                          | Plus live guides and the copilot; storage in memory                          |
-| Full             | plus Upstash Redis (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`) and `IP_HASH_SALT` | Plus persistence, run replay, permalinks and shared rate limits              |
+| Mode             | Set in `.env.local` (copy [`.env.example`](.env.example))                                    | What works                                                                                        |
+| ---------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Read-only        | nothing                                                                                      | Home, the four library guides, Markdown, `llms.txt`, error lookup (`/api/errors`, MCP), MCP reads |
+| Local generation | `ANTHROPIC_API_KEY`                                                                          | Plus live guides and the copilot; storage in memory                                               |
+| Full             | plus Upstash Redis (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`) and `IP_HASH_SALT` | Plus persistence, run replay, permalinks and shared rate limits                                   |
 
 Checks (as CI runs them): `pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm validate-guides && pnpm build`. Evaluation and upkeep: `pnpm eval --set dev`, `pnpm check-quotes`, `pnpm check-staleness`.
 

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -31,7 +30,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div id="main" className="flex flex-1 flex-col">
               {children}
             </div>
-            <SiteFooter />
           </TooltipProvider>
         </ThemeProvider>
       </body>

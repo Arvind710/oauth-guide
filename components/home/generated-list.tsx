@@ -16,7 +16,7 @@ function Row({ g }: { g: Awaited<ReturnType<typeof generatedGuides>>[number] }) 
           <span className="text-muted-foreground"> · {g.provider}</span>
         </span>
         <span className="text-xs text-muted-foreground">
-          {g.source === "sample" ? "Sample" : "Researched"} {g.generatedAt.slice(0, 10)} · not tested
+          {g.source === "sample" ? "Sample" : "Researched"} {g.generatedAt.slice(0, 10)}
         </span>
       </Link>
     </li>
@@ -31,10 +31,14 @@ export async function GeneratedList() {
   await connection();
   const guides = await generatedGuides();
   if (guides.length === 0)
-    return <p className="text-sm text-muted-foreground">None yet: ask for an app above and it appears here.</p>;
+    return (
+      <p className="text-sm text-muted-foreground">
+        None yet: name an app at the top of the page and its guide appears here.
+      </p>
+    );
   const [shown, rest] = [guides.slice(0, SHOWN), guides.slice(SHOWN)];
   return (
-    <div className="rounded-lg border">
+    <div className="rounded-xl border">
       <ul className="divide-y">
         {shown.map((g) => (
           <Row key={g.slug} g={g} />
