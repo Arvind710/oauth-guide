@@ -1,3 +1,4 @@
+import github from "@/data/lab/github.json";
 import gmail from "@/data/lab/gmail.json";
 import { LabGuide, labGuideProblems } from "@/lib/schema/guide-v2";
 
@@ -9,7 +10,9 @@ function parse(raw: unknown): LabGuide {
   return g;
 }
 
-const GUIDES: Record<string, LabGuide> = Object.fromEntries([gmail].map((raw) => parse(raw)).map((g) => [g.slug, g]));
+const GUIDES: Record<string, LabGuide> = Object.fromEntries(
+  [github, gmail].map((raw) => parse(raw)).map((g) => [g.slug, g]),
+);
 
 export const labSlugs = () => Object.keys(GUIDES);
 export const loadLabGuide = (slug: string): LabGuide | undefined => GUIDES[slug];

@@ -161,7 +161,7 @@ const state = randomBytes(16).toString("hex");`;
   const fields = o.firstCall.fields.map((x) => `${x}: profile.${x}`).join(", ");
   const refresh = o.refresh
     ? `    console.log("   Refresh token received:", Boolean(first.refresh_token), "(store it encrypted; it is the long-lived credential)");
-    // 2. Refresh, as your agent will whenever the access token (about an hour) expires.
+    // 2. Refresh, as your agent will whenever the access token (${o.accessTokenLife}) expires.
     const refreshed = first.refresh_token ? await token({ grant_type: "refresh_token", refresh_token: first.refresh_token }) : first;
     console.log("2. Refreshed. New access token expires in", refreshed.expires_in, "s");`
     : `    // 2. No refresh step: ${g.provider} issues no refresh token for this flow. Store the access token encrypted.
@@ -176,7 +176,7 @@ const CLIENT_ID = process.env.${ID} ?? "";
 const CLIENT_SECRET = process.env.${SECRET} ?? "";
 if (!CLIENT_ID || !CLIENT_SECRET) throw new Error("Set ${ID} and ${SECRET}");
 
-const REDIRECT_URI = ${JSON.stringify(i.redirectUri)}; // must match the client's Authorized redirect URI exactly
+const REDIRECT_URI = ${JSON.stringify(i.redirectUri)}; // must match ${o.redirectLabel} exactly
 const SCOPES = ${JSON.stringify(f.scopes.join(o.scopeSeparator))};
 
 ${pkceInit}
@@ -220,7 +220,10 @@ ${refresh}
     console.error(String(e));
     res.writeHead(400, { "Content-Type": "text/plain" }).end(String(e));
   } finally {
+    // One callback only. closeAllConnections ends the browser's keep-alive
+    // connection too, so the process exits now instead of answering a later run.
     server.close();
+    server.closeAllConnections();
   }
 });
 ${local ? `server.listen(${port}, () => console.log("Open this URL to connect:\\n" + auth.toString()));` : `// Your redirect URI is not on localhost: mount the handler above at ${path} in your web server.\nserver.listen(${port});\nconsole.log("Open this URL to connect:\\n" + auth.toString());`}
@@ -276,7 +279,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 CLIENT_ID = os.environ["${ID}"]
 CLIENT_SECRET = os.environ["${SECRET}"]
-REDIRECT_URI = ${JSON.stringify(i.redirectUri)}  # must match the client's Authorized redirect URI exactly
+REDIRECT_URI = ${JSON.stringify(i.redirectUri)}  # must match ${o.redirectLabel} exactly
 SCOPES = ${JSON.stringify(f.scopes.join(o.scopeSeparator))}
 
 state = secrets.token_hex(16)${pkceInit}
@@ -294,13 +297,23 @@ def token(params):
     data = ${data}
     try:
         with urllib.request.urlopen(${req}) as r:
-            return json.load(r)
+            ${
+              o.errorsWith200
+                ? `body = json.load(r)
+        if "error" in body:  # ${g.provider} reports errors with HTTP 200
+            raise RuntimeError(f"token endpoint: {body['error']}: {body.get('error_description', '')}")
+        return body`
+                : "return json.load(r)"
+            }
     except urllib.error.HTTPError as e:
         body = json.load(e)
         raise RuntimeError(f"token endpoint: {body.get('error')}: {body.get('error_description', '')}")
 
 
 class Callback(BaseHTTPRequestHandler):
+    def log_message(self, *args):  # keep the one-time code out of the terminal log
+        pass
+
     def do_GET(self):
         url = urllib.parse.urlparse(self.path)
         q = dict(urllib.parse.parse_qsl(url.query))

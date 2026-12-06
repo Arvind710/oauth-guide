@@ -60,7 +60,12 @@ describe("guide loading", () => {
     await persist(s, { ...g, slug: "github~0123abcd", version: V2 });
     await persist(s, { ...g, slug: "asana", version: V2, resolved: { ...g.resolved, product: "Asana" } });
     const list = await listGuides(s);
-    expect(list.map((l) => `${l.slug}:${l.source}`)).toEqual(["asana:live", "github:live", "gmail:sample"]);
+    expect(list.map((l) => `${l.slug}:${l.source}`)).toEqual([
+      "asana:live",
+      "github:live",
+      "acme-code:sample",
+      "gmail:sample",
+    ]);
   });
 
   it("falls back to files when the store fails", async () => {

@@ -1,6 +1,6 @@
 # The timeline guide format
 
-Status: the library guide format since 2026-12-06 (decision A36) · Gmail at `/guides/gmail`; GitHub, Notion, Shopify and Outlook to follow · `/lab/<slug>` redirects
+Status: the library guide format since 2026-12-06 (decision A36) · Gmail and GitHub at `/guides/<slug>`; Notion, Shopify and Outlook to follow · `/lab/<slug>` redirects
 
 > **Summary.** This is a new guide format, tried on a copy of the Gmail guide. The library guides, the pipeline and production are unchanged.
 > - It shows one end-to-end timeline, from deciding the path to an approved app, with a system diagram on top.
@@ -128,6 +128,20 @@ Each guide's data now defines what was hard-coded for Google, so GitHub, Notion,
 All match. The loader also checks cross-references (filters name real questions and options, every step's drafts exist, and so on), so a bad guide fails the build.
 
 The browser keeps answers and details under new keys, so details typed into the prototype before this change show the examples once.
+
+## 2f. GitHub, the second timeline guide (2026-12-06)
+
+Built by `scripts/lab/build-github.mjs` from the reviewed GitHub library guide (Composio excluded) and a hands-on run ([log](evidence/hands-on/github-lab.md), LGH1–LGH11). Shared builder helpers are in `scripts/lab/lib.mjs`.
+
+| | |
+|---|---|
+| Questions | Who owns the app; whether organisations' repositories are involved; Marketplace listing; scopes |
+| Review | None for the app. Organisation approval is a customer-admin step with a forwardable note; Marketplace review is optional |
+| Tested | Registration (50 s with an agent driving), consent, the TypeScript and Python code unchanged (tokens, refresh, `GET /user`), consent skipped on a second run, an unregistered redirect URI, and token errors |
+| Changed by the run | Form names (New OAuth app, a Redirect URIs list with wildcard matching); token expiry on the form, then under Optional features; the redirect error users see is a warning page, not `redirect_uri_mismatch`; token errors come with HTTP 200; the secret stays on the page until reload |
+| Not tested | Organisation approval (no restricted organisation), Marketplace, Device Flow, curl |
+
+The run also found a bug in the generated TypeScript for every guide: after its one callback the server stayed alive on the browser's keep-alive connection and answered the next run (LGH8). It now closes all connections; the Python server no longer prints the one-time code. Gmail's golden file was updated for these lines only.
 
 ## 3. Evidence levels
 

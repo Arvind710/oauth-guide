@@ -12,6 +12,8 @@ The evidence behind the product decisions ([product.md](../product.md)) and behi
 | [hands-on/github.md](hands-on/github.md) | GitHub OAuth app | GH1–GH5 |
 | [hands-on/notion.md](hands-on/notion.md) | Notion public connection | N1–N4 |
 | [hands-on/microsoft.md](hands-on/microsoft.md) | Microsoft Entra app registration (blocked) | M1 |
+| [hands-on/google-lab.md](hands-on/google-lab.md) | Gmail end to end for the timeline guide: console, consent, generated code | LG1–LG13 |
+| [hands-on/github-lab.md](hands-on/github-lab.md) | GitHub end to end for the timeline guide: registration, consent, generated code, error probes | LGH1–LGH11 |
 | [library-corrections.md](library-corrections.md) | Every correction made while reviewing the library guides | LC# |
 
 **Tags.** `T` = tested hands-on (a finding below), `S` = official source, `R` = reported, `I` = inferred, `?` = unverified or conflicting. A library claim tagged `T` links to the finding's anchor, e.g. `hands-on/google.md#gc4`.

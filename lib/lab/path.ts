@@ -26,13 +26,14 @@ export function withRating(guide: LabGuide, answers: Answers): Answers {
 
 /** The values chosen in the rated question (usually scopes), in option order. */
 export function scopesOf(guide: LabGuide, answers: Answers): string[] {
-  const q = guide.rating?.question;
+  const q = guide.scopeQuestion ?? guide.rating?.question;
   return q ? (answers[q] ?? []) : [];
 }
 
 /** The chosen options of the rated question, with their details. */
 export function chosenScopes(guide: LabGuide, answers: Answers) {
-  const q = guide.questions.find((x) => x.id === guide.rating?.question);
+  const id = guide.scopeQuestion ?? guide.rating?.question;
+  const q = guide.questions.find((x) => x.id === id);
   return (q?.options ?? []).filter((o) => answers[q!.id]?.includes(o.value));
 }
 

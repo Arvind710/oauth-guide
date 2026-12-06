@@ -57,10 +57,8 @@ export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Answ
       {sum.ongoing.activeMin[1] > 0 && (
         <p className="text-sm text-muted-foreground">
           After launch: {fmtMinutes(sum.ongoing.activeMin)} of upkeep
-          {sum.ongoing.waitDays[1]
-            ? `, and ${fmtDays(sum.ongoing.waitDays)} of waiting on re-verification or customers' admins`
-            : ""}
-          , mostly yearly or per customer (phase {phases.findIndex((p) => p.kind === "ongoing") + 1}).
+          {sum.ongoing.waitDays[1] ? `, and ${fmtDays(sum.ongoing.waitDays)} of waiting` : ""} (phase{" "}
+          {phases.findIndex((p) => p.kind === "ongoing") + 1}: {phases.find((p) => p.kind === "ongoing")?.title}).
         </p>
       )}
 

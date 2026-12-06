@@ -209,6 +209,12 @@ export const OAuthSpec = z.object({
   grantedScope: z.boolean().default(true),
   /** The provider issues refresh tokens for this flow. */
   refresh: z.boolean().default(true),
+  /** How long an access token lasts, in words, for the code's comments. */
+  accessTokenLife: nonEmpty.default("about an hour"),
+  /** What the provider calls the registered redirect URI, for the code's comments. */
+  redirectLabel: nonEmpty.default("the client's Authorized redirect URI"),
+  /** The token endpoint can answer HTTP 200 with an "error" field (GitHub does). */
+  errorsWith200: z.boolean().default(false),
   authParams: z.array(AuthParam).default([]),
   firstCall: z.object({
     method: z.enum(["GET", "POST"]),
@@ -249,6 +255,8 @@ export const LabGuide = z.object({
   /** "Tested in {provider}'s console" when true; otherwise "Checked against {provider}'s docs". */
   testedHandsOn: z.boolean(),
   questions: z.array(Question).min(1),
+  /** The multi-choice question whose options are OAuth scopes (defaults to the rated question). */
+  scopeQuestion: id.optional(),
   rating: Rating.optional(),
   /** Answer combinations that can't happen, with why. */
   invalid: z.array(z.object({ when: PathFilter, reason: nonEmpty })).default([]),
@@ -288,6 +296,9 @@ export function labGuideProblems(g: LabGuide): string[] {
     for (const o of q?.options ?? []) if (!o.rating || !levels.has(o.rating)) out.push(`option ${o.value}: rating`);
     checkFilter("rating.outside", g.rating.outside?.when);
   }
+  const sq = g.scopeQuestion ?? g.rating?.question;
+  if (!sq || qs.get(sq)?.kind !== "multi")
+    out.push("scopeQuestion (or rating.question) must name a multi-choice question");
   for (const r of g.invalid) checkFilter("invalid", r.when);
   checkFilter("launch.noneWhen", g.launch.noneWhen);
   if (!qs.has(g.launch.as.question)) out.push("launch.as.question");
