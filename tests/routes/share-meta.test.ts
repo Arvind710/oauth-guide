@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { loadGuide } from "@/lib/guides";
+import { loadGuide, timelineOf } from "@/lib/guides";
 import { shareDescription, shareTitle } from "@/lib/share";
 import { V1_SLUG, withV1Fixture } from "../fixtures/samples-only";
 
@@ -16,15 +16,13 @@ const props = (slug: string) => ({ params: Promise.resolve({ slug }) }) as never
 withV1Fixture();
 
 describe("link previews (A29)", () => {
-  it("guide metadata carries the product + pattern title and the verdict line", async () => {
+  it("a generated guide previews with its timeline headline (A37); the v1 description has no repeated label", async () => {
     const g = (await loadGuide(V1_SLUG))!.guide;
+    const t = timelineOf(g)!;
     const m = await page.generateMetadata(props(V1_SLUG));
-    expect(m.openGraph).toMatchObject({
-      title: shareTitle(g),
-      description: shareDescription(g),
-      url: `/guides/${V1_SLUG}`,
-    });
+    expect(m.openGraph).toMatchObject({ title: t.headline, description: t.tagline, url: `/guides/${V1_SLUG}` });
     expect(m.twitter).toMatchObject({ card: "summary_large_image" });
+    expect(shareTitle(g)).toContain(g.resolved.product);
     expect(String(shareDescription(g))).not.toMatch(/(Very hard)\.? \1/); // no repeated label
   });
 

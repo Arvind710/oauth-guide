@@ -173,6 +173,7 @@ const excerptOf = (body: string) => body.replace(/\s+/g, " ").trim().slice(0, 28
 
 function discoverySummary(json: Record<string, unknown>): string {
   const parts = [`authorization endpoint ${json.authorization_endpoint ?? "not listed"}`];
+  if (typeof json.token_endpoint === "string") parts.push(`token endpoint ${json.token_endpoint}`);
   if (Array.isArray(json.scopes_supported)) parts.push(`${json.scopes_supported.length} scopes listed`);
   if (Array.isArray(json.code_challenge_methods_supported))
     parts.push(`PKCE methods: ${json.code_challenge_methods_supported.join(", ")}`);

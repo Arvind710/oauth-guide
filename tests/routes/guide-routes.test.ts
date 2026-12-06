@@ -19,12 +19,16 @@ const ctx = (slug: string) => ({ params: Promise.resolve({ slug }) });
 withSamplesOnlyData();
 
 describe("/guides/{slug}.md", () => {
-  it("serves the renderer's Markdown for the guide", async () => {
+  it("serves a generated guide in the timeline format; ?v= keeps the earlier format (A37)", async () => {
     const res = await markdown(new Request(`http://x/guides/${V1_SLUG}/md`), ctx(V1_SLUG));
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
     const sample = (await fileGuides()).find((f) => f.guide.slug === V1_SLUG)!;
-    expect(await res.text()).toBe(renderMarkdown(sample.guide, { baseUrl: siteUrl(), source: "sample" }));
+    const md = await res.text();
+    expect(md).toMatch(/^# Let your users connect/);
+    expect(md).not.toMatch(/composio/i);
+    const v1 = await markdown(new Request(`http://x/guides/${V1_SLUG}/md?v=${sample.guide.version}`), ctx(V1_SLUG));
+    expect(await v1.text()).toBe(renderMarkdown(sample.guide, { baseUrl: siteUrl(), source: "sample" }));
   });
 
   it("serves a version with ?v=", async () => {

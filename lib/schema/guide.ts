@@ -185,6 +185,12 @@ export const Guide = z.object({
     .regex(/^[a-z0-9-]+@\d{4}-\d{2}-\d{2}$/)
     .optional(),
   sections: Sections,
+  /**
+   * The same guide in the timeline format (lab-2), assembled after the
+   * self-check (A37). Stored loosely and parsed with LabGuide on read, so the
+   * two schema files don't import each other.
+   */
+  timeline: z.unknown().optional(),
   probes: z.array(
     z.object({
       url: httpUrl,

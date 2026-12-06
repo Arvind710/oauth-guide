@@ -1,3 +1,7 @@
+import { compose } from "./compose";
+import { toTimeline } from "./to-timeline";
+import type { ComposeOutput } from "./types";
+import type { LabGuide } from "@/lib/schema/guide-v2";
 import { createHash } from "node:crypto";
 import { ulid } from "ulid";
 import { composioClaims, findToolkit, snapshotDate, snapshotUrls, toolkitStatus } from "@/lib/composio/snapshot";
@@ -124,7 +128,9 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
 
   // Events are appended in order, even when stages finish concurrently.
   let chain: Promise<unknown> = Promise.resolve();
-  const emit = (e: RunEvent) => {
+  const emit = (raw: RunEvent) => {
+    const e: RunEvent =
+      raw.type === "activity" || raw.type === "run.started" ? { ...raw, at: raw.at ?? now().toISOString() } : raw;
     chain = chain.then(async () => {
       try {
         await deps.store.append(keys.runEvents(req.runId), e, TTL.runEvents);
@@ -376,6 +382,16 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
   researchResult?.seen.forEach((s) => allowed.add(normaliseUrl(s.url)));
   probes.forEach((p) => allowed.add(normaliseUrl(p.url)));
   const official = notes.filter((n) => n.kind === "official").length;
+  await emit({
+    type: "progress",
+    stage: "research",
+    counts: {
+      sources: researchResult?.seen.length ?? 0,
+      notes: researchResult?.notes.length ?? 0,
+      official,
+      probes: probes.length,
+    },
+  });
   await activity(
     "research",
     `Read ${researchResult?.seen.length ?? 0} sources; kept ${researchResult?.notes.length ?? 0} notes (${official} official); ${probes.length} probes (${probes.filter((p) => p.conclusive).length} conclusive).`,
@@ -469,6 +485,7 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
   // P4 self-check. The guide as drafted is kept for the evaluation's before/after count (LE-13).
   snapshot.preSelfCheck = structuredClone(guide);
   if (Date.now() < stopAt) {
+    await emit({ type: "progress", stage: "selfcheck", counts: { claims: collectClaims(guide).length } });
     await activity("selfcheck", "Checking every claim against its sources…");
     const report = await beforeStop(
       timed(
@@ -501,9 +518,39 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
   } else partial = true;
 
   guide.meta = meta(partial);
-  return persist(derive(guide), allowed);
+  const done = derive(guide);
+  done.timeline = (await timelineOf(done)) ?? undefined;
+  return persist(done, allowed);
 
   // ---- helpers bound to this run ----
+
+  /** P4c: the timeline format (A37). Compose adds instructions and times; without it the conversion is code-only. */
+  async function timelineOf(g: Guide): Promise<LabGuide | null> {
+    let composed: ComposeOutput | undefined;
+    if (Date.now() < stopAt) {
+      await activity("compose", "Writing the step-by-step timeline from the checked claims…");
+      const out = await beforeStop(timed("compose", compose(model, g))).catch((e: unknown) => {
+        void activity("compose", "Writing the steps failed; using the checked claims as they are.", message(e));
+        return null;
+      });
+      if (out && out !== TIMEOUT) composed = out.data;
+    }
+    const timeline = (composed && toTimeline(g, composed)) || toTimeline(g);
+    if (timeline)
+      await emit({
+        type: "progress",
+        stage: "compose",
+        counts: { steps: timeline.phases.reduce((n, p) => n + p.steps.length, 0), code: timeline.oauth ? 1 : 0 },
+      });
+    await activity(
+      "compose",
+      timeline
+        ? `Timeline ready: ${timeline.phases.reduce((n, p) => n + p.steps.length, 0)} steps${timeline.oauth ? ", with generated code" : ""}.`
+        : "The timeline couldn't be assembled; the guide shows in the earlier format.",
+    );
+    return timeline;
+  }
+
   function meta(isPartial: boolean): Guide["meta"] {
     return {
       generatedAt: now().toISOString(),

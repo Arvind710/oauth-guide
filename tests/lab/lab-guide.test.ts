@@ -137,13 +137,13 @@ describe("generated artifacts", () => {
   it("builds the authorization request the provider expects", () => {
     const [ts, py, curl] = codeArtifacts(g, filled).map((a) => a.body);
     for (const code of [ts, py]) {
-      expect(code).toContain(g.oauth.authorize);
-      expect(code).toContain(g.oauth.token);
+      expect(code).toContain(g.oauth!.authorize);
+      expect(code).toContain(g.oauth!.token);
       expect(code).toContain('"http://localhost:8787/oauth/callback"');
       expect(code).toContain("access_type");
       expect(code).toContain("code_challenge_method");
       expect(code).toContain("gmail.readonly");
-      expect(code).toContain(g.oauth.firstCall.url);
+      expect(code).toContain(g.oauth!.firstCall!.url);
       expect(code).not.toMatch(/GOCSPX|client_secret\s*[:=]\s*["'][^"']+["']/); // never a literal secret
     }
     expect(ts).toContain("server.listen(8787");

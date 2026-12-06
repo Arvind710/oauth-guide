@@ -230,18 +230,21 @@ export const OAuthSpec = z.object({
   callbackHmac: z.boolean().default(false),
   /** The callback carries a shop parameter that must be a *.myshopify.com host and match the {{shop}} field (Shopify). */
   callbackShop: z.boolean().default(false),
-  firstCall: z.object({
-    method: z.enum(["GET", "POST"]),
-    url: urlTemplate,
-    label: nonEmpty,
-    /** Header carrying the access token; "Authorization" sends "Bearer <token>". */
-    authHeader: nonEmpty.default("Authorization"),
-    headers: z.record(z.string(), z.string()).default({}),
-    /** JSON request body (e.g. a GraphQL query). */
-    body: z.string().optional(),
-    /** Response fields to print; dotted paths (data.shop.name) print under their last part. */
-    fields: z.array(nonEmpty).min(1),
-  }),
+  /** A simple authenticated read that proves the token works; without it the code stops after the token exchange. */
+  firstCall: z
+    .object({
+      method: z.enum(["GET", "POST"]),
+      url: urlTemplate,
+      label: nonEmpty,
+      /** Header carrying the access token; "Authorization" sends "Bearer <token>". */
+      authHeader: nonEmpty.default("Authorization"),
+      headers: z.record(z.string(), z.string()).default({}),
+      /** JSON request body (e.g. a GraphQL query). */
+      body: z.string().optional(),
+      /** Response fields to print; dotted paths (data.shop.name) print under their last part. */
+      fields: z.array(nonEmpty).min(1),
+    })
+    .optional(),
 });
 export type OAuthSpec = z.infer<typeof OAuthSpec>;
 
@@ -257,7 +260,8 @@ export const Prerequisite = z.object({
 
 export const LabGuide = z.object({
   schemaVersion: z.literal("lab-2"),
-  slug: z.string().regex(/^[a-z0-9-]+$/),
+  /** Library slugs, or a generated guide's slug with its inputs hash (asana~1a2b3c4d). */
+  slug: z.string().regex(/^[a-z0-9-]+(~[0-9a-f]{8,12})?$/),
   product: nonEmpty,
   provider: nonEmpty,
   lastReviewed: z.iso.date(),
@@ -284,7 +288,8 @@ export const LabGuide = z.object({
     as: z.object({ question: id, labels: z.record(z.string(), nonEmpty) }),
   }),
   fields: z.array(Field).min(1),
-  oauth: OAuthSpec,
+  /** Absent when the endpoints aren't known well enough to generate code (some generated guides). */
+  oauth: OAuthSpec.optional(),
   drafts: z.array(Draft).default([]),
   phases: z.array(Phase).min(1),
 });

@@ -1,0 +1,141 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { toTimeline } from "@/lib/agent/to-timeline";
+import { codeArtifacts } from "@/lib/lab/templates";
+import type { ComposeOutput } from "@/lib/agent/types";
+import { STOP } from "@/lib/lab/stop";
+import { Guide } from "@/lib/schema/guide";
+import { labGuideProblems } from "@/lib/schema/guide-v2";
+import { STOP as BUILDER_STOP } from "../../scripts/lab/lib.mjs";
+
+const sample = (slug: string) => Guide.parse(JSON.parse(readFileSync(`data/samples/${slug}.json`, "utf8")));
+const steps = (t: NonNullable<ReturnType<typeof toTimeline>>) => t.phases.flatMap((p) => p.steps);
+
+describe("toTimeline: code-only conversion (A37)", () => {
+  for (const slug of ["github", "gmail"])
+    it(`${slug}: a valid timeline guide, without Composio, marked as not tested`, () => {
+      const t = toTimeline(sample(slug))!;
+      expect(t).toBeTruthy();
+      expect(labGuideProblems(t)).toEqual([]);
+      expect(JSON.stringify(t)).not.toMatch(/composio/i);
+      expect(t.testedHandsOn).toBe(false);
+      expect(t.oauth).toBeUndefined(); // no compose, so no endpoints for code
+      for (const s of steps(t)) expect(s.time.basis).toMatch(/^Estimate, not measured/);
+    });
+
+  it("maps owners, keeps launch steps for launch audiences, and carries error strings into known problems", () => {
+    const g = sample("github");
+    const t = toTimeline(g)!;
+    const all = steps(t);
+    const OWNER = {
+      agent: "your-agent",
+      developer: "you-only",
+      provider: "provider",
+      customer_admin: "customer-admin",
+    };
+    for (const v1 of g.sections.steps) {
+      const s = all.find((x) => x.id === v1.id);
+      if (s) expect(s.owner).toBe(OWNER[v1.owner]);
+    }
+    for (const s of all.filter((x) => x.owner === "your-agent")) expect(s.agentTask).toContain(STOP);
+    expect(t.phases.find((p) => p.id === "launch")?.steps.every((s) => s.when?.audience)).toBe(true);
+    const errors = g.sections.blockers.flatMap((b) => b.cause.errorStrings);
+    expect(all.flatMap((s) => s.pitfalls).some((p) => p.error && errors.includes(p.error))).toBe(true);
+    // Each claim appears once across the guide, so the copilot's index is unambiguous.
+    const ids = all.flatMap((s) => s.claims.map((c) => c.id));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("returns null for a guide that isn't OAuth 2.0", () => {
+    expect(toTimeline({ ...sample("github"), pattern: "NOT_OAUTH2" })).toBeNull();
+  });
+
+  it("the agent tasks' stop rule matches the library builders'", () => {
+    expect(STOP).toBe(BUILDER_STOP);
+  });
+});
+
+describe("toTimeline with compose", () => {
+  const g = sample("github");
+  const base: ComposeOutput = {
+    headline: "Let your users connect their GitHub to your app",
+    tagline: "Register an OAuth app and make your first call.",
+    intro: "Researched from GitHub's docs, checked claim by claim, not tested by hand.",
+    steps: [],
+    oauth: null,
+  };
+  const kept = new Set(steps(toTimeline(g)!).map((s) => s.id));
+  const reg = g.sections.steps.find((s) => s.stage === "testing" && s.claims.length > 0 && kept.has(s.id))!;
+  const step = (over: Partial<ComposeOutput["steps"][number]>) => ({
+    id: reg.id,
+    short: "Register",
+    why: "You need a client ID.",
+    ownerWhy: null,
+    actions: [{ do: "Open OAuth Apps and click New OAuth App", where: null, expect: "A client ID" }],
+    minutesLow: 5,
+    minutesHigh: 10,
+    minutesClaimId: null,
+    estimateNote: "a short web form",
+    claimIds: [reg.claims[0].id, "made-up-id"],
+    ...over,
+  });
+
+  it("uses compose's instructions; an uncited time stays an estimate; unknown claim IDs are dropped", () => {
+    const t = toTimeline(g, { ...base, steps: [step({})] })!;
+    const s = steps(t).find((x) => x.id === reg.id)!;
+    expect(s.actions[0]).toMatchObject({ do: "Open OAuth Apps and click New OAuth App", expect: "A client ID" });
+    expect(s.time).toMatchObject({ activeMin: [5, 10], basis: "Estimate, not measured: a short web form" });
+    expect(s.claims.map((c) => c.id)).not.toContain("made-up-id");
+    expect(t.headline).toBe(base.headline);
+  });
+
+  it("a time is 'from the source' only when the cited claim states it", () => {
+    const withTime = structuredClone(g);
+    const r = withTime.sections.steps.find((s) => s.id === reg.id)!;
+    r.claims[0] = { ...r.claims[0], text: "Registering takes 5 to 10 minutes." };
+    const t = toTimeline(withTime, { ...base, steps: [step({ minutesClaimId: r.claims[0].id })] })!;
+    expect(steps(t).find((x) => x.id === reg.id)!.time.basis).toMatch(/^From the source/);
+  });
+
+  const oauth = {
+    authorize: "https://github.com/login/oauth/authorize",
+    token: "https://github.com/login/oauth/access_token",
+    pkce: true,
+    clientAuth: "body" as const,
+    refresh: false,
+    scopeSeparator: " " as const,
+    firstCall: { method: "GET" as const, url: "https://api.github.com/user", label: "GET /user", fields: ["login"] },
+    claimIds: [],
+  };
+
+  it("leaves code out when an endpoint isn't in the evidence", () => {
+    expect(toTimeline(g, { ...base, oauth })!.oauth).toBeUndefined();
+  });
+
+  it("generates code without a first call when only the endpoints are grounded", () => {
+    const grounded = structuredClone(g);
+    grounded.sections.steps[0].claims[0] = {
+      ...grounded.sections.steps[0].claims[0],
+      text: "Exchange the code at https://github.com/login/oauth/access_token.",
+    };
+    const t = toTimeline(grounded, { ...base, oauth })!;
+    expect(t.oauth?.firstCall).toBeUndefined();
+    const code = codeArtifacts(t, {
+      values: { appName: "A", redirectUri: "http://localhost:8787/oauth/callback" },
+      scopes: [],
+    });
+    expect(code.find((c) => c.lang === "ts")!.body).toContain("Your first API call goes here");
+    expect(code.find((c) => c.lang === "python")!.body).toContain("Your first API call goes here");
+  });
+
+  it("generates code when the endpoints and the first call appear in the claims", () => {
+    const grounded = structuredClone(g);
+    grounded.sections.steps[0].claims[0] = {
+      ...grounded.sections.steps[0].claims[0],
+      text: "Exchange the code at https://github.com/login/oauth/access_token, then call https://api.github.com/user.",
+    };
+    const t = toTimeline(grounded, { ...base, oauth })!;
+    expect(t.oauth).toMatchObject({ authorize: oauth.authorize, token: oauth.token, pkce: true });
+    expect(steps(t).some((s) => s.artifacts.includes("code"))).toBe(true);
+  });
+});

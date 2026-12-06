@@ -6,13 +6,13 @@ import { GuideView } from "@/components/guide/guide-view";
 import { GuideSkeleton } from "@/components/guide/guide-skeleton";
 import { TimelinePage } from "@/components/lab/timeline-page";
 import { loadLabGuide } from "@/lib/lab/load";
-import { loadGuide } from "@/lib/guides";
+import { loadGuide, loadTimeline, timelineOf } from "@/lib/guides";
 import { shareDescription, shareTitle } from "@/lib/share";
 import { siteUrl } from "@/lib/site";
 
 export async function generateMetadata(props: PageProps<"/guides/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const timeline = loadLabGuide(slug);
+  const timeline = loadLabGuide(slug) ?? (await loadTimeline(slug));
   if (timeline) {
     const title = timeline.headline ?? `${timeline.product} OAuth app guide`;
     const description = timeline.tagline ?? timeline.intro;
@@ -39,11 +39,14 @@ export async function generateMetadata(props: PageProps<"/guides/[slug]">): Prom
 async function Latest({ params }: { params: PageProps<"/guides/[slug]">["params"] }) {
   const { slug } = await params;
   // Library guides in the timeline format come from the bundle; the rest load per request.
-  const timeline = loadLabGuide(slug);
-  if (timeline) return <TimelinePage guide={timeline} />;
+  const bundled = loadLabGuide(slug);
+  if (bundled) return <TimelinePage guide={bundled} />;
   await connection();
   const loaded = await loadGuide(slug);
   if (!loaded) notFound();
+  // Generated guides show in the timeline format too (A37); Outlook and non-OAuth 2.0 guides keep the earlier one.
+  const timeline = loaded.source !== "library" ? timelineOf(loaded.guide) : undefined;
+  if (timeline) return <TimelinePage guide={timeline} />;
   return <GuideView guide={loaded.guide} source={loaded.source} siteUrl={siteUrl()} permalink={false} isLatest />;
 }
 

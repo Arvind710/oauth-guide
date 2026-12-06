@@ -7,6 +7,7 @@ import { snapshotUrls } from "@/lib/composio/snapshot";
 import { checkInvariants, normaliseUrl } from "@/lib/rules/invariants";
 import type { RunEvent } from "@/lib/schema/events";
 import { Guide } from "@/lib/schema/guide";
+import { LabGuide, labGuideProblems } from "@/lib/schema/guide-v2";
 import { MemoryStore } from "@/lib/store/memory";
 import { keys } from "@/lib/store/keys";
 import { errorIndexEntries } from "@/lib/agent/derive";
@@ -60,6 +61,21 @@ describe.each(fixtures)("replay: $name", (fx) => {
     }
   });
 
+  it("writes a valid timeline guide from the compose pass (A37)", async () => {
+    const { outcome, events } = await replay();
+    const g = outcome.guide!;
+    if (g.pattern === "NOT_OAUTH2") return expect(g.timeline).toBeUndefined();
+    const t = LabGuide.parse(g.timeline);
+    expect(labGuideProblems(t)).toEqual([]);
+    expect(JSON.stringify(t)).not.toMatch(/composio/i);
+    // Compose wrote the instructions: at least one step cites a time or a place in the console.
+    expect(t.phases.flatMap((p) => p.steps).some((s) => s.actions.some((a) => a.where))).toBe(true);
+    console.log(
+      `${fx.name}: ${t.phases.flatMap((p) => p.steps).length} steps; code ${t.oauth ? (t.oauth.firstCall ? "with first call" : "without first call") : "left out"}`,
+    );
+    expect(events.some((e) => e.type === "progress" && e.stage === "compose")).toBe(true);
+  });
+
   it("cites only URLs seen in the run's tool results or probes (INV-4)", async () => {
     const { outcome } = await replay();
     const allowed = new Set(
@@ -69,7 +85,10 @@ describe.each(fixtures)("replay: $name", (fx) => {
         ...snapshotUrls,
       ].map(normaliseUrl),
     );
-    expect(checkInvariants(outcome.guide!, { allowedUrls: allowed })).toEqual([]);
+    // Other rule notes (e.g. a quantity in a title) are reported on the guide, not fatal; this test is about URLs.
+    expect(checkInvariants(outcome.guide!, { allowedUrls: allowed }).filter((v) => v.invariant === "INV-4")).toEqual(
+      [],
+    );
   });
 });
 

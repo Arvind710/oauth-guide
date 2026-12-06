@@ -5,7 +5,7 @@ import { labSlugs, loadLabGuide } from "@/lib/lab/load";
 import { renderLabMarkdown } from "@/lib/lab/markdown";
 import { applies, cleanAnswers, defaultAnswers, invalidReason } from "@/lib/lab/path";
 import { cleanInputs, defaultInputs, fill, fillValues } from "@/lib/lab/templates";
-import { listGuides, loadGuide, loadGuideVersion } from "@/lib/guides";
+import { listGuides, loadGuide, loadGuideVersion, loadTimeline } from "@/lib/guides";
 import { renderMarkdown } from "@/lib/render/markdown";
 import { AccountType, AudienceStage } from "@/lib/schema/guide";
 import { markdownUrl } from "@/lib/share";
@@ -83,9 +83,10 @@ export async function listGuidesTool(env: McpEnv): Promise<Text> {
 }
 
 export async function getGuideTool(i: z.infer<typeof McpInputs.get_guide>, env: McpEnv): Promise<Text> {
-  const timeline = i.version ? undefined : loadLabGuide(i.slug);
+  const timeline = i.version ? undefined : await loadTimeline(i.slug, env.store);
   if (timeline) {
-    if (i.format === "json") return json({ source: "library", format: "timeline", guide: timeline });
+    if (i.format === "json")
+      return json({ source: loadLabGuide(i.slug) ? "library" : "live", format: "timeline", guide: timeline });
     return text(
       renderLabMarkdown(timeline, defaultAnswers(timeline), defaultInputs(timeline), {
         url: `${env.base}/guides/${i.slug}`,
@@ -119,9 +120,16 @@ export async function findErrorTool(i: z.infer<typeof McpInputs.find_error>, env
  * developer's details: what an agent needs to do its part and stop for
  * the developer's. No model call.
  */
-export function getSetupTasksTool(i: z.infer<typeof McpInputs.get_setup_tasks>, env: Pick<McpEnv, "base">): Text {
-  const g = loadLabGuide(i.slug);
-  if (!g) return text(`No timeline guide for "${i.slug}". Available: ${labSlugs().join(", ")}.`, true);
+export async function getSetupTasksTool(
+  i: z.infer<typeof McpInputs.get_setup_tasks>,
+  env: Pick<McpEnv, "base"> & { store?: Store },
+): Promise<Text> {
+  const g = await loadTimeline(i.slug, env.store);
+  if (!g)
+    return text(
+      `No timeline guide for "${i.slug}". Library: ${labSlugs().join(", ")}; call list_guides for generated ones.`,
+      true,
+    );
   const choice = cleanAnswers(g, { ...defaultAnswers(g), ...(i.answers ?? {}) });
   const inputs = cleanInputs(g, { ...defaultInputs(g), ...(i.details ?? {}) });
   const invalid = invalidReason(g, choice);

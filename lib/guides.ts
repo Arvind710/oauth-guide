@@ -1,7 +1,9 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { errorIndexEntries } from "@/lib/agent/derive";
+import { toTimeline } from "@/lib/agent/to-timeline";
 import { labSlugs, loadLabGuide } from "@/lib/lab/load";
+import { LabGuide, labGuideProblems } from "@/lib/schema/guide-v2";
 import { defaultAnswers, type KeyFigure, keyFigures, summarize } from "@/lib/lab/path";
 import { Guide } from "@/lib/schema/guide";
 import { store as defaultStore, type Store } from "@/lib/store";
@@ -135,6 +137,28 @@ export async function listGuides(s: Store = defaultStore()): Promise<GuideSummar
   for (const g of await listFileGuides("samples"))
     if (!bySlug.has(g.slug) && !retired.has(g.slug)) bySlug.set(g.slug, summary(g, "sample"));
   return [...bySlug.values()].sort((a, b) => a.product.localeCompare(b.product));
+}
+
+/**
+ * A generated guide in the timeline format (A37): the one stored with it, else
+ * converted on read from the checked v1 sections (guides made before A37).
+ */
+export function timelineOf(g: Guide): LabGuide | undefined {
+  const stored = LabGuide.safeParse(g.timeline);
+  if (stored.success && labGuideProblems(stored.data).length === 0) return stored.data;
+  return toTimeline(g) ?? undefined;
+}
+
+/**
+ * The timeline guide served at /guides/<slug>: the bundled library file, else a
+ * generated guide's timeline. Library guides without a timeline file (Outlook)
+ * stay in the earlier format.
+ */
+export async function loadTimeline(slug: string, s: Store = defaultStore()): Promise<LabGuide | undefined> {
+  const bundled = loadLabGuide(slug);
+  if (bundled) return bundled;
+  const loaded = await loadGuide(slug, s);
+  return loaded && loaded.source !== "library" ? timelineOf(loaded.guide) : undefined;
 }
 
 /** A tested library guide as the home page shows it: what it gets you and two figures for the default answers. */

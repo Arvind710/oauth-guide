@@ -189,3 +189,52 @@ export const SelfCheckOutput = z.object({
   ),
 });
 export type SelfCheckOutput = z.infer<typeof SelfCheckOutput>;
+
+/**
+ * P4c compose (A37): what the timeline format needs beyond the checked v1
+ * sections. Instructions per step, a time with its basis, and the OAuth
+ * details for generated code. Code enforces the rules: unknown claim IDs are
+ * dropped, URLs must appear in the guide's claims or probes, and times not
+ * backed by a cited claim are shown as estimates.
+ */
+export const ComposeStep = z.object({
+  /** The v1 step, start-now item or after-approval item ("after-1"…) this describes. */
+  id: z.string(),
+  /** Two or three words for the diagram node. */
+  short: z.string(),
+  /** One line: why the step exists. */
+  why: z.string(),
+  ownerWhy: z.string().nullable(),
+  actions: z.array(z.object({ do: z.string(), where: z.string().nullable(), expect: z.string().nullable() })),
+  /** Hands-on minutes (low, high); null when there's nothing to go on. */
+  minutesLow: z.number().nullable(),
+  minutesHigh: z.number().nullable(),
+  /** The claim that states this time, if any; otherwise the time is an estimate. */
+  minutesClaimId: z.string().nullable(),
+  /** Why this estimate, in a few words (used when no claim states the time). */
+  estimateNote: z.string().nullable(),
+  claimIds: z.array(z.string()),
+});
+export type ComposeStep = z.infer<typeof ComposeStep>;
+
+export const ComposeOutput = z.object({
+  headline: z.string(),
+  tagline: z.string(),
+  intro: z.string(),
+  steps: z.array(ComposeStep),
+  oauth: z
+    .object({
+      authorize: z.string().nullable(),
+      token: z.string().nullable(),
+      pkce: z.boolean().nullable(),
+      clientAuth: z.enum(["body", "basic"]).nullable(),
+      refresh: z.boolean().nullable(),
+      scopeSeparator: z.enum([" ", ","]).nullable(),
+      firstCall: z
+        .object({ method: z.enum(["GET", "POST"]), url: z.string(), label: z.string(), fields: z.array(z.string()) })
+        .nullable(),
+      claimIds: z.array(z.string()),
+    })
+    .nullable(),
+});
+export type ComposeOutput = z.infer<typeof ComposeOutput>;
