@@ -2,6 +2,7 @@ import { OWNER_LABEL, STAGE_LABEL } from "@/lib/render/labels";
 import { renderAdminNote, renderBriefingNote } from "@/lib/render/notes";
 import type { Guide, Owner, Step } from "@/lib/schema/guide";
 import { CopyButton } from "@/components/site/copy-button";
+import { agentBlock, markdownUrl } from "@/lib/share";
 import { DoneItem, DoThisNextText } from "@/components/copilot/journey";
 import { ClaimList, ClaimText } from "./claim-text";
 import { VerdictCard } from "./verdict-card";
@@ -333,6 +334,27 @@ function Composio({ guide }: { guide: Guide }) {
   );
 }
 
+function CodingAgent({ guide, guideUrl }: { guide: Guide; guideUrl: string }) {
+  const u = new URL(guideUrl);
+  const md = markdownUrl(u.origin, guide.slug, u.pathname.includes("/v/") ? guide.version : undefined);
+  const block = agentBlock(guide, guideUrl, md);
+  return (
+    <>
+      <p className="text-sm text-muted-foreground">
+        Paste this into Claude Code, Cursor or another coding agent. It lists the exact values, marks which steps the
+        agent can do and where it must stop and hand back to you, and keeps each value&apos;s evidence tag.
+      </p>
+      <div className="mt-3 flex items-center gap-2">
+        <CopyButton label="Copy for your agent" text={block} />
+      </div>
+      <details className="mt-3 rounded-lg border">
+        <summary className="cursor-pointer px-3 py-2 text-sm">Show the block</summary>
+        <pre className="max-h-96 overflow-auto border-t px-3 py-2 text-xs whitespace-pre-wrap">{block}</pre>
+      </details>
+    </>
+  );
+}
+
 function FollowUps({ guide }: { guide: Guide }) {
   return (
     <>
@@ -437,6 +459,12 @@ export const SECTIONS: SectionDef[] = [
   },
   { id: "start-now", title: "Start now", show: (g) => g.sections.startNow.length > 0, Component: StartNow },
   { id: "steps", title: "Steps", show: (g) => g.sections.steps.length > 0, Component: Steps },
+  {
+    id: "coding-agent",
+    title: "For your coding agent",
+    show: (g) => g.sections.steps.length > 0,
+    Component: CodingAgent,
+  },
   {
     id: "after-approval",
     title: "After approval",

@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { GuideView } from "@/components/guide/guide-view";
 import { GuideSkeleton } from "@/components/guide/guide-skeleton";
 import { loadGuide } from "@/lib/guides";
+import { shareDescription, shareTitle } from "@/lib/share";
 import { siteUrl } from "@/lib/site";
 
 export async function generateMetadata(props: PageProps<"/guides/[slug]">): Promise<Metadata> {
@@ -12,10 +13,11 @@ export async function generateMetadata(props: PageProps<"/guides/[slug]">): Prom
   const loaded = await loadGuide(slug);
   if (!loaded) return { title: "Guide not found" };
   const g = loaded.guide;
-  const verdict = g.sections.verdict.byStage.map((v) => `${v.stage}: ${v.difficulty.replace("_", " ")}`).join(" · ");
   return {
     title: `${g.resolved.product} OAuth app path`,
-    description: `${g.resolved.product}: review, wait, cost and blockers for an approved OAuth app. ${verdict}`,
+    description: shareDescription(g),
+    openGraph: { title: shareTitle(g), description: shareDescription(g), type: "article", url: `/guides/${g.slug}` },
+    twitter: { card: "summary_large_image", title: shareTitle(g), description: shareDescription(g) },
     alternates: { types: { "text/markdown": `/guides/${g.slug}.md` } },
   };
 }

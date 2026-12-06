@@ -616,6 +616,16 @@ Every event is also appended to `run:{id}:events`, so `/runs/[id]` can be reload
 
 The Markdown render is canonical text: it contains every claim with its tag and a numbered source list, so a guide pasted anywhere keeps its evidence.
 
+**As built (M7).**
+
+| Item | Built as | Why |
+|---|---|---|
+| Menu | "Copy link" plus a split "Copy page ▾" button (copies the Markdown); the menu holds both links, Markdown, Open in Claude / ChatGPT / Perplexity, and the MCP connection. | Composio's docs pattern; the common action is one click. |
+| Link preview | `og:title` = product + pattern name ("Gmail: Scope-gated verification (P3)"); `og:description` = the public-stage verdict line; a 1200×630 image per latest guide and per version (product, pattern, the three stage verdicts, the share of claims that are sourced or tested). `metadataBase` is the preview's own URL on preview deployments. | The verdict is what a teammate needs before clicking. |
+| Connect a coding agent | **Copyable configuration instead of one-click install links:** the MCP URL, the `claude mcp add --transport http` command (matches the CLI's help) and one `mcpServers` JSON entry (`type: "http"`, `url`): the format VS Code documents for `.mcp.json`, which Cursor reads from `~/.cursor/mcp.json`. Cursor's and VS Code's install-link formats could not be confirmed from the vendors' current docs, and a broken one-click link is worse than a copyable one. Refines A29. | Only verified formats ship. |
+| Coding-agent block | A "For your coding agent" section: exact values (callback URI, scopes) with their tags, the steps in order each marked "you can do this" or "STOP: … does this", and rules (never sign in, accept terms, pay, submit for review; never print secrets; confirm `I`/`?` values). | Persona B gets stop points, not just steps. |
+| MCP | `lib/mcp/tools.ts` (executors) + `app/api/mcp/route.ts`; server instructions explain the tags; reads are annotated read-only. `generate_guide` and `/api/runs` share `beginRun` (run lock, hourly limit, daily cap). | One set of limits for every way to start a run. |
+
 ---
 
 ## 10. Product journeys
@@ -832,7 +842,7 @@ Setup is two commands (`pnpm install`, `pnpm dev`) plus an optional `.env.local`
 | Q1 | Does Composio expose toolkit metadata (scopes, auth scheme) through a public API or MCP? | **Settled 2026-12-06, not used.** The docs show `GET /api/v3.1/toolkits/{slug}` (field `composio_managed_auth_schemes`), but it needs an API key. The guides need only managed or bring-your-own, plus the callback, and both come key-free from the docs' Markdown pages (`pnpm refresh-composio`). Per-toolkit scope lists are dropped per A31; scopes come from provider docs. |
 | Q2 | Which Composio callback, v1 or v3, does each library toolkit expect? | **Resolved 2026-12-06.** Composio's white-labelling page says to register `/api/v3/toolkits/auth/callback` and set the same URL as `oauth_redirect_uri`; some toolkit defaults use the supported legacy `/api/v1/auth-apps/add`. All five library toolkit pages still show v1. The callback claim recommends v3, names v1 where the toolkit page shows it, and insists the two values match. `pnpm refresh-composio` re-reads the pages. |
 | Q3 | With a custom redirect forwarder on the developer's domain, can Google brand verification pass? | Needs an owned domain; stays `?` in the Gmail guide unless tested. |
-| Q4 | Which MCP route-handler library fits Next.js on Vercel? | Chosen in the implementation plan; the tool contract here is fixed. |
+| Q4 | Which MCP route-handler library fits Next.js on Vercel? | **Resolved 2026-12-06 (M7).** `mcp-handler` 2.5.0 (Vercel Labs) on `@modelcontextprotocol/server` 2.4.0, pinned. Stateless Streamable HTTP: it serves the 2026-07-28 protocol and falls back for 2025-era clients from one handler, with no session store (Redis not needed). Checked against its README; tested with the official client in-process and with Claude Code over HTTP. |
 | Q5 | Do the restricted-data-on-servers rules imply that agents running through Composio's backend always need a security assessment for Gmail restricted scopes? | Stated as `I`/`?` in the Gmail guide until confirmed by an official source. |
 
 **Non-goals.**

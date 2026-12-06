@@ -342,6 +342,14 @@ Each milestone lists **tasks** (with paths), **acceptance criteria** (AC, all mu
 
 **Tests:** MCP tool handlers (unit, with the memory store); OG metadata route.
 
+**Outcome (2026-12-06).** Built; $0 model spend (the MCP check used Claude Code on the maintainer's plan, not the API budget). 281 tests. Q4 resolved: `mcp-handler` 2.5.0 + `@modelcontextprotocol/server` 2.4.0, pinned ([architecture §18](architecture.md#18-assumptions-open-questions-non-goals-risks)). AC status:
+- **MCP (met):** a headless Claude Code session given only this server (`--strict-mcp-config`, local server) called `list_guides`, `get_guide("github")` and `find_error("AADSTS16000")` and reported the five slugs, the GitHub heading and the Outlook blocker URL. The same calls run in CI through the official MCP client against the route handler in-process.
+- **`generate_guide` (met, in tests):** returns the run URL; an identical request attaches to the running one without using the limit; the sixth distinct app in an hour is refused.
+- **Open-in links (met):** each link's `q` is the prompt containing the `.md` URL (unit test). Not clicked through: opening them would send the prompt to third-party assistants from the maintainer's accounts.
+- **Unfurl (partly met):** `og:` tags and the image are correct locally and in tests. Slack and Notion fetch only public URLs, so the real unfurl is checked on the production domain after merge; previews sit behind Vercel Authentication.
+
+Deviations: one-click Cursor / VS Code install links replaced by copyable configuration (formats not confirmable from the vendors' current docs; [architecture §9, As built](architecture.md#9-sharing-and-export)); `/api/runs` start logic moved to `beginRun` so MCP shares it; `GuideSummary` gained `pattern`. **Open content question:** the reviewed GitHub library guide is classified P2 (its tested claim about the authorise screen's trust signals counts as an end-user warning), while product step 6 lists GitHub as P1; the pattern now shows in link previews.
+
 ### M8 · Evaluation, verification, health (2.0 h, ~$7.40)
 
 **Tasks**
@@ -481,7 +489,7 @@ A milestone is done when all of the following hold:
 | Q1 Composio toolkit metadata API | M5 | Settled: key-free docs pages instead; metadata API not used (architecture §15) |
 | Q2 v1 vs. v3 callback per library toolkit | M5 | Resolved: v3 recommended, v1 legacy and shown on all five toolkit pages (architecture §15) |
 | Q3 Google brand verification with a forwarder | Not resolved (needs an owned domain) | stays `?` in the Gmail guide |
-| Q4 MCP route-handler library | M7 | architecture §18 |
+| Q4 MCP route-handler library | M7 (resolved) | architecture §18 |
 | Q5 Security assessment for agents running through Composio's backend | M5 (official sources); else stays `I`/`?` | Gmail guide; architecture §18 |
 
 ---
