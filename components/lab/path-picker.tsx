@@ -39,14 +39,14 @@ export function PathPicker({
   return (
     <section aria-labelledby="path-h" className="rounded-lg border bg-muted/30 p-4">
       <h2 id="path-h" className="text-lg font-semibold">
-        Your path
+        Start here: three questions about your app
       </h2>
       <p className="text-sm text-muted-foreground">
-        Three choices set everything below: the diagram, the totals and which steps apply.
+        Your answers decide which steps you need. The map, the times and the step list below all change to match.
       </p>
       <div className="mt-3 grid gap-4 md:grid-cols-3">
         <Radio
-          legend="Project owner account"
+          legend="Whose Google account will own the app?"
           value={choice.account}
           onChange={(account) => onChoice({ ...choice, account })}
           options={[
@@ -55,7 +55,7 @@ export function PathPicker({
           ]}
         />
         <Radio
-          legend="Who will connect"
+          legend="Who will connect?"
           value={choice.audience}
           onChange={(audience) => onChoice({ ...choice, audience })}
           options={[
@@ -65,7 +65,7 @@ export function PathPicker({
           ]}
         />
         <fieldset>
-          <legend className="text-sm font-medium">What the agent needs</legend>
+          <legend className="text-sm font-medium">What does your agent need to do with Gmail?</legend>
           <div className="mt-1.5 space-y-1">
             {guide.scopes.map((s) => (
               <label key={s.scope} className="flex items-center gap-2 text-sm">
@@ -90,7 +90,8 @@ export function PathPicker({
           <span className="font-medium text-rose-700 dark:text-rose-300">{valid.reason}</span>
         ) : (
           <>
-            Tier: <span className={cn("rounded px-1.5 font-medium", TIER_STYLE[choice.tier])}>{choice.tier}</span>{" "}
+            Google rates this access as{" "}
+            <span className={cn("rounded px-1.5 font-medium", TIER_STYLE[choice.tier])}>{choice.tier}</span>.{" "}
             {TIER_MEANS[choice.tier]}
             {choice.audience !== "public" && choice.tier !== "non-sensitive" && " It doesn't apply to your audience."}
           </>

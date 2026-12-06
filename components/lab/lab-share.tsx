@@ -76,7 +76,7 @@ export function LabShare() {
               <Copy aria-hidden="true" />
               <span>
                 Copy page as Markdown
-                <span className="block text-xs text-muted-foreground">For your path and details</span>
+                <span className="block text-xs text-muted-foreground">With your answers and app details</span>
               </span>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
@@ -104,7 +104,7 @@ export function LabShare() {
               <span>
                 Download the agent runbook
                 <span className="block text-xs text-muted-foreground">
-                  Every step and task for your path, with stop points. Works with any agent.
+                  Every step and task you need, with the points where it must stop for you. Works with any agent.
                 </span>
               </span>
             </DropdownMenuItem>

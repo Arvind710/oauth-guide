@@ -58,6 +58,28 @@ On the preview, one paid copilot question ("My testers see a warning that Google
 
 The v1 copilot, share menu and MCP tools keep their behaviour; their tests pass unchanged, except the tool list, which gains `get_setup_tasks`.
 
+## 2b. Round 3: a calmer page for a tired reader (2026-12-06)
+
+| Feedback | What changed |
+|---|---|
+| Side panels crowd the guide | "On this page" and the copilot each have a close button; the page remembers the choice. The copilot starts closed, as an "Ask the copilot" button, and opens by itself when a step asks it. The guide takes the freed width. |
+| "Copy page" placement | Right of the title, as in Notion's developer docs. |
+| "Prototype · new guide format · reviewed …" | It was a note for us. To a developer it reads as "unfinished, maybe wrong", and the format is irrelevant to them. Replaced with "Checked step by step in Google's console on 6 December 2026": the one fact they need, that the steps match today's screens. The page stays unlisted and `noindex`. |
+| Title and the line under it | Title: "Let your users connect their Gmail to your app". Under it, one plain paragraph: what makes this hard (forms, a review that can take weeks, traps that cost days), what the guide does about it, how the developer and their agent split the work, and what to do first. Then "Skip to the steps" (or "Go to your next step" on return). |
+| "Your path" | Now "Start here: three questions about your app", with the questions worded as questions. The line under it says the answers decide which steps you need, and that the map, times and step list change to match. "Path" no longer appears in the page's own text. |
+| Diagram detail out of sight, key disappearing | Now "Your steps on one map", with "Point at or tap a step for details". Resting the mouse 400 ms on a step opens a card beside it; a quick pass opens nothing, and moving onto the card keeps it open. Click or tap pins it; Escape or × closes it. The card has "Go to step N". The key sits above the map and stays put. |
+| "Before you begin" and "Your details" | "Have these ready": each item opens in place to show why you need it and how to get it (step, owner, time, first action), with "Full instructions: go to step N". "Your app's details": says why to fill it in; open with an "These are examples" nudge until changed, then folded to one line with Edit. |
+
+Checked in Chrome on a local production build:
+- closing and reopening both panels, kept after reload;
+- a quick pass over a step (no card), a rest (card beside the step), moving onto the card, and "Go to step 10" (opened, title in view);
+- the key stays visible;
+- a "Have these ready" item opening in place;
+- details folding after an edit;
+- the title row wrapping in a narrow window.
+
+The copilot as a bottom sheet on a narrow screen was not re-checked visually; its code is unchanged apart from the open state.
+
 ## 3. Evidence levels
 
 | Level | Steps |

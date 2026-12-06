@@ -80,9 +80,9 @@ const phases = [
   {
     id: "decide",
     kind: "core",
-    title: "Decide your path",
+    title: "Decide what you need",
     summary:
-      "Four choices made before you open a console. Together they decide whether Google reviews your app, how long that takes and what it costs. Set them in the path picker above; the whole guide follows.",
+      "Four choices made before you open a console. Together they decide whether Google reviews your app, how long that takes and what it costs. Your answers to the three questions at the top set them; the whole guide follows.",
     steps: [
       {
         id: "need-app",
@@ -109,7 +109,7 @@ const phases = [
         owner: "you-only",
         effort: "low",
         title: "Choose the Google account that will own the project",
-        why: "It decides whether the Internal path (no review) exists at all, and who receives Google's review emails.",
+        why: "It decides whether the Internal option (no review) exists at all, and who receives Google's review emails.",
         ownerWhy: "Your account and organisation.",
         time: { activeMin: [2, 10], basis: "Estimate." },
         actions: [
@@ -193,11 +193,11 @@ const phases = [
         effort: "low",
         title: "Pick the narrowest Gmail scopes",
         why: "The most sensitive scope you request sets the review tier: none, verification, or verification plus a paid security assessment.",
-        ownerWhy: "Tick the features in the path picker; the guide computes the tier.",
+        ownerWhy: "Tick what your agent needs in the three questions at the top; the guide works out the rest.",
         time: { activeMin: [5, 15], basis: "Estimate: mapping features to scopes." },
         actions: [
           {
-            do: "In the path picker, tick only the scopes your features need. The tier shown is the highest one among them.",
+            do: "In the three questions at the top, tick only what your agent needs to do with Gmail. The rating shown is the strictest one among them.",
           },
           {
             do: "Prefer gmail.send (sensitive) if your agent only sends: it avoids the security assessment that every restricted scope requires.",
@@ -794,7 +794,7 @@ const phases = [
     kind: "launch",
     title: "Go live",
     summary:
-      "Depends on your path. Internal: one click. Public with non-sensitive scopes: publish. Public with sensitive or restricted Gmail scopes: Google's verification, and for restricted scopes a security assessment, which is where almost all the calendar time goes.",
+      "Depends on your answers. Internal: one click. Public with non-sensitive scopes: publish. Public with sensitive or restricted Gmail scopes: Google's verification, and for restricted scopes a security assessment, which is where almost all the calendar time goes.",
     steps: [
       {
         id: "internal",
@@ -1520,8 +1520,9 @@ const guide = {
   product: "Gmail",
   provider: "Google",
   lastReviewed: D,
+  headline: "Let your users connect their Gmail to your app",
   intro:
-    "Every step from deciding you need a Google OAuth app to a working Gmail connection and, if you launch publicly, an approved app. Pick your path at the top; the diagram, times and steps follow it. Steps marked “Your agent can do this” come with a task to paste into your own browser or coding agent.",
+    "Getting Gmail access for your users means a lot of Google forms, a review that can take weeks, and a few traps that cost days when you hit them blind. This guide shows only the steps your app needs, in order, with how long each takes, who does it and how to fix it when something goes wrong, so nothing surprises you. Your agent can fill in the forms and write the code; you step in only where Google needs a person. Answer three questions below to get your steps.",
   prerequisites: [
     {
       id: "google-account",

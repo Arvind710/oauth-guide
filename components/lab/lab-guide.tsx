@@ -1,10 +1,12 @@
 "use client";
 
-import { CheckCircle2, ChevronDown, ChevronUp, Circle, Share2 } from "lucide-react";
+import { CheckCircle2, ChevronDown, ChevronRight, ChevronUp, Circle, Pencil, Share2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { applies } from "@/lib/lab/path";
+import { applies, fmtMinutes } from "@/lib/lab/path";
+import { DEFAULT_INPUTS, fill } from "@/lib/lab/templates";
+import { OwnerChip } from "./owner";
 import { useLab } from "./lab-context";
 import { PathPicker } from "./path-picker";
 import { SystemDiagram } from "./system-diagram";
@@ -15,8 +17,7 @@ import { Timeline } from "./timeline";
  * details → where you are → every step. State lives in LabProvider.
  */
 export function LabGuideView() {
-  const { guide, choice, setChoice, inputs, setInputs, steps } = useLab();
-  const prereqs = guide.prerequisites.filter((p) => applies(p.when, choice));
+  const { guide, choice, setChoice, inputs, setInputs } = useLab();
 
   return (
     <div className="space-y-10">
@@ -28,70 +29,152 @@ export function LabGuideView() {
         <SystemDiagram guide={guide} choice={choice} />
       </div>
 
-      <section id="before" aria-labelledby="before-h" className="scroll-mt-20">
-        <h2 id="before-h" className="text-xl font-semibold">
-          Before you begin, have
-        </h2>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          {prereqs.map((p) => (
-            <li key={p.id} className="rounded-md border p-3 text-sm">
-              <p className="font-medium">{p.need}</p>
-              <p className="text-muted-foreground">
-                {p.why}
-                {p.stepId && steps.some((s) => s.id === p.stepId) && (
-                  <>
-                    {" "}
-                    <a href={`#step-${p.stepId}`} className="underline underline-offset-2">
-                      How
-                    </a>
-                  </>
-                )}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <HaveReady />
 
-      <section id="details" aria-labelledby="inputs-h" className="scroll-mt-20 rounded-lg border p-4">
-        <h2 id="inputs-h" className="text-lg font-semibold">
-          Your details
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Fill these once: every console value, code sample, draft and agent task below uses them. Kept in this browser
-          only.
-        </p>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <Field label="App name" value={inputs.appName} onChange={(appName) => setInputs({ ...inputs, appName })} />
-          <Field
-            label="Your domain"
-            value={inputs.domain}
-            onChange={(domain) => setInputs({ ...inputs, domain })}
-            placeholder="example.com"
-          />
-          <Field
-            label="Support email"
-            value={inputs.supportEmail}
-            onChange={(supportEmail) => setInputs({ ...inputs, supportEmail })}
-          />
-          <Field
-            label="Redirect URI"
-            value={inputs.redirectUri}
-            onChange={(redirectUri) => setInputs({ ...inputs, redirectUri })}
-          />
-          <div className="sm:col-span-2">
-            <Field
-              label="What your agent does with Gmail (one sentence, after the app name)"
-              value={inputs.purpose}
-              onChange={(purpose) => setInputs({ ...inputs, purpose })}
-            />
-          </div>
-        </div>
-      </section>
+      <AppDetails />
 
       <NowBar />
 
       <Timeline />
     </div>
+  );
+}
+
+/** What to have before starting; each item explains in place how to get it, without leaving the page. */
+function HaveReady() {
+  const { guide, choice, inputs, steps, number, done, goTo } = useLab();
+  const prereqs = guide.prerequisites.filter((p) => applies(p.when, choice));
+  return (
+    <section id="before" aria-labelledby="before-h" className="scroll-mt-20">
+      <h2 id="before-h" className="text-xl font-semibold">
+        Have these ready
+      </h2>
+      <p className="text-sm text-muted-foreground">
+        You&apos;ll need each of these during the steps. Open one to see how to get it.
+      </p>
+      <ul className="mt-3 divide-y rounded-lg border">
+        {prereqs.map((p) => {
+          const step = p.stepId ? steps.find((s) => s.id === p.stepId) : undefined;
+          const got = step && done.includes(step.id);
+          return (
+            <li key={p.id}>
+              <details className="group">
+                <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 text-sm hover:bg-muted/40 [&::-webkit-details-marker]:hidden">
+                  <ChevronRight
+                    className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90"
+                    aria-hidden="true"
+                  />
+                  <span className="font-medium">{p.need}</span>
+                  {got && <CheckCircle2 className="ml-auto size-4 text-emerald-600" aria-label="done" />}
+                </summary>
+                <div className="space-y-2 px-3 pb-3 pl-9 text-sm">
+                  <p className="text-muted-foreground">{p.why}</p>
+                  {step && (
+                    <div className="rounded-md border p-2">
+                      <p className="flex flex-wrap items-center gap-2 text-xs">
+                        <span className="font-medium">How to get it: step {number.get(step.id)}</span>
+                        <OwnerChip owner={step.owner} />
+                        <span className="text-muted-foreground">{fmtMinutes(step.time.activeMin)}</span>
+                      </p>
+                      <p className="mt-1">{step.title}</p>
+                      {step.actions[0] && (
+                        <p className="mt-1 text-muted-foreground">{fill(step.actions[0].do, inputs)}</p>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => goTo(step.id)}
+                        className="mt-1 text-xs font-medium underline underline-offset-2"
+                      >
+                        Full instructions: go to step {number.get(step.id)}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </details>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+const EXAMPLE_FIELDS = ["appName", "domain", "supportEmail", "redirectUri", "purpose"] as const;
+
+/**
+ * The developer's app details, typed once and used everywhere. Open while
+ * they are still the examples; once changed, folded to one line so the
+ * steps move up.
+ */
+function AppDetails() {
+  const { inputs, setInputs } = useLab();
+  const [editing, setEditing] = useState(false);
+  const isExample = EXAMPLE_FIELDS.every((k) => inputs[k] === DEFAULT_INPUTS[k]);
+  const open = editing || isExample;
+  return (
+    <section id="details" aria-labelledby="inputs-h" className="scroll-mt-20 rounded-lg border p-4">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h2 id="inputs-h" className="text-lg font-semibold">
+            Your app&apos;s details
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            Type these once. Every form value, code sample and email below uses them, so you can copy them as they are.
+            Nothing leaves this browser.
+          </p>
+        </div>
+        {!isExample && (
+          <Button type="button" variant="outline" size="sm" onClick={() => setEditing(!editing)} aria-expanded={open}>
+            {editing ? (
+              "Done"
+            ) : (
+              <>
+                <Pencil aria-hidden="true" /> Edit
+              </>
+            )}
+          </Button>
+        )}
+      </div>
+      {open ? (
+        <>
+          {isExample && (
+            <p className="mt-3 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+              These are examples. Replace them with your app&apos;s details and everything below updates.
+            </p>
+          )}
+          <div className="mt-3 grid gap-3 sm:grid-cols-2" onFocus={() => setEditing(true)}>
+            <Field label="App name" value={inputs.appName} onChange={(appName) => setInputs({ ...inputs, appName })} />
+            <Field
+              label="Your domain"
+              value={inputs.domain}
+              onChange={(domain) => setInputs({ ...inputs, domain })}
+              placeholder="example.com"
+            />
+            <Field
+              label="Support email"
+              value={inputs.supportEmail}
+              onChange={(supportEmail) => setInputs({ ...inputs, supportEmail })}
+            />
+            <Field
+              label="Redirect URI (where Google sends users back to your app)"
+              value={inputs.redirectUri}
+              onChange={(redirectUri) => setInputs({ ...inputs, redirectUri })}
+            />
+            <div className="sm:col-span-2">
+              <Field
+                label="What your agent does with Gmail (one sentence, after the app name)"
+                value={inputs.purpose}
+                onChange={(purpose) => setInputs({ ...inputs, purpose })}
+              />
+            </div>
+          </div>
+        </>
+      ) : (
+        <p className="mt-2 truncate font-mono text-xs text-muted-foreground">
+          {[inputs.appName, inputs.domain, inputs.supportEmail, inputs.redirectUri].filter(Boolean).join(" · ")}
+        </p>
+      )}
+    </section>
   );
 }
 
@@ -118,7 +201,7 @@ function NowBar() {
         ) : (
           <>
             <CheckCircle2 className="size-4 text-emerald-600" aria-hidden="true" />
-            <span className="font-medium">Every step on your path is done.</span>
+            <span className="font-medium">Every step you need is done.</span>
           </>
         )}
         <span className="ml-auto flex items-center gap-1">

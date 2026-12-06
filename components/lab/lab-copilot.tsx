@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Loader2, MessageSquare, Send } from "lucide-react";
+import { AlertTriangle, Loader2, MessageSquare, Send, X } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Cited, DraftBox } from "@/components/copilot/copilot-panel";
 import { TagChip } from "@/components/guide/tag-chip";
@@ -352,29 +352,44 @@ export function LabCopilotDock() {
     () => window.matchMedia(XL).matches,
     () => false,
   );
-  if (xl)
+  if (xl && copilotOpen)
     return (
       <aside aria-label="Guide copilot">
         <div className="sticky top-20 flex h-[calc(100vh-6rem)] flex-col rounded-xl border p-4">
-          <p className="mb-3 flex items-center gap-2 font-medium">
-            <MessageSquare aria-hidden="true" className="size-4" /> Guide copilot
-          </p>
+          <div className="mb-3 flex items-center justify-between">
+            <p className="flex items-center gap-2 font-medium">
+              <MessageSquare aria-hidden="true" className="size-4" /> Guide copilot
+            </p>
+            <button
+              type="button"
+              onClick={() => setCopilotOpen(false)}
+              className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              aria-label="Close the copilot"
+              title="Close"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </button>
+          </div>
           <LabCopilotPanel />
         </div>
       </aside>
     );
   return (
     <div className="fixed right-4 bottom-4 z-40">
-      <Button className="rounded-full shadow-lg" onClick={() => setCopilotOpen(true)}>
-        <MessageSquare aria-hidden="true" className="size-4" /> Copilot
-      </Button>
-      <Sheet open={copilotOpen} onOpenChange={setCopilotOpen}>
-        <SheetContent side="bottom" className="h-[80vh] p-4">
-          <SheetTitle>Guide copilot</SheetTitle>
-          <SheetDescription className="sr-only">Ask about a step or paste an error.</SheetDescription>
-          <LabCopilotPanel />
-        </SheetContent>
-      </Sheet>
+      {!copilotOpen || !xl ? (
+        <Button className="rounded-full shadow-lg" onClick={() => setCopilotOpen(true)}>
+          <MessageSquare aria-hidden="true" className="size-4" /> Ask the copilot
+        </Button>
+      ) : null}
+      {!xl && (
+        <Sheet open={copilotOpen} onOpenChange={setCopilotOpen}>
+          <SheetContent side="bottom" className="h-[80vh] p-4">
+            <SheetTitle>Guide copilot</SheetTitle>
+            <SheetDescription className="sr-only">Ask about a step or paste an error.</SheetDescription>
+            <LabCopilotPanel />
+          </SheetContent>
+        </Sheet>
+      )}
     </div>
   );
 }

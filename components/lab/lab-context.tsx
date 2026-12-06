@@ -14,6 +14,8 @@ import { usePersistent } from "./use-persistent";
  */
 const NO_DONE: string[] = [];
 const STORED_CHOICE = { account: DEFAULT_CHOICE.account, audience: DEFAULT_CHOICE.audience };
+/** Side panels: "On this page" starts open, the copilot closed, so the guide gets the room. */
+const DEFAULT_UI = { toc: true, copilot: false };
 
 export interface CopilotRequest {
   text: string;
@@ -51,6 +53,8 @@ interface LabState {
   ask: (text: string, stepId?: string, direct?: boolean) => void;
   copilotOpen: boolean;
   setCopilotOpen: (open: boolean) => void;
+  tocOpen: boolean;
+  setTocOpen: (open: boolean) => void;
   /** A link that restores this progress on another device. */
   shareUrl: () => string;
 }
@@ -79,7 +83,7 @@ export function LabProvider({
   /** Explicit open/closed per step; otherwise only the current step is open. */
   const [override, setOverride] = useState<Record<string, boolean>>({});
   const [helpFor, setHelpFor] = useState<string | null>(null);
-  const [copilotOpen, setCopilotOpen] = useState(false);
+  const [ui, setUi] = usePersistent("lab:ui", DEFAULT_UI);
   /** The mounted copilot panel, and a request waiting for one (the sheet mounts on open). */
   const copilot = useRef<((r: CopilotRequest) => void) | null>(null);
   const pending = useRef<CopilotRequest | null>(null);
@@ -180,10 +184,12 @@ export function LabProvider({
       const r: CopilotRequest = { text, ...(stepId ? { stepId } : {}), direct };
       if (copilot.current) copilot.current(r);
       else pending.current = r;
-      setCopilotOpen(true);
+      if (!ui.copilot) setUi({ ...ui, copilot: true });
     },
-    copilotOpen,
-    setCopilotOpen,
+    copilotOpen: ui.copilot,
+    setCopilotOpen: (copilot) => setUi({ ...ui, copilot }),
+    tocOpen: ui.toc,
+    setTocOpen: (toc) => setUi({ ...ui, toc }),
     shareUrl: () => {
       const url = new URL(window.location.href);
       url.hash = current ? `step-${current}` : "";

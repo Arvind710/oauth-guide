@@ -153,6 +153,8 @@ export const LabGuide = z.object({
   provider: nonEmpty,
   lastReviewed: z.iso.date(),
   /** One paragraph: what this guide gets you to. */
+  /** The page title in the developer's words, e.g. "Let your users connect their Gmail to your app". */
+  headline: nonEmpty.optional(),
   intro: nonEmpty,
   prerequisites: z.array(Prerequisite).min(1),
   scopes: z.array(ScopeOption).min(1),

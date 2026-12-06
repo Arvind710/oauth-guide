@@ -11,6 +11,6 @@ describe("header Error lookup link", () => {
     expect(readFileSync("app/globals.css", "utf8")).toMatch(
       /body:has\(\[data-lab-guide\]\) \.site-error-lookup \{\s*display: none;/,
     );
-    expect(readFileSync("app/lab/[slug]/page.tsx", "utf8")).toContain("data-lab-guide");
+    expect(readFileSync("components/lab/lab-layout.tsx", "utf8")).toContain("data-lab-guide");
   });
 });

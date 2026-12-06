@@ -1,16 +1,16 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2, PanelLeftClose } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "cn";
 import { stepsFor } from "@/lib/lab/path";
 import { useLab } from "./lab-context";
 
 const TOP = [
-  { id: "path", title: "Your path" },
-  { id: "glance", title: "At a glance" },
-  { id: "before", title: "Before you begin" },
-  { id: "details", title: "Your details" },
+  { id: "path", title: "Three questions" },
+  { id: "glance", title: "Your steps on one map" },
+  { id: "before", title: "Have these ready" },
+  { id: "details", title: "Your app's details" },
 ];
 
 /**
@@ -19,7 +19,7 @@ const TOP = [
  * (scroll-spy), and the step you are on is marked.
  */
 export function LabToc() {
-  const { guide, choice, done, current } = useLab();
+  const { guide, choice, done, current, setTocOpen } = useLab();
   const phases = stepsFor(guide, choice);
   const ids = [...TOP.map((t) => t.id), ...phases.flatMap((p) => p.steps.map((s) => `step-${s.id}`))];
   const active = useScrollSpy(ids);
@@ -27,7 +27,18 @@ export function LabToc() {
   return (
     <nav aria-label="On this page" className="hidden lg:block">
       <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-1 text-sm">
-        <p className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">On this page</p>
+        <div className="mb-2 flex items-center justify-between">
+          <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">On this page</p>
+          <button
+            type="button"
+            onClick={() => setTocOpen(false)}
+            className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+            aria-label="Close On this page"
+            title="Close"
+          >
+            <PanelLeftClose className="size-4" aria-hidden="true" />
+          </button>
+        </div>
         <ul className="space-y-1">
           {TOP.map((t) => (
             <li key={t.id}>

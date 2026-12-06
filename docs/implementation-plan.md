@@ -445,6 +445,8 @@ Deviations:
 
 **Round 2 (2026-12-06), after review.** Added the copilot (paid fallback behind a free pitfall match), "On this page", collapsing steps with "Did it work?", the share menu with the agent runbook, the MCP tool `get_setup_tasks`, and an any-agent hand-off. Error lookup is hidden on `/lab`. The v1 copilot loop is now a shared core (`runLoop`), with v1 behaviour unchanged. Tests: 337. One paid copilot check on the preview (three model calls, grounded answer with five citations, opened the step, filled the pilot brief): about $0.08, estimated from the copilot's per-turn usage. Details: [`lab-gmail.md` §2a](lab-gmail.md#2a-round-2-review-feedback-2026-12-06).
 
+**Round 3 (2026-12-06).** Closable side panels (copilot closed by default); the title and intro rewritten for the developer; "Prototype" replaced by the date the guide was last checked; sections renamed and explained; step cards on the map (hover after a pause, or click to pin) with the key always shown; "Have these ready" answers in place; details fold once filled. Tests: 344. No model spend. [`lab-gmail.md` §2b](lab-gmail.md#2b-round-3-a-calmer-page-for-a-tired-reader-2026-12-06).
+
 ---
 
 ## 6. Budget and usage ledger
