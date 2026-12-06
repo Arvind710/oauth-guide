@@ -147,9 +147,9 @@ function StartNow({ guide }: { guide: Guide }) {
             <OwnerBadge owner={n.owner} />
           </div>
           {n.leadTime && (
-            <p className="mt-1 text-sm">
+            <div className="mt-1 text-sm">
               Lead time: <ClaimText claim={n.leadTime} />
-            </p>
+            </div>
           )}
           <ClaimList claims={n.claims} className="mt-2 list-disc space-y-1.5 pl-5 text-sm" />
         </DoneItem>
@@ -176,9 +176,9 @@ function StepItem({ step, n }: { step: Step; n: number }) {
         </div>
       </div>
       {step.estTime && (
-        <p className="mt-1 text-sm">
+        <div className="mt-1 text-sm">
           Time: <ClaimText claim={step.estTime} />
-        </p>
+        </div>
       )}
       <ClaimList claims={step.claims} className="mt-2 list-disc space-y-1.5 pl-5 text-sm" />
       {step.checklist && step.checklist.length > 0 && (
@@ -276,9 +276,9 @@ function Blockers({ guide }: { guide: Guide }) {
       {guide.sections.blockers.map((b) => (
         <li key={b.cause.id} className="rounded-lg border p-4">
           <p className="font-medium">{b.title}</p>
-          <p className="mt-1 text-sm">
+          <div className="mt-1 text-sm">
             <ClaimText claim={b.cause} />
-          </p>
+          </div>
           {b.cause.errorStrings && b.cause.errorStrings.length > 0 && (
             <p className="mt-2 flex flex-wrap gap-1.5 text-xs">
               <span className="text-muted-foreground">Error text:</span>
@@ -325,9 +325,9 @@ function Composio({ guide }: { guide: Guide }) {
     <>
       <ClaimList claims={c.claims} />
       {c.callbackUri && (
-        <p>
+        <div>
           Callback URI: <ClaimText claim={c.callbackUri} />
-        </p>
+        </div>
       )}
     </>
   );

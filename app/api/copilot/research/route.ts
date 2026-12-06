@@ -63,4 +63,3 @@ export async function POST(request: Request) {
     return json({ error: "Research failed; the guide is unchanged. Try again later." }, 502);
   }
 }
-
