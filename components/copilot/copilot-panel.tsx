@@ -358,7 +358,7 @@ function ItemView({
               <li key={c}>{c}</li>
             ))}
           </ul>
-          <p className="mt-1 text-xs text-muted-foreground">Starts a new live run (about 2 minutes).</p>
+          <p className="mt-1 text-xs text-muted-foreground">Starts a new live run (2 to 4 minutes).</p>
           <Button size="sm" className="mt-2" disabled={busy} onClick={() => onRetailor(item.inputs)}>
             Generate it
           </Button>

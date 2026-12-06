@@ -69,7 +69,7 @@ const handler = createMcpHandler(
       "generate_guide",
       {
         title: "Generate a guide",
-        description: "Research an app with no guide (about 2 minutes, rate-limited). Returns a run URL at once.",
+        description: "Research an app with no guide (2 to 4 minutes, rate-limited). Returns a run URL at once.",
         inputSchema: McpInputs.generate_guide,
         annotations: { readOnlyHint: false, openWorldHint: true, idempotentHint: true },
       },

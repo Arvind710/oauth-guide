@@ -189,8 +189,8 @@ interface Source {
   estTime?: Claim;
 }
 
-export function toTimeline(g: Guide, compose?: ComposeOutput): LabGuide | null {
-  if (g.pattern === "NOT_OAUTH2") return null;
+export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []): LabGuide | null {
+  if (g.pattern === "NOT_OAUTH2") return (void why.push("not an OAuth 2.0 guide"), null);
   const claims = claimIndex(g);
   const evidence = evidenceText(g, claims);
   const s = g.sections;
@@ -203,7 +203,7 @@ export function toTimeline(g: Guide, compose?: ComposeOutput): LabGuide | null {
 
   // Audience question: the stages the guide covers; blocked ones become invalid answers.
   const stages = s.verdict.byStage.filter((v) => v.stage in AUDIENCE_LABEL);
-  if (stages.length === 0) return null;
+  if (stages.length === 0) return (void why.push("no audience stages"), null);
   const blocked = stages.filter((v) => v.difficulty === "blocked");
   const open = stages.filter((v) => v.difficulty !== "blocked").map((v) => v.stage);
   const preferred = [g.inputs.audience, "public", "private", "testing"].find(
@@ -409,7 +409,7 @@ export function toTimeline(g: Guide, compose?: ComposeOutput): LabGuide | null {
         ),
       ),
     });
-  if (phases.length === 0) return null;
+  if (phases.length === 0) return (void why.push("no steps"), null);
 
   const firstSetup = phases.find((p) => p.id === "setup")?.steps[0];
   const candidate = {
@@ -471,15 +471,21 @@ export function toTimeline(g: Guide, compose?: ComposeOutput): LabGuide | null {
     drafts,
     phases,
   };
-  if (mentionsComposio(candidate)) return null;
+  if (mentionsComposio(candidate)) return (void why.push("mentions Composio"), null);
   const parsed = LabGuide.safeParse(candidate);
-  if (!parsed.success || labGuideProblems(parsed.data).length) return null;
+  if (!parsed.success) {
+    why.push(...parsed.error.issues.slice(0, 5).map((i) => `${i.path.join(".") || "guide"}: ${i.message}`));
+    return null;
+  }
+  const problems = labGuideProblems(parsed.data);
+  if (problems.length) return (void why.push(...problems), null);
   return parsed.data;
 }
 
 /** Why a conversion failed, for logs and tests (null when it succeeds). */
 export function toTimelineProblems(g: Guide, compose?: ComposeOutput): string[] {
   if (g.pattern === "NOT_OAUTH2") return ["not an OAuth 2.0 guide"];
-  const t = toTimeline(g, compose);
-  return t ? [] : ["conversion failed: run toTimeline in a test to see the schema errors"];
+  const why: string[] = [];
+  toTimeline(g, compose, why);
+  return why;
 }
