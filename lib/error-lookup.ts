@@ -1,5 +1,7 @@
 import { errorIndexEntries } from "@/lib/agent/derive";
 import { fileGuides, loadGuideVersion } from "@/lib/guides";
+import { matchPitfall } from "@/lib/lab/help";
+import { labSlugs, loadLabGuide } from "@/lib/lab/load";
 import { collectClaims } from "@/lib/rules/claims";
 import { matchError } from "@/lib/rules/errors";
 import type { Guide } from "@/lib/schema/guide";
@@ -42,15 +44,36 @@ function explain(guide: Guide, claimId: string): { explanation: string; recovery
   return located ? { explanation: located.claim.text, recovery: [] } : null;
 }
 
+/** Known problems in timeline guides, linked to the step that explains them. */
+function timelineHits(query: string): ErrorHit[] {
+  return labSlugs().flatMap((slug) => {
+    const g = loadLabGuide(slug)!;
+    return matchPitfall(query, g, null, undefined, MAX_HITS).map((h) => ({
+      slug,
+      version: g.lastReviewed,
+      claimId: h.claimIds[0] ?? "",
+      product: g.product,
+      error: h.error ?? h.what,
+      explanation: `${h.stepTitle}: ${h.what}`,
+      recovery: [h.fix],
+      href: `/guides/${slug}#step-${h.stepId}`,
+      exact: h.exact,
+      score: Number(h.score.toFixed(2)),
+    }));
+  });
+}
+
 export async function lookupError(query: string, s: Store): Promise<ErrorHit[]> {
-  const files = await fileGuides();
+  // A slug with a timeline guide answers from its steps; its older v1 guide is left out.
+  const timeline = new Set(labSlugs());
+  const files = (await fileGuides()).filter((f) => !timeline.has(f.guide.slug));
   const corpus: CorpusItem[] = files.flatMap(({ guide }) =>
     errorIndexEntries(guide).map((e) => ({ error: e.error, ...e.ref })),
   );
   try {
     for (const raw of await s.smembers(keys.errorCorpus)) {
       const item = JSON.parse(raw) as CorpusItem;
-      if (!files.some((f) => f.guide.slug === item.slug)) corpus.push(item);
+      if (!files.some((f) => f.guide.slug === item.slug) && !timeline.has(item.slug)) corpus.push(item);
     }
   } catch {
     // storage down: file guides only
@@ -60,7 +83,7 @@ export async function lookupError(query: string, s: Store): Promise<ErrorHit[]> 
     query,
     corpus.map((item) => ({ error: item.error, item })),
   );
-  const hits: ErrorHit[] = [];
+  const hits: ErrorHit[] = timelineHits(query);
   const seen = new Set<string>();
   for (const m of matches) {
     const key = `${m.item.slug}#${m.item.claimId}`;
@@ -78,7 +101,7 @@ export async function lookupError(query: string, s: Store): Promise<ErrorHit[]> 
       exact: m.exact,
       score: Number(m.score.toFixed(2)),
     });
-    if (hits.length >= MAX_HITS) break;
+    if (hits.length >= MAX_HITS * 2) break;
   }
-  return hits;
+  return hits.sort((a, b) => Number(b.exact) - Number(a.exact) || b.score - a.score).slice(0, MAX_HITS);
 }

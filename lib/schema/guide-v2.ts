@@ -2,7 +2,7 @@ import { z } from "zod";
 import { Claim } from "./guide";
 
 /**
- * Timeline guide format (prototype, `/lab/<slug>`). One end-to-end timeline
+ * Timeline guide format (`/guides/<slug>` for library guides). One end-to-end timeline
  * from "do I need my own OAuth app" to a working connection and launch, with
  * every step labelled by who does it, how long it takes and what goes wrong.
  *

@@ -6,7 +6,7 @@ Know the path to an approved OAuth app before you build. For any app your AI age
 
 ## 60-second tour
 
-1. **Open a library guide**, e.g. [Gmail](https://oauth-path-guides.vercel.app/guides/gmail). The verdict comes first: review, effort, wait and cost for each audience stage, then the steps, what your users will see, blockers, a note for a customer's admin, and the Composio setup.
+1. **Open a library guide**, e.g. [Gmail](https://oauth-path-guides.vercel.app/guides/gmail). Answer three questions about your app; the page keeps only the steps you need, with the time to a first connection and to launch, who does each step (you, your agent, the provider, a customer's admin), a map of all steps, and the fix for each known problem. Hand the setup to your agent with one runbook. Gmail uses this timeline format; the other library guides are moving to it ([format](docs/guide-format.md)).
 2. **Check a claim.** Every claim carries a tag: `T` tested hands-on, `T-probe` checked by a live request, `S` official source, `R` developer reports, `I` inferred, `?` unknown. Open one to see the quote and the page it came from.
 3. **Ask the copilot** (right panel) "we submitted three weeks ago, what now?". It answers only from the guide, cites claims, and tracks where you are in the journey. Questions the guide doesn't cover get "not covered" and an offer to research them.
 4. **Generate a guide for any app** from the home page, e.g. "Asana". A live agent researches official docs and developer reports, drafts the guide, and an independent self-check confirms, corrects or hedges each claim (about two minutes).

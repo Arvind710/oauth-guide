@@ -27,7 +27,7 @@ export function AgentSetupMenu() {
   const [status, setStatus] = useState<string | null>(null);
   const origin = () => window.location.origin;
   const runbook = () =>
-    renderLabMarkdown(guide, choice, inputs, { url: `${origin()}/lab/${guide.slug}`, runbook: true });
+    renderLabMarkdown(guide, choice, inputs, { url: `${origin()}/guides/${guide.slug}`, runbook: true });
   const done = (s: string) => {
     setStatus(s);
     setTimeout(() => setStatus(null), 2000);

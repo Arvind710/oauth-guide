@@ -78,6 +78,12 @@ describe("/api/mcp (A30)", () => {
     expect(missing.isError).toBe(true);
   });
 
+  it('get_guide("gmail") returns the timeline guide', async () => {
+    const md = textOf(await client.callTool({ name: "get_guide", arguments: { slug: "gmail" } }));
+    expect(md).toMatch(/^# Let your users connect their Gmail to your app/);
+    expect(md).toContain("/guides/gmail");
+  });
+
   it('find_error("AADSTS16000") finds the Outlook blocker (AC)', async () => {
     const hits = JSON.parse(
       textOf(await client.callTool({ name: "find_error", arguments: { text: "AADSTS16000" } })),

@@ -4,7 +4,7 @@ import { fill, type LabInputs } from "./templates";
 
 /**
  * The timeline guide as Markdown, for one path and one set of details: what
- * "Copy page" copies, what `/lab/<slug>.md` serves (with the defaults), and
+ * "Copy page" copies, what `/guides/<slug>.md` serves (with the defaults), and
  * what an agent gets. `runbook` keeps only what an agent acts on: the steps,
  * their tasks and stop points, with the owner of each.
  */

@@ -20,9 +20,13 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
+    return [{ source: "/guides/:slug.md", destination: "/guides/:slug/md" }];
+  },
+  // The timeline prototype became the main guide format.
+  async redirects() {
     return [
-      { source: "/guides/:slug.md", destination: "/guides/:slug/md" },
-      { source: "/lab/:slug.md", destination: "/lab/:slug/md" },
+      { source: "/lab/:slug.md", destination: "/guides/:slug.md", permanent: true },
+      { source: "/lab/:slug", destination: "/guides/:slug", permanent: true },
     ];
   },
   turbopack: {

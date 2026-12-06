@@ -127,3 +127,18 @@ describe("Lab page, round 3", () => {
     expect(page()).toContain("These are examples.");
   });
 });
+
+describe("the timeline format is the main guide", () => {
+  it("/guides/gmail renders the timeline page; /lab redirects there", async () => {
+    const page = await import("@/app/guides/[slug]/page");
+    const { TimelinePage } = await import("@/components/lab/timeline-page");
+    const { loadLabGuide } = await import("@/lib/lab/load");
+    expect(page.default).toBeTypeOf("function");
+    const out = renderToStaticMarkup(<TimelinePage guide={loadLabGuide("gmail")!} />);
+    expect(out).toContain("Let your users connect their Gmail to your app");
+    expect(out).toContain("data-lab-guide");
+    const config = (await import("@/next.config")).default;
+    const redirects = await config.redirects!();
+    expect(redirects).toContainEqual({ source: "/lab/:slug", destination: "/guides/:slug", permanent: true });
+  });
+});

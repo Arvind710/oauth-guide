@@ -25,8 +25,8 @@ export function LabShare() {
   const { guide, choice, inputs } = useLab();
   const [status, setStatus] = useState<string | null>(null);
   const origin = () => window.location.origin;
-  const pageUrl = () => `${origin()}/lab/${guide.slug}`;
-  const mdPath = `/lab/${guide.slug}.md`;
+  const pageUrl = () => `${origin()}/guides/${guide.slug}`;
+  const mdPath = `/guides/${guide.slug}.md`;
   const page = () => renderLabMarkdown(guide, choice, inputs, { url: pageUrl() });
 
   async function copy(what: string, value: () => string) {

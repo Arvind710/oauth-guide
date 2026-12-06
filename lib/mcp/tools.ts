@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { beginRun } from "@/lib/agent/begin-run";
 import { lookupError } from "@/lib/error-lookup";
-import { matchPitfall } from "@/lib/lab/help";
 import { labSlugs, loadLabGuide } from "@/lib/lab/load";
-import { applies, tierOf, validChoice } from "@/lib/lab/path";
+import { renderLabMarkdown } from "@/lib/lab/markdown";
+import { applies, DEFAULT_CHOICE, tierOf, validChoice } from "@/lib/lab/path";
 import { DEFAULT_INPUTS, fill } from "@/lib/lab/templates";
 import { listGuides, loadGuide, loadGuideVersion } from "@/lib/guides";
 import { renderMarkdown } from "@/lib/render/markdown";
@@ -81,6 +81,12 @@ export async function listGuidesTool(env: McpEnv): Promise<Text> {
 }
 
 export async function getGuideTool(i: z.infer<typeof McpInputs.get_guide>, env: McpEnv): Promise<Text> {
+  const timeline = i.version ? undefined : loadLabGuide(i.slug);
+  if (timeline) {
+    if (i.format === "json") return json({ source: "library", format: "timeline", guide: timeline });
+    const choice = { ...DEFAULT_CHOICE, tier: tierOf(timeline, DEFAULT_INPUTS.scopes) };
+    return text(renderLabMarkdown(timeline, choice, DEFAULT_INPUTS, { url: `${env.base}/guides/${i.slug}` }));
+  }
   const loaded = i.version ? await loadGuideVersion(i.slug, i.version, env.store) : await loadGuide(i.slug, env.store);
   if (!loaded) return text(`No guide for "${i.slug}". Call list_guides, or generate_guide for a new app.`, true);
   if (i.format === "json") return json({ source: loaded.source, guide: loaded.guide });
@@ -89,29 +95,6 @@ export async function getGuideTool(i: z.infer<typeof McpInputs.get_guide>, env: 
 
 export async function findErrorTool(i: z.infer<typeof McpInputs.find_error>, env: McpEnv): Promise<Text> {
   const hits = await lookupError(i.text, env.store);
-  const lab = labSlugs().flatMap((slug) => {
-    const g = loadLabGuide(slug)!;
-    const choice = { account: "workspace" as const, audience: "public" as const, tier: "restricted" as const };
-    return matchPitfall(i.text, g, choice).map((h) => ({
-      product: g.product,
-      error: h.error ?? h.what,
-      fix: h.fix,
-      exact: h.exact,
-      url: `${env.base}/lab/${slug}#step-${h.stepId}`,
-    }));
-  });
-  if (lab.length)
-    return json([
-      ...hits.map((h) => ({
-        product: h.product,
-        error: h.error,
-        explanation: h.explanation,
-        recovery: h.recovery,
-        exact: h.exact,
-        url: `${env.base}${h.href}`,
-      })),
-      ...lab,
-    ]);
   if (!hits.length)
     return text("No guide lists that error yet. Try get_guide for the provider's guide, or generate_guide.");
   return json(
@@ -169,7 +152,7 @@ export function getSetupTasksTool(i: z.infer<typeof McpInputs.get_setup_tasks>, 
   const picked = i.stepId ? steps.filter((s) => s.id === i.stepId) : steps;
   if (i.stepId && !picked.length) return text(`No step "${i.stepId}" on this path.`, true);
   return json({
-    guide: `${env.base}/lab/${g.slug}`,
+    guide: `${env.base}/guides/${g.slug}`,
     path: choice,
     rules:
       "Do steps whose owner is your-agent, in order. Where stop is true, stop and hand back to the developer. Never accept terms, click Allow, publish, submit for review, enable billing, or read or store a client secret.",

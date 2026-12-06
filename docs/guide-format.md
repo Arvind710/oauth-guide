@@ -1,6 +1,6 @@
-# Lab: a timeline guide for Gmail (prototype)
+# The timeline guide format
 
-Status: prototype for review · Route `/lab/gmail` (noindex, not linked) · Branch `lab-gmail-redesign` · 2026-12-06
+Status: the library guide format since 2026-12-06 (decision A36) · Gmail at `/guides/gmail`; GitHub, Notion, Shopify and Outlook to follow · `/lab/<slug>` redirects
 
 > **Summary.** This is a new guide format, tried on a copy of the Gmail guide. The library guides, the pipeline and production are unchanged.
 > - It shows one end-to-end timeline, from deciding the path to an approved app, with a system diagram on top.
@@ -9,7 +9,7 @@ Status: prototype for review · Route `/lab/gmail` (noindex, not linked) · Bran
 > - Composio content is excluded.
 > - A hands-on run on 2026-12-06 tested the console path and all three generated code variants end to end ([log](evidence/hands-on/google-lab.md), LG1–LG13).
 >
-> Decision needed: replicate the format to the other four guides and to live generation, or revise first.
+> Decision (2026-12-06): this format replaces the v1 Gmail guide on the main site and is being replicated to the other four library guides. Live generation stays v1 for now.
 
 ## 1. What the page does
 
@@ -93,6 +93,18 @@ The round 3 header asked the reader to read one five-sentence paragraph. It was 
 | Last | What you need, and how the page works (`intro`), then "Start at step 1" or "Continue at step N" |
 
 Checked in Chrome on a local production build: the header, the agent menu, "Ask a question" opening the copilot, and the figures changing for testers only and organisation only.
+
+## 2d. Gmail becomes the main guide (2026-12-06)
+
+| Surface | Now |
+|---|---|
+| `/guides/gmail` | The timeline guide. `/lab/gmail` and `/lab/gmail.md` redirect permanently. |
+| `/guides/gmail.md`, MCP `get_guide` | The timeline Markdown for the default answers; `?runbook` gives the agent runbook. |
+| Link preview | Headline, tagline, and an image with the three key figures. |
+| Error lookup (header, `/api/errors`, copilot, MCP `find_error`) | Gmail errors come from the timeline guide's known problems and link to the step. The v1 Gmail guide is left out of lookups. |
+| Earlier version | `/guides/gmail/v/01M93W36MRZWFBNBSA1DXHZSYC` still renders the v1 guide, Composio section included, with "You are viewing an earlier version". |
+| Health job | Staleness and quote checks read the timeline guide's claims when one exists (`--v1` forces the old file). |
+| Gap | The v1 per-section feedback buttons have no equivalent yet on timeline pages. |
 
 ## 3. Evidence levels
 

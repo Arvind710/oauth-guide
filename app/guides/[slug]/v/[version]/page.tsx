@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { GuideView } from "@/components/guide/guide-view";
 import { GuideSkeleton } from "@/components/guide/guide-skeleton";
 import { loadGuide, loadGuideVersion } from "@/lib/guides";
+import { loadLabGuide } from "@/lib/lab/load";
 import { shareDescription, shareTitle } from "@/lib/share";
 import { siteUrl } from "@/lib/site";
 
@@ -38,7 +39,7 @@ async function Version({ params }: { params: PageProps<"/guides/[slug]/v/[versio
       source={loaded.source}
       siteUrl={siteUrl()}
       permalink
-      isLatest={latest?.guide.version === version}
+      isLatest={!loadLabGuide(slug) && latest?.guide.version === version}
     />
   );
 }

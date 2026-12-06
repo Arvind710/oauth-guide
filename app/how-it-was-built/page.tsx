@@ -123,6 +123,11 @@ export default async function HowItWasBuilt() {
           a live evaluation on 8 apps kept back from tuning. Misses are reported as misses. Every table below is read
           from the repository&apos;s docs when the site is built.
         </p>
+        <p className="text-muted-foreground">
+          After review, the Gmail guide moved to a timeline format: three questions about your app, then only the steps
+          you need, each with its time, who does it and the fix for each known problem, rebuilt from a hands-on run in
+          Google&apos;s console. The other library guides are moving to it.
+        </p>
       </div>
 
       <Section id="process" title="The process: 16 steps, each ending in a decision" source="product.md#decision-log">

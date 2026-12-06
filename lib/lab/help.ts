@@ -25,11 +25,12 @@ export interface PitfallHit {
 export function matchPitfall(
   text: string,
   guide: LabGuide,
-  choice: PathChoice,
+  /** The reader's answers; null searches every step in the guide (site-wide error lookup). */
+  choice: PathChoice | null,
   stepId?: string,
   limit = 5,
 ): PitfallHit[] {
-  const phases = stepsFor(guide, choice);
+  const phases = choice ? stepsFor(guide, choice) : guide.phases;
   const steps = phases.flatMap((p) => p.steps.map((s) => ({ s, phase: p.id })));
   const phaseOf = new Map(steps.map(({ s, phase }) => [s.id, phase]));
   const entries = steps.flatMap(({ s }, i) =>

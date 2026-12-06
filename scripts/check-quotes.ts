@@ -6,7 +6,7 @@
  *
  * Usage: pnpm check-quotes [--guide shopify] [--json out.json]
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { collectClaims } from "@/lib/rules/claims";
 import { LabGuide } from "@/lib/schema/guide-v2";
@@ -66,9 +66,12 @@ async function main() {
   const root = process.cwd();
   const rows: { guide: string; claimId: string; tag: string; url: string; status: QuoteStatus }[] = [];
   const pages = new Map<string, Promise<string | null>>();
-  const lab = args.includes("--lab"); // timeline-format prototypes in data/lab/
+  // A slug with a timeline guide (data/lab/) is checked by what the site shows; --v1 forces the older library file.
+  const v1 = args.includes("--v1");
   for (const slug of only ? [only] : LIBRARY) {
-    const file = path.join(root, "data", lab ? "lab" : "library", `${slug}.json`);
+    const labFile = path.join(root, "data", "lab", `${slug}.json`);
+    const lab = !v1 && existsSync(labFile);
+    const file = lab ? labFile : path.join(root, "data", "library", `${slug}.json`);
     const claims = lab
       ? LabGuide.parse(JSON.parse(readFileSync(file, "utf8"))).phases.flatMap((p) =>
           p.steps.flatMap((s) => s.claims.map((claim) => ({ claim }))),
