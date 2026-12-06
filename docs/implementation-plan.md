@@ -320,6 +320,12 @@ Each milestone lists **tasks** (with paths), **acceptance criteria** (AC, all mu
 
 **Tests:** stage mapping table; grounding post-check; URL state round-trip; tool schema validation.
 
+**Outcome (2026-12-06).** Done; all AC met, spend $0.27 of ~$0.90. Live checks on a local server with the in-memory store (so nothing reached production): a cited answer on Gmail review time and cost; "we submitted three weeks ago, what should we do?" set S8 and answered with citations; an uncovered question (Chrome extension reusing a web client) got "not covered", and confirming research produced a new version with four claims (three `S` from Google's docs, one honest `?`), which the next answer cited. Follow-up research costs ~$0.08–0.10 and takes ~30 s; copilot turns cost ~$0.03 for the first (cache write) and under $0.01 after. 270 tests. Deviations and fixes ([architecture §6, As built](architecture.md#6-copilot-journey-navigator)):
+- **No `ask_guide` tool:** claims sit in a cached system prompt and each turn ends with an `answer` tool.
+- **Follow-ups as data:** `sections.followUps` and `meta.followUpOf`; a follow-up version of a library guide is served as the library guide. `saveGuideVersion` now does what the pipeline's persistence did, so runs and follow-ups write identically.
+- **Found in the live run, fixed with tests:** strict tool use rejects `maxItems` (400), so tool schemas go through the SDK's schema transform; the store singleton moved to `globalThis` (Next.js gave route handlers and pages separate in-memory stores, so a new version's permalink 404'd locally); one "Research it?" per turn.
+- **Pre-existing fix:** claims with sources rendered a `<details>` inside a `<p>` (invalid HTML, a hydration error on every guide page); those wrappers are now `<div>`s. Duplicate source URLs in a claim no longer collide as React keys.
+
 ### M7 · Share menu, link previews, MCP (1.5 h, ~$0.45)
 
 **Tasks**

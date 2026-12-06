@@ -330,12 +330,14 @@ interface Guide {
     adminKit: { when: Claim[]; note: string };
     composio: { claims: Claim[]; callbackUri?: Claim };  // required for OAuth guides unless an explicit unknown (INV-8)
     evidence: { conflicts: { topic: string; claims: string[] }[]; corrections: { claimId: string; before: string; after: string; reason: string }[]; unknowns: { topic: string; howToFindOut: string }[] };
+    followUps: { id: string; topic: string; answeredAt: string; claims: Claim[] }[];  // copilot research (A32, M6); default []
   };
   probes: { url: string; at: string; status: number | "error"; summary: string }[];
   meta: {
     generatedAt: string; models: Record<string, string>;
     stageTimingsMs: Record<string, number>; tokens: { input: number; output: number };
     sourcesRead: number; partial: boolean; reviewedBy?: "human";
+    followUpOf?: string;            // set on a version that only adds followUps: the version it extends (M6)
   };
 }
 ```
@@ -502,6 +504,17 @@ The precomputed `byState` map covers every state, so the client needs no model c
 
 **Grounding rule.** A copilot answer may only contain facts that are present in the guide as claims, cited by ID. The response is post-checked in code: every cited ID must exist and be referenced in the answer. A failed check returns a "not covered" answer instead.
 
+**As built (M6).** Refinements of the table above, decided during the build:
+
+| Item | Built as | Why |
+|---|---|---|
+| `ask_guide` | No separate tool: the guide's claims sit in a cached system prompt and every turn ends with an `answer` tool (`text`, `notCovered`, `draft`). An answer citing nothing counts as not covered, unless the turn only reported an action (stage set, draft shown, proposal). | One call per plain question; the cached prefix makes later turns cost under $0.01. |
+| `set_stage` | Free text first goes through a fixed rule table in the browser (`matchState`); a short statement without a question ("we submitted three weeks ago") updates the page with **no request at all**. Longer messages go to the model, whose `set_stage` is validated against the same states. Steps before the current state are greyed as done. | The AC's "no model call" case, and nothing sent for a pure status update. |
+| `research_followup`, `retailor_guide` | The tools only **propose**; the panel shows a confirm card. Research runs on `POST /api/copilot/research` (P2 with `web_search` 3 / `web_fetch` 3 → a 1–5-claim draft → P4 on the new claims only, run on a copy so existing claims and their review status never change). The result is a new version whose only change is `sections.followUps`, with `meta.followUpOf` set; the page labels it "researched and self-checked by the agent, not reviewed by a person". Re-tailor starts a normal run. | A confirmed, paid action stays an explicit click; a library guide keeps its human review. |
+| `draft_admin_note` | Returns the guide's own admin note (no customer-context input). | The note is already claim-grounded; free-text context would add unverified facts. |
+| Stage table | Every state maps to sections to highlight and a quick-pick label (`STATE_INFO`); blockers are surfaced through the highlighted Blockers section and Do this next. | One table, tested for every state. |
+| Privacy | The browser sends the chat (last 12 messages) and navigator state with each turn; the route stores neither (asserted in tests). Failures log the error message and a cost summary (`copilot.summary`, `followup.summary`), never chat text. | A32. |
+
 **Turn loop.** Sonnet 5.5, effort `low`, `tool_choice: auto`, strict tool schemas, at most 4 tool calls per turn, streamed to the panel. **During a live run** the panel shows narration only (activity events with short explanations); input is enabled at `run.done`.
 
 ```mermaid
@@ -533,7 +546,8 @@ All routes run on the Node.js runtime. Generation routes set `maxDuration = 300`
 |---|---|---|---|
 | `/api/runs` | POST | Start a run; respond with SSE | A10 generation limits |
 | `/api/runs/[id]/events` | GET | Replay events from Redis (SSE); used on reload and by second viewers | none |
-| `/api/copilot` | POST | One copilot turn; streamed | 30 / IP / hour; `research_followup` counts as a generation |
+| `/api/copilot` | POST | One copilot turn; streamed (`activity`, `action`, `answer`, `error`) | 30 / IP / hour |
+| `/api/copilot/research` | POST | Confirmed follow-up research; saves a new version; 409 if the guide has a newer version | counts as a generation (hourly limit and daily cap) |
 | `/api/errors?q=` | GET | Error lookup | none |
 | `/api/feedback` | POST | `{slug, version, stage, matched: boolean}` | 20 / IP / hour |
 | `/api/mcp` | POST/GET | MCP Streamable HTTP | `generate_guide` counts as a generation |
@@ -578,7 +592,7 @@ Every event is also appended to `run:{id}:events`, so `/runs/[id]` can be reload
 **Rules.**
 - `iphash` is a salted SHA-256 of the client IP; raw IPs are not stored.
 - **Slugs:** the Composio toolkit slug (A28). A tailored guide appends `~` and the first 8 characters of a hash of its non-default inputs (e.g. `gmail~3f9a2c1e`).
-- **Library precedence:** `/guides/{slug}` serves `data/library/{slug}.json` when it exists, then the latest live guide, then `data/samples/{slug}.json`. A live run for the same slug is still stored and reachable at its permalink.
+- **Library precedence:** `/guides/{slug}` serves `data/library/{slug}.json` when it exists (or the latest stored version whose `meta.followUpOf` is that library version: follow-up research extends a library guide), then the latest live guide, then `data/samples/{slug}.json`. A live run for the same slug is still stored and reachable at its permalink.
 - **Samples:** `data/samples/` holds unreviewed pipeline output built by replaying recorded runs (`pnpm build-samples`, no spend). They let the site work with no secrets (A35) and are labelled "Sample" wherever they appear; reviewed library guides (M5) take precedence.
 - **Freshness (A5):** a live request with a `latest` version younger than 7 days and identical inputs returns that version. "Regenerate" bypasses the check.
 - **Fallback (A35):** without Redis credentials, `lib/store/memory.ts` provides the same interface in process memory. The UI shows "Not persisted (local mode)".
