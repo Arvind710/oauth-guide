@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { ulid } from "ulid";
 import { composioClaims, findToolkit, snapshotDate, snapshotUrls, toolkitStatus } from "@/lib/composio/snapshot";
-import { checkInvariants, normaliseUrl } from "@/lib/rules/invariants";
+import { checkInvariants, type Violation, normaliseUrl } from "@/lib/rules/invariants";
 import { Guide, type Claim, type Inputs } from "@/lib/schema/guide";
 import type { RunEvent } from "@/lib/schema/events";
 import { keys, TTL } from "@/lib/store/keys";
@@ -59,6 +59,9 @@ export interface RunOutcome {
   guide: Guide | null;
   usage: Usage;
   timingsMs: Record<string, number>;
+  /** Set when a new guide was persisted: the URLs it may cite (INV-4) and the rule notes left (evaluation, M8). */
+  allowedUrls?: string[];
+  violations?: Violation[];
 }
 
 /** Hash of the non-default inputs; empty when every input was defaulted. */
@@ -544,7 +547,7 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     }
     await emit({ type: "run.done", slug: g.slug, version: g.version, partial: g.meta.partial });
     await chain;
-    return { guide: parsed.data, usage, timingsMs: timings };
+    return { guide: parsed.data, usage, timingsMs: timings, allowedUrls: [...allowedUrls], violations };
   }
 }
 

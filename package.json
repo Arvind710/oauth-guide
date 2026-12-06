@@ -19,7 +19,8 @@
     "build-samples": "tsx scripts/build-samples.ts",
     "refresh-composio": "tsx scripts/refresh-composio.ts",
     "generate-library": "tsx --env-file-if-exists=.env.local scripts/generate-library.ts",
-    "review-library": "tsx scripts/review-library.ts"
+    "review-library": "tsx scripts/review-library.ts",
+    "eval": "tsx --env-file-if-exists=.env.local scripts/run-eval.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
