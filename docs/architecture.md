@@ -1,6 +1,6 @@
 # Architecture
 
-> **Status:** Accepted · **Last updated:** 2026-12-05 · **Owner:** project maintainer
+> **Status:** Accepted · **Last updated:** 2026-12-06 · **Owner:** project maintainer
 >
 > **Summary.** oauth-path is a Next.js application on Vercel that serves evidence-tagged guides to a provider OAuth app a developer's users can actually connect to. One agent pipeline (Claude via the Messages API, with Anthropic's server-side web search and fetch) produces both a reviewed **library** of guides and **live** guides for any app on request. Every guide is claim-level JSON: each claim carries an evidence tag, its sources and a self-check result, and HTML, Markdown and MCP views are all renders of that JSON. A copilot panel acts as a **journey navigator** over the guide without ever becoming a second source of truth. This document records every architecture decision with its reason and trace, and specifies the contracts (data model, pipeline stages, API, storage, CI/CD) needed to build the system without further questions.
 
@@ -841,9 +841,9 @@ Setup is two commands (`pnpm install`, `pnpm dev`) plus an optional `.env.local`
 |---|---|---|
 | Q1 | Does Composio expose toolkit metadata (scopes, auth scheme) through a public API or MCP? | **Settled 2026-12-06, not used.** The docs show `GET /api/v3.1/toolkits/{slug}` (field `composio_managed_auth_schemes`), but it needs an API key. The guides need only managed or bring-your-own, plus the callback, and both come key-free from the docs' Markdown pages (`pnpm refresh-composio`). Per-toolkit scope lists are dropped per A31; scopes come from provider docs. |
 | Q2 | Which Composio callback, v1 or v3, does each library toolkit expect? | **Resolved 2026-12-06.** Composio's white-labelling page says to register `/api/v3/toolkits/auth/callback` and set the same URL as `oauth_redirect_uri`; some toolkit defaults use the supported legacy `/api/v1/auth-apps/add`. All five library toolkit pages still show v1. The callback claim recommends v3, names v1 where the toolkit page shows it, and insists the two values match. `pnpm refresh-composio` re-reads the pages. |
-| Q3 | With a custom redirect forwarder on the developer's domain, can Google brand verification pass? | Needs an owned domain; stays `?` in the Gmail guide unless tested. |
+| Q3 | With a custom redirect forwarder on the developer's domain, can Google brand verification pass? | **Open (not tested).** It needs an owned domain and a completed brand verification. The Gmail guide states the blocker as tested (`T`: registering Composio's callback adds `composio.dev`, which a customer cannot verify) and says whether a forwarder clears it is untested. |
 | Q4 | Which MCP route-handler library fits Next.js on Vercel? | **Resolved 2026-12-06 (M7).** `mcp-handler` 2.5.0 (Vercel Labs) on `@modelcontextprotocol/server` 2.4.0, pinned. Stateless Streamable HTTP: it serves the 2026-07-28 protocol and falls back for 2025-era clients from one handler, with no session store (Redis not needed). Checked against its README; tested with the official client in-process and with Claude Code over HTTP. |
-| Q5 | Do the restricted-data-on-servers rules imply that agents running through Composio's backend always need a security assessment for Gmail restricted scopes? | Stated as `I`/`?` in the Gmail guide until confirmed by an official source. |
+| Q5 | Do the restricted-data-on-servers rules imply that agents running through Composio's backend always need a security assessment for Gmail restricted scopes? | **Partly settled.** Google's rule is official (`S`): storing *or transmitting* restricted-scope data on servers requires the assessment. Whether data passing through Composio's backend counts for every agent is not stated by Google or Composio, so the guide applies the rule without claiming more. |
 
 **Non-goals.**
 - Driving provider consoles or signing in on anyone's behalf (A31).

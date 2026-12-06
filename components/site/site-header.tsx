@@ -18,10 +18,19 @@ export function SiteHeader() {
           <Link href="/#guides" className="rounded px-2 py-1 text-muted-foreground hover:text-foreground">
             Guides
           </Link>
-          <Link href="/#errors" className="rounded px-2 py-1 text-muted-foreground hover:text-foreground">
+          <Link
+            href="/#errors"
+            className="hidden rounded px-2 py-1 text-muted-foreground hover:text-foreground sm:inline"
+          >
             Error lookup
           </Link>
-          <a href="/llms.txt" className="rounded px-2 py-1 text-muted-foreground hover:text-foreground">
+          <Link href="/how-it-was-built" className="rounded px-2 py-1 text-muted-foreground hover:text-foreground">
+            How it was built
+          </Link>
+          <a
+            href="/llms.txt"
+            className="hidden rounded px-2 py-1 text-muted-foreground hover:text-foreground sm:inline"
+          >
             llms.txt
           </a>
           <ThemeToggle />

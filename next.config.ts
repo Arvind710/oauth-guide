@@ -8,6 +8,17 @@ const nextConfig: NextConfig = {
     "/*": ["./data/library/*.json", "./data/samples/*.json"],
     "/**/*": ["./data/library/*.json", "./data/samples/*.json"],
   },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return [{ source: "/guides/:slug.md", destination: "/guides/:slug/md" }];
   },

@@ -371,7 +371,7 @@ Deviations: one-click Cursor / VS Code install links replaced by copyable config
 
 **Human:** review the verification table, especially corrections.
 
-**Outcome (2026-12-06).** Done except a manual dispatch of `health.yml` (runs after merge). Spend **$12.08 against ~$7.40 (+63%)**. Runs cost ~$0.75 per app against $0.45 planned; the maintainer approved the overrun before the held-out run. Total $21.19 of $25.
+**Outcome (2026-12-06).** Done; merged as PR #12. `health.yml` passed on manual dispatch (0 stale claims, 0 missing quotes). The repository allows squash merges only, so tags `eval/answer-key-2026-12-06` and `eval/heldout-2026-12-06` keep the answer-key commit and the evaluated commit reachable, showing the key came first. Spend **$12.08 against ~$7.40 (+63%)**. Runs cost ~$0.75 per app against $0.45 planned; the maintainer approved the overrun before the held-out run. Total $21.19 of $25.
 
 | Check | Result |
 |---|---|
@@ -408,6 +408,17 @@ Deviations:
 - The production URL serves all five library guides and generates a live guide for an app not in the library.
 - README fits on about two screens.
 - Every link in the README and docs resolves.
+
+**Outcome (in progress, 2026-12-06).** Tasks 1–6 done in the M9 pull request; task 7 and the cold read need the maintainer. No paid runs so far.
+
+| Check | Result |
+|---|---|
+| "How this was built" | `/how-it-was-built`, read from `docs/` when prerendered (decision log, hypotheses, 21 hands-on findings with screenshots, verification, held-out and copilot results); tested so a doc edit can't break it silently. |
+| README and runbook | README rewritten to the contract; `docs/demo.md` written. Rehearsal: the development-set runs (in-memory store), so production holds no rehearsal guides. |
+| Security | No `.env` file ever committed (only `.env.example`); `pnpm audit`: no known vulnerabilities; SSRF tests pass; `X-Content-Type-Options` and `Referrer-Policy` on every response. Full-history secret scan: CI gained a manual trigger, on which gitleaks scans all history; run after merge. |
+| Lighthouse (local production build, mobile) | Home 96 / 100 / 100 / 100, How this was built 94 / 100 / 100 / 100 (performance / accessibility / best practices / SEO). Guide pages: performance **81–87, under the 90 target** (desktop 99); hydrating ~3,000 elements on a throttled CPU delays the guide text. SEO 90 because Next streams metadata into the body on dynamic pages. Recorded as known; not restructured this late. |
+| Links | 262 relative links and anchors resolve. Links to the repository and the new page resolve once the repository is public and the page is deployed. |
+| Docs sync | Architecture Q3 (open, untested) and Q5 (partly settled) recorded; docs index statuses updated. |
 
 ---
 
