@@ -1,66 +1,167 @@
 "use client";
 
-import { AlertTriangle, Loader2, MessageSquare, Send, X } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { AlertTriangle, FlaskConical, Loader2, MessageSquare, Send, Trash2, Undo2, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Cited, DraftBox } from "@/components/copilot/copilot-panel";
 import { TagChip } from "@/components/guide/tag-chip";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import type { LabAction } from "@/lib/lab/copilot";
 import { matchPitfall, type PitfallHit } from "@/lib/lab/help";
-import { fill } from "@/lib/lab/templates";
-import type { ChatMessage, Citation, LoopEvent } from "@/lib/copilot/loop";
+import { fmtMinutes, stepsFor, type Answers } from "@/lib/lab/path";
+import { fill, type LabInputs } from "@/lib/lab/templates";
+import type { Citation, LoopEvent } from "@/lib/copilot/loop";
+import { chatHistory } from "@/lib/lab/chat";
+import type { Tag } from "@/lib/schema/guide";
+import type { LabStep } from "@/lib/schema/guide-v2";
 import { useLab } from "./lab-context";
+import { usePersistent } from "./use-persistent";
 
 /**
  * The guide copilot on a timeline guide. It knows the step you're on (the
- * selector follows the page), checks pasted errors against the guide's known
- * problems for free before calling the model, and can open a step for you.
- * Answers come only from this guide's claims; the chat isn't stored.
+ * selector follows the page) and what you've done, checks pasted errors
+ * against the guide's known problems for free before calling the model, and
+ * acts on the page: it opens or completes steps, changes answers and fills
+ * in details, each with Undo. Answers come only from this guide's claims;
+ * "Research it" looks further, on request. The chat is kept in this browser.
  */
+type Undo =
+  { kind: "done"; stepId: string } | { kind: "answers"; previous: Answers } | { kind: "inputs"; previous: LabInputs };
+
+interface ResearchClaim {
+  id: string;
+  text: string;
+  tag: Tag;
+  check: string;
+  sources: { url: string; title: string }[];
+}
+
 type Item =
   | { kind: "user"; text: string }
-  | { kind: "answer"; text: string; citations: Citation[]; notCovered: boolean; draft?: string }
+  | { kind: "answer"; text: string; citations: Citation[]; notCovered: boolean; draft?: string; research?: string }
   | { kind: "hits"; hits: PitfallHit[]; free: boolean; question?: string; stepId?: string }
   | { kind: "draft"; title: string; text: string }
   | { kind: "note"; text: string }
+  | { kind: "did"; text: string; undo?: Undo; undone?: boolean }
+  | { kind: "research"; topic: string; claims: ResearchClaim[] }
   | { kind: "error"; text: string };
 
-const SUGGESTIONS = ["What should I do next?", "Why does this step need me?", "Draft a note for my customer's admin"];
+const KEEP = 30;
+const NO_ITEMS: Item[] = [];
+const WHERE = /^(what('s| should i do)? next|where am i)\??$/i;
+
+/** Starters for where the developer is: the current step's phase and owner. */
+function starters(phase: string | undefined, step: LabStep | undefined, hasCode: boolean, hasDrafts: boolean) {
+  const out = ["Where am I?"];
+  const owner = step?.owner;
+  if (step && /redirect/i.test(JSON.stringify(step.actions))) out.push("Check my redirect URI");
+  if (phase === "core") out.push("I got an error");
+  if (step?.artifacts.includes("code") && hasCode) out.push("Show me the code");
+  if (phase === "launch") out.push("What happens while I wait for review?");
+  if (phase === "launch" && hasDrafts) out.push("Draft a note for my customer's admin");
+  if (phase === "parallel") out.push("Why start this now?");
+  if (owner === "your-agent") out.push("Give this step to my agent");
+  if (out.length < 3) out.push("Why does this step need me?");
+  return out.slice(0, 4);
+}
 
 export function LabCopilotPanel() {
   const lab = useLab();
-  const { guide, choice, inputs, filled, steps, number, current, goTo } = lab;
-  const [items, setItems] = useState<Item[]>([]);
+  const { guide, choice, inputs, filled, steps, number, current, goTo, done } = lab;
+  const [stored, setStored] = usePersistent<Item[]>(`lab:chat:${guide.slug}`, NO_ITEMS);
+  const items = useMemo(() => (Array.isArray(stored) ? stored : NO_ITEMS), [stored]);
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | undefined>();
   const stepId = picked ?? current;
   const listRef = useRef<HTMLOListElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
+  const phaseOf = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const p of stepsFor(guide, choice)) for (const s of p.steps) m.set(s.id, p.kind);
+    return m;
+  }, [guide, choice]);
+  const at = steps.find((s) => s.id === stepId);
+
+  const save = (next: Item[]) => {
+    itemsRef.current = next.slice(-KEEP);
+    setStored(itemsRef.current);
+  };
   const push = (...add: Item[]) => {
-    setItems((prev) => [...prev, ...add]);
+    save([...itemsRef.current, ...add]);
     requestAnimationFrame(() => listRef.current?.lastElementChild?.scrollIntoView({ block: "nearest" }));
   };
+  const patch = (i: number, item: Item) => save(itemsRef.current.map((x, j) => (j === i ? item : x)));
 
-  const history = (next: string): ChatMessage[] =>
-    [
-      ...items.flatMap((i): ChatMessage[] =>
-        i.kind === "user"
-          ? [{ role: "user", text: i.text }]
-          : i.kind === "answer"
-            ? [{ role: "assistant", text: i.text }]
-            : [],
-      ),
-      { role: "user" as const, text: next },
-    ].slice(-12);
+  /** The chat for the model: the developer's messages, answers, and matched problems in words. */
+  const history = (note?: string) => chatHistory(itemsRef.current, note);
 
   function apply(a: LabAction) {
-    if (a.kind === "go_to_step") {
-      goTo(a.stepId);
-      push({ kind: "note", text: `Opened step ${number.get(a.stepId)} on the page.` });
-    } else if (a.kind === "pitfalls") push({ kind: "hits", hits: a.hits, free: false });
-    else push({ kind: "draft", title: a.title, text: a.text });
+    switch (a.kind) {
+      case "go_to_step":
+        goTo(a.stepId);
+        return push({ kind: "note", text: `Opened step ${number.get(a.stepId)} on the page.` });
+      case "pitfalls":
+        return push({ kind: "hits", hits: a.hits, free: false });
+      case "draft":
+        return push({ kind: "draft", title: a.title, text: a.text });
+      case "mark_done":
+        if (!done.includes(a.stepId)) lab.toggleDone(a.stepId);
+        return push({
+          kind: "did",
+          text: `Marked step ${number.get(a.stepId)} done.`,
+          undo: { kind: "done", stepId: a.stepId },
+        });
+      case "set_answer": {
+        const q = guide.questions.find((x) => x.id === a.questionId);
+        lab.setChoice({ ...choice, [a.questionId]: a.values });
+        const labels = q?.options.filter((o) => a.values.includes(o.value)).map((o) => o.label) ?? a.values;
+        return push({
+          kind: "did",
+          text: `Changed "${q?.label ?? a.questionId}" to ${labels.join(", ")}. The steps below now match.`,
+          undo: { kind: "answers", previous: choice },
+        });
+      }
+      case "set_field": {
+        const field = guide.fields.find((x) => x.id === a.fieldId);
+        lab.setInputs({ ...inputs, [a.fieldId]: a.value });
+        return push({
+          kind: "did",
+          text: `Set ${field?.label ?? a.fieldId} to "${a.value}". Drafts and code use it.`,
+          undo: { kind: "inputs", previous: inputs },
+        });
+      }
+    }
+  }
+
+  function undo(i: number) {
+    const item = itemsRef.current[i];
+    if (item?.kind !== "did" || !item.undo || item.undone) return;
+    const u = item.undo;
+    if (u.kind === "done") {
+      if (done.includes(u.stepId)) lab.toggleDone(u.stepId);
+    } else if (u.kind === "answers") lab.setChoice(u.previous);
+    else lab.setInputs(u.previous);
+    patch(i, { ...item, undone: true });
+  }
+
+  /** "Where am I?", answered in the browser. */
+  function whereAmI() {
+    const left = steps.filter((s) => !done.includes(s.id));
+    const minutes = left.reduce<[number, number]>(
+      (t, s) => [t[0] + s.time.activeMin[0], t[1] + s.time.activeMin[1]],
+      [0, 0],
+    );
+    if (!current) return push({ kind: "note", text: `All ${steps.length} steps are done.` });
+    const n = number.get(current)!;
+    goTo(current);
+    push({
+      kind: "note",
+      text: `${steps.length - left.length} of ${steps.length} steps done. Next is step ${n}: ${steps[n - 1].title} (open on the page). About ${fmtMinutes(minutes)} of work left${left.some((s) => s.time.waitDays?.[1]) ? ", plus provider waits" : ""}.`,
+    });
   }
 
   async function send(text: string, at = stepId, direct = false) {
@@ -69,24 +170,16 @@ export function LabCopilotPanel() {
     setInput("");
     push({ kind: "user", text: q });
 
-    // Free first: a pasted error or a description of a known problem is answered from the guide's pitfalls.
+    // Free first: where you are, and pasted errors or known problems, are answered in the browser.
     if (!direct) {
-      if (/^(what('s| should i do)? next|where am i)\??$/i.test(q) && current) {
-        const n = number.get(current)!;
-        goTo(current);
-        push({ kind: "note", text: `Next is step ${n}: ${steps[n - 1].title}. It's open on the page.` });
-        return;
-      }
+      if (WHERE.test(q)) return whereAmI();
       const hits = matchPitfall(q, guide, choice, at).filter((h) => h.exact || h.score >= 0.6);
-      if (hits.length) {
-        push({ kind: "hits", hits, free: true, question: q, ...(at ? { stepId: at } : {}) });
-        return;
-      }
+      if (hits.length) return push({ kind: "hits", hits, free: true, question: q, ...(at ? { stepId: at } : {}) });
     }
-    await callModel(q, at);
+    await callModel(at);
   }
 
-  async function callModel(q: string, at: string | undefined) {
+  async function callModel(at: string | undefined, note?: string) {
     setBusy("Reading the guide…");
     try {
       const res = await fetch("/api/lab/copilot", {
@@ -94,9 +187,10 @@ export function LabCopilotPanel() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           slug: guide.slug,
-          messages: history(q),
+          messages: history(note),
           answers: choice,
           inputs,
+          done,
           ...(at ? { stepId: at } : {}),
         }),
       });
@@ -108,8 +202,8 @@ export function LabCopilotPanel() {
       const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
       let buffer = "";
       for (;;) {
-        const { value, done } = await reader.read();
-        if (done) break;
+        const { value, done: end } = await reader.read();
+        if (end) break;
         buffer += value;
         const blocks = buffer.split("\n\n");
         buffer = blocks.pop() ?? "";
@@ -120,8 +214,17 @@ export function LabCopilotPanel() {
           if (e.type === "activity") setBusy(e.message);
           else if (e.type === "action") apply(e.action);
           else if (e.type === "error") push({ kind: "error", text: e.message });
-          else if (e.type === "answer")
-            push({ kind: "answer", text: e.text, citations: e.citations, notCovered: e.notCovered, draft: e.draft });
+          else if (e.type === "answer" && (e.text || e.notCovered)) {
+            const question = [...itemsRef.current].reverse().find((i) => i.kind === "user");
+            push({
+              kind: "answer",
+              text: e.text,
+              citations: e.citations,
+              notCovered: e.notCovered,
+              ...(e.draft ? { draft: e.draft } : {}),
+              ...(e.notCovered && question?.kind === "user" ? { research: question.text.slice(0, 200) } : {}),
+            });
+          }
         }
       }
     } catch {
@@ -131,19 +234,61 @@ export function LabCopilotPanel() {
     }
   }
 
-  // Questions sent from a step ("Ask the copilot") arrive through the provider.
-  const sendRef = useRef(send);
+  async function research(i: number, question: string) {
+    const item = itemsRef.current[i];
+    if (item?.kind === "answer") patch(i, { ...item, research: undefined });
+    setBusy("Researching official docs and developer reports (about 30 to 60 s)…");
+    try {
+      const res = await fetch("/api/lab/research", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ slug: guide.slug, question }),
+      });
+      const body = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        topic?: string;
+        claims?: ResearchClaim[];
+      };
+      if (!res.ok || !body.claims) push({ kind: "error", text: body.error ?? "Research failed." });
+      else push({ kind: "research", topic: body.topic ?? question, claims: body.claims });
+    } catch {
+      push({ kind: "error", text: "Connection lost during research; try again." });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  /** "Stuck?" on a step: open on it, list its known problems, and wait for the developer. */
+  function helpWith(id: string) {
+    setPicked(id);
+    const s = steps.find((x) => x.id === id);
+    const n = number.get(id);
+    if (s)
+      push({
+        kind: "note",
+        text: `Step ${n}: ${s.title}. Paste the error or describe what you see; it's checked against this guide's known problems first, for free.${
+          s.pitfalls.length ? ` Known problems here: ${s.pitfalls.map((p) => fill(p.what, filled)).join("; ")}.` : ""
+        }`,
+      });
+    requestAnimationFrame(() => inputRef.current?.focus());
+  }
+
+  // Questions sent from a step ("Stuck?", "Ask the copilot") arrive through the provider.
+  const sendRef = useRef({ send, helpWith });
   useEffect(() => {
-    sendRef.current = send;
+    sendRef.current = { send, helpWith };
   });
   useEffect(
     () =>
       lab.registerCopilot((r) => {
         if (r.stepId) setPicked(r.stepId);
-        void sendRef.current(r.text, r.stepId, r.direct);
+        if (!r.text && r.stepId) sendRef.current.helpWith(r.stepId);
+        else void sendRef.current.send(r.text, r.stepId, r.direct);
       }),
     [lab.registerCopilot], // eslint-disable-line react-hooks/exhaustive-deps -- stable callback
   );
+
+  const picks = starters(stepId ? phaseOf.get(stepId) : undefined, at, !!guide.oauth, guide.drafts.length > 0);
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3 text-sm">
@@ -166,7 +311,7 @@ export function LabCopilotPanel() {
           {steps.map((s, i) => (
             <option key={s.id} value={s.id}>
               {i + 1}. {s.short}
-              {s.id === current ? " (next to do)" : ""}
+              {done.includes(s.id) ? " (done)" : s.id === current ? " (next to do)" : ""}
             </option>
           ))}
         </select>
@@ -174,20 +319,9 @@ export function LabCopilotPanel() {
 
       <ol ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto" aria-live="polite">
         {items.length === 0 && (
-          <li className="space-y-2 text-muted-foreground">
-            <p>Paste an error, describe what you see, or ask about a step. Known problems are matched for free.</p>
-            <div className="flex flex-wrap gap-1.5">
-              {SUGGESTIONS.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => void send(s)}
-                  className="rounded-full border px-2.5 py-1 text-xs hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
+          <li className="text-muted-foreground">
+            Paste an error, describe what you see, or ask about a step. Known problems are matched for free. I can also
+            mark steps done, change your answers or fill in your details.
           </li>
         )}
         {items.map((item, i) => (
@@ -198,16 +332,33 @@ export function LabCopilotPanel() {
               fillText={(t) => fill(t, filled)}
               number={number}
               onGo={goTo}
-              onAsk={(q, at) => void callModel(q, at)}
+              onAsk={() => void callModel(stepId, "(The known problems the page matched were not it.)")}
+              onUndo={() => undo(i)}
+              onResearch={(q) => void research(i, q)}
             />
           </li>
         ))}
         {busy && (
           <li className="flex items-center gap-2 text-muted-foreground">
-            <Loader2 aria-hidden="true" className="size-4 animate-spin" /> {busy}
+            <Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin" /> {busy}
           </li>
         )}
       </ol>
+
+      {!busy && (
+        <div className="flex flex-wrap gap-1.5" aria-label="Suggestions">
+          {picks.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => void send(s)}
+              className="rounded-full border px-2.5 py-1 text-xs hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      )}
 
       <form
         onSubmit={(e) => {
@@ -220,6 +371,7 @@ export function LabCopilotPanel() {
           Message the guide copilot
         </label>
         <textarea
+          ref={inputRef}
           id="lab-copilot-input"
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -238,8 +390,18 @@ export function LabCopilotPanel() {
           <Send aria-hidden="true" className="size-4" />
         </Button>
       </form>
-      <p className="text-xs text-muted-foreground">
-        Answers come only from this guide. Your messages aren&apos;t stored.
+      <p className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+        <span>Answers come only from this guide. The chat is kept in this browser.</span>
+        {items.length > 0 && (
+          <button
+            type="button"
+            onClick={() => save([])}
+            disabled={!!busy}
+            className="inline-flex items-center gap-1 rounded px-1 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <Trash2 aria-hidden="true" className="size-3" /> Clear
+          </button>
+        )}
       </p>
     </div>
   );
@@ -252,15 +414,71 @@ function ItemView({
   number,
   onGo,
   onAsk,
+  onUndo,
+  onResearch,
 }: {
   item: Item;
   busy: boolean;
   fillText: (t: string) => string;
   number: Map<string, number>;
   onGo: (id: string) => void;
-  onAsk: (q: string, stepId?: string) => void;
+  onAsk: () => void;
+  onUndo: () => void;
+  onResearch: (question: string) => void;
 }) {
   switch (item.kind) {
+    case "did":
+      return (
+        <p className="flex flex-wrap items-center gap-2 rounded-lg border border-emerald-600/30 bg-emerald-600/5 px-2 py-1.5 text-xs">
+          <span className={item.undone ? "line-through opacity-60" : ""}>{item.text}</span>
+          {item.undo &&
+            (item.undone ? (
+              <span className="text-muted-foreground">Undone.</span>
+            ) : (
+              <button
+                type="button"
+                onClick={onUndo}
+                className="inline-flex items-center gap-1 rounded border px-1.5 py-0.5 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <Undo2 aria-hidden="true" className="size-3" /> Undo
+              </button>
+            ))}
+        </p>
+      );
+    case "research":
+      return (
+        <div className="space-y-2 rounded-lg border border-amber-500/40 bg-amber-500/5 p-2">
+          <p className="flex items-center gap-1.5 text-xs font-semibold">
+            <FlaskConical aria-hidden="true" className="size-3.5" /> Researched, not tested: {item.topic}
+          </p>
+          <ul className="space-y-1.5">
+            {item.claims.map((c) => (
+              <li key={c.id}>
+                {c.text} <TagChip tag={c.tag} />
+                {c.check !== "confirmed" && <span className="text-xs text-muted-foreground"> (not confirmed)</span>}
+                {c.sources.length > 0 && (
+                  <span className="block text-xs">
+                    {c.sources.slice(0, 2).map((x) => (
+                      <a
+                        key={x.url}
+                        href={x.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mr-2 text-muted-foreground underline underline-offset-2"
+                      >
+                        {x.title || new URL(x.url).hostname}
+                      </a>
+                    ))}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-muted-foreground">
+            Not added to the guide. Check the sources before relying on it.
+          </p>
+        </div>
+      );
     case "user":
       return <p className="ml-6 rounded-lg bg-muted px-3 py-2 whitespace-pre-wrap">{item.text}</p>;
     case "note":
@@ -286,6 +504,11 @@ function ItemView({
             </ol>
           )}
           {item.draft && <DraftBox title="Draft (you send it)" text={item.draft} />}
+          {item.research && (
+            <Button size="sm" variant="outline" disabled={busy} onClick={() => onResearch(item.research!)}>
+              <FlaskConical aria-hidden="true" /> Research it (about 30 to 60 s, checked against sources)
+            </Button>
+          )}
         </div>
       );
     case "hits":
@@ -325,7 +548,7 @@ function ItemView({
             ))}
           </ul>
           {item.free && item.question && (
-            <Button size="sm" variant="outline" disabled={busy} onClick={() => onAsk(item.question!, item.stepId)}>
+            <Button size="sm" variant="outline" disabled={busy} onClick={onAsk}>
               <MessageSquare aria-hidden="true" /> Not it? Ask the copilot
             </Button>
           )}

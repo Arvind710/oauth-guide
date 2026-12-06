@@ -93,9 +93,17 @@ export function groundWith(
   actionOnly: boolean,
   notCoveredText: string | null,
   offer = true,
+  /**
+   * After an action, an uncited answer used to pass whole, so facts could ride
+   * along without a source. Strict: the text is dropped and the page shows the
+   * action itself (its note and Undo).
+   */
+  strictActions = false,
 ): Extract<CopilotEvent, { type: "answer" }> {
   const ids = citedIds(`${a.text}\n${a.draft ?? ""}`);
   const unknown = ids.filter((id) => !index.has(id));
+  if (strictActions && actionOnly && ids.length === 0 && unknown.length === 0)
+    return { type: "answer", text: "", citations: [], notCovered: false };
   const notCovered = a.notCovered || unknown.length > 0 || (ids.length === 0 && !actionOnly);
   if (notCovered)
     return {
