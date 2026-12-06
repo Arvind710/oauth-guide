@@ -224,6 +224,12 @@ export const OAuthSpec = z.object({
   /** The token endpoint can answer HTTP 200 with an "error" field (GitHub does). */
   errorsWith200: z.boolean().default(false),
   authParams: z.array(AuthParam).default([]),
+  /** Extra fields in the code exchange (Shopify: expiring=1 for an expiring token with a refresh token). */
+  tokenParams: z.record(z.string(), z.string()).default({}),
+  /** The callback is signed: verify an HMAC-SHA256 (hex) of the other query parameters, sorted, with the client secret (Shopify). */
+  callbackHmac: z.boolean().default(false),
+  /** The callback carries a shop parameter that must be a *.myshopify.com host and match the {{shop}} field (Shopify). */
+  callbackShop: z.boolean().default(false),
   firstCall: z.object({
     method: z.enum(["GET", "POST"]),
     url: urlTemplate,
@@ -231,7 +237,9 @@ export const OAuthSpec = z.object({
     /** Header carrying the access token; "Authorization" sends "Bearer <token>". */
     authHeader: nonEmpty.default("Authorization"),
     headers: z.record(z.string(), z.string()).default({}),
-    /** Response fields to print. */
+    /** JSON request body (e.g. a GraphQL query). */
+    body: z.string().optional(),
+    /** Response fields to print; dotted paths (data.shop.name) print under their last part. */
     fields: z.array(nonEmpty).min(1),
   }),
 });

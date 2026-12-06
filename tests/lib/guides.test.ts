@@ -100,3 +100,13 @@ describe("library precedence", () => {
     expect((await loadGuideVersion("gmail", V1, s))?.source).toBe("live");
   });
 });
+
+describe("the committed library", () => {
+  it("lists the four timeline guides; Outlook, still in the earlier format, stays reachable but unlisted", async () => {
+    const s = new MemoryStore();
+    await persist(s, { ...(await sample("gmail")), slug: "outlook", version: V1 });
+    const list = await listGuides(s);
+    expect(list.map((l) => l.slug).sort()).toEqual(["github", "gmail", "notion", "shopify"]);
+    expect((await loadGuide("outlook", s))?.source).toBe("library");
+  });
+});

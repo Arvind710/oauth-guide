@@ -6,7 +6,7 @@ Know the path to an approved OAuth app before you build. For any app your AI age
 
 ## 60-second tour
 
-1. **Open a library guide**, e.g. [Gmail](https://oauth-path-guides.vercel.app/guides/gmail). Answer three questions about your app; the page keeps only the steps you need, with the time to a first connection and to launch, who does each step (you, your agent, the provider, a customer's admin), a map of all steps, and the fix for each known problem. Hand the setup to your agent with one runbook. Gmail uses this timeline format; the other library guides are moving to it ([format](docs/guide-format.md)).
+1. **Open a library guide**, e.g. [Gmail](https://oauth-path-guides.vercel.app/guides/gmail). Answer three questions about your app; the page keeps only the steps you need, with the time to a first connection and to launch, who does each step (you, your agent, the provider, a customer's admin), a map of all steps, and the fix for each known problem. Hand the setup to your agent with one runbook. The four library guides (Gmail, GitHub, Notion, Shopify) use this timeline format, each tested end to end in the provider's console ([format](docs/guide-format.md)). Outlook stays in the earlier format and isn't listed: Microsoft blocked app registration without a tenant.
 2. **Check a claim.** Every claim carries a tag: `T` tested hands-on, `T-probe` checked by a live request, `S` official source, `R` developer reports, `I` inferred, `?` unknown. Open one to see the quote and the page it came from.
 3. **Ask the copilot** (right panel) "we submitted three weeks ago, what now?". It answers only from the guide, cites claims, and tracks where you are in the journey. Questions the guide doesn't cover get "not covered" and an offer to research them.
 4. **Generate a guide for any app** from the home page, e.g. "Asana". A live agent researches official docs and developer reports, drafts the guide, and an independent self-check confirms, corrects or hedges each claim (about two minutes).
@@ -23,7 +23,7 @@ pnpm dev
 
 | Mode             | Set in `.env.local` (copy [`.env.example`](.env.example))                                    | What works                                                                   |
 | ---------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Read-only        | nothing                                                                                      | Home, the five library guides, Markdown, `llms.txt`, error lookup, MCP reads |
+| Read-only        | nothing                                                                                      | Home, the four library guides, Markdown, `llms.txt`, error lookup, MCP reads |
 | Local generation | `ANTHROPIC_API_KEY`                                                                          | Plus live guides and the copilot; storage in memory                          |
 | Full             | plus Upstash Redis (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`) and `IP_HASH_SALT` | Plus persistence, run replay, permalinks and shared rate limits              |
 
@@ -49,7 +49,7 @@ All 35 decisions, with reasons, are in [architecture §1](docs/architecture.md#1
 
 - **Scope over budget.** Every feature in the design was built (A33), which took well beyond the planned 6–8 h; the [implementation plan](docs/implementation-plan.md) records time and spend per milestone.
 - **Enterprise gates are untested hands-on.** Customer-admin consent (Microsoft tenants, Google Workspace, Salesforce orgs) is documented from sources; no tenant was available, and the Microsoft attempt was blocked without one.
-- **Some providers are docs-only.** Hands-on tests covered Google, GitHub, Notion and Microsoft (blocked). Shopify, Atlassian and every live guide rest on documentation and developer reports.
+- **Some providers are docs-only.** Hands-on tests covered Google, GitHub, Notion, Shopify and Microsoft (blocked). Outlook, Atlassian and every live guide rest on documentation and developer reports.
 - **No Reddit.** Developer reports come from Hacker News, GitHub issues, Stack Overflow and provider forums; Reddit could not be read.
 - **Live guides vary.** Each run researches afresh: on the held-out set, three of 22 stage verdicts were hedged as unknown where the answer was "no review", and one guide missed a pattern.
 
