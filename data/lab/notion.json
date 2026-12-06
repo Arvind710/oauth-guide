@@ -1700,5 +1700,12 @@
         }
       ]
     }
-  ]
+  ],
+  "mcp": {
+    "server": "https://mcp.notion.com/mcp",
+    "registrationEndpoint": "https://mcp.notion.com/register",
+    "scopes": ["default", "ema_issuer:manage"],
+    "source": "https://mcp.notion.com/.well-known/oauth-authorization-server",
+    "checkedOn": "2026-12-07"
+  }
 }
