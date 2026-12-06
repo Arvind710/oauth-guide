@@ -223,6 +223,17 @@ export function renderMarkdown(
   line();
   bullets(s.composio.claims);
   if (s.composio.callbackUri) line(`- Callback URI: ${claim(s.composio.callbackUri)}`);
+
+  if (s.followUps.length > 0) {
+    line("");
+    line("## Follow-up research");
+    line("Answers to questions asked in the guide copilot: researched and self-checked by the agent, not reviewed by a person.");
+    for (const f of s.followUps) {
+      line("");
+      line(`### ${f.topic} (${f.answeredAt})`);
+      bullets(f.claims);
+    }
+  }
   line();
 
   const e = s.evidence;

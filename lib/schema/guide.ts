@@ -156,6 +156,13 @@ export const Sections = z.object({
     corrections: z.array(z.object({ claimId: nonEmpty, before: nonEmpty, after: nonEmpty, reason: nonEmpty })),
     unknowns: z.array(z.object({ topic: nonEmpty, howToFindOut: nonEmpty })),
   }),
+  /**
+   * Follow-up research from the copilot (A20, A32): one narrow question,
+   * researched and self-checked, appended as a new guide version.
+   */
+  followUps: z
+    .array(z.object({ id: nonEmpty, topic: nonEmpty, answeredAt: isoDate, claims: z.array(Claim) }))
+    .default([]),
 });
 
 export const Guide = z.object({
@@ -194,6 +201,12 @@ export const Guide = z.object({
     sourcesRead: z.number().int().nonnegative(),
     partial: z.boolean(),
     reviewedBy: z.literal("human").optional(),
+    /**
+     * Set on a version that only adds follow-up research (A32): the version it
+     * extends, at the root of the chain. Everything outside followUps is that
+     * version's content, so a library guide's review still applies to it.
+     */
+    followUpOf: z.string().optional(),
   }),
 });
 

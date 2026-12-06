@@ -195,7 +195,7 @@ export function unknownVerdict(stage: StageVerdict["stage"], f: ClaimFactory, wh
   };
 }
 
-export type DraftSections = Omit<Sections, "verdict" | "needOwnApp" | "evidence"> & {
+export type DraftSections = Omit<Sections, "verdict" | "needOwnApp" | "evidence" | "followUps"> & {
   verdictStages: Omit<StageVerdict, "difficulty" | "difficultyReason">[];
   needOwnAppClaims: Claim[];
   unknowns: { topic: string; howToFindOut: string }[];

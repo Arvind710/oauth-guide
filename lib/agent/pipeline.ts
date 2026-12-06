@@ -9,7 +9,8 @@ import type { Store } from "@/lib/store";
 import { ModelStopError, seenUrls, type ModelClient, type ModelResult } from "./anthropic";
 import { collectClaims } from "@/lib/rules/claims";
 import { assemble, ClaimFactory, draftGroup, GROUP_SECTIONS, type Drafts } from "./draft";
-import { derive, errorIndexEntries } from "./derive";
+import { saveGuideVersion } from "@/lib/guides";
+import { derive } from "./derive";
 import { addUsage, emptyUsage, type ModelId, type StageName, type Usage } from "./models";
 import type { DraftGroupKey } from "./prompts/draft";
 import { runProbes, type ProbeFetch, type ProbeRecord } from "./probes";
@@ -419,6 +420,7 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     ...base,
     pattern: assembled.pattern ?? "P1",
     sections: {
+      followUps: [],
       verdict: {
         byStage: assembled.verdictStages.map((v) => ({ ...v, difficulty: "easy", difficultyReason: "pending" })),
         doThisNext: { byState: {}, default: "pending" },
@@ -531,14 +533,7 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
           .join("; "),
       );
     try {
-      await deps.store.set(keys.guideVersion(g.slug, g.version), parsed.data);
-      await deps.store.set(keys.guideLatest(g.slug), g.version);
-      await deps.store.append(keys.guideVersions(g.slug), { version: g.version, at: g.meta.generatedAt });
-      await deps.store.sadd(keys.guideIndex, g.slug);
-      for (const e of errorIndexEntries(parsed.data)) {
-        await deps.store.sadd(keys.errorIndex(e.key), JSON.stringify(e.ref));
-        await deps.store.sadd(keys.errorCorpus, JSON.stringify({ error: e.error, ...e.ref }));
-      }
+      await saveGuideVersion(deps.store, parsed.data);
       await deps.store.set(
         keys.runMeta(req.runId),
         { status: "done", slug: g.slug, version: g.version, startedAt: new Date(started).toISOString() },
@@ -589,6 +584,7 @@ function emptyGuide(
     ...base,
     pattern,
     sections: {
+      followUps: [],
       verdict: { byStage: [], doThisNext: { byState: {}, default: "pending" } },
       needOwnApp: { managedAvailable: "unknown", snapshotDate, claims: needOwnAppClaims },
       scopes: { tiers: [], options: [] },

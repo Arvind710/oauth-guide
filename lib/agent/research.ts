@@ -80,7 +80,7 @@ export async function research(model: ModelClient, r: ResolveOutput, inputs: Inp
   };
 }
 
-async function runPass(model: ModelClient, key: string, system: string, user: string, tools: never[] | object[]) {
+export async function runPass(model: ModelClient, key: string, system: string, user: string, tools: never[] | object[]) {
   const result = await model.call({
     key,
     stage: "research",
