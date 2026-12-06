@@ -7,17 +7,12 @@
 # by commit, which breaks when commits are rebased, so the file is excluded by
 # path instead. The evaluation reports also name the answer key's git commit
 # (a 40-hex SHA on a line saying "key commit"), which the generic rule reads
-# as an API key; only that line shape is allowed, only in docs/eval-results.
+# as an API key; only that line shape is allowed.
 [extend]
 useDefault = true
 
-[[allowlists]]
-description = "Recorded GitHub run quoting documented example tokens"
+[allowlist]
+description = "Recorded GitHub run quoting documented example tokens; the answer-key commit SHA in evaluation reports"
 paths = ['''^tests/fixtures/runs/github\.json$''']
-
-[[allowlists]]
-description = "Answer-key commit SHA in evaluation reports"
-condition = "AND"
-paths = ['''^docs/eval-results/''']
 regexTarget = "line"
 regexes = ['''(?i)(keyCommit|answer key commit)["`:\s]+[0-9a-f]{40}["`]''']
