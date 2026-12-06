@@ -44,7 +44,7 @@
   "devDependencies": {
     "@modelcontextprotocol/client": "2.4.0",
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.11",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitest/coverage-v8": "^5.1.2",
