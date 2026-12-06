@@ -7,7 +7,7 @@ import type {
   BetaToolUnion,
 } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import type { z } from "zod";
-import { STAGE_MODEL, emptyUsage, type ModelId, type StageName, type Usage } from "./models";
+import { emptyUsage, stageConfig, type ModelId, type StageName, type Usage } from "./models";
 
 /**
  * The model call contract (architecture §5.3): streaming, effort per stage,
@@ -82,7 +82,7 @@ export function streamingSend(client = new Anthropic()): Send {
  * the stop reason before any content is read.
  */
 export async function runCall(send: Send, c: ModelCall): Promise<ModelResult> {
-  const cfg = STAGE_MODEL[c.stage];
+  const cfg = stageConfig(c.stage);
   const format = c.schema ? betaZodOutputFormat(c.schema) : undefined;
   const messages = [...c.messages];
   const responses: BetaMessage[] = [];

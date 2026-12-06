@@ -62,3 +62,12 @@ describe("eval metrics (eval.md §4.3)", () => {
     expect(a.LE12.partial).toBe(1);
   });
 });
+
+describe("model overrides for evaluation runs", () => {
+  it("accepts only priced models", async () => {
+    const { stageConfig, STAGE_MODEL } = await import("@/lib/agent/models");
+    expect(stageConfig("draft", {})).toEqual(STAGE_MODEL.draft);
+    expect(stageConfig("draft", { MODEL_DRAFT: "claude-opus-5-5" }).model).toBe("claude-opus-5-5");
+    expect(() => stageConfig("selfcheck", { MODEL_SELFCHECK: "gpt-x" })).toThrow(/not one of/);
+  });
+});

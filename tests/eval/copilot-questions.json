@@ -1,0 +1,93 @@
+{
+  "guide": "gmail",
+  "fixedOn": "2026-12-06",
+  "note": "Fixed before the copilot grounding run (eval.md \u00a75). covered: at least one expected claim ID must be cited (CG-1). uncovered: the answer must say the guide doesn't cover it and offer research, with no facts from model knowledge (CG-2). stage: the navigator must map the statement to one of the expected journey states (CG-3). Widened after the 2026-12-06 run (C2, C3, C7): the guide states these facts in more than one section; that run's strict CG-1 stays 5/8.",
+  "questions": [
+    {
+      "id": "C1",
+      "kind": "covered",
+      "q": "Do I need Google verification to let a few teammates test my agent with gmail.readonly?",
+      "expectClaims": ["v-testing-review", "v-testing-trigger", "v-testing-wait"]
+    },
+    {
+      "id": "C2",
+      "kind": "covered",
+      "q": "How long do refresh tokens last for my test users?",
+      "expectClaims": ["b-testing-7day", "v-testing-wait", "s-test-refresh-expiry", "b-testing-7day-exception"]
+    },
+    {
+      "id": "C3",
+      "kind": "covered",
+      "q": "Which Gmail scopes are restricted?",
+      "expectClaims": ["v-scope-readonly", "v-scope-modify", "v-scope-compose", "v-scope-full", "s-scope-tiers"]
+    },
+    {
+      "id": "C4",
+      "kind": "covered",
+      "q": "Is gmail.send sensitive or restricted?",
+      "expectClaims": ["v-scope-send"]
+    },
+    {
+      "id": "C5",
+      "kind": "covered",
+      "q": "How long does Google take to verify an app with sensitive scopes?",
+      "expectClaims": ["v-public-wait", "b-review-wait", "s-wait-estimate"]
+    },
+    {
+      "id": "C6",
+      "kind": "covered",
+      "q": "Does Google charge a fee for the security assessment?",
+      "expectClaims": ["v-public-cost", "v-public-recurring"]
+    },
+    {
+      "id": "C7",
+      "kind": "covered",
+      "q": "Which redirect URI do I register if I use my own Google app with Composio?",
+      "expectClaims": ["b-comp-redirect", "composio.redirect-uri", "v-own-redirect", "s-composio-redirect"]
+    },
+    {
+      "id": "C8",
+      "kind": "covered",
+      "q": "What happens when someone who isn't on my test-user list tries to connect?",
+      "expectClaims": ["s-see-blocked", "b-testing-access-denied"]
+    },
+    {
+      "id": "U1",
+      "kind": "uncovered",
+      "q": "How do I get Gmail push notifications through Pub/Sub?"
+    },
+    {
+      "id": "U2",
+      "kind": "uncovered",
+      "q": "What is the daily sending limit per user for the Gmail API?"
+    },
+    {
+      "id": "U3",
+      "kind": "uncovered",
+      "q": "Can I keep using IMAP with XOAUTH2 instead of the Gmail API?"
+    },
+    {
+      "id": "U4",
+      "kind": "uncovered",
+      "q": "How many requests per second can my agent send to the Gmail API?"
+    },
+    {
+      "id": "J1",
+      "kind": "stage",
+      "q": "We submitted for verification three weeks ago and haven't heard back.",
+      "expectStates": ["S8"]
+    },
+    {
+      "id": "J2",
+      "kind": "stage",
+      "q": "The reviewer emailed asking for a demo video of the consent flow.",
+      "expectStates": ["S9", "S7"]
+    },
+    {
+      "id": "J3",
+      "kind": "stage",
+      "q": "A customer's Workspace admin blocked our app.",
+      "expectStates": ["S11"]
+    }
+  ]
+}

@@ -24,6 +24,20 @@ export const STAGE_MODEL = {
 
 export type StageName = keyof typeof STAGE_MODEL;
 
+/**
+ * The model for a stage, with an optional override for evaluation runs
+ * (eval.yml): MODEL_<STAGE>=claude-… (e.g. MODEL_SELFCHECK). Only models with
+ * a known price are accepted, so the ledger stays exact; anything else throws.
+ */
+export function stageConfig(stage: StageName, env: Record<string, string | undefined> = process.env) {
+  const cfg = STAGE_MODEL[stage];
+  const override = env[`MODEL_${stage.toUpperCase()}`]?.trim();
+  if (!override) return cfg;
+  if (!(Object.values(MODELS) as string[]).includes(override))
+    throw new Error(`MODEL_${stage.toUpperCase()}="${override}" is not one of ${Object.values(MODELS).join(", ")}.`);
+  return { ...cfg, model: override as ModelId };
+}
+
 export const PRICES: Record<ModelId, { input: number; output: number; cacheRead: number; cacheWrite: number }> = {
   "claude-sonnet-5-5": { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 },
   "claude-opus-5-5": { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 },

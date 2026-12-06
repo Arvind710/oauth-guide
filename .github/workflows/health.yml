@@ -1,0 +1,79 @@
+name: health
+
+# Weekly library health (eval.md §11): Composio snapshot drift, stale claims,
+# and quotes that are no longer on their cited pages. No model calls.
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the snapshot branch
+  pull-requests: write # open the snapshot pull request
+  issues: write # open or update the health issue
+
+concurrency:
+  group: health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Composio snapshot
+        id: snapshot
+        run: |
+          if pnpm -s refresh-composio --check; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            pnpm -s refresh-composio
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open a pull request with the new snapshot
+        if: steps.snapshot.outputs.changed == 'true'
+        run: |
+          branch="health/composio-snapshot-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/composio-managed.json
+          git commit -m "chore(data): refresh the Composio managed-auth snapshot"
+          git push -u origin "$branch"
+          gh pr create --title "chore(data): refresh the Composio snapshot" \
+            --body "The weekly health job found changes in Composio's managed-auth directory. Review the diff, then merge." \
+            || echo "::warning::Could not open the pull request. Allow GitHub Actions to create pull requests in Settings → Actions → General."
+
+      - name: Stale claims and quote drift
+        id: report
+        run: |
+          pnpm -s check-staleness --out health.md
+          pnpm -s check-quotes | tee quotes.txt
+          stale=$(grep -oE 'more than 90 days: \*\*[0-9]+' health.md | grep -oE '[0-9]+$')
+          missing=$(head -1 quotes.txt | grep -oE 'missing [0-9]+' | grep -oE '[0-9]+')
+          { echo ""; echo "## Quote drift"; echo ""; echo '```'; cat quotes.txt; echo '```'; } >> health.md
+          echo "stale=${stale:-0}" >> "$GITHUB_OUTPUT"
+          echo "missing=${missing:-0}" >> "$GITHUB_OUTPUT"
+          cat health.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the health issue
+        if: steps.report.outputs.stale != '0' || steps.report.outputs.missing != '0'
+        run: |
+          title="Library health: stale claims or quote drift"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file health.md
+          else
+            gh issue create --title "$title" --body-file health.md
+          fi
