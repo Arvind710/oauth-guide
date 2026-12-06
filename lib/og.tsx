@@ -8,7 +8,7 @@ import { PATTERN_LABEL } from "@/lib/share";
 
 /** Open Graph image for a guide (A29, architecture §9): product, pattern, the verdict by stage. */
 export const OG_SIZE = { width: 1200, height: 630 };
-export const OG_ALT = "oauth-path guide: the verdict by stage for an approved OAuth app";
+export const OG_ALT = "oauth-guide guide: the verdict by stage for an approved OAuth app";
 
 const PILL: Record<Difficulty, { bg: string; fg: string }> = {
   easy: { bg: "#dcfce7", fg: "#166534" },
@@ -46,7 +46,7 @@ export function guideOgImage(g: Guide | null): ImageResponse {
           background: "#fff",
         }}
       >
-        oauth-path
+        oauth-guide
       </div>,
       OG_SIZE,
     );
@@ -70,7 +70,7 @@ export function guideOgImage(g: Guide | null): ImageResponse {
       }}
     >
       <div style={{ display: "flex", fontSize: 24, color: "#525252" }}>
-        oauth-path · {g.meta.reviewedBy === "human" ? "Reviewed guide" : "Live guide"}
+        oauth-guide · {g.meta.reviewedBy === "human" ? "Reviewed guide" : "Live guide"}
       </div>
       <div style={{ display: "flex", marginTop: 14, fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>
         {g.resolved.product}
@@ -126,7 +126,7 @@ export function timelineOgImage(g: LabGuide): ImageResponse {
       }}
     >
       <div style={{ display: "flex", fontSize: 24, color: "#525252" }}>
-        oauth-path · {g.product} · {g.testedHandsOn ? "tested in" : "checked against"} {g.provider}&apos;s{" "}
+        oauth-guide · {g.product} · {g.testedHandsOn ? "tested in" : "checked against"} {g.provider}&apos;s{" "}
         {g.testedHandsOn ? "console" : "docs"} {g.lastReviewed}
       </div>
       <div style={{ display: "flex", marginTop: 18, fontSize: 60, fontWeight: 700, lineHeight: 1.1, maxWidth: 1000 }}>

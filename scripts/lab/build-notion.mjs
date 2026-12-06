@@ -8,7 +8,7 @@ import { builder, media, task } from "./lib.mjs";
 const D = "2026-12-06";
 const { copy, claim, measured, stepIn, write } = builder("notion", D, {
   LAB: [
-    "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md",
+    "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion-lab.md",
     "Hands-on log: Notion end to end",
   ],
 });

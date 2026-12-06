@@ -7,7 +7,7 @@ import { collectClaims } from "@/lib/rules/claims";
 
 /** Hands-on log sections a library T claim may cite (M5 acceptance). */
 const HANDS_ON =
-  /^https:\/\/github\.com\/Arvind710\/oauth-path\/blob\/main\/docs\/evidence\/hands-on\/[a-z]+\.md#[a-z]+\d+$/;
+  /^https:\/\/github\.com\/Arvind710\/oauth-guide\/blob\/main\/docs\/evidence\/hands-on\/[a-z]+\.md#[a-z]+\d+$/;
 
 /**
  * Validates committed guide data (A16, EC-L01): schema + invariants for

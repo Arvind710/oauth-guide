@@ -11,7 +11,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   metadataBase: metadataBase(),
-  title: { default: "oauth-path", template: "%s · oauth-path" },
+  title: { default: "oauth-guide", template: "%s · oauth-guide" },
   description:
     "Step-by-step guides to let your users connect their accounts to your agent: from zero to an approved OAuth app, with times, who does each step, and the fix for each known problem.",
 };

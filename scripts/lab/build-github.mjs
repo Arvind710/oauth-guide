@@ -8,7 +8,7 @@ import { builder, media, task } from "./lib.mjs";
 const D = "2026-12-06";
 const { copy, claim, measured, write } = builder("github", D, {
   LAB: [
-    "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github-lab.md",
+    "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github-lab.md",
     "Hands-on log: GitHub end to end",
   ],
 });

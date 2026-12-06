@@ -9,7 +9,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/microsoft.md#m1",
           "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "The ability to create applications outside of a directory has been deprecated."

@@ -14,7 +14,7 @@ export function ThemeProvider(props: ComponentProps<typeof NextThemesProvider>) 
       attribute="class"
       defaultTheme="light"
       enableSystem={false}
-      storageKey="oauth-path-theme"
+      storageKey="oauth-guide-theme"
       disableTransitionOnChange
       {...props}
     />

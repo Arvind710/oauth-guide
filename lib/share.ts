@@ -69,8 +69,8 @@ export function mcpConnect(base: string) {
   const url = mcpUrl(base);
   return {
     url,
-    claudeCode: `claude mcp add --transport http oauth-path ${url}`,
-    config: JSON.stringify({ mcpServers: { "oauth-path": { type: "http", url } } }, null, 2),
+    claudeCode: `claude mcp add --transport http oauth-guide ${url}`,
+    config: JSON.stringify({ mcpServers: { "oauth-guide": { type: "http", url } } }, null, 2),
   };
 }
 

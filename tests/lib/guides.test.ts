@@ -81,7 +81,7 @@ describe("library precedence", () => {
   // A temporary data folder, so the test never touches the committed library.
   let dir = "";
   beforeAll(() => {
-    dir = mkdtempSync(path.join(tmpdir(), "oauth-path-lib-"));
+    dir = mkdtempSync(path.join(tmpdir(), "oauth-guide-lib-"));
     symlinkSync(path.join(process.cwd(), "data", "samples"), path.join(dir, "samples"));
     mkdirSync(path.join(dir, "library"));
     process.env.GUIDE_DATA_DIR = dir;

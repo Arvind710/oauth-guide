@@ -24,7 +24,7 @@ describe("quoteLink: open a source at the quoted sentence", () => {
       "text=The%20callback%20URL%20must%20match%20exactly%20what%20you%20registered",
     );
     expect(quoteLink("https://x.dev", "")).toBe("https://x.dev");
-    const own = "https://github.com/someone/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2";
+    const own = "https://github.com/someone/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2";
     expect(quoteLink(own, "Observed first-hand: registering took about 2 minutes")).toBe(own);
     expect(quoteLink("https://x.dev", "ok")).toBe("https://x.dev");
   });

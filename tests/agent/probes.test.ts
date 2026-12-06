@@ -91,7 +91,7 @@ describe("runProbes", () => {
     expect(records[0]).toMatchObject({ status: 200, conclusive: true });
     expect(records[0].summary).toContain("PKCE methods: S256");
     const authorize = records.at(-1)!;
-    expect(authorize.url).toContain("client_id=oauth-path-probe");
+    expect(authorize.url).toContain("client_id=oauth-guide-probe");
     expect(authorize).toMatchObject({ status: 400, conclusive: true });
     expect(authorize.excerpt).toContain("invalid_client");
   });

@@ -9,7 +9,7 @@ import type { EvidenceNote } from "./types";
  * `hands_on` notes for the pipeline. Every note links to a finding's anchor in
  * docs/evidence/hands-on/, so each T claim cites a log section.
  */
-export const REPO_BLOB = "https://github.com/Arvind710/oauth-path/blob/main";
+export const REPO_BLOB = "https://github.com/Arvind710/oauth-guide/blob/main";
 const DATA = path.join(process.cwd(), "data");
 
 export interface EvidencePack {

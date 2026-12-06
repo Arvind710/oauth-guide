@@ -30,13 +30,13 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
           "title": "Hands-on test GH2 (2026-12-05)",
           "retrievedAt": "2026-12-06",
           "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt."
         },
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh3",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh3",
           "title": "Hands-on test GH3 (2026-12-05)",
           "retrievedAt": "2026-12-06",
           "quote": "Observed first-hand: The authorise screen shows the developer's app name and owner."
@@ -99,7 +99,7 @@
     "set": {
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh1",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh1",
           "title": "Hands-on test GH1 (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "Observed first-hand: A new OAuth app has \"Expire user access tokens\" ticked by default, so the agent must handle refresh tokens. On screen: \"Expire user access tokens\""
@@ -122,7 +122,7 @@
     "set": {
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh1",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh1",
           "title": "Hands-on test GH1 (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "Observed first-hand: A new OAuth app has \"Expire user access tokens\" ticked by default, so the agent must handle refresh tokens. On screen: \"Expire user access tokens\""

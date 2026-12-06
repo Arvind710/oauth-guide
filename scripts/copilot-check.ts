@@ -81,7 +81,7 @@ async function main() {
     try {
       for await (const e of runCopilot(guide, [{ role: "user", text: q.q }], {
         model: metered(copilotModel(), m.onUsage),
-        guideUrl: `https://oauth-path-guides.vercel.app/guides/${spec.guide}`,
+        guideUrl: `https://oauth-guide-hub.vercel.app/guides/${spec.guide}`,
         state: cleanState({ done: [] }, guide),
         lookupError: async () => [],
       }))

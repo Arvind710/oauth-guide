@@ -266,13 +266,13 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
                   "title": "Hands-on test GH2 (2026-12-05)",
                   "retrievedAt": "2026-12-06",
                   "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt."
                 },
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh3",
                   "title": "Hands-on test GH3 (2026-12-05)",
                   "retrievedAt": "2026-12-06",
                   "quote": "Observed first-hand: The authorise screen shows the developer's app name and owner."
@@ -338,7 +338,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
                   "title": "Hands-on test GH2 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt; any GitHub user could authorise it at once, and a Marketplace listing is optional. The app belongs to the account that created it (\"Transfer ownership\" exists). On…"
@@ -532,7 +532,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github-lab.md#lgh1",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github-lab.md#lgh1",
                   "title": "Hands-on log: GitHub end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Register a new OAuth app"
@@ -549,7 +549,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github-lab.md#lgh2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github-lab.md#lgh2",
                   "title": "Hands-on log: GitHub end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "You may add up to 10 redirect URIs"
@@ -600,7 +600,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
                   "title": "Hands-on test GH2 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt; any GitHub user could authorise it at once, and a Marketplace listing is optional. The app belongs to the account that created it (\"Transfer ownership\" exists). On…"
@@ -651,7 +651,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github-lab.md#lgh9",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github-lab.md#lgh9",
                   "title": "Hands-on log: GitHub end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "is not associated with this application"
@@ -716,7 +716,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh1",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh1",
                   "title": "Hands-on test GH1 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: A new OAuth app has \"Expire user access tokens\" ticked by default, so the agent must handle refresh tokens. On screen: \"Expire user access tokens\""
@@ -792,7 +792,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github-lab.md#lgh4",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github-lab.md#lgh4",
                   "title": "Hands-on log: GitHub end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Generate a new client secret"
@@ -913,7 +913,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh3",
                   "title": "Hands-on test GH3 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: The authorise screen shows the developer's app name and owner (\"Authorize {app}\" by {owner}) and lists the scopes, e.g. read-only profile information. On screen: \"Personal user data: profile information (read-only)\""
@@ -930,7 +930,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github-lab.md#lgh5",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github-lab.md#lgh5",
                   "title": "Hands-on log: GitHub end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Fewer than 10 GitHub users"
@@ -989,7 +989,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github-lab.md#lgh10",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github-lab.md#lgh10",
                   "title": "Hands-on log: GitHub end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "The code passed is incorrect or expired."
@@ -1047,7 +1047,7 @@
                   "quote": "The access token expires after eight hours, and the refresh token expires after six months without use."
                 },
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh1",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh1",
                   "title": "Hands-on test GH1 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: A new OAuth app has \"Expire user access tokens\" ticked by default, so the agent must handle refresh tokens. On screen: \"Expire user access tokens\""
@@ -1153,7 +1153,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github-lab.md#lgh6",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github-lab.md#lgh6",
                   "title": "Hands-on log: GitHub end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "New access token expires in 28800 s"
@@ -1170,7 +1170,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github-lab.md#lgh7",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github-lab.md#lgh7",
                   "title": "Hands-on log: GitHub end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "A second authorization skips the consent screen"
@@ -1600,7 +1600,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github-lab.md#lgh3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github-lab.md#lgh3",
                   "title": "Hands-on log: GitHub end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Access tokens will expire after 8 hours"
@@ -1675,7 +1675,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github-lab.md#lgh11",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github-lab.md#lgh11",
                   "title": "Hands-on log: GitHub end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "will invalidate any access tokens authorized by users"

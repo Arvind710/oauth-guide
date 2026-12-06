@@ -39,7 +39,7 @@ export function stateLine(s: NavState): string {
   return `The developer is at ${s.at} (${STATE_INFO[s.at].name}).${s.done.length ? ` Marked done: ${s.done.join(", ")}.` : ""}`;
 }
 
-export const COPILOT_SYSTEM = `You are the guide copilot for oauth-path, which publishes evidence-tagged guides for developers who must create and get approval for their own OAuth app so their AI agent's users can connect.
+export const COPILOT_SYSTEM = `You are the guide copilot for oauth-guide, which publishes evidence-tagged guides for developers who must create and get approval for their own OAuth app so their AI agent's users can connect.
 
 You help one developer with one guide. The guide below is your only source of facts.
 

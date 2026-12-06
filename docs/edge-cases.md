@@ -2,7 +2,7 @@
 
 > **Status:** Accepted · **Last updated:** 2026-12-05 · **Owner:** project maintainer
 >
-> **Summary.** This is the catalogue of unusual inputs, failures and provider situations that oauth-path must handle, with the expected behaviour for each. Every case has an ID (EC-…), how the system detects it, what it does, the exact text the user sees, and the test that proves it. Cases are grouped by where they arise:
+> **Summary.** This is the catalogue of unusual inputs, failures and provider situations that oauth-guide must handle, with the expected behaviour for each. Every case has an ID (EC-…), how the system detects it, what it does, the exact text the user sees, and the test that proves it. Cases are grouped by where they arise:
 > - input and resolution;
 > - research and the model;
 > - probes and Composio;

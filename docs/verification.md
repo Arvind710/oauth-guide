@@ -99,4 +99,4 @@ The "with note" items above are wording improvements, not errors; they are liste
 
 ## Commits
 
-Applied in the M8 pull request ([#12](https://github.com/Arvind710/oauth-path/pull/12), merged as `e6ff710`); the sample was drawn before any correction.
+Applied in the M8 pull request ([#12](https://github.com/Arvind710/oauth-guide/pull/12), merged as `e6ff710`); the sample was drawn before any correction.

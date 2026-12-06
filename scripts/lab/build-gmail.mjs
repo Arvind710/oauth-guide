@@ -47,9 +47,9 @@ const SRC = {
     "https://support.google.com/a/answer/7281227",
     "Control which third-party & internal apps access Google Workspace data",
   ],
-  HO: ["https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md", "Hands-on log: Google"],
+  HO: ["https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md", "Hands-on log: Google"],
   LAB: [
-    "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md",
+    "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md",
     "Hands-on log: Gmail end to end",
   ],
 };

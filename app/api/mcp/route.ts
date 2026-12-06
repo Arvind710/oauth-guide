@@ -76,7 +76,7 @@ const handler = createMcpHandler(
       async (args, ctx) => generateGuideTool(args, env(ctx.http?.req)),
     );
   },
-  { serverInfo: { name: "oauth-path", version: "1.0.0" }, instructions: MCP_INSTRUCTIONS },
+  { serverInfo: { name: "oauth-guide", version: "1.0.0" }, instructions: MCP_INSTRUCTIONS },
 );
 
 export { handler as GET, handler as POST, handler as DELETE };

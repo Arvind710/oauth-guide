@@ -101,7 +101,7 @@ export function fromQuery(q: string | URLSearchParams, guide?: Guide): NavState 
 }
 
 /** localStorage key per guide slug (progress carries across versions of one guide). */
-export const storageKey = (slug: string) => `oauth-path:nav:${slug}`;
+export const storageKey = (slug: string) => `oauth-guide:nav:${slug}`;
 
 const order = (s: JourneyState) => JOURNEY_STATES.indexOf(s);
 

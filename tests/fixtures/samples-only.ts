@@ -11,7 +11,7 @@ import { afterAll, beforeAll } from "vitest";
 export const V1_SLUG = "acme-code";
 
 function dataFolder(withLibrary: boolean): string {
-  const dir = mkdtempSync(path.join(tmpdir(), "oauth-path-data-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "oauth-guide-data-"));
   const data = path.join(process.cwd(), "data");
   if (withLibrary) symlinkSync(path.join(data, "library"), path.join(dir, "library"));
   const samples = path.join(dir, "samples");

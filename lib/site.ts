@@ -4,9 +4,9 @@
  * shortest production domain, which is not the published one.
  */
 /** The public source repository. */
-export const REPO_URL = "https://github.com/Arvind710/oauth-path";
+export const REPO_URL = "https://github.com/Arvind710/oauth-guide";
 
-export const CANONICAL_URL = "https://oauth-path-guides.vercel.app";
+export const CANONICAL_URL = "https://oauth-guide-hub.vercel.app";
 
 export function siteUrl(): string {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, "");

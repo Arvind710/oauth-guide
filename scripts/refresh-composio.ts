@@ -20,7 +20,7 @@ const ROOT_FILE = `${process.cwd()}/package.json`;
 const FILE = path.join(process.cwd(), "data", "composio-managed.json");
 
 async function main() {
-  const res = await fetch(DIRECTORY_MD, { headers: { "user-agent": "oauth-path-refresh/1.0" } });
+  const res = await fetch(DIRECTORY_MD, { headers: { "user-agent": "oauth-guide-refresh/1.0" } });
   if (!res.ok) throw new Error(`${DIRECTORY_MD}: HTTP ${res.status}`);
   const parsed = parseDirectory(await res.text());
   const current = JSON.parse(await readFile(FILE, "utf8"));
@@ -36,7 +36,7 @@ async function main() {
   }
   const toolkitPages: Record<string, { url: string; callbacks: string[] }> = {};
   for (const slug of LIBRARY_TOOLKITS) {
-    const page = await fetch(toolkitPageMd(slug), { headers: { "user-agent": "oauth-path-refresh/1.0" } });
+    const page = await fetch(toolkitPageMd(slug), { headers: { "user-agent": "oauth-guide-refresh/1.0" } });
     if (!page.ok) throw new Error(`${toolkitPageMd(slug)}: HTTP ${page.status}`);
     toolkitPages[slug] = {
       url: toolkitPageMd(slug).replace(/\.md$/, ""),

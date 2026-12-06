@@ -10,7 +10,7 @@
  */
 const EDGE_WORDS = 4;
 /** Hands-on notes quote our own summary, not the page's words: link to the finding's anchor only. */
-const OWN_EVIDENCE = /^https:\/\/github\.com\/[^/]+\/oauth-path\//;
+const OWN_EVIDENCE = /^https:\/\/github\.com\/[^/]+\/oauth-guide\//;
 
 const enc = (s: string) =>
   encodeURIComponent(s)

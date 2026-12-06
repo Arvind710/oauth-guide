@@ -9,7 +9,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc1",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc1",
           "title": "Hands-on test GC1: Google Cloud console (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "you may need to verify your app"
@@ -27,7 +27,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc2",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc2",
           "title": "Hands-on test GC2: Google Cloud console (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "Use this client for an AI-powered agent"
@@ -45,7 +45,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc3",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc3",
           "title": "Hands-on test GC3: Google Cloud console (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": ""
@@ -63,7 +63,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc5",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc5",
           "title": "Hands-on test GC5: Google Cloud console (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "Verification is not required"
@@ -81,7 +81,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc6",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc6",
           "title": "Hands-on test GC6: Google Cloud console (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": ""
@@ -99,7 +99,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc7",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc7",
           "title": "Hands-on test GC7: Google Cloud console (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "Make internal"
@@ -117,7 +117,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc8",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc8",
           "title": "Hands-on test GC8: Google Cloud console (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "Choose an account to continue to composio.dev"
@@ -135,7 +135,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc9",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc9",
           "title": "Hands-on test GC9: Google Cloud console (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "Access blocked: composio.dev has not completed the Google verification process"
@@ -153,7 +153,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc10",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc10",
           "title": "Hands-on test GC10: Google Cloud console (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "Ineligible accounts not added"
@@ -171,7 +171,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc11",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc11",
           "title": "Hands-on test GC11: Google Cloud console (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "Google hasn't verified this app"

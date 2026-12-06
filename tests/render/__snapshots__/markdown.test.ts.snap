@@ -4,7 +4,7 @@ exports[`renderMarkdown > P1 matches its snapshot 1`] = `
 "# Fixture Notes: the path to an approved OAuth app
 
 Provider: Example Notes Inc. (developers.example.com) · Pattern P1 · Reviewed library guide · Generated 2026-12-05 · Version 01KBQ8Z5V2J9W4XG7T3M6N0PRS
-Permalink: https://oauth-path-guides.vercel.app/guides/fixture-notes/v/01KBQ8Z5V2J9W4XG7T3M6N0PRS
+Permalink: https://oauth-guide-hub.vercel.app/guides/fixture-notes/v/01KBQ8Z5V2J9W4XG7T3M6N0PRS
 
 Tailored for: audience all stages, account not stated, restricted data on your servers not stated. Defaults assumed: audience: public; use case: typical agent use.
 
@@ -127,7 +127,7 @@ exports[`renderMarkdown > P3 matches its snapshot 1`] = `
 "# Fixture Mail: the path to an approved OAuth app
 
 Provider: Example Cloud (developers.example.com) · Pattern P3 · Live guide · Generated 2026-12-05 · Version 01KBQ8Z5V2J9W4XG7T3M6N0PRT
-Permalink: https://oauth-path-guides.vercel.app/guides/fixture-mail/v/01KBQ8Z5V2J9W4XG7T3M6N0PRT
+Permalink: https://oauth-guide-hub.vercel.app/guides/fixture-mail/v/01KBQ8Z5V2J9W4XG7T3M6N0PRT
 
 > **Assumed:** Fixture Mail API (developers.example.com)
 

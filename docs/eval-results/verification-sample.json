@@ -12,7 +12,7 @@
    "text": "A personal account cannot use the Internal path because 'Make internal' is disabled without a Workspace organisation. Use a Workspace organisation, or stay in Testing, or go public with verification.",
    "sources": [
     {
-     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc7",
+     "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc7",
      "quote": "Observed first-hand: Without a Google Workspace organisation, 'Make internal' is disabled, so a personal account has no Internal path; test users count toward a 100-user cap over the app's lifetime. On screen: \"Make internal\""
     }
    ],
@@ -28,7 +28,7 @@
    "text": "While the app is in Testing, the Verification Center says verification is not required, even with a restricted scope configured.",
    "sources": [
     {
-     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc5",
+     "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc5",
      "quote": "Observed first-hand: While the app is in Testing, the Verification Center says verification is not required, even with a restricted scope configured. On screen: \"Verification is not required\""
     }
    ],
@@ -56,7 +56,7 @@
      "quote": "Under Test users, click Add users."
     },
     {
-     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc10",
+     "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc10",
      "quote": "Observed first-hand: In the Audience page, a test user's email must be turned into a chip (press Enter) before Save works; a repeat save can show 'Ineligible accounts not added' even though the account is listed. On screen: \"Ineligible accounts not added\""
     }
    ],
@@ -106,7 +106,7 @@
    "text": "With Composio's callback, brand verification likely cannot succeed for composio.dev, so a production app likely needs your own redirect domain.",
    "sources": [
     {
-     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc3",
+     "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc3",
      "quote": "Observed first-hand: Registering Composio's callback URI adds composio.dev as an authorized domain on the Branding page; brand verification requires proving ownership of authorized domains in Search Console, which a Composio customer cannot do for composio.dev."
     },
     {
@@ -198,7 +198,7 @@
      "quote": "Click **Register application**."
     },
     {
-     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh4",
+     "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh4",
      "quote": "Observed first-hand: The authorise screen shows trust signals for a new app and the redirect domain: \"Not owned or operated by GitHub\", \"Created less than a day ago\", \"Fewer than 10 GitHub users\", \"Authorizing will redirect to https://backend.composio.dev\". On screen: \"Fewer than 10 GitHub users\""
     },
     {
@@ -318,7 +318,7 @@
    "text": "Any GitHub user could authorise a newly registered app at once, with no review step.",
    "sources": [
     {
-     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+     "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
      "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt; any GitHub user could authorise it at once, and a Marketplace listing is optional. The app belongs to the account that created it (\"Transfer ownership\" exists). On…"
     }
    ],
@@ -374,7 +374,7 @@
    "text": "No review applies: a public OAuth connection was installable in any workspace immediately after creation. Only a Marketplace listing is reviewed.",
    "sources": [
     {
-     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+     "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
      "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional."
     }
    ],
@@ -458,7 +458,7 @@
      "quote": "choose the connection's capabilities on the **Configuration** tab. Then copy your **OAuth client ID** and **OAuth client secret**"
     },
     {
-     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n1",
+     "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n1",
      "quote": "Observed first-hand: A Notion connection can use an API token (workspace-scoped, one workspace, not Marketplace-eligible) or OAuth (user-scoped, multiple workspaces, Marketplace-eligible); an agent serving many users needs OAuth. The development workspace cannot be changed later. On screen: \"OAuth…"
     }
    ],
@@ -494,7 +494,7 @@
    "text": "A public OAuth connection was installable in any workspace immediately after creation, with no review.",
    "sources": [
     {
-     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+     "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
      "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
     },
     {

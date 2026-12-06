@@ -81,7 +81,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
                 "title": "Hands-on test GH2 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt; any GitHub user could authorise it at once, and a Marketplace listing is optional. The app belongs to the account that created it (\"Transfer ownership\" exists). On…"
@@ -98,7 +98,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
                   "title": "Hands-on test GH2 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt; any GitHub user could authorise it at once, and a Marketplace listing is optional. The app belongs to the account that created it (\"Transfer ownership\" exists). On…"
@@ -246,7 +246,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
                 "title": "Hands-on test GH2 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt; any GitHub user could authorise it at once, and a Marketplace listing is optional. The app belongs to the account that created it (\"Transfer ownership\" exists). On…"
@@ -273,7 +273,7 @@
                 "quote": "Click **Register application**."
               },
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh4",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh4",
                 "title": "Hands-on test GH4 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: The authorise screen shows trust signals for a new app and the redirect domain: \"Not owned or operated by GitHub\", \"Created less than a day ago\", \"Fewer than 10 GitHub users\", \"Authorizing will redirect to https://backend.composio.dev\". On screen: \"Fewer than 10 GitHub users\""
@@ -294,7 +294,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh3",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh3",
                 "title": "Hands-on test GH3 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: The authorise screen shows the developer's app name and owner (\"Authorize {app}\" by {owner}) and lists the scopes, e.g. read-only profile information. On screen: \"Personal user data: profile information (read-only)\""
@@ -410,13 +410,13 @@
           "tag": "T",
           "sources": [
             {
-              "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+              "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
               "title": "Hands-on test GH2 (2026-12-05)",
               "retrievedAt": "2026-12-06",
               "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt."
             },
             {
-              "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh3",
+              "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh3",
               "title": "Hands-on test GH3 (2026-12-05)",
               "retrievedAt": "2026-12-06",
               "quote": "Observed first-hand: The authorise screen shows the developer's app name and owner."
@@ -503,7 +503,7 @@
                   "quote": "A space-delimited list of [scopes]. If not provided, `scope` defaults to an empty list for users that have not authorized any scopes for the application."
                 },
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh3",
                   "title": "Hands-on test GH3 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: The authorise screen shows the developer's app name and owner (\"Authorize {app}\" by {owner}) and lists the scopes, e.g. read-only profile information. On screen: \"Personal user data: profile information (read-only)\""
@@ -648,7 +648,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
                 "title": "Hands-on test GH2 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt; any GitHub user could authorise it at once, and a Marketplace listing is optional. The app belongs to the account that created it (\"Transfer ownership\" exists). On…"
@@ -703,7 +703,7 @@
           "tag": "T",
           "sources": [
             {
-              "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+              "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
               "title": "Hands-on test GH2 (2026-12-05)",
               "retrievedAt": "2026-12-05",
               "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt; any GitHub user could authorise it at once, and a Marketplace listing is optional. The app belongs to the account that created it (\"Transfer ownership\" exists). On…"
@@ -765,7 +765,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
                 "title": "Hands-on test GH2 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt; any GitHub user could authorise it at once, and a Marketplace listing is optional. The app belongs to the account that created it (\"Transfer ownership\" exists). On…"
@@ -907,7 +907,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh1",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh1",
                 "title": "Hands-on test GH1 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A new OAuth app has \"Expire user access tokens\" ticked by default, so the agent must handle refresh tokens. On screen: \"Expire user access tokens\""
@@ -1012,7 +1012,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh3",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh3",
                 "title": "Hands-on test GH3 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: The authorise screen shows the developer's app name and owner (\"Authorize {app}\" by {owner}) and lists the scopes, e.g. read-only profile information. On screen: \"Personal user data: profile information (read-only)\""
@@ -1059,7 +1059,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh5",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh5",
                 "title": "Hands-on test GH5 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: Cancelling an authorisation that Composio did not start returns to Composio with \"Connection failed: Invalid state\"; this is expected. On screen: \"Invalid state\""
@@ -1225,7 +1225,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
                 "title": "Hands-on test GH2 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt; any GitHub user could authorise it at once, and a Marketplace listing is optional. The app belongs to the account that created it (\"Transfer ownership\" exists). On…"
@@ -1402,7 +1402,7 @@
                 "quote": "The access token expires after eight hours, and the refresh token expires after six months without use."
               },
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh1",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh1",
                 "title": "Hands-on test GH1 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A new OAuth app has \"Expire user access tokens\" ticked by default, so the agent must handle refresh tokens. On screen: \"Expire user access tokens\""
@@ -1504,7 +1504,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh3",
                   "title": "Hands-on test GH3 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: The authorise screen shows the developer's app name and owner (\"Authorize {app}\" by {owner}) and lists the scopes, e.g. read-only profile information. On screen: \"Personal user data: profile information (read-only)\""
@@ -1519,7 +1519,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh4",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh4",
                   "title": "Hands-on test GH4 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: The authorise screen shows trust signals for a new app and the redirect domain: \"Not owned or operated by GitHub\", \"Created less than a day ago\", \"Fewer than 10 GitHub users\", \"Authorizing will redirect to https://backend.composio.dev\". On screen: \"Fewer than 10 GitHub users\""
@@ -1575,7 +1575,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh2",
                   "title": "Hands-on test GH2 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt; any GitHub user could authorise it at once, and a Marketplace listing is optional. The app belongs to the account that created it (\"Transfer ownership\" exists). On…"
@@ -1830,7 +1830,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh1",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh1",
                 "title": "Hands-on test GH1 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A new OAuth app has \"Expire user access tokens\" ticked by default, so the agent must handle refresh tokens. On screen: \"Expire user access tokens\""
@@ -1951,7 +1951,7 @@
           "tag": "T",
           "sources": [
             {
-              "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh5",
+              "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh5",
               "title": "Hands-on test GH5 (2026-12-05)",
               "retrievedAt": "2026-12-05",
               "quote": "Observed first-hand: Cancelling an authorisation that Composio did not start returns to Composio with \"Connection failed: Invalid state\"; this is expected. On screen: \"Invalid state\""
@@ -1968,7 +1968,7 @@
             "tag": "I",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh5",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/github.md#gh5",
                 "title": "Hands-on test GH5 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: Cancelling an authorisation that Composio did not start returns to Composio with \"Connection failed: Invalid state\"; this is expected. On screen: \"Invalid state\""
