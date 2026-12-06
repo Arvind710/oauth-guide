@@ -356,7 +356,7 @@ const phases = [
     kind: "core",
     title: "Set up the Google Cloud project",
     summary:
-      "About 7 minutes of forms when an agent drives (measured), plus about 2 minutes of yours. Your own agent (Claude in Chrome, for example) can fill every form in your signed-in browser; you step in for the policy and the client secret.",
+      "About 7 minutes of forms when an agent drives (measured), plus about 2 minutes of yours. Any agent that can use your signed-in browser (Claude in Chrome, ChatGPT agent, a Playwright MCP…) can fill every form; you step in for the policy and the client secret.",
     steps: [
       {
         id: "project",

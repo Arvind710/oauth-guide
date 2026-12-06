@@ -47,9 +47,15 @@ describe("/api/mcp (A30)", () => {
     await client.close();
   });
 
-  it("lists the four tools, reads marked read-only", async () => {
+  it("lists the five tools, reads marked read-only", async () => {
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(["find_error", "generate_guide", "get_guide", "list_guides"]);
+    expect(tools.map((t) => t.name).sort()).toEqual([
+      "find_error",
+      "generate_guide",
+      "get_guide",
+      "get_setup_tasks",
+      "list_guides",
+    ]);
     expect(tools.find((t) => t.name === "get_guide")?.annotations?.readOnlyHint).toBe(true);
   });
 

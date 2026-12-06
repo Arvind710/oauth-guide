@@ -44,7 +44,12 @@ export const assistantPrompt = (md: string) =>
 
 /** Open-in links: each assistant opens with the prompt (which contains the .md URL). */
 export function openInLinks(md: string): { name: string; href: string }[] {
-  const q = encodeURIComponent(assistantPrompt(md));
+  return openPromptIn(assistantPrompt(md));
+}
+
+/** The same assistants, opened with any prompt (an agent task, for example). */
+export function openPromptIn(prompt: string): { name: string; href: string }[] {
+  const q = encodeURIComponent(prompt);
   return [
     { name: "Claude", href: `https://claude.ai/new?q=${q}` },
     { name: "ChatGPT", href: `https://chatgpt.com/?q=${q}` },

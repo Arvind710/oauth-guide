@@ -20,7 +20,7 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/#errors"
-            className="hidden rounded px-2 py-1 text-muted-foreground hover:text-foreground sm:inline"
+            className="site-error-lookup hidden rounded px-2 py-1 text-muted-foreground hover:text-foreground sm:inline"
           >
             Error lookup
           </Link>

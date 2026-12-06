@@ -128,3 +128,8 @@
     @apply font-sans;
   }
 }
+
+/* Timeline-guide prototypes: the copilot and "Stuck?" help replace the header's Error lookup. */
+body:has([data-lab-guide]) .site-error-lookup {
+  display: none;
+}

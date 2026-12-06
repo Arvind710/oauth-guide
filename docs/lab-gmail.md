@@ -36,6 +36,26 @@ Checked by a walkthrough of the page in Claude in Chrome. Recording: path picker
 | 5 | Automate grunt work: code, emails, drafts | 3 code variants and 9 text artifacts; agent tasks for 8 console steps, each with a stop rule before terms, Allow, publish, review and secrets | The server never acts in accounts (by design); automation runs in the developer's own agent |
 | 6 | Use Claude in Chrome for discovery and testing | The console path was driven by Claude in Chrome; the person did only the policy, account choice, secret and Allow. The walkthrough of this page used it too. | — |
 
+## 2a. Round 2: review feedback (2026-12-06)
+
+| # | Feedback | What changed | Where |
+|---|---|---|---|
+| 1 | Add the guide copilot | A copilot dock as on v1 guides. It knows the step you're on, can open a step, match an error, or fill a draft, and answers only from this guide's claims (same grounding check as v1). No research or re-tailoring. | `components/lab/lab-copilot.tsx`, `lib/lab/copilot.ts`, `app/api/lab/copilot/route.ts` |
+| 2 | "On this page" on the left | Sticky list of the page's parts and every step on your path, by phase. Shows done ticks, blocker marks, the part in view, and the step you're on. | `components/lab/lab-toc.tsx` |
+| 3 | The share menu; connecting a coding agent | Copy page as Markdown for your path and details; View as Markdown (`/lab/gmail.md`); Open in Claude, ChatGPT or Perplexity; download or copy the **agent runbook**. **Connect your coding agent (MCP)**: Claude Code command, JSON config for VS Code, Cursor or any MCP client, then what to ask it. New MCP tool `get_setup_tasks` returns the steps for a path with owners, filled tasks and stop points. | `components/lab/lab-share.tsx`, `lib/lab/markdown.ts`, `lib/mcp/tools.ts` |
+| 4 | Error lookup belongs to the copilot | Hidden from the header on `/lab` pages (CSS only; the rest of the site is unchanged). A pasted error is matched against the guide's pitfalls in the browser, with no network call (checked). The model is called only if nothing matches, or if you ask again. MCP `find_error` also searches timeline guides. | `lib/lab/help.ts`, `components/lab/step-help.tsx` |
+| 5 | Help people finish | Each step is one line until opened; the first unfinished step opens and is marked "You are here"; the number or title toggles any step; Expand all / Collapse all. Each step ends with **Did it work?**, showing what you should see: "Yes, I see that" ticks it and opens the next; "No, something else" opens help for that step. A sticky "Now: step N" bar has progress and **Share progress** (a link that restores it). | `components/lab/timeline.tsx`, `lab-context.tsx`, `lab-guide.tsx` |
+| 6 | Not only Claude in Chrome | Every task has **Send to your agent**: copy as a prompt (any agent); open in Claude or ChatGPT; a Claude Code command (shell-quoted); or a request for an MCP-connected agent. The whole path is available as one runbook. Wording names browser agents only as examples. | `components/lab/agent-handoff.tsx`, `lib/lab/handoff.ts` |
+
+Checked in Chrome on a local production build:
+- the three-column layout and the TOC jump;
+- "Mark done" moving to the next step;
+- two pasted errors matched with no `/api/` request;
+- a match's "Step 12" link opening the step;
+- the hand-off menu, the step help and the share menu.
+
+The v1 copilot, share menu and MCP tools keep their behaviour; their tests pass unchanged, except the tool list, which gains `get_setup_tasks`.
+
 ## 3. Evidence levels
 
 | Level | Steps |

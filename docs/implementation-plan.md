@@ -443,6 +443,8 @@ Deviations:
 
 **Outcome (2026-12-06, branch `lab-gmail-redesign`).** All tasks done. 27 steps, 72 claims, 17 screenshots and 4 GIFs. TypeScript, Python and curl each completed the exchange, refresh and first call (LG11). Revocation was not confirmed (LG13). Tests: 313. Spend $0 (no model runs). Replication to the other guides waits on the maintainer's review.
 
+**Round 2 (2026-12-06), after review.** Added the copilot (paid fallback behind a free pitfall match), "On this page", collapsing steps with "Did it work?", the share menu with the agent runbook, the MCP tool `get_setup_tasks`, and an any-agent hand-off. Error lookup is hidden on `/lab`. The v1 copilot loop is now a shared core (`runLoop`), with v1 behaviour unchanged. Tests: 337. Details: [`lab-gmail.md` §2a](lab-gmail.md#2a-round-2-review-feedback-2026-12-06).
+
 ---
 
 ## 6. Budget and usage ledger

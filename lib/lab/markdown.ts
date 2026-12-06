@@ -1,0 +1,87 @@
+import type { LabGuide } from "@/lib/schema/guide-v2";
+import { fmtDays, fmtMinutes, stepsFor, summarize, type PathChoice } from "./path";
+import { fill, type LabInputs } from "./templates";
+
+/**
+ * The timeline guide as Markdown, for one path and one set of details: what
+ * "Copy page" copies, what `/lab/<slug>.md` serves (with the defaults), and
+ * what an agent gets. `runbook` keeps only what an agent acts on: the steps,
+ * their tasks and stop points, with the owner of each.
+ */
+const OWNER_MD: Record<string, string> = {
+  "done-for-you": "Done for you (this guide)",
+  "your-agent": "Your agent can do this",
+  "you-only": "Only you",
+  provider: "The provider",
+  "customer-admin": "Your customer's admin",
+};
+
+export function renderLabMarkdown(
+  g: LabGuide,
+  choice: PathChoice,
+  inputs: LabInputs,
+  opts: { url?: string; runbook?: boolean } = {},
+): string {
+  const f = (t: string) => fill(t, inputs);
+  const sum = summarize(g, choice);
+  const out: string[] = [];
+  out.push(`# ${g.product}: ${opts.runbook ? "setup runbook for your agent" : "from zero to an approved OAuth app"}`);
+  out.push("");
+  if (opts.url) out.push(`Source: ${opts.url} (reviewed ${g.lastReviewed})`, "");
+  out.push(
+    `Path: ${choice.account} account · ${choice.audience} · ${choice.tier} scopes (${inputs.scopes.join(", ")}). App: ${inputs.appName}. Redirect URI: ${inputs.redirectUri}.`,
+  );
+  out.push(
+    `Totals: first working connection ${fmtMinutes(sum.firstConnection.activeMin)}; launch ${fmtMinutes(sum.launch.activeMin)} of work and ${fmtDays(sum.launch.waitDays)} of waiting; ${sum.steps} steps, ${sum.byOwner["you-only"]} only you can do.`,
+  );
+  out.push("");
+  if (opts.runbook) {
+    out.push(
+      "Rules for the agent: do the steps marked “Your agent can do this” in order, in the developer's signed-in browser or terminal. At every step marked “Only you”, stop and hand back. Never accept terms or policies, click Allow on a consent screen, publish the app, submit for review, enable billing, or read, copy or store a client secret.",
+      "",
+    );
+  } else {
+    out.push(`${g.intro}`, "");
+  }
+  let n = 0;
+  for (const p of stepsFor(g, choice)) {
+    out.push(`## ${p.title}`, "", p.summary, "");
+    for (const s of p.steps) {
+      n++;
+      const stop = s.owner === "you-only" || s.owner === "provider" || s.owner === "customer-admin";
+      out.push(`### ${n}. ${s.title}`, "");
+      out.push(
+        `${OWNER_MD[s.owner]}${opts.runbook && stop ? " · STOP: hand back to the developer" : ""} · ${fmtMinutes(s.time.activeMin)}${s.time.waitDays?.[1] ? ` · wait ${fmtDays(s.time.waitDays)}` : ""}`,
+        "",
+      );
+      if (!opts.runbook) out.push(s.why, "");
+      if (opts.runbook && s.agentTask) out.push("Task:", "", "```text", f(s.agentTask), "```", "");
+      else
+        s.actions.forEach((a, i) => {
+          out.push(`${i + 1}. ${f(a.do)}${a.url ? ` (${a.url})` : ""}`);
+          for (const v of a.values ?? []) out.push(`   - ${v.field}: \`${f(v.value)}\``);
+          if (a.expect) out.push(`   - You should see: ${f(a.expect)}`);
+        });
+      if (s.actions.length && !(opts.runbook && s.agentTask)) out.push("");
+      if (s.pitfalls.length) {
+        out.push("What can go wrong:");
+        for (const pf of s.pitfalls)
+          out.push(
+            `- ${pf.blocker ? "**Blocker.** " : ""}${f(pf.what)}${pf.error ? ` \`${pf.error}\`` : ""} Fix: ${f(pf.fix)}`,
+          );
+        out.push("");
+      }
+      if (!opts.runbook && s.claims.length) {
+        out.push("Evidence:");
+        for (const c of s.claims) out.push(`- [${c.tag}] ${c.text}${c.sources[0] ? ` (${c.sources[0].url})` : ""}`);
+        out.push("");
+      }
+    }
+  }
+  return (
+    out
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim() + "\n"
+  );
+}

@@ -1,45 +1,34 @@
 "use client";
 
-import { CheckCircle2, Circle } from "lucide-react";
+import { CheckCircle2, ChevronDown, ChevronUp, Circle, Share2 } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { applies, DEFAULT_CHOICE, stepsFor, tierOf, type PathChoice } from "@/lib/lab/path";
-import { DEFAULT_INPUTS, type LabInputs } from "@/lib/lab/templates";
-import type { LabGuide } from "@/lib/schema/guide-v2";
+import { applies } from "@/lib/lab/path";
+import { useLab } from "./lab-context";
 import { PathPicker } from "./path-picker";
 import { SystemDiagram } from "./system-diagram";
 import { Timeline } from "./timeline";
-import { usePersistent } from "./use-persistent";
-
-const NO_DONE: string[] = [];
-const STORED_CHOICE = { account: DEFAULT_CHOICE.account, audience: DEFAULT_CHOICE.audience };
 
 /**
  * The timeline guide: path picker → system diagram → what you need → your
- * details → every step. Choices, details and progress stay in this browser
- * (localStorage); nothing is sent anywhere.
+ * details → where you are → every step. State lives in LabProvider.
  */
-export function LabGuideView({ guide }: { guide: LabGuide }) {
-  const [stored, setStored] = usePersistent(`lab:${guide.slug}:choice`, STORED_CHOICE);
-  const [inputs, setInputs] = usePersistent<LabInputs>(`lab:${guide.slug}:inputs`, DEFAULT_INPUTS);
-  const [done, setDone] = usePersistent<string[]>(`lab:${guide.slug}:done`, NO_DONE);
-  const choice: PathChoice = { ...stored, tier: tierOf(guide, inputs.scopes) };
-  const steps = stepsFor(guide, choice).flatMap((p) => p.steps);
-  const doneHere = steps.filter((s) => done.includes(s.id)).length;
+export function LabGuideView() {
+  const { guide, choice, setChoice, inputs, setInputs, steps } = useLab();
   const prereqs = guide.prerequisites.filter((p) => applies(p.when, choice));
 
   return (
     <div className="space-y-10">
-      <PathPicker
-        guide={guide}
-        choice={choice}
-        inputs={inputs}
-        onChoice={(c) => setStored({ account: c.account, audience: c.audience })}
-        onInputs={setInputs}
-      />
+      <div id="path" className="scroll-mt-20">
+        <PathPicker guide={guide} choice={choice} inputs={inputs} onChoice={setChoice} onInputs={setInputs} />
+      </div>
 
-      <SystemDiagram guide={guide} choice={choice} />
+      <div id="glance" className="scroll-mt-20">
+        <SystemDiagram guide={guide} choice={choice} />
+      </div>
 
-      <section aria-labelledby="before-h">
+      <section id="before" aria-labelledby="before-h" className="scroll-mt-20">
         <h2 id="before-h" className="text-xl font-semibold">
           Before you begin, have
         </h2>
@@ -63,7 +52,7 @@ export function LabGuideView({ guide }: { guide: LabGuide }) {
         </ul>
       </section>
 
-      <section aria-labelledby="inputs-h" className="rounded-lg border p-4">
+      <section id="details" aria-labelledby="inputs-h" className="scroll-mt-20 rounded-lg border p-4">
         <h2 id="inputs-h" className="text-lg font-semibold">
           Your details
         </h2>
@@ -99,14 +88,63 @@ export function LabGuideView({ guide }: { guide: LabGuide }) {
         </div>
       </section>
 
-      <div className="sticky top-14 z-10 -mx-2 flex items-center gap-3 rounded-md border bg-background/95 px-3 py-2 text-sm backdrop-blur">
-        {doneHere === steps.length ? (
-          <CheckCircle2 className="size-4 text-emerald-600" aria-hidden="true" />
+      <NowBar />
+
+      <Timeline />
+    </div>
+  );
+}
+
+/** Where you are: the current step, previous and next, progress, and controls. */
+function NowBar() {
+  const { steps, done, current, number, goTo, expandAll, collapseAll, shareUrl } = useLab();
+  const [copied, setCopied] = useState(false);
+  const doneHere = steps.filter((s) => done.includes(s.id)).length;
+  const i = current ? steps.findIndex((s) => s.id === current) : -1;
+  const cur = i >= 0 ? steps[i] : undefined;
+  return (
+    <div className="sticky top-14 z-10 -mx-2 space-y-1.5 rounded-md border bg-background/95 px-3 py-2 text-sm backdrop-blur">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        {cur ? (
+          <>
+            <Circle className="size-4" aria-hidden="true" />
+            <span className="min-w-0 truncate">
+              Now:{" "}
+              <button type="button" onClick={() => goTo(cur.id)} className="font-medium underline underline-offset-2">
+                step {number.get(cur.id)} · {cur.title}
+              </button>
+            </span>
+          </>
         ) : (
-          <Circle className="size-4" aria-hidden="true" />
+          <>
+            <CheckCircle2 className="size-4 text-emerald-600" aria-hidden="true" />
+            <span className="font-medium">Every step on your path is done.</span>
+          </>
         )}
+        <span className="ml-auto flex items-center gap-1">
+          <Button type="button" variant="ghost" size="sm" onClick={expandAll}>
+            <ChevronDown aria-hidden="true" /> Expand all
+          </Button>
+          <Button type="button" variant="ghost" size="sm" onClick={collapseAll}>
+            <ChevronUp aria-hidden="true" /> Collapse all
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={async () => {
+              await navigator.clipboard.writeText(shareUrl()).catch(() => undefined);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 2000);
+            }}
+          >
+            <Share2 aria-hidden="true" /> <span aria-live="polite">{copied ? "Link copied" : "Share progress"}</span>
+          </Button>
+        </span>
+      </div>
+      <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <span>
-          {doneHere} of {steps.length} steps done
+          {doneHere} of {steps.length} done
         </span>
         <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
           <span
@@ -115,8 +153,6 @@ export function LabGuideView({ guide }: { guide: LabGuide }) {
           />
         </span>
       </div>
-
-      <Timeline guide={guide} choice={choice} inputs={inputs} done={done} onDone={setDone} />
     </div>
   );
 }

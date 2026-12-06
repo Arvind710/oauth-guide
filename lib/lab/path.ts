@@ -127,3 +127,8 @@ export function fmtDays([lo, hi]: [number, number]): string {
   if (hi < 14) return `${lo}–${hi} d`;
   return `${f(lo)}–${f(hi)}`;
 }
+
+/** The step to focus: the first on the path not marked done (undefined when all are done). */
+export function currentStep(steps: ReadonlyArray<{ id: string }>, done: ReadonlyArray<string>): string | undefined {
+  return steps.find((s) => !done.includes(s.id))?.id;
+}
