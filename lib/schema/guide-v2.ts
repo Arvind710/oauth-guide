@@ -215,6 +215,8 @@ export const OAuthSpec = z.object({
   grantedScope: z.boolean().default(true),
   /** The provider issues refresh tokens for this flow. */
   refresh: z.boolean().default(true),
+  /** The token response includes expires_in (Notion's doesn't). */
+  expiresIn: z.boolean().default(true),
   /** How long an access token lasts, in words, for the code's comments. */
   accessTokenLife: nonEmpty.default("about an hour"),
   /** What the provider calls the registered redirect URI, for the code's comments. */

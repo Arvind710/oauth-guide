@@ -176,7 +176,7 @@ const state = randomBytes(16).toString("hex");`;
     ? `    console.log("   Refresh token received:", Boolean(first.refresh_token), "(store it encrypted; it is the long-lived credential)");
     // 2. Refresh, as your agent will whenever the access token (${o.accessTokenLife}) expires.
     const refreshed = first.refresh_token ? await token({ grant_type: "refresh_token", refresh_token: first.refresh_token }) : first;
-    console.log("2. Refreshed. New access token expires in", refreshed.expires_in, "s");`
+    console.log(${o.expiresIn ? `"2. Refreshed. New access token expires in", refreshed.expires_in, "s"` : `"2. Refreshed: new access and refresh tokens received (save both)."`});`
     : `    // 2. No refresh step: ${g.provider} issues no refresh token for this flow. Store the access token encrypted.
     const refreshed = first;`;
   return `// ${i.appName}: ${g.product} OAuth, end to end: consent → tokens${o.refresh ? " → refresh" : ""} → first API call.
@@ -281,7 +281,7 @@ challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest())
   const refresh = o.refresh
     ? `            print("   Refresh token received:", "refresh_token" in first, "(store it encrypted)")
             fresh = token({"grant_type": "refresh_token", "refresh_token": first["refresh_token"]}) if "refresh_token" in first else first
-            print("2. Refreshed. New access token expires in", fresh["expires_in"], "s")`
+            print(${o.expiresIn ? `"2. Refreshed. New access token expires in", fresh["expires_in"], "s"` : `"2. Refreshed: new access and refresh tokens received (save both)."`})`
     : `            fresh = first  # no refresh token for this flow: store the access token encrypted`;
   return `# ${i.appName}: ${g.product} OAuth, end to end: consent -> tokens${o.refresh ? " -> refresh" : ""} -> first API call.
 # Set ${ID} and ${SECRET} in your shell first (never commit the secret), then:
@@ -407,7 +407,7 @@ ${post(
     ["redirect_uri", "$REDIRECT_URI"],
     ["grant_type", "authorization_code"],
   ],
-  `tee tokens.json | jq '{scope, expires_in, has_refresh: (.refresh_token != null)}'`,
+  `tee tokens.json | jq '{${[o.grantedScope ? "scope" : "", o.expiresIn ? "expires_in" : "", "has_refresh: (.refresh_token != null)"].filter(Boolean).join(", ")}}'`,
 )}
 ${
   o.refresh
@@ -418,7 +418,7 @@ ${post(
     ["refresh_token", "$(jq -r .refresh_token tokens.json)"],
     ["grant_type", "refresh_token"],
   ],
-  `jq '{expires_in}'`,
+  o.expiresIn ? `jq '{expires_in}'` : `jq '{has_refresh: (.refresh_token != null)}'`,
 )}
 `
     : ""

@@ -6,8 +6,8 @@
   "lastReviewed": "2026-12-06",
   "headline": "Let your users connect their Notion to your app",
   "tagline": "Create your own Notion OAuth connection, make your first API call, and help users share the right pages.",
-  "intro": "You need a Notion account in the workspace that should own the connection. Answer the three questions below and the page keeps only the steps you need, each with what to click, what you should see, and the fix if you don't.",
-  "testedHandsOn": false,
+  "intro": "You need a Notion account in the workspace that should own the connection. Answer the four questions below and the page keeps only the steps you need, each with what to click, what you should see, and the fix if you don't.",
+  "testedHandsOn": true,
   "prerequisites": [
     {
       "id": "workspace",
@@ -67,8 +67,8 @@
       "default": ["no"]
     },
     {
-      "id": "capabilities",
-      "label": "What does your agent need to do in Notion?",
+      "id": "content",
+      "label": "What does your agent need to do with pages?",
       "kind": "multi",
       "options": [
         {
@@ -90,20 +90,35 @@
         {
           "value": "insert-comments",
           "label": "Insert comments"
-        },
-        {
-          "value": "user-no-email",
-          "label": "Read user information without email"
-        },
-        {
-          "value": "user-email",
-          "label": "Read user information with email"
         }
       ],
-      "default": ["read-content", "user-no-email"]
+      "default": ["read-content"]
+    },
+    {
+      "id": "userInfo",
+      "label": "Does it need to know who users are?",
+      "kind": "single",
+      "options": [
+        {
+          "value": "none",
+          "label": "No",
+          "text": "No user information"
+        },
+        {
+          "value": "no-email",
+          "label": "Names, without email",
+          "text": "Read user information without email addresses"
+        },
+        {
+          "value": "email",
+          "label": "Names and email addresses",
+          "text": "Read user information including email addresses"
+        }
+      ],
+      "default": ["no-email"]
     }
   ],
-  "scopeQuestion": "capabilities",
+  "scopeQuestion": "content",
   "invalid": [
     {
       "when": {
@@ -135,12 +150,6 @@
       "default": "Acme Agent"
     },
     {
-      "id": "domain",
-      "label": "Your domain",
-      "default": "acme-agent.example",
-      "placeholder": "example.com"
-    },
-    {
       "id": "redirectUri",
       "label": "Redirect URI (where Notion sends users back to your app)",
       "default": "http://localhost:8787/oauth/callback"
@@ -163,6 +172,7 @@
     "clientAuth": "basic",
     "tokenFormat": "json",
     "grantedScope": false,
+    "expiresIn": false,
     "accessTokenLife": "its lifetime isn't documented",
     "redirectLabel": "one of the connection's redirect URIs",
     "authParams": [
@@ -188,14 +198,14 @@
       "lang": "text",
       "title": "Values for the new connection",
       "use": "Each line is a field in Notion's Developer portal and the value to enter. Users see the name and icon on the consent screen.",
-      "body": "New connection\n  Name: {{appName}}\n  Authentication method: OAuth\n  Installable in: {{answer_install}}\n  Redirect URI: {{redirectUri}}\nConfiguration tab\n  Capabilities: {{scopeNames}}\n  Website / homepage: https://{{domain}}"
+      "body": "New connection\n  Connection name: {{appName}}\n  Authentication method: OAuth\n  Installable in: {{answer_install}}\n  Redirect URIs: {{redirectUri}}  (type it, then pick it from the list)\nConnection page › Capabilities (saves as you click)\n  Content and comments: {{scopeNames}}; untick the rest\n  User capabilities: {{answer_userInfo}}"
     },
     {
       "key": "select-pages",
       "lang": "markdown",
       "title": "Help text for your users: which pages to share",
       "use": "Show this next to your Connect Notion button. On Notion's screen users pick the pages your agent can see; if they pick none, it sees nothing.",
-      "body": "**Connecting Notion to {{appName}}**\n\n1. Click **Connect Notion** and choose your workspace at the top of Notion's screen.\n2. Click **Select pages** and tick the pages {{appName}} should work with. Sub-pages are included.\n3. Click **Allow access**.\n\n{{appName}} can only see the pages you select. To add more later, open a page in Notion, click **•••** › **Connections**, and add {{appName}}."
+      "body": "**Connecting Notion to {{appName}}**\n\n1. Click **Connect Notion** and check the workspace at the top of Notion's screen.\n2. Click **Select pages** and tick the pages {{appName}} should work with.\n3. Click **Allow access**.\n\n{{appName}} can only see the pages you select. To share more pages later, click **Connect Notion** again: Notion shows the page picker each time."
     }
   ],
   "phases": [
@@ -364,7 +374,10 @@
           },
           "actions": [
             {
-              "do": "Your selection: {{scopeNames}}. You set them on the connection's Configuration tab."
+              "do": "Pages: {{scopeNames}}. Who users are: {{answer_userInfo}}. You set them on the connection page."
+            },
+            {
+              "do": "A new connection starts with Read, Update and Insert content and user information including email addresses. Untick what your agent doesn't need: users see these on the consent screen."
             }
           ],
           "claims": [
@@ -401,8 +414,35 @@
               "check": {
                 "status": "confirmed"
               }
+            },
+            {
+              "id": "lab-caps-default",
+              "text": "A new connection had Read, Update and Insert content ticked, comments unticked, and user capabilities set to read user information including email addresses; user capabilities are one choice of three, and changes saved at once.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno4",
+                  "title": "Hands-on log: Notion end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Read user information including email addresses"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
             }
-          ]
+          ],
+          "media": [],
+          "pitfalls": [
+            {
+              "what": "The connection kept Notion's broad defaults: write access to content and users' email addresses.",
+              "fix": "On the connection page, untick the capabilities you don't need; each change saves at once.",
+              "claimIds": ["lab-caps-default"]
+            }
+          ],
+          "artifacts": [],
+          "links": []
         }
       ]
     },
@@ -421,19 +461,19 @@
           "why": "The connection gives you a client ID and secret and holds your redirect URIs.",
           "ownerWhy": "Form filling in your signed-in browser; it stops before Create.",
           "time": {
-            "activeMin": [2, 3],
-            "basis": "Measured in an earlier hands-on test: about 3 minutes, including the result page."
+            "activeMin": [1, 1],
+            "basis": "Measured in the hands-on run with an agent driving: 43 s from the empty connections page to a filled-in form (LNO1, LNO2)."
           },
           "actions": [
             {
-              "do": "Open Notion's Developer portal, Connections, and click New connection. Be in the workspace that should own it: it becomes the development workspace for good.",
+              "do": "Open Developer tools › Developer connections and click New connection. Be in the workspace that should own it: it becomes the development workspace for good.",
               "url": "https://app.notion.com/developers/connections"
             },
             {
-              "do": "Fill in the form.",
+              "do": "Fill in the dialog. Under Redirect URIs, type the URI, then pick it from the list so it becomes a chip.",
               "values": [
                 {
-                  "field": "Name",
+                  "field": "Connection name",
                   "value": "{{appName}}"
                 },
                 {
@@ -445,10 +485,14 @@
                   "value": "{{answer_install}}"
                 },
                 {
-                  "field": "Redirect URI",
+                  "field": "Redirect URIs",
                   "value": "{{redirectUri}}"
                 }
-              ]
+              ],
+              "expect": "Create connection turns blue."
+            },
+            {
+              "do": "http://localhost URIs are accepted for development, although the help text mentions HTTPS. Use an HTTPS URI in production."
             }
           ],
           "artifacts": ["config"],
@@ -459,24 +503,40 @@
               "claimIds": ["s-dev-workspace"]
             }
           ],
-          "agentTask": "In Notion's Developer portal (https://app.notion.com/developers/connections), signed in as me, click New connection. Fill in: Name “{{appName}}”, Authentication method OAuth, Installable in “{{answer_install}}”, Redirect URI {{redirectUri}}. Don't click Create: tell me the form is ready.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+          "agentTask": "In Notion (https://app.notion.com/developers/connections), signed in as me, click New connection. Fill in: Connection name “{{appName}}”, Authentication method OAuth, Installable in “{{answer_install}}”, and under Redirect URIs type {{redirectUri}} and pick it from the list. Don't click Create connection: tell me the form is ready.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
           "claims": [
             {
-              "id": "s-portal-location",
-              "text": "The Notion Developer portal is at app.notion.com/developers/connections. Create the OAuth integration there and fill in the form with your redirect URI(s) and installation scope.",
-              "tag": "?",
+              "id": "lab-new-connection",
+              "text": "Developer tools › Developer connections › New connection opened a dialog with Connection name, Development workspace (can't be changed later) and Authentication method; a Token expiration setting showed only for API tokens.",
+              "tag": "T",
               "sources": [
                 {
-                  "url": "https://developers.notion.com/guides/get-started/authorization",
-                  "title": "Authorization",
-                  "retrievedAt": "2026-12-05",
-                  "quote": "Fill out the form with your connection details, including your redirect URI(s) under the OAuth configuration section and the connection's installation scope"
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno1",
+                  "title": "Hands-on log: Notion end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Token expiration"
                 }
               ],
-              "lastChecked": "2026-12-05",
+              "lastChecked": "2026-12-06",
               "check": {
-                "status": "downgraded",
-                "note": "The cited quote describes filling in the form but does not give the portal address app.notion.com/developers/connections."
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-redirect-localhost",
+              "text": "Installable in offered Any workspace or Or select 1 or more workspaces, and the Redirect URIs field accepted http://localhost:8787/oauth/callback although the help text mentions HTTPS URLs.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno2",
+                  "title": "Hands-on log: Notion end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Or select 1 or more workspaces"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
               }
             },
             {
@@ -519,7 +579,22 @@
                 "status": "confirmed"
               }
             }
-          ]
+          ],
+          "media": [
+            {
+              "file": "lno-create.gif",
+              "ref": "LNO1",
+              "alt": "Recording: New connection, choosing OAuth, adding the redirect URI, checking Installable in",
+              "caption": "Filling in the dialog took 43 seconds with an agent driving. (Workspace blurred.)"
+            },
+            {
+              "file": "lno-form.png",
+              "ref": "LNO2",
+              "alt": "The New connection dialog ready to create: OAuth, Any workspace, the redirect URI, and the Developer Terms line",
+              "caption": "Clicking Create connection accepts Notion's Developer Terms: that click is yours."
+            }
+          ],
+          "links": []
         },
         {
           "id": "terms",
@@ -530,13 +605,13 @@
           "why": "Creating the connection accepts the Notion Developer Terms, which is yours to agree to.",
           "ownerWhy": "Accepting terms is always a person's decision.",
           "time": {
-            "activeMin": [1, 2],
-            "basis": "Estimate."
+            "activeMin": [1, 1],
+            "basis": "Measured in the hands-on run with an agent driving: under a minute for a person."
           },
           "actions": [
             {
-              "do": "Read the terms line under the form, then click Create.",
-              "expect": "The connection's page."
+              "do": "Read the line “By creating a connection, you agree to Notion's Developer Terms”, then click Create connection.",
+              "expect": "The connection page, with “Unpublished” next to Publish to Marketplace."
             }
           ],
           "claims": [
@@ -557,49 +632,64 @@
                 "status": "confirmed"
               }
             }
-          ]
+          ],
+          "media": [],
+          "pitfalls": [],
+          "artifacts": [],
+          "links": []
         },
         {
           "id": "configure",
           "short": "Configuration",
           "owner": "your-agent",
           "effort": "low",
-          "title": "Set the capabilities and basic information",
+          "title": "Set the capabilities on the connection page",
           "why": "Capabilities decide what the connection can do; the name and icon are what users see when they connect.",
           "ownerWhy": "Checkbox and form work in your signed-in browser.",
           "time": {
-            "activeMin": [2, 4],
-            "basis": "Estimate."
+            "activeMin": [1, 1],
+            "basis": "Measured in the hands-on run with an agent driving: about 15 seconds; changes save as you click (LNO4)."
           },
           "actions": [
             {
-              "do": "On the Configuration tab, tick exactly these capabilities: {{scopeNames}}. Save."
+              "do": "Under Capabilities, leave ticked only: {{scopeNames}}. Under User capabilities choose “{{answer_userInfo}}”.",
+              "expect": "“Connection updated” after each change. There is no Save button."
             },
             {
-              "do": "Optionally add a public template page under “Notion URL for optional template”, so users can duplicate it while connecting."
+              "do": "Optionally tick “Duplicate a Notion page to a user's workspace during OAuth” to give users a starting page."
             }
           ],
-          "agentTask": "In Notion's Developer portal, open the connection “{{appName}}”, Configuration tab. Tick exactly these capabilities: {{scopeNames}}; untick any others. Save. Don't reveal or copy the client secret.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+          "agentTask": "In Notion's Developer connections, open “{{appName}}”. Under Capabilities, leave ticked only: {{scopeNames}}; untick the others. Under User capabilities choose “{{answer_userInfo}}”. Each change saves by itself. Don't click the eye or copy icons next to Client secret.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
           "claims": [
             {
-              "id": "s-template",
-              "text": "You can add the URL of a public Notion template page in the 'Notion URL for optional template' input under Basic information in the Configuration tab. Users can duplicate it during consent.",
-              "tag": "?",
+              "id": "lab-connection-page",
+              "text": "The connection page showed the redirect URIs, Client ID, a masked Client secret, a ready-made Authorization URL, a Duplicate a Notion page to a user's workspace during OAuth checkbox, Installation scope, Capabilities and a Danger zone.",
+              "tag": "T",
               "sources": [
                 {
-                  "url": "https://developers.notion.com/guides/get-started/authorization",
-                  "title": "Authorization",
-                  "retrievedAt": "2026-12-05",
-                  "quote": "add the URL of the Notion page you selected to the **Notion URL for optional template** input."
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno3",
+                  "title": "Hands-on log: Notion end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Duplicate a Notion page to a user's workspace during OAuth"
                 }
               ],
-              "lastChecked": "2026-12-05",
+              "lastChecked": "2026-12-06",
               "check": {
-                "status": "downgraded",
-                "note": "The quote names only the input; it does not mention a public page, Basic information, the Configuration tab, or users duplicating the page during consent."
+                "status": "confirmed"
               }
             }
-          ]
+          ],
+          "media": [
+            {
+              "file": "lno-capabilities.png",
+              "ref": "LNO4",
+              "alt": "Capabilities on a new connection: Read, Update and Insert content ticked; user information including email addresses selected",
+              "caption": "Notion's defaults are broad: untick what your agent doesn't need."
+            }
+          ],
+          "pitfalls": [],
+          "artifacts": [],
+          "links": []
         },
         {
           "id": "secret",
@@ -611,13 +701,43 @@
           "ownerWhy": "A secret: keep it away from agents that read the page.",
           "time": {
             "activeMin": [1, 3],
-            "basis": "Estimate."
+            "basis": "Measured in the hands-on run with an agent driving: about 3 minutes for a person, including saving it to a local .env file (LNO5)."
           },
           "actions": [
             {
-              "do": "On the Configuration tab, copy the OAuth client ID and OAuth client secret into your secret store or a local .env file as NOTION_CLIENT_ID and NOTION_CLIENT_SECRET. Never commit them."
+              "do": "On the connection page, click the copy icon next to Client secret: it copies the secret without showing it. Save it in your secret store or a local .env file as NOTION_CLIENT_SECRET, with the Client ID as NOTION_CLIENT_ID. Never commit it."
             }
-          ]
+          ],
+          "media": [
+            {
+              "file": "lno-connection.png",
+              "ref": "LNO3",
+              "alt": "The connection page: redirect URI, Client ID (blurred) and the masked Client secret with its eye and copy icons",
+              "caption": "Copy the secret with the copy icon; the eye icon shows it on screen."
+            }
+          ],
+          "pitfalls": [],
+          "claims": [
+            {
+              "id": "lab-secret-copy",
+              "text": "The Client secret was masked, with an eye icon and a copy icon; the copy icon copied it while it stayed masked.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno5",
+                  "title": "Hands-on log: Notion end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "The copy button copies it while it stays masked"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            }
+          ],
+          "artifacts": [],
+          "links": []
         }
       ]
     },
@@ -729,13 +849,16 @@
           "why": "This is what your users will see. They choose exactly which pages your agent can reach.",
           "ownerWhy": "Consent is always the user's own click.",
           "time": {
-            "activeMin": [1, 3],
-            "basis": "Estimate."
+            "activeMin": [1, 4],
+            "basis": "Measured in the hands-on run with an agent driving: about 3.5 minutes the first time, including choosing a page; about 1.5 minutes the second (LNO6, LNO8)."
           },
           "actions": [
             {
-              "do": "Open the URL the code prints. Check the workspace at the top, click Select pages, tick a test page, then Allow access.",
+              "do": "Open the URL the code prints. Notion shows “Connect with {{appName}}” and the capabilities in plain words, such as “View pages you select”. Check the workspace at the top, click Select pages, tick a test page, then Allow access.",
               "expect": "The browser shows “Connected” and the terminal prints the token exchange and the first call."
+            },
+            {
+              "do": "Notion shows this screen on every authorization, including repeat ones."
             }
           ],
           "artifacts": ["select-pages"],
@@ -749,7 +872,13 @@
               "what": "The user cancelled.",
               "error": "access_denied",
               "fix": "Handle the error parameter on your redirect URI and let the user start again.",
-              "claimIds": ["b-cancel", "b-cancel-retry"]
+              "claimIds": ["b-cancel", "b-cancel-retry", "lab-cancel"]
+            },
+            {
+              "what": "The redirect URI your code sends isn't one of the connection's redirect URIs.",
+              "error": "Missing or invalid redirect_uri.",
+              "fix": "Add the exact URI on the connection page, or fix the one in your code.",
+              "claimIds": ["lab-redirect-error"]
             }
           ],
           "claims": [
@@ -909,8 +1038,74 @@
               "check": {
                 "status": "confirmed"
               }
+            },
+            {
+              "id": "lab-consent",
+              "text": "The consent screen read Connect with the connection's name, listed its capabilities as View pages you select and View workspace users, had a workspace switcher, and offered Cancel and Select pages; a second authorization showed it again.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno6",
+                  "title": "Hands-on log: Notion end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "View workspace users"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-cancel",
+              "text": "Clicking Cancel redirected to the callback with error=access_denied and the state.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno9",
+                  "title": "Hands-on log: Notion end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Cancel returns `access_denied`"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-redirect-error",
+              "text": "Authorizing with a redirect URI the connection doesn't list showed Something went wrong: Missing or invalid redirect_uri.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno10",
+                  "title": "Hands-on log: Notion end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Missing or invalid redirect_uri."
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
             }
-          ]
+          ],
+          "media": [
+            {
+              "file": "lno-consent.png",
+              "ref": "LNO6",
+              "alt": "Notion's consent screen: Connect with the app, View pages you select, View workspace users, Cancel and Select pages",
+              "caption": "What your users see. The footer names your redirect host and says Notion doesn't review connections. (Workspace blurred.)"
+            },
+            {
+              "file": "lno-redirect-error.png",
+              "ref": "LNO10",
+              "alt": "Notion's error page: Something went wrong, Missing or invalid redirect_uri",
+              "caption": "What users see if your code sends a redirect URI the connection doesn't list."
+            }
+          ],
+          "links": []
         },
         {
           "id": "first-call",
@@ -922,12 +1117,12 @@
           "ownerWhy": "The generated code does it.",
           "time": {
             "activeMin": [0, 1],
-            "basis": "Estimate: the code runs it in seconds."
+            "basis": "Measured in the hands-on run with an agent driving: seconds, in the same run as the consent step (LNO7)."
           },
           "actions": [
             {
               "do": "The code exchanges the code for tokens, refreshes once and calls GET /v1/users/me.",
-              "expect": "1. Code exchanged. 2. Refreshed. 3. Notion GET /v1/users/me: 200, with the connection's bot user."
+              "expect": "1. Code exchanged; refresh token received. 2. Refreshed: new access and refresh tokens received. 3. Notion GET /v1/users/me: 200, type bot, with your connection's name."
             },
             {
               "do": "Store the access token, refresh token and bot_id for each user, encrypted."
@@ -938,7 +1133,7 @@
               "what": "The token request was rejected.",
               "error": "invalid_client",
               "fix": "Check the connection uses OAuth and the request sends HTTP Basic auth of client ID and secret with grant_type authorization_code.",
-              "claimIds": ["b-invalid-client", "b-invalid-client-fix"]
+              "claimIds": ["b-invalid-client", "b-invalid-client-fix", "lab-token-errors"]
             },
             {
               "what": "The user clicked Allow access but your server never exchanged the code: the connection gets no access.",
@@ -1051,8 +1246,45 @@
                 "status": "confirmed",
                 "note": "Reviewed 2026-12-05: Cited the sentence that gives the instruction to store the token pair."
               }
+            },
+            {
+              "id": "lab-first-call",
+              "text": "The generated TypeScript and Python code, run unchanged, exchanged the code, received a refresh token, refreshed, and got 200 from GET /v1/users/me as the connection's bot user; the token response had no expires_in.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno7",
+                  "title": "Hands-on log: Notion end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Notion's token response has no `expires_in`"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
+            },
+            {
+              "id": "lab-token-errors",
+              "text": "At the token endpoint, wrong client credentials returned HTTP 401 invalid_client, a made-up refresh token HTTP 400 invalid_grant, and a made-up code HTTP 400 invalid_request or HTTP 403 test_env_error (Invalid token redirection params).",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno11",
+                  "title": "Hands-on log: Notion end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Invalid token redirection params"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
             }
-          ]
+          ],
+          "media": [],
+          "artifacts": [],
+          "links": []
         }
       ]
     },
@@ -1318,6 +1550,9 @@
             },
             {
               "do": "Notion doesn't document how long tokens last: refresh when a call returns 401, not on a timer."
+            },
+            {
+              "do": "Expect no expires_in in Notion's token responses: keep the refresh token and refresh when a call returns 401."
             }
           ],
           "claims": [
@@ -1390,7 +1625,11 @@
                 "status": "unknown"
               }
             }
-          ]
+          ],
+          "media": [],
+          "pitfalls": [],
+          "artifacts": [],
+          "links": []
         },
         {
           "id": "pages",
@@ -1406,7 +1645,10 @@
           },
           "actions": [
             {
-              "do": "Show the help text from step “Select pages” in your app, and say what the agent can't see when a page isn't shared."
+              "do": "Show the help text from the Select pages step in your app. To share more pages, users connect again: Notion shows the page picker every time."
+            },
+            {
+              "do": "If you ever delete the connection, Notion removes it from every workspace that added it."
             }
           ],
           "claims": [
@@ -1432,8 +1674,29 @@
               "check": {
                 "status": "confirmed"
               }
+            },
+            {
+              "id": "lab-delete",
+              "text": "Deleting the connection warned that it would be deactivated and removed from all workspaces it had been added to.",
+              "tag": "T",
+              "sources": [
+                {
+                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno12",
+                  "title": "Hands-on log: Notion end to end",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "will be deactivated and removed from all workspaces it has been added to"
+                }
+              ],
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed"
+              }
             }
-          ]
+          ],
+          "media": [],
+          "pitfalls": [],
+          "artifacts": [],
+          "links": []
         }
       ]
     }

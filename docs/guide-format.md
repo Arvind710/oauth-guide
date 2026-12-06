@@ -1,6 +1,6 @@
 # The timeline guide format
 
-Status: the library guide format since 2026-12-06 (decision A36) · Gmail and GitHub at `/guides/<slug>`; Notion, Shopify and Outlook to follow · `/lab/<slug>` redirects
+Status: the library guide format since 2026-12-06 (decision A36) · Gmail, GitHub and Notion at `/guides/<slug>`; Shopify and Outlook to follow · `/lab/<slug>` redirects
 
 > **Summary.** This is a new guide format, tried on a copy of the Gmail guide. The library guides, the pipeline and production are unchanged.
 > - It shows one end-to-end timeline, from deciding the path to an approved app, with a system diagram on top.
@@ -142,6 +142,20 @@ Built by `scripts/lab/build-github.mjs` from the reviewed GitHub library guide (
 | Not tested | Organisation approval (no restricted organisation), Marketplace, Device Flow, curl |
 
 The run also found a bug in the generated TypeScript for every guide: after its one callback the server stayed alive on the browser's keep-alive connection and answered the next run (LGH8). It now closes all connections; the Python server no longer prints the one-time code. Gmail's golden file was updated for these lines only.
+
+## 2g. Notion, the third timeline guide (2026-12-06)
+
+Built by `scripts/lab/build-notion.mjs` from the reviewed Notion library guide (Composio excluded) and a hands-on run ([log](evidence/hands-on/notion-lab.md), LNO1–LNO12).
+
+| | |
+|---|---|
+| Questions | Which workspaces can install it; Marketplace listing; what it does with pages (content and comments capabilities); whether it needs to know who users are (none, names, names and email) |
+| Review | None. A Marketplace listing is optional |
+| Tested | The New connection dialog (43 s with an agent driving), capabilities, consent with page selection, the TypeScript and Python code (tokens, refresh, `GET /v1/users/me`), a repeat authorization, cancel, an unregistered redirect URI, token errors, deleting the connection |
+| Changed by the run | Capabilities start broad (all content, user email) and save as you click, so the guide says what to untick; user information is a single choice, now its own question; `http://localhost` redirect URIs are accepted; the template field is now a checkbox; consent shows on every authorization; the secret can be copied without showing it |
+| Not tested | Marketplace, selected-workspace installs, the template option, curl |
+
+Schema additions: `scopeQuestion` (which question feeds `{{scopeNames}}` when there is no rating), option `text` (how an answer reads in `{{answer_<id>}}`), and `oauth.scopeParam`, `oauth.scopeNote` and `oauth.expiresIn`. Notion's token response has no `expires_in` (LNO7): the code printed "undefined" in TypeScript and would have failed in Python; with `expiresIn: false` it prints that new tokens were received. Gmail and GitHub are unchanged.
 
 ## 3. Evidence levels
 
