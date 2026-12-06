@@ -23,6 +23,7 @@
     "eval": "tsx --env-file-if-exists=.env.local scripts/run-eval.ts",
     "sample-claims": "tsx scripts/sample-claims.ts",
     "check-quotes": "tsx scripts/check-quotes.ts",
+    "delete-guide": "tsx scripts/delete-guide.ts",
     "check-staleness": "tsx scripts/check-staleness.ts",
     "copilot-check": "tsx --env-file-if-exists=.env.local scripts/copilot-check.ts"
   },

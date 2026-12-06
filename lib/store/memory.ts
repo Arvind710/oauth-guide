@@ -83,4 +83,9 @@ export class MemoryStore implements Store {
   async smembers(key: string) {
     return [...((this.read(key)?.value as string[] | undefined) ?? [])];
   }
+
+  async srem(key: string, member: string) {
+    const left = ((this.read(key)?.value as string[] | undefined) ?? []).filter((m) => m !== member);
+    this.data.set(key, { value: left, expiresAt: this.read(key)?.expiresAt });
+  }
 }

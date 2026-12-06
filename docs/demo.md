@@ -19,16 +19,16 @@
 | Health | `curl https://oauth-path-guides.vercel.app/api/health` | `"status":"ok"`, `"mode":"full"`, `anthropic`, `redis` and `ipHashSalt` all `true` |
 | Model credit | Anthropic Console → Usage | Headroom for at least three runs (~$0.80 each) |
 | Daily cap | `GEN_PER_DAY` in Vercel (production: 5) | Today's count well under the cap; if several people will generate, raise it and redeploy now (env changes apply on the next deployment) |
-| Library | Open `/guides/gmail` and `/how-it-was-built` | Both render; the copilot panel opens |
+| Library | Open `/guides/gmail` | It renders; the copilot panel opens |
 | A fresh app | Pick an app not in the library and not generated before on production | Not in the home page's guide list |
 
 ## 3. Demo path (about 5 minutes)
 
 1. **Home → Gmail guide.** Read the verdict row by row: testing needs no review, the internal path needs a Workspace, public launch needs verification and a security assessment for restricted scopes. Open one claim to show its tag, quote and source.
-2. **What your users will see** (Gmail): the `composio.dev` account chooser and the 403 for non-testers, with the hands-on screenshot on [/how-it-was-built](https://oauth-path-guides.vercel.app/how-it-was-built#hands-on).
+2. **What your users will see** (Gmail): the `composio.dev` account chooser and the 403 for non-testers, with the hands-on screenshot on [product decisions](product-decisions.md#hands-on-evidence).
 3. **Copilot:** "We submitted three weeks ago and haven't heard back." It moves the journey to *Waiting for review* and answers with cited claims. Then an uncovered question ("How do Gmail push notifications work?") to show "not covered".
 4. **Live guide:** generate the fresh app from pre-flight. Sections stream in from about 70 s; the full guide with self-check takes about two minutes. While it runs, show the evidence tags arriving and the run's activity log.
-5. **Close on [/how-it-was-built](https://oauth-path-guides.vercel.app/how-it-was-built):** the verification totals and the held-out evaluation, including the missed gate.
+5. **Close on [docs/product-decisions.md](product-decisions.md):** the verification totals and the held-out evaluation, including the missed gate.
 
 ## 4. If something fails
 

@@ -77,7 +77,7 @@ describe("Lab page, round 3", () => {
 
   it("puts the three ways to use the page next to each other", () => {
     const out = page();
-    expect(out).toContain("Copy page");
+    expect(out).toContain("Copy link");
     expect(out).toContain("Hand the setup to your agent");
     expect(out).toContain("Ask a question");
   });

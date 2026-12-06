@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, Check, ChevronDown, Copy, Download, Plug } from "lucide-react";
+import { Bot, Check, ChevronDown, Copy, Download, FileText, Plug } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -70,6 +70,11 @@ export function AgentSetupMenu() {
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => copy("Runbook", runbook)}>
             <Copy aria-hidden="true" /> Copy the agent runbook
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a href={`/guides/${guide.slug}.md`}>
+              <FileText aria-hidden="true" /> Markdown version of this guide (for agents)
+            </a>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />

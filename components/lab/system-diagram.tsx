@@ -5,7 +5,8 @@ import { Popover } from "radix-ui";
 import { useRef, useState } from "react";
 import { cn } from "cn";
 import { fmtDays, fmtMinutes, stepsFor, summarize, type Answers } from "@/lib/lab/path";
-import { OWNERS, type LabGuide, type LabOwner, type LabStep } from "@/lib/schema/guide-v2";
+import { LAB_OWNERS as OWNERS } from "@/lib/schema/constants";
+import type { LabGuide, LabOwner, LabStep } from "@/lib/schema/guide-v2";
 import { useLab } from "./lab-context";
 import { OWNER, ownerLabel } from "./owner";
 

@@ -57,4 +57,8 @@ export class RedisStore implements Store {
   async smembers(key: string) {
     return this.client.smembers(key);
   }
+
+  async srem(key: string, member: string) {
+    await this.client.srem(key, member);
+  }
 }

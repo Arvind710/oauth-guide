@@ -225,3 +225,48 @@ export async function saveGuideVersion(s: Store, g: Guide): Promise<void> {
     await s.sadd(keys.errorCorpus, JSON.stringify({ error: e.error, ...e.ref }));
   }
 }
+
+/**
+ * Remove a generated guide and everything saved with it: every version, its
+ * place in the guide list, its error-lookup entries, feedback counts and source
+ * checks. Variants made for other answers (`slug~hash`) go too. Library guides
+ * (files) are refused. Returns the keys removed; with `dryRun`, removes nothing.
+ */
+export async function deleteGuide(
+  s: Store,
+  slug: string,
+  { dryRun = false }: { dryRun?: boolean } = {},
+): Promise<{ slugs: string[]; removed: string[] }> {
+  const base = slug.split("~")[0];
+  if (loadLabGuide(base) || (await fileGuides()).some((f) => f.source === "library" && f.guide.slug === base))
+    throw new Error(`${base} is a library guide; edit its file instead.`);
+  const slugs = (await s.smembers(keys.guideIndex)).filter((x) => x === base || x.startsWith(`${base}~`));
+  if (!slugs.includes(base) && (await s.get(keys.guideLatest(base)))) slugs.push(base);
+  const removed: string[] = [];
+  const del = async (key: string) => {
+    removed.push(key);
+    if (!dryRun) await s.del(key);
+  };
+  const srem = async (key: string, member: string) => {
+    removed.push(`${key} − ${member.slice(0, 80)}`);
+    if (!dryRun) await s.srem(key, member);
+  };
+  for (const sl of slugs) {
+    const versions = (await s.range<{ version: string }>(keys.guideVersions(sl))).map((v) => v.version);
+    const latest = await s.get<string>(keys.guideLatest(sl));
+    for (const v of new Set([...versions, ...(latest ? [latest] : [])])) {
+      const g = Guide.safeParse(await s.get(keys.guideVersion(sl, v)));
+      if (g.success)
+        for (const e of errorIndexEntries(g.data)) {
+          await srem(keys.errorIndex(e.key), JSON.stringify(e.ref));
+          await srem(keys.errorCorpus, JSON.stringify({ error: e.error, ...e.ref }));
+        }
+      await del(keys.guideVersion(sl, v));
+      await del(keys.feedback(sl, v));
+    }
+    for (const k of [keys.guideLatest(sl), keys.guideVersions(sl), keys.quoteHealth(sl), keys.quoteHealthLock(sl)])
+      await del(k);
+    await srem(keys.guideIndex, sl);
+  }
+  return { slugs, removed };
+}

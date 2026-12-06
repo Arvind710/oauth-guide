@@ -181,7 +181,7 @@ A first try put a guide-style header (figures, why-lines, folds) on the home pag
 | Hero | Centred title "Get your agent's OAuth app set up and approved", one line under it, the search as the main action, and links to the four tested guides |
 | Tested guides | Four tiles: the app, its headline, time to connect and to launch for the default answers (`keyFigures`), "Tested in {provider}'s console" |
 | Other apps | Guides the research agent wrote (live and sample), kept apart from the tested ones: one line each, newest first, five shown and the rest folded |
-| Site header | Logo (home) · How it was built · **Use with your agent** ▾ (Claude Code command, MCP config, what to ask it, llms.txt) · theme. Error lookup left the header (each guide's copilot matches errors), and so did Guides: the logo goes home, where the guides are. |
+| Site header | Logo (home) · theme; on a guide page, **Ask the copilot**. The agent menu and "How it was built" were removed (2026-12-07); the process is in [product-decisions.md](product-decisions.md). | The home page is for finding a guide; agent setup lives on each guide. |
 | Site footer | None. llms.txt and MCP are in the agent menu; the repo link goes with the submission. |
 
 Checked in Chrome on a local production build: wide and narrow widths, light and dark themes, the agent menu (Claude Code command copied), and a guide page under the new header.
@@ -221,6 +221,7 @@ The run page shows the stages with their times, pages read, claims checked x of 
 | "Your guide at a glance" (was "Your steps on one map"). The time bar includes the after-launch phase (striped), and "alongside" is computed, not fixed. | Trello's bar showed 3 of 4 phases. |
 | Key figures carry an **estimate** mark when more than half of their upper time comes from steps whose basis is "Estimate". | Most times, library included, are estimates; the figures shouldn't look measured. |
 | The copilot's step is an optional attachment ("Add a step"), set by Stuck? or chosen; questions need no step. | Like attaching a file in a chat. |
+| **Share menu** (2026-12-07): main button **Copy link**; the menu has Copy page as Markdown, **Copy link with my progress** (replaces the "Share progress" button above the steps) and Open in an assistant. "View as Markdown" moved to "Hand the setup to your agent" as the Markdown version for agents. | Rated by when a developer would use each item: the link is the common share; Markdown and progress links serve tickets and handovers; agent-only items sit with the agent hand-off. |
 | Home: "Tailor it" removed; the page's three questions do that job. | One place for the questions. |
 | **Exact labels (g1):** research keeps the provider's create-an-app page screen by screen (menu path, button and field labels, what appears after), verbatim. Compose may set `where` and `expect` only from the step's cited claims; code drops a path any part of which isn't in them, and an expected result with under 70 % of its words in them. | Agent guides had 2 paths in 33 actions and no expected results. |
 | **Forums (h):** pass B reads Stack Overflow, provider forums and GitHub issues for exact error strings and their fixes, from the last two years, dated in the claim and tagged R. Not used for the order of steps. | Errors are where developers get stuck; forums have the exact strings. |

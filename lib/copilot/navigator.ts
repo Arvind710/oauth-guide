@@ -1,4 +1,5 @@
-import { JOURNEY_STATES, type Guide, type JourneyState } from "@/lib/schema/guide";
+import { JOURNEY_STATES } from "@/lib/schema/constants";
+import type { Guide, JourneyState } from "@/lib/schema/guide";
 
 /**
  * Journey navigator (A32): "where are you?" → a journey state, and the
