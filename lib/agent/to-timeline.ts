@@ -39,10 +39,21 @@ const stepId = (raw: string) =>
     .replace(/[^a-z0-9-]+/g, "-")
     .replace(/^-+|-+$/g, "") || "step";
 const firstSentence = (t: string) => (t.match(/^[^.!?]*[.!?]/)?.[0] ?? t).trim();
-/** Up to three words for the map, not ending on a filler word ("Register a new" → "Register"). */
-const FILLER = /^(a|an|the|on|to|for|with|of|and|or|any|new|your|in|by|from|whether|if)$/i;
+/**
+ * The map's label when compose didn't write one: the whole title if it fits on
+ * a map card (two short lines), else as many words as fit, not ending on a
+ * filler word ("Accept the Joint" → "Accept the Joint Developer Agreement" fits).
+ */
+const FILLER = /^(a|an|the|on|to|for|with|of|and|or|any|new|your|in|by|from|whether|if|after|before)$/i;
+const SHORT_MAX = 40;
 function shortOf(title: string): string {
-  const words = title.split(/\s+/).slice(0, 3);
+  const clean = title.replace(/\s*\([^)]*\)/g, "").trim();
+  if (clean.length <= SHORT_MAX) return clean;
+  const words: string[] = [];
+  for (const w of clean.split(/\s+/)) {
+    if ([...words, w].join(" ").length > SHORT_MAX - 4) break;
+    words.push(w);
+  }
   while (words.length > 1 && FILLER.test(words.at(-1)!.replace(/[^a-z]/gi, ""))) words.pop();
   return words.join(" ").replace(/[,;:]$/, "");
 }
@@ -83,6 +94,37 @@ function evidenceText(g: Guide, claims: Map<string, Claim>): string {
 }
 
 const bareUrl = (u: string) => u.split("?")[0].replace(/\/$/, "");
+
+/** Lower-case words, punctuation-free, for "does the source say this?" checks. */
+const words = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+const STOPWORDS = new Set(["the", "a", "an", "and", "or", "to", "of", "in", "on", "for", "your", "you", "with", "is", "it", "that", "this", "see", "will", "be"]); // prettier-ignore
+
+/**
+ * A console path is kept only if every part of it ("Settings › Developer
+ * settings › OAuth Apps") appears in the step's sources: the claims' text and
+ * their verbatim quotes. Exact labels come from the provider's page, never the model.
+ */
+export function pathGrounded(where: string, sourceText: string): boolean {
+  const text = words(sourceText);
+  const parts = where
+    .split(/\s*(?:›|»|>|→|\/|,)\s*/)
+    .map(words)
+    .filter(Boolean);
+  return parts.length > 0 && parts.every((p) => text.includes(p));
+}
+
+/** "You should see …" is kept only if most of its words (three or more) come from the step's sources. */
+export function expectGrounded(expect: string, sourceText: string): boolean {
+  const text = new Set(words(sourceText).split(" "));
+  const own = words(expect)
+    .split(" ")
+    .filter((w) => w.length > 2 && !STOPWORDS.has(w));
+  return own.length >= 2 && own.filter((w) => text.has(w)).length / own.length >= 0.7;
+}
 
 /** The OAuth block for generated code, only when both endpoints and the first call are backed by the evidence. */
 function oauthFrom(
@@ -250,11 +292,13 @@ export function toTimeline(g: Guide, compose?: ComposeOutput): LabGuide | null {
       .filter((cl) => claims.has(cl.id) && !used.has(cl.id))
       .filter((cl, i, all) => all.findIndex((x) => x.id === cl.id) === i);
     for (const cl of stepClaims) used.add(cl.id);
+    // Exact labels and "you should see" only when this step's sources say them (g1).
+    const sourceText = stepClaims.flatMap((cl) => [cl.text, ...cl.sources.map((x) => x.quote)]).join("\n");
     const actions = c?.actions.length
       ? c.actions.map((a) => ({
           do: a.do,
-          ...(a.where ? { where: a.where } : {}),
-          ...(a.expect ? { expect: a.expect } : {}),
+          ...(a.where && pathGrounded(a.where, sourceText) ? { where: a.where } : {}),
+          ...(a.expect && expectGrounded(a.expect, sourceText) ? { expect: a.expect } : {}),
         }))
       : src.actions.map((a) => ({ do: a }));
     const why = c?.why || (stepClaims[0] ? firstSentence(stepClaims[0].text) : src.title);

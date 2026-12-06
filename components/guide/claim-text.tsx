@@ -1,4 +1,5 @@
 import type { Claim } from "@/lib/schema/guide";
+import { quoteLink } from "@/lib/text-fragment";
 import { TagChip } from "./tag-chip";
 
 const STATUS: Record<Exclude<Claim["check"]["status"], "confirmed">, { label: string; className: string }> = {
@@ -11,9 +12,19 @@ const STATUS: Record<Exclude<Claim["check"]["status"], "confirmed">, { label: st
  * One claim: text, basis, evidence tag, sources and self-check status.
  * Every claim shown on the site goes through this component, so no claim is
  * shown without its tag (M4 acceptance). Sources open in a native
- * <details>, so they work without JavaScript and with the keyboard.
+ * <details>, so they work without JavaScript and with the keyboard; each link
+ * opens the source at the quoted words (lib/text-fragment.ts).
  */
-export function ClaimText({ claim, as: Tag = "span" }: { claim: Claim; as?: "span" | "p" | "div" }) {
+export function ClaimText({
+  claim,
+  as: Tag = "span",
+  sourceChangedOn,
+}: {
+  claim: Claim;
+  as?: "span" | "p" | "div";
+  /** Set when the weekly source check found the quote gone from its page (lib/health/quotes.ts). */
+  sourceChangedOn?: string;
+}) {
   const status = claim.check.status === "confirmed" ? null : STATUS[claim.check.status];
   return (
     <Tag
@@ -29,6 +40,14 @@ export function ClaimText({ claim, as: Tag = "span" }: { claim: Claim; as?: "spa
           {claim.check.note ? `: ${claim.check.note}` : ""})
         </span>
       )}
+      {sourceChangedOn && (
+        <span
+          className="ml-1.5 rounded bg-amber-100 px-1 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200"
+          title={`On ${sourceChangedOn}, the quoted words were no longer on the source page. Check the source before relying on this.`}
+        >
+          source changed since checked
+        </span>
+      )}
       {claim.sources.length > 0 && (
         <details className="group mt-1 text-xs [&:not([open])]:inline [&:not([open])]:ml-1.5">
           <summary className="inline cursor-pointer list-none rounded text-muted-foreground underline decoration-dotted underline-offset-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
@@ -38,7 +57,8 @@ export function ClaimText({ claim, as: Tag = "span" }: { claim: Claim; as?: "spa
             {claim.sources.map((s, i) => (
               <li key={`${i}-${s.url}`}>
                 <a
-                  href={s.url}
+                  href={quoteLink(s.url, s.quote)}
+                  title="Opens the source at this quote"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-medium text-foreground underline underline-offset-2 break-words"

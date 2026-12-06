@@ -195,8 +195,42 @@ describe("Gmail is unchanged by the lab-2 format (golden file)", () => {
         label,
       ).toEqual(p.steps);
       expect(summarize(g, a), label).toEqual(p.summary);
-      expect(keyFigures(g, a), label).toEqual(p.figures);
+      // The golden file predates the "estimate" mark; the figures themselves must not change.
+      expect(
+        keyFigures(g, a).map((f) => {
+          const copy = { ...f };
+          delete copy.estimate;
+          return copy;
+        }),
+        label,
+      ).toEqual(p.figures);
     }
+  });
+
+  it("marks a figure as an estimate only when most of its time is estimated", () => {
+    const steps = g.phases.flatMap((p) => p.steps);
+    const allEstimated = {
+      ...g,
+      phases: g.phases.map((p) => ({
+        ...p,
+        steps: p.steps.map((s) => ({ ...s, time: { ...s.time, basis: "Estimate, not measured: x" } })),
+      })),
+    };
+    const none = {
+      ...g,
+      phases: g.phases.map((p) => ({
+        ...p,
+        steps: p.steps.map((s) => ({ ...s, time: { ...s.time, basis: "Measured in the hands-on run" } })),
+      })),
+    };
+    expect(steps.length).toBeGreaterThan(0);
+    const a = answersOf("personal", "public", ["https://www.googleapis.com/auth/gmail.send"]);
+    expect(
+      keyFigures(allEstimated, a)
+        .slice(0, 2)
+        .every((f) => f.estimate),
+    ).toBe(true);
+    expect(keyFigures(none, a).some((f) => f.estimate)).toBe(false);
   });
 
   it("generates byte-identical code and drafts", () => {

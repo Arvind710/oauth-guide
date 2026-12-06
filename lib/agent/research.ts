@@ -52,8 +52,8 @@ export async function research(model: ModelClient, r: ResolveOutput, inputs: Inp
       },
     ]),
     runPass(model, "research.b", RESEARCH_B_SYSTEM, user, [
-      { type: "web_search_20260318", name: "web_search", max_uses: 4 },
-      { type: "web_fetch_20260318", name: "web_fetch", max_uses: 2 },
+      { type: "web_search_20260318", name: "web_search", max_uses: 5 },
+      { type: "web_fetch_20260318", name: "web_fetch", max_uses: 3 },
     ]),
   ]);
   const ok = passes.flatMap((p) => (p.status === "fulfilled" ? [p.value] : []));

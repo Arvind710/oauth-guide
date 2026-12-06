@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, FlaskConical, Loader2, MessageSquare, Send, Trash2, Undo2, X } from "lucide-react";
+import { AlertTriangle, FlaskConical, Loader2, MessageSquare, Paperclip, Send, Trash2, Undo2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Cited, DraftBox } from "@/components/copilot/copilot-panel";
 import { TagChip } from "@/components/guide/tag-chip";
@@ -74,8 +74,10 @@ export function LabCopilotPanel() {
   itemsRef.current = items;
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
+  /** The step attached as context, like a file in a chat: optional, and removable. */
   const [picked, setPicked] = useState<string | undefined>();
-  const stepId = picked ?? current;
+  const [choosing, setChoosing] = useState(false);
+  const stepId = picked;
   const listRef = useRef<HTMLOListElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -84,7 +86,7 @@ export function LabCopilotPanel() {
     for (const p of stepsFor(guide, choice)) for (const s of p.steps) m.set(s.id, p.kind);
     return m;
   }, [guide, choice]);
-  const at = steps.find((s) => s.id === stepId);
+  const at = steps.find((s) => s.id === (stepId ?? current));
 
   const save = (next: Item[]) => {
     itemsRef.current = next.slice(-KEEP);
@@ -288,35 +290,10 @@ export function LabCopilotPanel() {
     [lab.registerCopilot], // eslint-disable-line react-hooks/exhaustive-deps -- stable callback
   );
 
-  const picks = starters(stepId ? phaseOf.get(stepId) : undefined, at, !!guide.oauth, guide.drafts.length > 0);
+  const picks = starters(at ? phaseOf.get(at.id) : undefined, at, !!guide.oauth, guide.drafts.length > 0);
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3 text-sm">
-      <div className="space-y-1">
-        <label
-          htmlFor="lab-copilot-at"
-          className="block text-xs font-semibold tracking-wide text-muted-foreground uppercase"
-        >
-          Which step are you on?
-        </label>
-        <select
-          id="lab-copilot-at"
-          value={stepId ?? ""}
-          onChange={(e) => {
-            setPicked(e.target.value || undefined);
-            if (e.target.value) goTo(e.target.value);
-          }}
-          className="h-9 w-full rounded-md border bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring"
-        >
-          {steps.map((s, i) => (
-            <option key={s.id} value={s.id}>
-              {i + 1}. {s.short}
-              {done.includes(s.id) ? " (done)" : s.id === current ? " (next to do)" : ""}
-            </option>
-          ))}
-        </select>
-      </div>
-
       <ol ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto" aria-live="polite">
         {items.length === 0 && (
           <li className="text-muted-foreground">
@@ -359,6 +336,55 @@ export function LabCopilotPanel() {
           ))}
         </div>
       )}
+
+      <div className="flex flex-wrap items-center gap-1.5 text-xs">
+        {stepId ? (
+          <span className="inline-flex max-w-full items-center gap-1 rounded-md border bg-muted/50 py-0.5 pr-0.5 pl-2">
+            <Paperclip aria-hidden="true" className="size-3 shrink-0" />
+            <span className="truncate">
+              Step {number.get(stepId)}: {steps.find((s) => s.id === stepId)?.short}
+            </span>
+            <button
+              type="button"
+              onClick={() => setPicked(undefined)}
+              className="rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              aria-label="Remove the step from the question"
+            >
+              <X aria-hidden="true" className="size-3" />
+            </button>
+          </span>
+        ) : choosing ? (
+          <select
+            autoFocus
+            aria-label="Add a step to your question"
+            defaultValue=""
+            onChange={(e) => {
+              if (e.target.value) setPicked(e.target.value);
+              setChoosing(false);
+            }}
+            onBlur={() => setChoosing(false)}
+            className="h-7 max-w-full rounded-md border bg-background px-1.5 text-xs focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <option value="" disabled>
+              Choose a step…
+            </option>
+            {steps.map((s, i) => (
+              <option key={s.id} value={s.id}>
+                {i + 1}. {s.short}
+                {done.includes(s.id) ? " (done)" : s.id === current ? " (next to do)" : ""}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setChoosing(true)}
+            className="inline-flex items-center gap-1 rounded-md border border-dashed px-2 py-0.5 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <Paperclip aria-hidden="true" className="size-3" /> Add a step (optional)
+          </button>
+        )}
+      </div>
 
       <form
         onSubmit={(e) => {
@@ -565,8 +591,9 @@ const subscribeXl = (fn: () => void) => {
 };
 
 /**
- * Right column at xl; a bottom sheet below that, opened by the button or by
- * "Ask the copilot". Exactly one panel is mounted, so a request is sent once.
+ * Right column at xl; a bottom sheet below that. Opened from the site
+ * header's "Ask the copilot", a step's "Stuck?" or the guide's "Ask a
+ * question". Exactly one panel is mounted, so a request is sent once.
  */
 export function LabCopilotDock() {
   const { copilotOpen, setCopilotOpen } = useLab();
@@ -599,11 +626,6 @@ export function LabCopilotDock() {
     );
   return (
     <div className="fixed right-4 bottom-4 z-40">
-      {!copilotOpen || !xl ? (
-        <Button className="rounded-full shadow-lg" onClick={() => setCopilotOpen(true)}>
-          <MessageSquare aria-hidden="true" className="size-4" /> Ask the copilot
-        </Button>
-      ) : null}
       {!xl && (
         <Sheet open={copilotOpen} onOpenChange={setCopilotOpen}>
           <SheetContent side="bottom" className="h-[80vh] p-4">

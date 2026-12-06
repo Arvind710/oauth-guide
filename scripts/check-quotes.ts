@@ -11,36 +11,11 @@ import path from "node:path";
 import { collectClaims } from "@/lib/rules/claims";
 import { LabGuide } from "@/lib/schema/guide-v2";
 import { Guide } from "@/lib/schema/guide";
+import { normaliseText, quotePresent } from "@/lib/health/quotes";
+
+export { normaliseText, quotePresent };
 
 const LIBRARY = ["gmail", "github", "notion", "outlook", "shopify"];
-
-/** Lower-case, entity- and markup-free, punctuation-insensitive text for substring checks. */
-export function normaliseText(s: string): string {
-  return s
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Number(d)))
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&gt;/g, ">")
-    .replace(/&lt;/g, "<")
-    .replace(/&quot;|&#34;|&ldquo;|&rdquo;|[“”]/g, '"')
-    .replace(/&#39;|&apos;|&rsquo;|&lsquo;|[‘’]/g, "'")
-    .replace(/[*_`]/g, "")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .toLowerCase()
-    .trim();
-}
-
-/** A quote counts as present if any 8-word window of it appears (tolerates elisions and table markup). */
-export function quotePresent(quote: string, page: string): boolean {
-  const q = normaliseText(quote).split(" ").filter(Boolean);
-  if (q.length === 0) return true;
-  if (q.length <= 8) return page.includes(q.join(" "));
-  for (let i = 0; i + 8 <= q.length; i += 2) if (page.includes(q.slice(i, i + 8).join(" "))) return true;
-  return false;
-}
 
 export type QuoteStatus = "present" | "missing" | "unreadable" | "skipped";
 

@@ -72,7 +72,7 @@ describe("Lab page, round 3", () => {
     expect(out).toContain("Let your users connect their Gmail to your app");
     expect(out).toContain("make your first Gmail API call");
     expect(out).toContain("You need a Google account");
-    expect(out).toContain("Start at step 1");
+    expect(out).not.toContain("Start at step 1"); // removed (review 2026-12-07); "Continue at step N" once started
   });
 
   it("puts the three ways to use the page next to each other", () => {
@@ -93,13 +93,13 @@ describe("Lab page, round 3", () => {
   it("drops our own words: no “prototype”, no “path” for the reader", () => {
     const text = page().replace(/<[^>]+>/g, " ");
     expect(text).not.toMatch(/prototype|new guide format/i);
-    expect(text).not.toMatch(/\byour path\b|path picker|at a glance/i);
+    expect(text).not.toMatch(/\byour path\b|path picker/i);
   });
 
   it("explains each section before the steps", () => {
     const out = page();
     expect(out).toContain("Start here: three questions about your app");
-    expect(out).toContain("Your steps on one map");
+    expect(out).toContain("Your guide at a glance");
     expect(out).toContain("Point at or tap a step for details.");
     expect(out).toContain("Have these ready");
     expect(out).toContain("Your app&#x27;s details");
@@ -109,7 +109,8 @@ describe("Lab page, round 3", () => {
     const out = page();
     expect(out).toContain('aria-label="Close On this page"');
     expect(out).not.toContain('aria-label="Guide copilot"');
-    expect(out).toContain("Ask the copilot");
+    // Opened from the site header's "Ask the copilot" or the guide's "Ask a question"; no floating button.
+    expect(out).toContain("Ask a question");
   });
 
   it("keeps the key to the map's symbols on the page", () => {
@@ -123,8 +124,11 @@ describe("Lab page, round 3", () => {
     expect(out).not.toMatch(/>How<\/a>/);
   });
 
-  it("asks for the app's details while they are still the examples", () => {
-    expect(page()).toContain("These are examples.");
+  it("folds the app's details to one line, marked as examples until changed", () => {
+    const out = page();
+    expect(out).toContain("examples");
+    expect(out).toContain("Add yours");
+    expect(out).not.toContain("Type these once.");
   });
 });
 

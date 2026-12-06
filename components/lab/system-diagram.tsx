@@ -28,7 +28,6 @@ export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Answ
   const number = new Map(all.map((s, i) => [s.id, i + 1]));
 
   const span = phases.flatMap((p, i) => {
-    if (p.kind === "ongoing") return [];
     const active = p.steps.reduce<[number, number]>(
       (a, s) => [a[0] + s.time.activeMin[0], a[1] + s.time.activeMin[1]],
       [0, 0],
@@ -42,28 +41,23 @@ export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Answ
     ];
   });
   const totalDays = span.reduce((n, s) => n + s.days, 0) || 1;
+  // A "start now" phase runs alongside the phases up to launch: name them from the guide, not a fixed range.
+  const main = span.filter((s) => s.kind === "core" || s.kind === "launch").map((s) => s.n);
+  const alongside = main.length > 1 ? `${main[0]}–${main.at(-1)}` : String(main[0] ?? "");
 
   return (
     <section aria-labelledby="diagram-h" className="space-y-5">
       <div>
         <h2 id="diagram-h" className="text-xl font-semibold">
-          Your steps on one map
+          Your guide at a glance
         </h2>
         <p className="text-sm text-muted-foreground">
           Who does each step, how long it takes, and where people get stuck. Point at or tap a step for details.
         </p>
       </div>
 
-      {sum.ongoing.activeMin[1] > 0 && (
-        <p className="text-sm text-muted-foreground">
-          After launch: {fmtMinutes(sum.ongoing.activeMin)} of upkeep
-          {sum.ongoing.waitDays[1] ? `, and ${fmtDays(sum.ongoing.waitDays)} of waiting` : ""} (phase{" "}
-          {phases.findIndex((p) => p.kind === "ongoing") + 1}: {phases.find((p) => p.kind === "ongoing")?.title}).
-        </p>
-      )}
-
       <div>
-        <p className="mb-1.5 text-sm font-medium">Where the calendar time goes, start to launch</p>
+        <p className="mb-1.5 text-sm font-medium">Where the time goes, from start to running in production</p>
         <div
           className="flex h-9 w-full overflow-hidden rounded-md border"
           role="img"
@@ -77,15 +71,18 @@ export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Answ
               style={{ flexGrow: Math.max(s.days / totalDays, 0.05) }}
               className={cn(
                 "flex min-w-0 basis-0 items-center justify-center border-r px-1 text-[11px] font-semibold last:border-r-0",
-                s.wait[1] > 0
-                  ? "bg-sky-200 text-sky-950 dark:bg-sky-900 dark:text-sky-50"
-                  : i % 2
-                    ? "bg-muted"
-                    : "bg-muted/60",
+                s.kind === "ongoing"
+                  ? "border-l-2 border-l-foreground/40 bg-[repeating-linear-gradient(45deg,transparent,transparent_4px,var(--color-muted)_4px,var(--color-muted)_8px)]"
+                  : s.wait[1] > 0
+                    ? "bg-sky-200 text-sky-950 dark:bg-sky-900 dark:text-sky-50"
+                    : i % 2
+                      ? "bg-muted"
+                      : "bg-muted/60",
               )}
               title={`${s.title}: ${fmtMinutes(s.active)} work, ${fmtDays(s.wait)} waiting`}
             >
               {s.n}
+              {s.kind === "ongoing" && <span className="ml-1 font-normal">after launch</span>}
             </div>
           ))}
         </div>
@@ -96,12 +93,16 @@ export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Answ
               {s.wait[1] > 0 && (
                 <span className="font-medium text-sky-800 dark:text-sky-300">, {fmtDays(s.wait)} waiting</span>
               )}
-              {s.kind === "parallel" && <span className="text-muted-foreground"> (alongside 3–4)</span>}
+              {s.kind === "parallel" && alongside && (
+                <span className="text-muted-foreground"> (alongside {alongside})</span>
+              )}
+              {s.kind === "ongoing" && <span className="text-muted-foreground"> (after launch, recurring)</span>}
             </li>
           ))}
         </ol>
         <p className="mt-1 text-xs text-muted-foreground">
-          Widths use the upper estimates, counting a working day as 6 hours. Blue is waiting on someone else.
+          Widths use the upper estimates, counting a working day as 6 hours. Blue is waiting on someone else; striped is
+          upkeep after launch.
         </p>
       </div>
 

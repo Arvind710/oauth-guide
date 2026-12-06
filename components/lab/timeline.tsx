@@ -57,6 +57,7 @@ function Step({ step }: { step: LabStep }) {
     confirm,
     current,
     helpWith,
+    sourceChanged,
   } = useLab();
   const n = number.get(step.id)!;
   const done = doneIds.includes(step.id);
@@ -113,15 +114,27 @@ function Step({ step }: { step: LabStep }) {
           </span>
         )}
         {open && <span className="rounded-full border px-2 py-0.5">effort: {step.effort}</span>}
-        <label className="ml-auto inline-flex cursor-pointer items-center gap-1.5">
-          <input
-            type="checkbox"
-            checked={done}
-            onChange={() => toggleDone(step.id)}
-            className="size-4 accent-emerald-600"
-          />
-          Done
-        </label>
+        <span className="ml-auto inline-flex items-center gap-3">
+          {open && !done && (
+            <button
+              type="button"
+              onClick={() => helpWith(step.id)}
+              className="inline-flex items-center gap-1 rounded px-1 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <LifeBuoy className="size-3.5" aria-hidden="true" /> Stuck?
+            </button>
+          )}
+          <label className="inline-flex cursor-pointer items-center gap-1.5">
+            <input
+              type="checkbox"
+              checked={done}
+              // Ticking the step you're on moves you to the next one; any other tick just records it.
+              onChange={() => (!done && step.id === current ? confirm(step.id) : toggleDone(step.id))}
+              className="size-4 accent-emerald-600"
+            />
+            Done
+          </label>
+        </span>
       </div>
       {open && (
         <div id={bodyId} className="pl-5">
@@ -241,41 +254,39 @@ function Step({ step }: { step: LabStep }) {
             <details className="mt-3 max-w-prose text-sm" open={step.claims.some((c) => c.tag === "?")}>
               <summary className="cursor-pointer text-muted-foreground">
                 Evidence ({step.claims.length}): {[...new Set(step.claims.map((c) => c.tag))].join(" · ")}
+                {step.claims.some((c) => sourceChanged.ids.has(c.id)) && (
+                  <span className="ml-2 rounded bg-amber-100 px-1 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+                    a source has changed
+                  </span>
+                )}
               </summary>
               <ul className="mt-2 space-y-2 border-l-2 pl-3">
                 {step.claims.map((c) => (
                   <li key={c.id}>
-                    <ClaimText claim={c} />
+                    <ClaimText
+                      claim={c}
+                      {...(sourceChanged.ids.has(c.id) && sourceChanged.checkedOn
+                        ? { sourceChangedOn: sourceChanged.checkedOn }
+                        : {})}
+                    />
                   </li>
                 ))}
               </ul>
             </details>
           )}
 
-          <div className="mt-4 flex max-w-prose flex-wrap items-center gap-2 rounded-md border bg-muted/30 p-2 text-sm">
-            {done ? (
-              <span className="text-emerald-700 dark:text-emerald-400">Done.</span>
-            ) : expect ? (
-              <>
-                <span className="w-full text-xs text-muted-foreground">Did it work? You should see: {f(expect)}</span>
-                <Button type="button" size="sm" onClick={() => confirm(step.id)}>
-                  Yes, I see that
-                </Button>
-                <Button type="button" size="sm" variant="outline" onClick={() => helpWith(step.id)}>
-                  No, something else
-                </Button>
-              </>
-            ) : (
-              <>
-                <Button type="button" size="sm" onClick={() => confirm(step.id)}>
-                  Mark done and go to the next step
-                </Button>
-                <Button type="button" size="sm" variant="outline" onClick={() => helpWith(step.id)}>
-                  <LifeBuoy aria-hidden="true" /> Stuck?
-                </Button>
-              </>
-            )}
-          </div>
+          {/* A check, not a second Done: only steps that say what you should see ask "Did it work?". */}
+          {expect && !done && (
+            <div className="mt-4 flex max-w-prose flex-wrap items-center gap-2 rounded-md border bg-muted/30 p-2 text-sm">
+              <span className="w-full text-xs text-muted-foreground">Did it work? You should see: {f(expect)}</span>
+              <Button type="button" size="sm" onClick={() => confirm(step.id)}>
+                Yes, I see that
+              </Button>
+              <Button type="button" size="sm" variant="outline" onClick={() => helpWith(step.id)}>
+                No, something else
+              </Button>
+            </div>
+          )}
         </div>
       )}
     </li>

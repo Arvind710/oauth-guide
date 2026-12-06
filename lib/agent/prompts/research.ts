@@ -23,14 +23,16 @@ export const RESEARCH_A_SYSTEM = `${SHARED_RULES}
 
 Your task (pass A, official documentation): find what a developer must do to create an OAuth app for the given product and get it approved for each audience: testing (only themselves and a few testers), private (their own organisation or a known customer) and public (any user). Start by fetching the official docs URL you are given, then follow official pages.
 Topics: ${OFFICIAL_TOPICS.join(", ")}. Budget: at most 2 searches and 5 fetches; pick the pages most likely to cover several topics. 15 to 30 notes is typical.
+For "registration", fetch the provider's own page that walks through creating or registering an app, and keep one note per screen: the menu path to it, the exact button and field labels, and what the page says appears afterwards (for example, a client ID), each quoted word for word. Developers follow these notes click by click.
 For "tokens", keep the exact authorize and token endpoint URLs, whether PKCE is supported, and one simple API URL that returns the signed-in user, each quoted from the page, so working code can be generated from them.
 
 ${OUTPUT}`;
 
 export const RESEARCH_B_SYSTEM = `${SHARED_RULES}
 
-Your task (pass B, gaps): official documentation rarely states how long app review takes, what it costs, why apps get rejected and what blocks developers in practice. Search developer forums, issue trackers, community Q&A and blogs for these, for the given product's OAuth app registration and review. Prefer recent, specific first-hand reports; skip generic SEO pages.
-Topics: ${GAP_TOPICS.join(", ")}. Budget: at most 4 searches and 2 fetches; 5 to 15 notes is typical.
+Your task (pass B, gaps): official documentation rarely states how long app review takes, what it costs, why apps get rejected and what blocks developers in practice. Search developer forums, issue trackers, community Q&A (Stack Overflow, the provider's own community forum, GitHub issues) and blogs for these, for the given product's OAuth app registration, consent, token exchange and review. Prefer recent, specific first-hand reports; skip generic SEO pages.
+For "errors": the exact error messages developers hit while setting up, connecting or exchanging tokens, each with the fix that worked for them, quoted. Use reports from the last two years; put the report's month and year in the fact ("reported March 2026: …"). Forums are for problems and fixes, not for the order of steps: don't take setup steps from them.
+Topics: ${GAP_TOPICS.join(", ")}. Budget: at most 5 searches and 3 fetches; 5 to 20 notes is typical.
 
 ${OUTPUT}`;
 

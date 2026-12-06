@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { cleanAnswers, currentStep, stepsFor, type Answers } from "@/lib/lab/path";
 import { cleanInputs, fillValues, type Filled, type LabInputs } from "@/lib/lab/templates";
 import type { LabGuide, LabStep } from "@/lib/schema/guide-v2";
+import { registerCopilotOpener } from "@/components/site/copilot-bridge";
 import { usePersistent } from "./use-persistent";
 
 /**
@@ -30,6 +31,8 @@ interface LabState {
   /** The reader's answers to the guide's questions, with the derived rating. */
   choice: Answers;
   setChoice: (a: Answers) => void;
+  /** The reader has answered (or kept) the questions before, in this browser. */
+  answered: boolean;
   inputs: LabInputs;
   setInputs: (i: LabInputs) => void;
   /** Values for {{placeholders}}: the inputs plus derived values and the chosen scopes. */
@@ -60,6 +63,8 @@ interface LabState {
   setTocOpen: (open: boolean) => void;
   /** A link that restores this progress on another device. */
   shareUrl: () => string;
+  /** Claims whose quoted source no longer has the quote, and when that was checked. */
+  sourceChanged: { ids: ReadonlySet<string>; checkedOn: string | null };
 }
 
 const Ctx = createContext<LabState | null>(null);
@@ -128,6 +133,31 @@ export function LabProvider({
     if (next) scrollTo(next);
   };
 
+  // The last source check: which quotes are no longer on their pages (f1). Fetched here so pages stay static.
+  const [sourceChanged, setSourceChanged] = useState<LabState["sourceChanged"]>({
+    ids: new Set(),
+    checkedOn: null,
+  });
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/guides/${guide.slug}/health`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((h: { checkedOn: string | null; changed: string[] } | null) => {
+        if (live && h?.checkedOn) setSourceChanged({ ids: new Set(h.changed), checkedOn: h.checkedOn });
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [guide.slug]);
+
+  // The site header's "Ask the copilot" opens this page's copilot.
+  const uiRef = useRef(ui);
+  useEffect(() => {
+    uiRef.current = ui;
+  });
+  useEffect(() => registerCopilotOpener(() => setUi({ ...uiRef.current, copilot: true })), [setUi]);
+
   // A progress link (?done=a,b) restores progress once, then the URL is cleaned.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -168,8 +198,10 @@ export function LabProvider({
   }
 
   const value: LabState = {
+    sourceChanged,
     guide,
     choice,
+    answered: storedAnswers !== NOTHING_STORED,
     // The rating is derived, so only the answers themselves are stored.
     setChoice: (a) => setStored(Object.fromEntries(Object.entries(a).filter(([k]) => k !== "rating"))),
     inputs,

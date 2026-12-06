@@ -24,4 +24,7 @@ export const keys = {
   errorIndex: (normalisedError: string) => `err:${normalisedError}`,
   /** Set of JSON {error, slug, version, claimId}: the corpus for fuzzy error lookup (A23). */
   errorCorpus: "err:all",
+  /** Last source check of a guide (lib/health/quotes.ts), and the weekly lock that limits it. */
+  quoteHealth: (slug: string) => `health:quotes:${slug}`,
+  quoteHealthLock: (slug: string) => `health:quotes:${slug}:lock`,
 } as const;

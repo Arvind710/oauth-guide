@@ -83,7 +83,8 @@ describe("toTimeline with compose", () => {
   it("uses compose's instructions; an uncited time stays an estimate; unknown claim IDs are dropped", () => {
     const t = toTimeline(g, { ...base, steps: [step({})] })!;
     const s = steps(t).find((x) => x.id === reg.id)!;
-    expect(s.actions[0]).toMatchObject({ do: "Open OAuth Apps and click New OAuth App", expect: "A client ID" });
+    expect(s.actions[0]).toMatchObject({ do: "Open OAuth Apps and click New OAuth App" });
+    expect(s.actions[0].expect).toBeUndefined(); // not in the step's sources: dropped (g1)
     expect(s.time).toMatchObject({ activeMin: [5, 10], basis: "Estimate, not measured: a short web form" });
     expect(s.claims.map((c) => c.id)).not.toContain("made-up-id");
     expect(t.headline).toBe(base.headline);
@@ -109,7 +110,9 @@ describe("toTimeline with compose", () => {
   };
 
   it("leaves code out when an endpoint isn't in the evidence", () => {
-    expect(toTimeline(g, { ...base, oauth })!.oauth).toBeUndefined();
+    // URLs no source can contain, so the test doesn't depend on what the recorded research found.
+    const unseen = { ...oauth, authorize: "https://auth.example.invalid/authorize" };
+    expect(toTimeline(g, { ...base, oauth: unseen })!.oauth).toBeUndefined();
   });
 
   it("generates code without a first call when only the endpoints are grounded", () => {
@@ -118,7 +121,10 @@ describe("toTimeline with compose", () => {
       ...grounded.sections.steps[0].claims[0],
       text: "Exchange the code at https://github.com/login/oauth/access_token.",
     };
-    const t = toTimeline(grounded, { ...base, oauth })!;
+    const t = toTimeline(grounded, {
+      ...base,
+      oauth: { ...oauth, firstCall: { ...oauth.firstCall, url: "https://api.example.invalid/me" } },
+    })!;
     expect(t.oauth?.firstCall).toBeUndefined();
     const code = codeArtifacts(t, {
       values: { appName: "A", redirectUri: "http://localhost:8787/oauth/callback" },
@@ -137,5 +143,17 @@ describe("toTimeline with compose", () => {
     const t = toTimeline(grounded, { ...base, oauth })!;
     expect(t.oauth).toMatchObject({ authorize: oauth.authorize, token: oauth.token, pkce: true });
     expect(steps(t).some((s) => s.artifacts.includes("code"))).toBe(true);
+  });
+});
+
+describe("exact labels only from the sources (g1)", () => {
+  const src =
+    'Open Settings, then Developer settings, then OAuth Apps. Click "New OAuth App". The app page shows your Client ID.';
+  it("keeps a console path whose every part is in the sources", async () => {
+    const { pathGrounded, expectGrounded } = await import("@/lib/agent/to-timeline");
+    expect(pathGrounded("Settings › Developer settings › OAuth Apps", src)).toBe(true);
+    expect(pathGrounded("Settings › Applications › OAuth Apps", src)).toBe(false);
+    expect(expectGrounded("The app page shows your Client ID", src)).toBe(true);
+    expect(expectGrounded("A green banner says the app was created", src)).toBe(false);
   });
 });
