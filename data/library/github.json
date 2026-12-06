@@ -10,14 +10,8 @@
     "authType": "oauth2",
     "assumption": "I assumed you mean GitHub (github.com) and its REST API for user-level access. GitHub offers two ways to build this: OAuth apps and GitHub Apps. I picked the OAuth app docs because they describe the authorization-code (web application) flow directly. I did not search GitHub Apps docs.",
     "alternatives": [
-      {
-        "label": "GitHub Apps (fine-grained, installable apps)",
-        "query": "GitHub Apps"
-      },
-      {
-        "label": "GitHub Enterprise Server",
-        "query": "GitHub Enterprise Server OAuth"
-      }
+      { "label": "GitHub Apps (fine-grained, installable apps)", "query": "GitHub Apps" },
+      { "label": "GitHub Enterprise Server", "query": "GitHub Enterprise Server OAuth" }
     ]
   },
   "inputs": {
@@ -612,14 +606,14 @@
               {
                 "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
                 "title": "Creating an OAuth app",
-                "retrievedAt": "2026-12-05",
-                "quote": "**Expire user access tokens** is enabled by default."
+                "retrievedAt": "2026-12-06",
+                "quote": "If Expire user access tokens is available, it is enabled by default."
               }
             ],
-            "lastChecked": "2026-12-05",
+            "lastChecked": "2026-12-06",
             "check": {
               "status": "corrected",
-              "note": "The official docs say you can uncheck Expire user access tokens if your code can't handle refresh tokens yet, so handling them is not mandatory."
+              "note": "The official docs say you can uncheck Expire user access tokens if your code can't handle refresh tokens yet, so handling them is not mandatory. Reviewed 2026-12-06: GitHub reworded the sentence; same meaning. Re-quoted."
             }
           }
         ]
@@ -921,12 +915,15 @@
               {
                 "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
                 "title": "Creating an OAuth app",
-                "retrievedAt": "2026-12-05",
-                "quote": "**Expire user access tokens** is enabled by default."
+                "retrievedAt": "2026-12-06",
+                "quote": "If Expire user access tokens is available, it is enabled by default."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: GitHub reworded the sentence; same meaning. Re-quoted."
+            }
           },
           {
             "id": "s-device-flow",
@@ -1841,12 +1838,15 @@
               {
                 "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
                 "title": "Creating an OAuth app",
-                "retrievedAt": "2026-12-05",
-                "quote": "**Expire user access tokens** is enabled by default."
+                "retrievedAt": "2026-12-06",
+                "quote": "If Expire user access tokens is available, it is enabled by default."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: GitHub reworded the sentence; same meaning. Re-quoted."
+            }
           }
         ]
       },
@@ -2115,40 +2115,26 @@
           "topic": "prerequisites",
           "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
         },
-        {
-          "topic": "review",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
+        { "topic": "review", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
         {
           "topic": "admin_gate",
           "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
         },
-        {
-          "topic": "scopes",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
+        { "topic": "scopes", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
         {
           "topic": "test_mode",
           "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
         },
-        {
-          "topic": "errors",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
+        { "topic": "errors", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
         {
           "topic": "consent_screen",
           "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
         },
-        {
-          "topic": "cost",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
-        {
-          "topic": "wait",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        }
+        { "topic": "cost", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
+        { "topic": "wait", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." }
       ]
-    }
+    },
+    "followUps": []
   },
   "probes": [
     {
@@ -2202,13 +2188,7 @@
       "draft": "claude-sonnet-5-5",
       "selfcheck": "claude-opus-5-5"
     },
-    "stageTimingsMs": {
-      "resolve": 8861,
-      "probes": 1992,
-      "research": 45486,
-      "draft": 34354,
-      "selfcheck": 26184
-    },
+    "stageTimingsMs": { "resolve": 8861, "probes": 1992, "research": 45486, "draft": 34354, "selfcheck": 26184 },
     "tokens": { "input": 366558, "output": 29131 },
     "sourcesRead": 63,
     "partial": false,

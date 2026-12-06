@@ -1,0 +1,2858 @@
+{
+ "schemaVersion": 1,
+ "slug": "intercom",
+ "version": "01M9536AWK10Z8Z5R609ZRZTZM",
+ "origin": "live",
+ "resolved": {
+  "product": "Intercom",
+  "provider": "Intercom",
+  "devDomain": "developers.intercom.com",
+  "authType": "oauth2",
+  "assumption": "Assumed Intercom's customer messaging platform and its public REST API and Developer Hub. The docs also list regional authorization hosts: app.eu.intercom.com for the EU and app.au.intercom.com for Australia.",
+  "alternatives": []
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P5",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": false,
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-devws"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-testing",
+       "v-review-testing",
+       "v-effort-testing",
+       "v-wait-testing",
+       "v-cost-testing",
+       "v-prereq-devws"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-testing",
+      "text": "You start here when you build with a development workspace. It offers OAuth automatically: tick Use OAuth on the Authentication page in the Developer Hub.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "Each development workspace automatically gives you the option to use OAuth. To start, tick the **Use OAuth** option on your Authentication page in the Developer Hub."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/getting-started",
+        "title": "Set up a Workspace",
+        "retrievedAt": "2026-12-06",
+        "quote": "you **must** create a new development workspace to develop and publish the app."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-testing",
+      "text": "No review is documented for building and testing in the development workspace. Only members of the development workspace can authenticate until the app is approved.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://prismatic.io/docs/components/intercom/",
+        "title": "Intercom Connector",
+        "retrievedAt": "2026-12-06",
+        "quote": "Without approval, users outside the development workspace cannot authenticate. Only members of the development workspace can connect to the integration."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "Each development workspace automatically gives you the option to use OAuth. To start, tick the **Use OAuth** option on your Authentication page in the Developer Hub."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-effort-testing",
+      "text": "Tick Use OAuth, add HTTPS redirect URLs with Add redirect URL, then copy client_id and client_secret from the Basic Information page.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "Each development workspace automatically gives you the option to use OAuth. To start, tick the **Use OAuth** option on your Authentication page in the Developer Hub."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "The redirect will need to communicate over a TLS/SSL connection, so the URL will need to be over HTTPS."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "These can be found on the Basic Information page for your app in the Developer Hub."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-testing",
+       "text": "No wait is documented for testing. Using OAuth in a development workspace is available automatically.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+         "title": "Setting up OAuth",
+         "retrievedAt": "2026-12-06",
+         "quote": "Each development workspace automatically gives you the option to use OAuth. To start, tick the **Use OAuth** option on your Authentication page in the Developer Hub."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-testing",
+       "text": "Development workspaces are free.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/build-an-integration/getting-started",
+         "title": "Set up a Workspace",
+         "retrievedAt": "2026-12-06",
+         "quote": "Development workspaces are free and intended for development purposes only."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "easy",
+     "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-private",
+       "v-review-private",
+       "v-effort-private",
+       "v-wait-private",
+       "v-cost-private"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-private",
+      "text": "This stage applies to a private app that only accesses data in your own paid Intercom workspace. It can use an Access Token and does not need OAuth. An app under review is also private and only usable by you and your team.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "If you are building a private app that only needs to access the data from your paid Intercom workspace, you can use Access Tokens and do not need to set up OAuth."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "Private apps that only access your own paid workspace data **do not require a review.**"
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "During this process, your app will be **private** and can only be used by you and your team."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-private",
+      "text": "Private apps that only access your own paid workspace data do not require a review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "Private apps that only access your own paid workspace data **do not require a review.**"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-effort-private",
+      "text": "Use an Access Token as an Authorization: Bearer header. The token is issued to the teammate who installed the app or last regenerated it, so conversation access is limited by that teammate.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "If you are building a private app that only needs to access the data from your paid Intercom workspace, you can use Access Tokens and do not need to set up OAuth."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "to retrieve the admin and app information associated with the Access Token:"
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication",
+        "title": "Authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "An Access Token is issued to the teammate who installed the app on the workspace, or who last regenerated the token."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-private",
+       "text": "No wait is documented for private use, since no review is required.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+         "title": "App Review and Publishing",
+         "retrievedAt": "2026-12-06",
+         "quote": "Private apps that only access your own paid workspace data **do not require a review.**"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-private",
+       "text": "Intercom's docs give no one-off cost for private apps. It is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "recurring": {
+       "id": "v-cost-private-rec",
+       "text": "The workspace must be paid. The price of the plan is not stated in the notes, so it is unknown.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+         "title": "Setting up OAuth",
+         "retrievedAt": "2026-12-06",
+         "quote": "If you are building a private app that only needs to access the data from your paid Intercom workspace, you can use Access Tokens and do not need to set up OAuth."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "very_hard",
+     "difficultyReason": "Very hard: review required and legal-entity or partner-programme prerequisite.",
+     "facts": {
+      "reviewRequired": true,
+      "reviewKind": "review",
+      "securityAssessment": "unknown",
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-devws"
+       },
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-video"
+       },
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-testcreds"
+       },
+       {
+        "kind": "partner_programme",
+        "claimId": "v-prereq-partner"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-public",
+       "v-review-public",
+       "v-effort-public",
+       "v-wait-public",
+       "v-cost-public",
+       "v-prereq-devws",
+       "v-prereq-video",
+       "v-prereq-testcreds",
+       "v-prereq-partner"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-public",
+      "text": "Any app that any Intercom customer can install and that accesses workspace data is public. Intercom must review and approve it first. OAuth is required for a public integration that accesses other people's Intercom data.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "the Intercom team must review and approve your app before it is available to install."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "If you are building a public integration that will have access to **other peoples'** Intercom data you are required to set up OAuth."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-public",
+      "text": "Both listed and unlisted public apps must be submitted for review. Reviewers check that scopes match the app's functionality. Extra scopes may mean you must adjust and resubmit. Until approval, only members of the development workspace can authenticate (reported by a third party).",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "Both unlisted and listed apps must be submitted for review."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "If you have requested scopes outside of the current functionality, you may be asked to adjust your scopes and resubmit the app."
+       },
+       {
+        "url": "https://prismatic.io/docs/components/intercom/",
+        "title": "Intercom Connector",
+        "retrievedAt": "2026-12-06",
+        "quote": "Without approval, users outside the development workspace cannot authenticate. Only members of the development workspace can connect to the integration."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-effort-public",
+      "text": "Set up OAuth first, then submit from the Test and publish section of the Developer Hub. The final step is the app description and end-to-end video on the Submit for a review page. App names must not contain Intercom, must be 40 characters or fewer and unique in the store. Changes to an approved app need re-approval.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "Once you've finished developing your public app and have successfully set up OAuth, you can submit your app for review"
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "fill in the app description and end-to-end video sections on the \"Submit for a review\" page."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/listing-your-app",
+        "title": "Listing your App",
+        "retrievedAt": "2026-12-06",
+        "quote": "Your app cannot contain the name \"Intercom\" and will not be approved if it is submitted with it included"
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "if you need to make any changes in the future the app will need to be re-approved by the Intercom team."
+       }
+      ],
+      "basis": "Intercom's listing and review pages for the 40-character limit",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-public",
+       "text": "Intercom states review can take up to seven business days, including resubmissions. An older blog post gave 5-10 working days for a previous process, so treat it as dated.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+         "title": "App Review and Publishing",
+         "retrievedAt": "2026-12-06",
+         "quote": "it can take up to seven business days for review."
+        },
+        {
+         "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+         "title": "App Review and Publishing",
+         "retrievedAt": "2026-12-06",
+         "quote": "it can take up to seven business days for review"
+        },
+        {
+         "url": "https://medium.com/@cathal.horan/making-it-easier-to-integrate-with-intercom-f69d51028fb4",
+         "title": "Making it easier to integrate with Intercom",
+         "retrievedAt": "2026-12-06",
+         "quote": "We’ll review your application, and let you know if OAuth has been approved. This is usually within 5–10 working days."
+        }
+       ],
+       "basis": "Intercom's review page; dated blog post for the older figure",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "lowDays": 7,
+      "highDays": 7,
+      "unknown": false
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-public",
+       "text": "Intercom's docs state no fee for app review. Treat it as unconfirmed. Development workspaces are free.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/build-an-integration/getting-started",
+         "title": "Set up a Workspace",
+         "retrievedAt": "2026-12-06",
+         "quote": "Development workspaces are free and intended for development purposes only."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Start now: Create a development workspace and set up OAuth.",
+     "S1": "Start now: Create a development workspace and set up OAuth.",
+     "S1a": "Start now: Create a development workspace and set up OAuth.",
+     "S1b": "Start now: Create a development workspace and set up OAuth.",
+     "S2": "Start now: Create a development workspace and set up OAuth.",
+     "S3": "Start now: Create a development workspace and set up OAuth.",
+     "S4": "Start now: Create a development workspace and set up OAuth.",
+     "S5": "Start now: Create a development workspace and set up OAuth.",
+     "S6": "Start now: Create a development workspace and set up OAuth.",
+     "S7": "Start now: Create a development workspace and set up OAuth.",
+     "S8": "Submit the app for review and wait.",
+     "S9": "Respond to review feedback.",
+     "S10": "Use the approved public unlisted app.",
+     "S11": "Hand to your coding agent: Connect production users (guide as Markdown: /guides/intercom.md).",
+     "S12": "You've reached the end of the path. See After approval for ongoing obligations."
+    },
+    "default": "Start now: Create a development workspace and set up OAuth."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": true,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio lists Intercom under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-app-public",
+     "text": "Yes if your agent connects other people's Intercom workspaces without Composio. Intercom requires OAuth for a public integration with access to other people's data, and that needs its own app approved by Intercom.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+       "title": "Setting up OAuth",
+       "retrievedAt": "2026-12-06",
+       "quote": "If you are building a public integration that will have access to **other peoples'** Intercom data you are required to set up OAuth."
+      },
+      {
+       "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+       "title": "App Review and Publishing",
+       "retrievedAt": "2026-12-06",
+       "quote": "the Intercom team must review and approve your app before it is available to install."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-app-composio",
+     "text": "Composio lists Intercom under managed OAuth, so you do not need to register your own app to connect users through Composio.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-app-composio-callback",
+     "text": "If you register your own app with Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. They must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+       "title": "Setting up OAuth",
+       "retrievedAt": "2026-12-06",
+       "quote": "The redirect will need to communicate over a TLS/SSL connection, so the URL will need to be over HTTPS."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-app-no-tokens",
+     "text": "Do not ask users to paste their own Access Tokens instead of using OAuth. It breaks the terms of service and can get API access revoked.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication",
+       "title": "Authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "may result in your API access being revoked."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-app-mcp",
+     "text": "Intercom's MCP server rejects redirect URIs not on an allowlist. A community thread shows no official process to get one added.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://community.intercom.com/apps-integrations-25/requesting-redirect-uri-allowlist-for-mcp-dcr-14501",
+       "title": "Requesting redirect URI allowlist for MCP DCR",
+       "retrievedAt": "2026-12-06",
+       "quote": "Redirect URI https://app.integry.io/auth/redirect/ is not in the allowlist, reach out to Intercom Customer Support if you believe we should support it"
+      }
+     ],
+     "errorStrings": [
+      "Redirect URI https://app.integry.io/auth/redirect/ is not in the allowlist, reach out to Intercom Customer Support if you believe we should support it"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "Read and list users and companies",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-users-read",
+      "text": "Canvas Kit apps get this scope selected by default and cannot deselect it. Intercom's notes do not assign a sensitivity tier, so the tier is a guess.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "Read and list users and companies - Read conversations - Read admins - Gather App data"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "Read conversations",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-conv-read",
+      "text": "Read conversations is one of the four default Canvas Kit scopes. Intercom gives no tier, so it is unknown. A personal token's conversation access is limited by the teammate.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "Read and list users and companies - Read conversations - Read admins - Gather App data"
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication",
+        "title": "Authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "An Access Token is issued to the teammate who installed the app on the workspace, or who last regenerated the token."
+       }
+      ],
+      "basis": "Intercom documents four default Canvas Kit scopes",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "Read and write users",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-users-write",
+      "text": "Read and write users is needed for a user-created webhook topic. Intercom gives no tier for it, so it is unknown.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "Webhook topics are related to corresponding permission scopes"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "Extended scopes (workspace data)",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-extended",
+      "text": "Scopes are checkboxes on the Authorization page, split into standard (people and conversation data) and extended (workspace data) groups. Tiers are not given in the notes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "The following permissions can be selected via checkboxes on your Authorization page:"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Request only the scopes you need",
+     "tradeoff": "Lowers the chance of rejection but limits features and webhook topics.",
+     "claims": [
+      {
+       "id": "v-opt-narrow",
+       "text": "Intercom reviews scopes when you submit the app, and asks you to adjust and resubmit if scopes go beyond current functionality. Specify only scopes you definitely need.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+         "title": "Setting up OAuth",
+         "retrievedAt": "2026-12-06",
+         "quote": "You should only specify the scopes you definitely need for your use case."
+        },
+        {
+         "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+         "title": "App Review and Publishing",
+         "retrievedAt": "2026-12-06",
+         "quote": "If you have requested scopes outside of the current functionality, you may be asked to adjust your scopes and resubmit the app."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "v-opt-narrow-webhook",
+       "text": "Webhook topics depend on the scopes selected.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+         "title": "Setting up OAuth",
+         "retrievedAt": "2026-12-06",
+         "quote": "Webhook topics are related to corresponding permission scopes"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Use Composio's managed app",
+     "tradeoff": "Skips your own Intercom review but you depend on Composio's app and its scopes.",
+     "claims": [
+      {
+       "id": "v-opt-managed",
+       "text": "Composio can provide the OAuth app your users authorize, so you need not register your own.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.composio.dev/toolkits/managed-auth",
+         "title": "Composio managed-auth directory",
+         "retrievedAt": "2026-12-06",
+         "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Private app with an Access Token",
+     "tradeoff": "No review, but it only reaches your own paid workspace, not your agent's users.",
+     "claims": [
+      {
+       "id": "v-opt-private",
+       "text": "A private app that only accesses your own paid workspace can use an Access Token and needs no OAuth or review.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+         "title": "Setting up OAuth",
+         "retrievedAt": "2026-12-06",
+         "quote": "If you are building a private app that only needs to access the data from your paid Intercom workspace, you can use Access Tokens and do not need to set up OAuth."
+        },
+        {
+         "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+         "title": "App Review and Publishing",
+         "retrievedAt": "2026-12-06",
+         "quote": "Private apps that only access your own paid workspace data **do not require a review.**"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-devws",
+    "item": "Create a development workspace and set up OAuth",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-devws-c",
+      "text": "Public app developers must create a separate development workspace. OAuth must work before you can submit for review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/getting-started",
+        "title": "Set up a Workspace",
+        "retrievedAt": "2026-12-06",
+        "quote": "you **must** create a new development workspace to develop and publish the app."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "Once you've finished developing your public app and have successfully set up OAuth, you can submit your app for review"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-video",
+    "item": "Prepare the end-to-end review video and test credentials",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-video-c",
+      "text": "The submission needs an end-to-end video showing OAuth install, the full app and uninstall, plus test credentials or setup instructions if an account is needed.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "Please show the full `client_id` and state parameter in the OAuth URL."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "you'll need to provide us with test account credentials or set up instructions within the description."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "fill in the app description and end-to-end video sections on the \"Submit for a review\" page."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-submit",
+    "item": "Submit the app for review early",
+    "owner": "provider",
+    "leadTime": {
+     "id": "v-start-submit-lead",
+     "text": "Intercom states review can take up to seven business days, and resubmissions take as long.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+       "title": "App Review and Publishing",
+       "retrievedAt": "2026-12-06",
+       "quote": "it can take up to seven business days for review."
+      },
+      {
+       "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+       "title": "App Review and Publishing",
+       "retrievedAt": "2026-12-06",
+       "quote": "it can take up to seven business days for review"
+      }
+     ],
+     "basis": "Intercom's review page",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "v-start-submit-c",
+      "text": "Rejection feedback appears under Feedback from Intercom on the relevant page. Fix the issues and resubmit with Submit for Review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "We'll show you exactly where the issue is on the given page, under the header **Feedback from Intercom**."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-devws",
+    "item": "Create a separate development workspace",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-devws",
+      "text": "Developers of a public app must create a separate development workspace to build and publish it. Development workspaces are free.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/getting-started",
+        "title": "Set up a Workspace",
+        "retrievedAt": "2026-12-06",
+        "quote": "you **must** create a new development workspace to develop and publish the app."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/getting-started",
+        "title": "Set up a Workspace",
+        "retrievedAt": "2026-12-06",
+        "quote": "Development workspaces are free and intended for development purposes only."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-video",
+    "item": "Record an end-to-end video",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-video",
+      "text": "The review video must show OAuth install, the full app experience and OAuth uninstall. It must show the full client_id and state in the OAuth URL.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "Please show the full `client_id` and state parameter in the OAuth URL."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-testcreds",
+    "item": "Provide test credentials or setup instructions",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-testcreds",
+      "text": "If your service needs an account or subscription, give Intercom test account credentials or setup instructions in the app description.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "you'll need to provide us with test account credentials or set up instructions within the description."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-partner",
+    "item": "Complete the App Partner Program page to list in the App Store",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-partner",
+      "text": "Listing in the App Store also needs the App Listing and App Partner Program pages completed. Listing is optional for an approved app.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "you will need to select the **List in App store** option on the App Store listing page."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "When your app is approved, it will become a **public unlisted** app."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "Neither quote mentions the App Listing or App Partner Program pages as listing requirements."
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-decide-oauth",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Decide whether you need OAuth",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-oauth-required",
+      "text": "OAuth is required only for public integrations that access other people's Intercom data.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "If you are building a public integration that will have access to **other peoples'** Intercom data you are required to set up OAuth."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says public integrations accessing others' data require OAuth but does not say OAuth is required 'only' in that case."
+      }
+     },
+     {
+      "id": "s-private-token",
+      "text": "A private app that only touches your own paid workspace can use an Access Token and needs no OAuth or Intercom review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "If you are building a private app that only needs to access the data from your paid Intercom workspace, you can use Access Tokens and do not need to set up OAuth."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "Private apps that only access your own paid workspace data **do not require a review.**"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-no-user-tokens",
+      "text": "Asking users for their Access Tokens instead of using OAuth breaks the terms of service and can get API access revoked.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication",
+        "title": "Authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "may result in your API access being revoked."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only says API access may be revoked and does not mention asking users for tokens or the terms of service."
+      }
+     },
+     {
+      "id": "s-composio-managed",
+      "text": "Composio lists Intercom under managed OAuth, so it can provide the OAuth app your users authorize, and you do not need to register your own or supply a client ID and secret to connect users.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-06",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote describes managed OAuth in general and does not say Intercom is a listed toolkit."
+      }
+     }
+    ],
+    "officialLink": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
+   },
+   {
+    "id": "s-create-dev-workspace",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Create a development workspace",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-dev-workspace-required",
+      "text": "Public app developers must create a separate development workspace to build and publish the app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/getting-started",
+        "title": "Set up a Workspace",
+        "retrievedAt": "2026-12-06",
+        "quote": "you **must** create a new development workspace to develop and publish the app."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-dev-workspace-free",
+      "text": "Intercom states that development workspaces are free. It states no fee for app review, so review cost is unconfirmed.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/getting-started",
+        "title": "Set up a Workspace",
+        "retrievedAt": "2026-12-06",
+        "quote": "Development workspaces are free and intended for development purposes only."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.intercom.com/docs/build-an-integration/getting-started"
+   },
+   {
+    "id": "s-enable-oauth",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Enable OAuth on the app",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-use-oauth-tick",
+      "text": "Tick the Use OAuth option on the Authentication page in the Developer Hub. Each development workspace offers it automatically.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "Each development workspace automatically gives you the option to use OAuth. To start, tick the **Use OAuth** option on your Authentication page in the Developer Hub."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-client-creds",
+      "text": "The client_id and client_secret are on the app's Basic Information page in the Developer Hub.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "These can be found on the Basic Information page for your app in the Developer Hub."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
+   },
+   {
+    "id": "s-register-redirect",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Register the redirect URI in the Developer Hub",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-composio-redirect",
+      "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-legacy",
+      "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote does not mention the legacy v1 callback URL or toolkit defaults."
+      }
+     },
+     {
+      "id": "s-redirect-https",
+      "text": "Redirect URLs must use HTTPS. You can add several with Add redirect URL, and the first is the default.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "The redirect will need to communicate over a TLS/SSL connection, so the URL will need to be over HTTPS."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "Redirect URLs must use HTTPS"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes support HTTPS only; they say nothing about an Add redirect URL button or the first URL being the default."
+      }
+     },
+     {
+      "id": "s-redirect-per-flow",
+      "text": "After approval you choose the redirect URL per flow with the redirect_uri parameter, so test and production URLs can both be listed.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "After approval, you can choose which URL to use when you're initiating the OAuth flow via the `redirect_uri` parameter."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-unregistered",
+      "text": "One developer reported that an unregistered redirect URI made the OAuth flow fail with an 'invalid redirect' error from Intercom.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/superdesigndev/treg/pull/285",
+        "title": "feat(oauth): add Intercom as hosted OAuth provider",
+        "retrievedAt": "2026-12-06",
+        "quote": "Until the redirect URI is registered, the OAuth flow will fail with an \"invalid redirect\" error from Intercom."
+       }
+      ],
+      "errorStrings": [
+       "invalid redirect"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
+   },
+   {
+    "id": "s-choose-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Choose the minimum scopes",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-scopes-checkboxes",
+      "text": "Scopes are checkboxes on the Authorization page, split into standard (people and conversation data) and extended (workspace data) groups.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "The following permissions can be selected via checkboxes on your Authorization page:"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote confirms checkboxes on the Authorization page but not the split into standard and extended groups."
+      }
+     },
+     {
+      "id": "s-scopes-minimum",
+      "text": "Request only the scopes you definitely need, because they are reviewed when you submit the app.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "You should only specify the scopes you definitely need for your use case."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote advises requesting only needed scopes but does not say they are reviewed at submission."
+      }
+     },
+     {
+      "id": "s-scopes-canvas",
+      "text": "Canvas Kit apps get four scopes selected by default that cannot be deselected: read and list users and companies, read conversations, read admins, gather app data.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "Read and list users and companies - Read conversations - Read admins - Gather App data"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote lists four scopes but does not say they apply to Canvas Kit apps, are selected by default, or cannot be deselected."
+      }
+     },
+     {
+      "id": "s-scopes-webhooks",
+      "text": "Webhook topics depend on the scopes you select. For example, a user-created webhook needs Read and write users.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "Webhook topics are related to corresponding permission scopes"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not contain the user-created webhook example or its required scope."
+      }
+     }
+    ],
+    "officialLink": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
+   },
+   {
+    "id": "s-test-own",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Test the OAuth flow with your own workspace",
+    "owner": "agent",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-auth-url",
+      "text": "The authorization URL is https://app.intercom.com/oauth?client_id=___&state=___. EU uses app.eu.intercom.com and Australia uses app.au.intercom.com.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "https://app.eu.intercom.com/oauth?client_id=___&state=___"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote shows only the EU authorization URL, not the default or Australian hosts."
+      }
+     },
+     {
+      "id": "s-region-host",
+      "text": "Using the wrong regional host makes the user pick a region on sign-in. If the user signs in with Google, the wrong host fails.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "if the customer signs in with Google, the wrong regional host fails rather than prompting, so matching the region is required in that case."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-token-exchange",
+      "text": "Exchange the code with a POST to https://api.intercom.io/auth/eagle/token, sending code, client_id and client_secret.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "We can now exchange the `code` for the Access Token with a POST request to: https://api.intercom.io/auth/eagle/token"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote gives the POST endpoint but not the parameters code, client_id and client_secret."
+      }
+     },
+     {
+      "id": "s-token-401",
+      "text": "A 401 'Unauthorized Code' on token exchange can mean the code lost its trailing '='. The code may end in '=' and that must be sent.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "if you get a `401` response with error message `Unauthorized Code`."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "if you get a 401 response with error message Unauthorized Code."
+       }
+      ],
+      "errorStrings": [
+       "Unauthorized Code"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes mention the 401 Unauthorized Code error but not the trailing '=' cause."
+      }
+     },
+     {
+      "id": "s-token-response",
+      "text": "The token response has token_type Bearer, token and access_token (a duplicate). No expiry or refresh token is documented on this page.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "`token_type`: Always 'Bearer' - `token`: The Access Token - `access_token`: A duplicate of the Access Token above"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-token-verify",
+      "text": "Send the token as an Authorization: Bearer header. GET https://api.intercom.io/me returns the admin and app tied to the token.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "to retrieve the admin and app information associated with the Access Token:"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not give the Authorization: Bearer header or the /me endpoint URL."
+      }
+     },
+     {
+      "id": "s-token-longlived",
+      "text": "One developer's notes report that tokens are long-lived until revoked and no refresh tokens are issued.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/superdesigndev/treg/pull/285",
+        "title": "feat(oauth): add Intercom as hosted OAuth provider",
+        "retrievedAt": "2026-12-06",
+        "quote": "No refresh tokens — Intercom access tokens are long-lived until revoked"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
+   },
+   {
+    "id": "s-prepare-submission",
+    "stage": "private",
+    "journeyState": "S7",
+    "title": "Prepare the review submission",
+    "owner": "developer",
+    "environment": "prod",
+    "checklist": [
+     {
+      "item": "App description with test credentials or setup instructions if your service needs an account",
+      "claim": {
+       "id": "s-chk-creds",
+       "text": "If your service needs an account or subscription, give Intercom test credentials or setup instructions in the app description.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+         "title": "App Review and Publishing",
+         "retrievedAt": "2026-12-06",
+         "quote": "you'll need to provide us with test account credentials or set up instructions within the description."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "End-to-end video showing OAuth install, full app experience and OAuth uninstall",
+      "claim": {
+       "id": "s-chk-video",
+       "text": "The required video must show OAuth install, the full app experience and OAuth uninstall, with the full client_id and state in the OAuth URL.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+         "title": "App Review and Publishing",
+         "retrievedAt": "2026-12-06",
+         "quote": "Please show the full `client_id` and state parameter in the OAuth URL."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote covers showing client_id and state but not that the video must show install, full experience and uninstall."
+       }
+      }
+     },
+     {
+      "item": "Scope justification: scopes that match app functionality",
+      "claim": {
+       "id": "s-chk-scopes",
+       "text": "Reviewers check that scopes match the app's functionality. Extra scopes may mean you must adjust and resubmit.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+         "title": "App Review and Publishing",
+         "retrievedAt": "2026-12-06",
+         "quote": "If you have requested scopes outside of the current functionality, you may be asked to adjust your scopes and resubmit the app."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "App name without the word Intercom",
+      "claim": {
+       "id": "s-chk-name",
+       "text": "A listing is rejected if the app name contains 'Intercom'. App names must be 40 characters or fewer and unique in the store.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/publish-to-the-app-store/listing-your-app",
+         "title": "Listing your App",
+         "retrievedAt": "2026-12-06",
+         "quote": "Your app cannot contain the name \"Intercom\" and will not be approved if it is submitted with it included"
+        }
+       ],
+       "basis": "Intercom listing guide",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote supports the 'Intercom' name rule but not the 40-character limit or the uniqueness requirement."
+       }
+      }
+     },
+     {
+      "item": "Clear installation links for a listed app",
+      "claim": {
+       "id": "s-chk-links",
+       "text": "Broken or unclear installation links on a listed app cause rejection.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+         "title": "App Review and Publishing",
+         "retrievedAt": "2026-12-06",
+         "quote": "Providing broken or unclear links will result in an application rejection, and you will have to resubmit for review."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote says broken or unclear links cause rejection but does not specify installation links or listed apps."
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-public-def",
+      "text": "Any app that any Intercom customer can install and that accesses workspace data is public. Intercom must review and approve it first.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "the Intercom team must review and approve your app before it is available to install."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says Intercom must approve the app but does not define a public app as one any customer can install that accesses workspace data."
+      }
+     },
+     {
+      "id": "s-both-submit",
+      "text": "Both listed and unlisted public apps must be submitted for review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "Both unlisted and listed apps must be submitted for review."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-oauth-first",
+      "text": "A public app must have OAuth set up before review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "Once you've finished developing your public app and have successfully set up OAuth, you can submit your app for review"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-private-until",
+      "text": "Until the app is approved, only members of the development workspace can authenticate, so customers in other workspaces cannot connect. This blocks AI agent users.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://prismatic.io/docs/components/intercom/",
+        "title": "Intercom Connector",
+        "retrievedAt": "2026-12-06",
+        "quote": "Without approval, users outside the development workspace cannot authenticate. Only members of the development workspace can connect to the integration."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app"
+   },
+   {
+    "id": "s-submit-review",
+    "stage": "public",
+    "journeyState": "S8",
+    "title": "Submit the app for review and wait",
+    "owner": "developer",
+    "estTime": {
+     "id": "s-review-time",
+     "text": "Intercom states review can take up to seven business days, including resubmissions.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+       "title": "App Review and Publishing",
+       "retrievedAt": "2026-12-06",
+       "quote": "it can take up to seven business days for review."
+      },
+      {
+       "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+       "title": "App Review and Publishing",
+       "retrievedAt": "2026-12-06",
+       "quote": "it can take up to seven business days for review"
+      }
+     ],
+     "basis": "Intercom's review and publish page",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quotes state up to seven business days but do not say this applies to resubmissions."
+     }
+    },
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-submit-where",
+      "text": "Submit via the pages in the Test and publish section of the Developer Hub. The final step is the app description and end-to-end video on the Submit for a review page.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "fill in the app description and end-to-end video sections on the \"Submit for a review\" page."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-during-review",
+      "text": "While under review, the app is private and usable only by you and your team.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "During this process, your app will be **private** and can only be used by you and your team."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-old-wait",
+      "text": "An older blog post gave 5-10 working days for OAuth approval, but it describes a previous process and is dated.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://medium.com/@cathal.horan/making-it-easier-to-integrate-with-intercom-f69d51028fb4",
+        "title": "Making it easier to integrate with Intercom",
+        "retrievedAt": "2026-12-06",
+        "quote": "We’ll review your application, and let you know if OAuth has been approved. This is usually within 5–10 working days."
+       }
+      ],
+      "basis": "older Intercom blog post",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app"
+   },
+   {
+    "id": "s-handle-feedback",
+    "stage": "public",
+    "journeyState": "S9",
+    "title": "Respond to review feedback",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-feedback",
+      "text": "Rejection feedback appears on the relevant page under 'Feedback from Intercom'. Fix the issues and resubmit with Submit for Review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "We'll show you exactly where the issue is on the given page, under the header **Feedback from Intercom**."
+       }
+      ],
+      "errorStrings": [
+       "Feedback from Intercom"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app"
+   },
+   {
+    "id": "s-approved",
+    "stage": "after_approval",
+    "journeyState": "S10",
+    "title": "Use the approved public unlisted app",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-unlisted",
+      "text": "An approved app becomes public unlisted. You can test it in staging or send it to customers individually, for example in beta.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "When your app is approved, it will become a **public unlisted** app."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-list-store",
+      "text": "To appear in the App Store, select List in App store on the App Store listing page. Listing also needs the App Listing and App Partner Program pages completed.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "you will need to select the **List in App store** option on the App Store listing page."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app"
+   },
+   {
+    "id": "s-go-live",
+    "stage": "after_approval",
+    "journeyState": "S11",
+    "title": "Connect production users",
+    "owner": "agent",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-mcp-allowlist",
+      "text": "Intercom's MCP server rejects redirect URIs that are not on an allowlist. A community thread shows no official process to get one added.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.intercom.com/apps-integrations-25/requesting-redirect-uri-allowlist-for-mcp-dcr-14501",
+        "title": "Requesting redirect URI allowlist for MCP DCR",
+        "retrievedAt": "2026-12-06",
+        "quote": "Redirect URI https://app.integry.io/auth/redirect/ is not in the allowlist, reach out to Intercom Customer Support if you believe we should support it"
+       }
+      ],
+      "errorStrings": [
+       "is not in the allowlist"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Get re-approval for changes to the approved app",
+    "recurrence": "On every change",
+    "claims": [
+     {
+      "id": "s-reapprove",
+      "text": "Changes to an approved app require re-approval by Intercom.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "if you need to make any changes in the future the app will need to be re-approved by the Intercom team."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Rotate or revoke tokens",
+    "recurrence": "Unknown",
+    "claims": [
+     {
+      "id": "s-rotation-unknown",
+      "text": "No token expiry, refresh token or secret rotation schedule is documented in the notes, so it is unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "s-users-test",
+       "text": "Until the app is approved, only members of the development workspace can authenticate.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://prismatic.io/docs/components/intercom/",
+         "title": "Intercom Connector",
+         "retrievedAt": "2026-12-06",
+         "quote": "Without approval, users outside the development workspace cannot authenticate. Only members of the development workspace can connect to the integration."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "s-users-private",
+       "text": "While under review, the app is private and usable only by you and your team.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+         "title": "App Review and Publishing",
+         "retrievedAt": "2026-12-06",
+         "quote": "During this process, your app will be **private** and can only be used by you and your team."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "s-users-consent",
+       "text": "The user sees the permissions the app requests and approves them. Intercom then redirects them to your Redirect URL.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+         "title": "Setting up OAuth",
+         "retrievedAt": "2026-12-06",
+         "quote": "Your user will be presented with the permissions that your app is requesting."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-users-region",
+       "text": "If the wrong regional host is used, the user must pick a region on sign-in, and a Google sign-in fails.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+         "title": "Setting up OAuth",
+         "retrievedAt": "2026-12-06",
+         "quote": "if the customer signs in with Google, the wrong regional host fails rather than prompting, so matching the region is required in that case."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "after_approval",
+     "claims": [
+      {
+       "id": "s-users-after",
+       "text": "An approved app is public unlisted, and customers can receive it individually.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+         "title": "App Review and Publishing",
+         "retrievedAt": "2026-12-06",
+         "quote": "When your app is approved, it will become a **public unlisted** app."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "When you connect Intercom, you will be sent to Intercom to sign in. Intercom shows the permissions the app asks for. Approve them and you return to the app. If you sign in with Google, make sure you use the Intercom region that matches your workspace. Until the app is approved by Intercom, only members of the developer's own workspace can connect."
+  },
+  "blockers": [
+   {
+    "title": "Customers outside the development workspace cannot connect until approval",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-unapproved-outside-users",
+     "text": "Until the app is approved, only members of the development workspace can authenticate. Customers in other workspaces cannot connect.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://prismatic.io/docs/components/intercom/",
+       "title": "Intercom Connector",
+       "retrievedAt": "2026-12-06",
+       "quote": "Without approval, users outside the development workspace cannot authenticate. Only members of the development workspace can connect to the integration."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-submit-review",
+      "text": "Intercom must review and approve any public app before customers can install it. Submit it from the Test and publish section of the Developer Hub once OAuth works.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "the Intercom team must review and approve your app before it is available to install."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "fill in the app description and end-to-end video sections on the \"Submit for a review\" page."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "Once you've finished developing your public app and have successfully set up OAuth, you can submit your app for review"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-review-wait",
+      "text": "Intercom says review can take up to seven business days, and this applies to resubmissions too.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "it can take up to seven business days for review."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "it can take up to seven business days for review"
+       }
+      ],
+      "basis": "Intercom's review and publish page",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-under-review-private",
+      "text": "While the app is under review it is private and usable only by you and your team.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "During this process, your app will be **private** and can only be used by you and your team."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Review rejected",
+    "journeyState": "S9",
+    "cause": {
+     "id": "b-rejection-causes",
+     "text": "Documented rejection causes: scopes outside the app's functionality, broken or unclear installation links on a listed app, and an app name containing 'Intercom'.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+       "title": "App Review and Publishing",
+       "retrievedAt": "2026-12-06",
+       "quote": "If you have requested scopes outside of the current functionality, you may be asked to adjust your scopes and resubmit the app."
+      },
+      {
+       "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+       "title": "App Review and Publishing",
+       "retrievedAt": "2026-12-06",
+       "quote": "Providing broken or unclear links will result in an application rejection, and you will have to resubmit for review."
+      },
+      {
+       "url": "https://developers.intercom.com/docs/publish-to-the-app-store/listing-your-app",
+       "title": "Listing your App",
+       "retrievedAt": "2026-12-06",
+       "quote": "Your app cannot contain the name \"Intercom\" and will not be approved if it is submitted with it included"
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-feedback-resubmit",
+      "text": "Rejection feedback appears on the relevant page under 'Feedback from Intercom'. Fix the issues and resubmit with Submit for Review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "We'll show you exactly where the issue is on the given page, under the header **Feedback from Intercom**."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-minimal-scopes",
+      "text": "Request only the scopes you definitely need, because reviewers check them against the app's functionality.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "You should only specify the scopes you definitely need for your use case."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "If you have requested scopes outside of the current functionality, you may be asked to adjust your scopes and resubmit the app."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-video-requirements",
+      "text": "The review video must show OAuth install, the full app experience and OAuth uninstall. It must show the full client_id and state in the OAuth URL.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "Please show the full `client_id` and state parameter in the OAuth URL."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-test-credentials",
+      "text": "If your service needs an account or subscription, put test credentials or setup instructions in the app description.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+        "title": "App Review and Publishing",
+        "retrievedAt": "2026-12-06",
+        "quote": "you'll need to provide us with test account credentials or set up instructions within the description."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-app-name-limits",
+      "text": "Do not put 'Intercom' in the app name. Names must be 40 characters or fewer and unique in the store.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/publish-to-the-app-store/listing-your-app",
+        "title": "Listing your App",
+        "retrievedAt": "2026-12-06",
+        "quote": "Your app cannot contain the name \"Intercom\" and will not be approved if it is submitted with it included"
+       }
+      ],
+      "basis": "Intercom's listing your app page",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Redirect URI not registered",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-invalid-redirect",
+     "text": "An unregistered redirect URI made the OAuth flow fail with an 'invalid redirect' error from Intercom.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://github.com/superdesigndev/treg/pull/285",
+       "title": "feat(oauth): add Intercom as hosted OAuth provider",
+       "retrievedAt": "2026-12-06",
+       "quote": "Until the redirect URI is registered, the OAuth flow will fail with an \"invalid redirect\" error from Intercom."
+      }
+     ],
+     "errorStrings": [
+      "invalid redirect"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-register-redirect",
+      "text": "Add the redirect URL in the Developer Hub with Add redirect URL. It must be HTTPS. The first one is the default.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "The redirect will need to communicate over a TLS/SSL connection, so the URL will need to be over HTTPS."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "Redirect URLs must use HTTPS"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-redirect-per-flow",
+      "text": "After approval you choose the URL per flow with the redirect_uri parameter, so test and production URLs can both be listed.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "After approval, you can choose which URL to use when you're initiating the OAuth flow via the `redirect_uri` parameter."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Token exchange returns Unauthorized Code",
+    "journeyState": "S7",
+    "cause": {
+     "id": "b-401-unauthorized-code",
+     "text": "The token exchange can return a 401 with the message 'Unauthorized Code' when the code is altered. The code may end in '=' and that must be sent.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+       "title": "Setting up OAuth",
+       "retrievedAt": "2026-12-06",
+       "quote": "if you get a `401` response with error message `Unauthorized Code`."
+      },
+      {
+       "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+       "title": "Setting up OAuth",
+       "retrievedAt": "2026-12-06",
+       "quote": "if you get a 401 response with error message Unauthorized Code."
+      }
+     ],
+     "basis": "HTTP status 401 named in Intercom's docs",
+     "errorStrings": [
+      "Unauthorized Code"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-keep-equals",
+      "text": "Send the code exactly as received in the redirect URL, including any trailing '='. POST it with client_id and client_secret to https://api.intercom.io/auth/eagle/token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "We can now exchange the `code` for the Access Token with a POST request to: https://api.intercom.io/auth/eagle/token"
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "if you get a `401` response with error message `Unauthorized Code`."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "if you get a 401 response with error message Unauthorized Code."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Wrong regional host for Google sign-in users",
+    "journeyState": "S6",
+    "cause": {
+     "id": "b-wrong-region-host",
+     "text": "Using the wrong regional host makes the user pick a region on sign-in. If the user signs in with Google, the wrong host fails.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+       "title": "Setting up OAuth",
+       "retrievedAt": "2026-12-06",
+       "quote": "if the customer signs in with Google, the wrong regional host fails rather than prompting, so matching the region is required in that case."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-regional-hosts",
+      "text": "Use app.intercom.com/oauth for the default region, app.eu.intercom.com/oauth for EU and app.au.intercom.com/oauth for Australia, with client_id and state parameters.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "https://app.eu.intercom.com/oauth?client_id=___&state=___"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Asking users for their own Access Tokens",
+    "journeyState": "S4",
+    "cause": {
+     "id": "b-user-tokens-tos",
+     "text": "Asking users for their Access Tokens instead of using OAuth breaks the terms of service and can get API access revoked.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication",
+       "title": "Authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "may result in your API access being revoked."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-use-oauth-public",
+      "text": "A public integration that accesses other people's Intercom data is required to use OAuth. Tick Use OAuth on the Authentication page in the Developer Hub.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "If you are building a public integration that will have access to **other peoples'** Intercom data you are required to set up OAuth."
+       },
+       {
+        "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+        "title": "Setting up OAuth",
+        "retrievedAt": "2026-12-06",
+        "quote": "Each development workspace automatically gives you the option to use OAuth. To start, tick the **Use OAuth** option on your Authentication page in the Developer Hub."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Redirect URI not on the MCP server allowlist",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-mcp-allowlist",
+     "text": "Intercom's MCP server with Dynamic Client Registration rejected a redirect URI that was not on an allowlist. A community thread shows no official process for getting one added.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://community.intercom.com/apps-integrations-25/requesting-redirect-uri-allowlist-for-mcp-dcr-14501",
+       "title": "Requesting redirect URI allowlist for MCP DCR",
+       "retrievedAt": "2026-12-06",
+       "quote": "Redirect URI https://app.integry.io/auth/redirect/ is not in the allowlist, reach out to Intercom Customer Support if you believe we should support it"
+      }
+     ],
+     "errorStrings": [
+      "is not in the allowlist"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-mcp-contact-support",
+      "text": "The error text says to reach out to Intercom Customer Support if you believe the URI should be supported.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.intercom.com/apps-integrations-25/requesting-redirect-uri-allowlist-for-mcp-dcr-14501",
+        "title": "Requesting redirect URI allowlist for MCP DCR",
+        "retrievedAt": "2026-12-06",
+        "quote": "Redirect URI https://app.integry.io/auth/redirect/ is not in the allowlist, reach out to Intercom Customer Support if you believe we should support it"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-none-documented",
+     "text": "The notes do not describe a customer administrator approval or allow-list step for installing an approved public Intercom app.",
+     "tag": "?",
+     "sources": [],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "unknown"
+     }
+    },
+    {
+     "id": "b-admin-private-no-review",
+     "text": "Private apps that access only your own paid workspace need no Intercom review.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+       "title": "App Review and Publishing",
+       "retrievedAt": "2026-12-06",
+       "quote": "Private apps that only access your own paid workspace data **do not require a review.**"
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "note": ""
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "Composio lists Intercom under managed OAuth, so you do not need to register your own OAuth app or supply a client ID and secret to connect users.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote describes Composio managed OAuth in general but does not say that Intercom is one of the toolkits listed under it."
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "If you use your own app, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the Developer Hub and set the same URL as oauth_redirect_uri in your Composio auth config. They must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+       "title": "Setting up OAuth",
+       "retrievedAt": "2026-12-06",
+       "quote": "The redirect will need to communicate over a TLS/SSL connection, so the URL will need to be over HTTPS."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-legacy",
+     "text": "Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote only covers registering the v3 callback and never mentions the legacy v1 callback or toolkit defaults."
+     }
+    },
+    {
+     "id": "b-composio-creds-location",
+     "text": "Your own client_id and client_secret are on the app's Basic Information page in the Developer Hub.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+       "title": "Setting up OAuth",
+       "retrievedAt": "2026-12-06",
+       "quote": "These can be found on the Basic Information page for your app in the Developer Hub."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-own-app-review",
+     "text": "If you use your own public app, it likely still needs Intercom review before customers outside your development workspace can connect.",
+     "tag": "I",
+     "sources": [
+      {
+       "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+       "title": "App Review and Publishing",
+       "retrievedAt": "2026-12-06",
+       "quote": "the Intercom team must review and approve your app before it is available to install."
+      },
+      {
+       "url": "https://prismatic.io/docs/components/intercom/",
+       "title": "Intercom Connector",
+       "retrievedAt": "2026-12-06",
+       "quote": "Without approval, users outside the development workspace cannot authenticate. Only members of the development workspace can connect to the integration."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [
+    {
+     "topic": "OAuth approval wait: up to seven business days versus 5-10 working days",
+     "claims": [
+      "b-review-wait"
+     ]
+    }
+   ],
+   "corrections": [],
+   "unknowns": [
+    {
+     "topic": "Cost of app review",
+     "howToFindOut": "Intercom says development workspaces are free but states no review fee. Ask Intercom support or check the Developer Hub submit page."
+    },
+    {
+     "topic": "Access token expiry and refresh tokens",
+     "howToFindOut": "The official page documents no expiry or refresh token. One report says tokens are long-lived. Test a token over time or ask Intercom support."
+    },
+    {
+     "topic": "How to get a redirect URI added to the MCP server allowlist",
+     "howToFindOut": "No official process appears in the notes. Contact Intercom Customer Support."
+    },
+    {
+     "topic": "Whether customer administrators must approve the app at install",
+     "howToFindOut": "Install the approved app in a test workspace as a non-admin teammate, or ask Intercom support."
+    },
+    {
+     "topic": "How the discovery document at app.intercom.com relates to app OAuth",
+     "howToFindOut": "It points to an Okta issuer. Intercom's docs do not link it to the Developer Hub OAuth flow, so ask Intercom support before relying on it."
+    },
+    {
+     "topic": "tokens",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "errors",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "prerequisites",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "admin_gate",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "cost",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "probes": [
+  {
+   "url": "https://app.intercom.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:13:17.205Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://intercom.okta.com/oauth2/default/v1/authorize; 24 scopes listed; PKCE methods: S256; grant types: authorization_code, implicit, refresh_token, password, urn:ietf:params:oauth:grant-type:device_code, urn:openid:params:grant-type:ciba, urn:okta:params:oauth:grant-type:otp, http://auth0.com/oauth/grant-type/mfa-otp, urn:okta:params:oauth:grant-type:oob, http://auth0.com/oauth/grant-type/mfa-oob."
+  },
+  {
+   "url": "https://developers.intercom.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:13:19.951Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://developers.intercom.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-06T07:13:21.630Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://api.intercom.io/.well-known/openid-configuration",
+   "at": "2026-12-06T07:13:22.202Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://api.intercom.io/.well-known/oauth-authorization-server",
+   "at": "2026-12-06T07:13:23.307Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://app.intercom.com/oauth?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
+   "at": "2026-12-06T07:13:23.534Z",
+   "status": 200,
+   "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-06T07:14:55.183Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 8863,
+   "probes": 7657,
+   "research": 38281,
+   "draft": 30608,
+   "selfcheck": 29073
+  },
+  "tokens": {
+   "input": 235884,
+   "output": 31705
+  },
+  "sourcesRead": 55,
+  "partial": false
+ }
+}

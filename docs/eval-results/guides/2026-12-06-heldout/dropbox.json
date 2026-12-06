@@ -1,0 +1,2432 @@
+{
+ "schemaVersion": 1,
+ "slug": "dropbox",
+ "version": "01M9550D09DT0M6D6TQD8QJ7XN",
+ "origin": "live",
+ "resolved": {
+  "product": "Dropbox",
+  "provider": "Dropbox",
+  "devDomain": "developers.dropbox.com",
+  "authType": "oauth2",
+  "alternatives": []
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P5",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "easy",
+     "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-testing-trigger",
+       "v-testing-review",
+       "v-testing-effort",
+       "v-testing-wait",
+       "v-testing-cost-oneoff"
+      ]
+     },
+     "trigger": {
+      "id": "v-testing-trigger",
+      "text": "A new app starts in development status and can be linked only to the developer's own account.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "find Development users in the App configuration section and click Enable additional users."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-testing-review",
+      "text": "No review is described for development status. For your own account only, you can click Generate access token in the OAuth 2 section of the Settings tab without implementing OAuth.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "click **Generate access token** in the OAuth 2 section."
+       },
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "find Development users in the App configuration section and click Enable additional users."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-testing-effort",
+      "text": "Create the app in the Developer Console, choose App Folder or Full Dropbox, pick scopes in the Permissions tab, then register redirect URIs under Redirect URIs in the OAuth 2 section of Settings.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "you’ll need to register your app with Dropbox by creating a new app in the Developer Console"
+       },
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "Add them under **Redirect URIs** in the OAuth 2 section of the Settings tab."
+       },
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "**App Folder:** Your application will be able to take actions allowed by its scopes on data within its app folder *only* (in the /apps folder)."
+       },
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "you’ll choose from different scopes in the ‘Permissions’ tab."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-testing-wait",
+       "text": "No wait applies at this stage because nothing is submitted for review.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://www.dropbox.com/developers/reference/developer-guide",
+         "title": "DBX Platform developer guide",
+         "retrievedAt": "2026-12-06",
+         "quote": "find Development users in the App configuration section and click Enable additional users."
+        },
+        {
+         "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+         "title": "OAuth | Dropbox API Documentation",
+         "retrievedAt": "2026-12-06",
+         "quote": "click **Generate access token** in the OAuth 2 section."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "This inference is stated as certain rather than likely, and no source says there is no wait at this stage."
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-testing-cost-oneoff",
+       "text": "No fee for app registration appears in the sources, but Dropbox does not state that it is free.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://www.activepieces.com/blog/dropbox-api-setup-guide-access-limits-and-errors",
+         "title": "Dropbox API Setup Guide: Access, Limits and Errors",
+         "retrievedAt": "2026-12-06",
+         "quote": "Creating an app isn't gated by a plan tier in the way the console presents it."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-private-prereq-users"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-private-trigger",
+       "v-private-review",
+       "v-private-effort",
+       "v-private-wait",
+       "v-private-cost-oneoff",
+       "v-private-prereq-users"
+      ]
+     },
+     "trigger": {
+      "id": "v-private-trigger",
+      "text": "Adding anyone other than yourself moves you here. Click Enable additional users to link more users while in development status.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "find Development users in the App configuration section and click Enable additional users."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-private-review",
+      "text": "No review is described for development status with additional users enabled. The sources do not mention an unverified-app warning at this stage.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "find Development users in the App configuration section and click Enable additional users."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-private-effort",
+      "text": "Enable additional users in Settings. Team-linked development apps are reported to have a much lower cap, reported as 5 teams. Team scopes need a Dropbox Business team and an admin to approve them.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://www.dropboxforum.com/t5/Discuss-Dropbox-Developer-API/Need-a-clarity-on-dropbox-app-production-mode/td-p/720545",
+        "title": "Need a clarity on dropbox app production mode - Dropbox Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "in the development mode we can only able to link upto 5 teams only"
+       },
+       {
+        "url": "https://www.activepieces.com/blog/dropbox-api-setup-guide-access-limits-and-errors",
+        "title": "Dropbox API Setup Guide: Access, Limits and Errors",
+        "retrievedAt": "2026-12-06",
+        "quote": "Team-level scopes, though, need a Dropbox Business team and an admin to approve them."
+       },
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "find Development users in the App configuration section and click Enable additional users."
+       }
+      ],
+      "basis": "a Dropbox forum thread and a third-party guide",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-private-wait",
+       "text": "No wait is stated for enabling additional users.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-private-cost-oneoff",
+       "text": "No fee appears in the sources for this stage. Dropbox does not state that it is free.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://www.activepieces.com/blog/dropbox-api-setup-guide-access-limits-and-errors",
+         "title": "Dropbox API Setup Guide: Access, Limits and Errors",
+         "retrievedAt": "2026-12-06",
+         "quote": "Creating an app isn't gated by a plan tier in the way the console presents it."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "hard",
+     "difficultyReason": "Hard: review required and wait not published.",
+     "facts": {
+      "reviewRequired": true,
+      "reviewKind": "review",
+      "securityAssessment": "unknown",
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-public-trigger",
+       "v-public-review",
+       "v-public-effort",
+       "v-public-wait",
+       "v-public-cost-oneoff"
+      ]
+     },
+     "trigger": {
+      "id": "v-public-trigger",
+      "text": "Once the app has linked 50 Dropbox users, you have two weeks to apply for and receive production approval. Otherwise the app is frozen.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "Once your app has linked 50 Dropbox users, you will have two weeks to apply for and receive production status approval"
+       }
+      ],
+      "basis": "Dropbox developer guide",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-public-review",
+      "text": "A production application is not reviewed until the app has linked at least 50 Dropbox users. Applying earlier is allowed but waits. Some apps may be reviewed earlier: a GitHub issue reports a Request early review field. The form is reported to ask how the app uses the API and for an app icon. The review steps are unknown because the DBX Platform guide was not fetched.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "it will not be reviewed until your app has linked with at least 50 Dropbox users"
+       },
+       {
+        "url": "https://github.com/edgm74/chorustr-community/issues/562",
+        "title": "chore(dropbox): production approval and branding for the Chorustr Setup app · Issue #562",
+        "retrievedAt": "2026-12-06",
+        "quote": "it is not reviewed until the app has linked 50 users, unless a compelling reason is given in the Request early review field."
+       },
+       {
+        "url": "https://github.com/edgm74/chorustr-community/issues/562",
+        "title": "chore(dropbox): production approval and branding for the Chorustr Setup app · Issue #562",
+        "retrievedAt": "2026-12-06",
+        "quote": "The form asks how the app uses the API and for an app icon. No review timeframe is stated."
+       },
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "could impact your app review process."
+       }
+      ],
+      "basis": "Dropbox developer guide; a GitHub issue",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-public-effort",
+      "text": "Apply for production status. The app name cannot be changed by you once in production. Dropbox support can rename it through an API support ticket. Request only the scopes and content access you need, since over-requesting can affect app review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/developers/support",
+        "title": "DBX Platform Developer Community & Support - Dropbox",
+        "retrievedAt": "2026-12-06",
+        "quote": "Once apps are in production status, they cannot be renamed by you."
+       },
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "Requesting more scope and content access than required may result in end users not accepting your OAuth request and could impact your app review process."
+       },
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "Once your app has linked 50 Dropbox users, you will have two weeks to apply for and receive production status approval"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-public-wait",
+       "text": "Dropbox says it responds to nearly all production requests within a few business days. This is Dropbox's own statement, not a measured wait. No review timeframe is stated on the form according to a third-party reader.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://www.dropbox.com/developers/support",
+         "title": "DBX Platform Developer Community & Support - Dropbox",
+         "retrievedAt": "2026-12-06",
+         "quote": "We respond to nearly all production requests within a few business days."
+        },
+        {
+         "url": "https://github.com/edgm74/chorustr-community/issues/562",
+         "title": "chore(dropbox): production approval and branding for the Chorustr Setup app · Issue #562",
+         "retrievedAt": "2026-12-06",
+         "quote": "The form asks how the app uses the API and for an app icon. No review timeframe is stated."
+        }
+       ],
+       "basis": "Dropbox support page",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-public-cost-oneoff",
+       "text": "No fee for production review appears in the sources, but Dropbox does not state that it is free.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://www.activepieces.com/blog/dropbox-api-setup-guide-access-limits-and-errors",
+         "title": "Dropbox API Setup Guide: Access, Limits and Errors",
+         "retrievedAt": "2026-12-06",
+         "quote": "Creating an app isn't gated by a plan tier in the way the console presents it."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Start now: Plan to reach the user threshold and prepare the production application.",
+     "S1": "Start now: Plan to reach the user threshold and prepare the production application.",
+     "S1a": "Start now: Plan to reach the user threshold and prepare the production application.",
+     "S1b": "Start now: Plan to reach the user threshold and prepare the production application.",
+     "S2": "Start now: Plan to reach the user threshold and prepare the production application.",
+     "S3": "Start now: Plan to reach the user threshold and prepare the production application.",
+     "S4": "Start now: Plan to reach the user threshold and prepare the production application.",
+     "S5": "Start now: Plan to reach the user threshold and prepare the production application.",
+     "S6": "Start now: Plan to reach the user threshold and prepare the production application.",
+     "S7": "Start now: Plan to reach the user threshold and prepare the production application.",
+     "S8": "Apply for production and wait.",
+     "S9": "Answer reviewer questions.",
+     "S10": "Hand to your coding agent: Serve production users (guide as Markdown: /guides/dropbox.md).",
+     "S11": "Hand to your coding agent: Serve production users (guide as Markdown: /guides/dropbox.md).",
+     "S12": "You've reached the end of the path. See After approval for ongoing obligations."
+    },
+    "default": "Start now: Plan to reach the user threshold and prepare the production application."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": true,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio lists Dropbox under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-managed",
+     "text": "Composio lists Dropbox under managed OAuth, so you do not need to register your own app or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-callback",
+     "text": "If you use your own app, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-once",
+     "text": "You register your app once. Do not make end users create their own Dropbox app.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+       "title": "OAuth | Dropbox API Documentation",
+       "retrievedAt": "2026-12-06",
+       "quote": "Do *not* instruct your users to register their own Dropbox application to use your app - you just need to register your app once."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "openid",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-openid",
+      "text": "For OIDC sign-in, select the openid scope plus at least one of profile or email, and also request them in the scope parameter. The tier is not stated by Dropbox.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.dropbox.com/oidc-guide",
+        "title": "OpenID Connect | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "be sure to select the `openid` scope and at least one of `profile` or `email`."
+       },
+       {
+        "url": "https://developers.dropbox.com/oidc-guide",
+        "title": "OpenID Connect | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "OIDC is only supported when using the code grant, that is, with `response_type=code`."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "profile",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-profile",
+      "text": "profile and email are OIDC scopes listed in the discovery document. The tier is not stated by Dropbox.",
+      "tag": "T-probe",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/.well-known/openid-configuration",
+        "title": "Probe of www.dropbox.com",
+        "retrievedAt": "2026-12-06",
+        "quote": "{\"issuer\": \"https://www.dropbox.com\", \"authorization_endpoint\": \"https://www.dropbox.com/oauth2/authorize\", \"token_endpoint\": \"https://api.dropboxapi.com/oauth2/token\", \"jwks_uri\": \"https://www.dropbox.com/.well-known/jwks\", \"scopes_supported\": [\"openid\", \"profile\", \"email\"], \"re"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "files.content.read",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-files",
+      "text": "The scope each API call needs is documented on that endpoint's reference page. The tier of file scopes is not stated in the notes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "The scope required for any given API call is documented on the endpoint:"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Request narrower scopes and App Folder access",
+     "tradeoff": "Lower review risk and fewer declined consents, but the app can reach less data.",
+     "claims": [
+      {
+       "id": "v-opt-narrow",
+       "text": "Requesting more scope and content access than required may make users decline and could impact app review. App Folder limits actions to the app's folder only.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+         "title": "OAuth | Dropbox API Documentation",
+         "retrievedAt": "2026-12-06",
+         "quote": "Requesting more scope and content access than required may result in end users not accepting your OAuth request and could impact your app review process."
+        },
+        {
+         "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+         "title": "OAuth | Dropbox API Documentation",
+         "retrievedAt": "2026-12-06",
+         "quote": "**App Folder:** Your application will be able to take actions allowed by its scopes on data within its app folder *only* (in the /apps folder)."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Use Composio's managed app",
+     "tradeoff": "You skip registration and review yourself, but you rely on Composio's app.",
+     "claims": [
+      {
+       "id": "v-opt-managed",
+       "text": "Composio can provide the OAuth app so you do not need to register one.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.composio.dev/toolkits/managed-auth",
+         "title": "Composio managed-auth directory",
+         "retrievedAt": "2026-12-06",
+         "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-users",
+    "item": "Plan to reach the user threshold and prepare the production application",
+    "owner": "developer",
+    "leadTime": {
+     "id": "v-start-lead",
+     "text": "Review starts only after 50 linked users, and the app is frozen if approval is not received within two weeks of that.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://www.dropbox.com/developers/reference/developer-guide",
+       "title": "DBX Platform developer guide",
+       "retrievedAt": "2026-12-06",
+       "quote": "Once your app has linked 50 Dropbox users, you will have two weeks to apply for and receive production status approval"
+      },
+      {
+       "url": "https://www.dropbox.com/developers/reference/developer-guide",
+       "title": "DBX Platform developer guide",
+       "retrievedAt": "2026-12-06",
+       "quote": "it will not be reviewed until your app has linked with at least 50 Dropbox users"
+      }
+     ],
+     "basis": "Dropbox developer guide",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "v-start-claim",
+      "text": "Apply early if you have a compelling reason: a GitHub issue reports a Request early review field on the form.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/edgm74/chorustr-community/issues/562",
+        "title": "chore(dropbox): production approval and branding for the Chorustr Setup app · Issue #562",
+        "retrievedAt": "2026-12-06",
+        "quote": "it is not reviewed until the app has linked 50 users, unless a compelling reason is given in the Request early review field."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "v-start-frozen",
+      "text": "A frozen app shows the message that it is unable to link additional users because it has been frozen pending review. Unlinking users does not fix it; only approval does.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://www.dropboxforum.com/t5/Dropbox-API-Support-Feedback/App-has-been-frozen-pending-review/td-p/171193",
+        "title": "App has been frozen pending review - Dropbox Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "This app is unable to link additional users because it has been frozen pending review."
+       },
+       {
+        "url": "https://github.com/edgm74/chorustr-community/issues/562",
+        "title": "chore(dropbox): production approval and branding for the Chorustr Setup app · Issue #562",
+        "retrievedAt": "2026-12-06",
+        "quote": "Unlinking all users does not unfreeze it; only approval does."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-icon",
+    "item": "Prepare an app icon and a description of how the app uses the API",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-icon-claim",
+      "text": "The production form is reported to ask how the app uses the API and for an app icon.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/edgm74/chorustr-community/issues/562",
+        "title": "chore(dropbox): production approval and branding for the Chorustr Setup app · Issue #562",
+        "retrievedAt": "2026-12-06",
+        "quote": "The form asks how the app uses the API and for an app icon. No review timeframe is stated."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-private-prereq-users",
+    "item": "Enable additional users",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-private-prereq-users",
+      "text": "In the Developer Console, open Settings, find Development users under App configuration, and click Enable additional users. The app can then link up to 500 users in total.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "find Development users in the App configuration section and click Enable additional users."
+       }
+      ],
+      "basis": "Dropbox developer guide",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-create-app",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Create the app in the Developer Console",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-create-app-register",
+      "text": "Register the app once by creating a new app in the Dropbox Developer Console.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "you’ll need to register your app with Dropbox by creating a new app in the Developer Console"
+       },
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "Do *not* instruct your users to register their own Dropbox application to use your app - you just need to register your app once."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-access",
+      "text": "During creation you choose a content access level: App Folder or Full Dropbox.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "**App Folder:** Your application will be able to take actions allowed by its scopes on data within its app folder *only* (in the /apps folder)."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-keys",
+      "text": "The app key and secret are the client_id and client_secret.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "obtaining an app key and secret (a.k.a. `client_id` and `client_secret`) and inputting redirect URIs."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-legacy",
+      "text": "Dropbox retired the legacy App Console and moved to a new Developer Console, so older guides with old URLs and labels are out of date.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/imbue-ai/latchkey/pull/194",
+        "title": "fix(dropbox): repair browser-login on new Developer Console · Pull Request #194 · imbue-ai/latchkey",
+        "retrievedAt": "2026-12-06",
+        "quote": "Dropbox retired the legacy App Console (/developers/apps/...) and replaced it with a new Developer Console (/developers/console/apps/...)."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-cost",
+      "text": "No fee for app registration appears in the sources read, but Dropbox does not state that it is free.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://www.activepieces.com/blog/dropbox-api-setup-guide-access-limits-and-errors",
+        "title": "Dropbox API Setup Guide: Access, Limits and Errors",
+        "retrievedAt": "2026-12-06",
+        "quote": "Creating an app isn't gated by a plan tier in the way the console presents it."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.dropboxapi.com/dropbox-api/docs/oauth"
+   },
+   {
+    "id": "s-redirect-uri",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Register the redirect URI in the Settings tab",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-redirect-field",
+      "text": "Add each redirect URI exactly under Redirect URIs in the OAuth 2 section of the Settings tab. Dropbox checks redirect_uri at authorization time.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "Add them under **Redirect URIs** in the OAuth 2 section of the Settings tab."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-composio",
+      "text": "To use Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider console and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-composio-legacy",
+      "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-http",
+      "text": "In the new console, adding an http redirect URI opens a confirmation dialog. If you do not confirm, the URI is not saved and OAuth fails.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/imbue-ai/latchkey/pull/194",
+        "title": "fix(dropbox): repair browser-login on new Developer Console · Pull Request #194 · imbue-ai/latchkey",
+        "retrievedAt": "2026-12-06",
+        "quote": "The new console's redirect-URI \"Add\" opens a confirmation dialog for http URIs, so the URI never gets saved → invalid_redirect_uri."
+       }
+      ],
+      "errorStrings": [
+       "invalid_redirect_uri"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-managed",
+      "text": "Composio lists Dropbox under managed OAuth, so you may not need to register your own app to connect users. Register your own app if you want your own branding and control.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-06",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited Composio quote says nothing about branding or control as reasons to register your own app; that advice is added."
+      }
+     },
+     {
+      "id": "s-redirect-public-clients",
+      "text": "The Allow public clients toggle in the OAuth 2 section controls both implicit grant and PKCE. Turn it off if you use neither.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "The implicit grant is controlled by the **Allow public clients** toggle in the OAuth 2 section of your app’s Settings tab."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.dropboxapi.com/dropbox-api/docs/oauth"
+   },
+   {
+    "id": "s-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Choose scopes in the Permissions tab",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-scopes-tab",
+      "text": "Choose scopes in the Permissions tab. They are applied to the access token and shown to the user on the consent page.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "you’ll choose from different scopes in the ‘Permissions’ tab."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-endpoint",
+      "text": "The scope each API call needs is documented on that endpoint's reference page.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "The scope required for any given API call is documented on the endpoint:"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-minimal",
+      "text": "Requesting more scope and content access than needed may make users decline and can affect app review. You can request more later by re-authorizing.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "Requesting more scope and content access than required may result in end users not accepting your OAuth request and could impact your app review process."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-oidc",
+      "text": "For OIDC sign-in, select openid plus at least one of profile or email, and also request them in the scope parameter. OIDC works only with response_type=code.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.dropbox.com/oidc-guide",
+        "title": "OpenID Connect | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "be sure to select the `openid` scope and at least one of `profile` or `email`."
+       },
+       {
+        "url": "https://developers.dropbox.com/oidc-guide",
+        "title": "OpenID Connect | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "OIDC is only supported when using the code grant, that is, with `response_type=code`."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-save",
+      "text": "Permissions are saved with the Save changes button.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/imbue-ai/latchkey/pull/194",
+        "title": "fix(dropbox): repair browser-login on new Developer Console · Pull Request #194 · imbue-ai/latchkey",
+        "retrievedAt": "2026-12-06",
+        "quote": "Dropbox retired the legacy App Console (/developers/apps/...) and replaced it with a new Developer Console (/developers/console/apps/...)."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-legacy",
+      "text": "New apps can no longer use the legacy Business API permission types.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "new apps can no longer select them. You can migrate an existing app on these types to equivalent scopes by using **Migrate Permissions** on its Permissions tab."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-team",
+      "text": "Team-level scopes need a Dropbox Business team and an admin to approve them.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://www.dropboxforum.com/t5/Discuss-Dropbox-Developer-API/Need-a-clarity-on-dropbox-app-production-mode/td-p/720545",
+        "title": "Need a clarity on dropbox app production mode - Dropbox Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "in the development mode we can only able to link upto 5 teams only"
+       },
+       {
+        "url": "https://www.activepieces.com/blog/dropbox-api-setup-guide-access-limits-and-errors",
+        "title": "Dropbox API Setup Guide: Access, Limits and Errors",
+        "retrievedAt": "2026-12-06",
+        "quote": "Team-level scopes, though, need a Dropbox Business team and an admin to approve them."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.dropboxapi.com/dropbox-api/docs/oauth"
+   },
+   {
+    "id": "s-test-own",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Test with your own account",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-test-token",
+      "text": "To test with your own account only, click Generate access token in the OAuth 2 section of the Settings tab, without implementing OAuth.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "click **Generate access token** in the OAuth 2 section."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-token-limit",
+      "text": "The generated token works only for your own account. The button is disabled if the app uses team scopes and you are not a team admin.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "If your app uses team scopes and you are not a team admin, **Generate access token** is disabled."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-refresh",
+      "text": "To get a refresh_token, add token_access_type=offline to the authorization URL.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "you’ll need to include `token_access_type=offline` as a parameter on your Authorization URL in order to return a `refresh_token`"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-pkce",
+      "text": "Apps that cannot keep a secret should use PKCE. The code_verifier must be 43 to 128 characters, and S256 is recommended.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "Regex of permitted characters: `[0-9a-zA-Z\\-\\.\\_\\~], {43,128}`"
+       }
+      ],
+      "basis": "Dropbox OAuth guide",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-sub",
+      "text": "For OIDC, identify users by sub (the account ID), not email.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.dropbox.com/oidc-guide",
+        "title": "OpenID Connect | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "Apps should not use email as a key for account identification. For account identification, use the account ID in `sub`."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.dropboxapi.com/dropbox-api/docs/oauth"
+   },
+   {
+    "id": "s-enable-users",
+    "stage": "private",
+    "journeyState": "S6",
+    "title": "Enable additional development users",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-private-dev-status",
+      "text": "A new app is in development status and can link only to the developer's own account. In Settings, under App configuration, find Development users and click Enable additional users. The app can then link up to 500 users in total.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "find Development users in the App configuration section and click Enable additional users."
+       }
+      ],
+      "basis": "Dropbox developer guide",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-private-team-cap",
+      "text": "Team-linked apps have a much lower development cap, reported as 5 teams.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://www.dropboxforum.com/t5/Discuss-Dropbox-Developer-API/Need-a-clarity-on-dropbox-app-production-mode/td-p/720545",
+        "title": "Need a clarity on dropbox app production mode - Dropbox Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "in the development mode we can only able to link upto 5 teams only"
+       }
+      ],
+      "basis": "a Dropbox forum thread",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-private-limit-error",
+      "text": "When a development app is at its user limit, the consent screen shows an error that the app has reached its user limit.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/flythenimbus/bramble/issues/155",
+        "title": "Dropbox connect broken: built-in app key hit its dev-status user limit · Issue #155",
+        "retrievedAt": "2026-12-06",
+        "quote": "This app has reached its user limit. Contact the app developer and ask them to use the Dropbox API App Console to increase their app's user limit."
+       }
+      ],
+      "errorStrings": [
+       "This app has reached its user limit. Contact the app developer and ask them to use the Dropbox API App Console to increase their app's user limit."
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://www.dropbox.com/developers/reference/developer-guide"
+   },
+   {
+    "id": "s-prepare-production",
+    "stage": "public",
+    "journeyState": "S7",
+    "title": "Prepare the production application",
+    "owner": "developer",
+    "environment": "prod",
+    "checklist": [
+     {
+      "item": "Description of how the app uses the API",
+      "claim": {
+       "id": "s-check-usage",
+       "text": "The production form asks how the app uses the API.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://github.com/edgm74/chorustr-community/issues/562",
+         "title": "chore(dropbox): production approval and branding for the Chorustr Setup app · Issue #562",
+         "retrievedAt": "2026-12-06",
+         "quote": "The form asks how the app uses the API and for an app icon. No review timeframe is stated."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "App icon",
+      "claim": {
+       "id": "s-check-icon",
+       "text": "The production form asks for an app icon.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://github.com/edgm74/chorustr-community/issues/562",
+         "title": "chore(dropbox): production approval and branding for the Chorustr Setup app · Issue #562",
+         "retrievedAt": "2026-12-06",
+         "quote": "The form asks how the app uses the API and for an app icon. No review timeframe is stated."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Minimal scopes justified",
+      "claim": {
+       "id": "s-check-scopes",
+       "text": "Over-requesting scopes can affect app review.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+         "title": "OAuth | Dropbox API Documentation",
+         "retrievedAt": "2026-12-06",
+         "quote": "Requesting more scope and content access than required may result in end users not accepting your OAuth request and could impact your app review process."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-prep-unknown",
+      "text": "The full review requirements are unknown here: the DBX Platform developer guide was not fetched.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "could impact your app review process."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prep-rename",
+      "text": "Once the app is in production, you cannot rename it. Dropbox support can rename it through an API support ticket.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/developers/support",
+        "title": "DBX Platform Developer Community & Support - Dropbox",
+        "retrievedAt": "2026-12-06",
+        "quote": "Once apps are in production status, they cannot be renamed by you."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.dropboxapi.com/dropbox-api/docs/oauth"
+   },
+   {
+    "id": "s-submit-wait",
+    "stage": "public",
+    "journeyState": "S8",
+    "title": "Apply for production and wait",
+    "owner": "provider",
+    "estTime": {
+     "id": "s-wait-est",
+     "text": "Dropbox says it responds to nearly all production requests within a few business days. This is Dropbox's own statement, not a measured wait.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://www.dropbox.com/developers/support",
+       "title": "DBX Platform Developer Community & Support - Dropbox",
+       "retrievedAt": "2026-12-06",
+       "quote": "We respond to nearly all production requests within a few business days."
+      }
+     ],
+     "basis": "Dropbox support page",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-wait-50",
+      "text": "A production application is not reviewed until the app has linked at least 50 Dropbox users. Applying earlier is allowed, but it waits.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "it will not be reviewed until your app has linked with at least 50 Dropbox users"
+       }
+      ],
+      "basis": "Dropbox developer guide",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-wait-early",
+      "text": "The form may have a Request early review field for giving a compelling reason.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/edgm74/chorustr-community/issues/562",
+        "title": "chore(dropbox): production approval and branding for the Chorustr Setup app · Issue #562",
+        "retrievedAt": "2026-12-06",
+        "quote": "it is not reviewed until the app has linked 50 users, unless a compelling reason is given in the Request early review field."
+       }
+      ],
+      "basis": "a GitHub issue",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-wait-freeze",
+      "text": "After the app links 50 users, you have two weeks to apply for and receive production approval, or the app is frozen.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "Once your app has linked 50 Dropbox users, you will have two weeks to apply for and receive production status approval"
+       }
+      ],
+      "basis": "Dropbox developer guide",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-wait-frozen-error",
+      "text": "A frozen app fails authorization with a message that it is frozen pending review. Unlinking users does not fix it; only approval does.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://www.dropboxforum.com/t5/Dropbox-API-Support-Feedback/App-has-been-frozen-pending-review/td-p/171193",
+        "title": "App has been frozen pending review - Dropbox Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "This app is unable to link additional users because it has been frozen pending review."
+       },
+       {
+        "url": "https://github.com/edgm74/chorustr-community/issues/562",
+        "title": "chore(dropbox): production approval and branding for the Chorustr Setup app · Issue #562",
+        "retrievedAt": "2026-12-06",
+        "quote": "Unlinking all users does not unfreeze it; only approval does."
+       }
+      ],
+      "errorStrings": [
+       "This app is unable to link additional users because it has been frozen pending review."
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-wait-timeframe",
+      "text": "No review timeframe is stated in the docs read by one third-party reader.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/edgm74/chorustr-community/issues/562",
+        "title": "chore(dropbox): production approval and branding for the Chorustr Setup app · Issue #562",
+        "retrievedAt": "2026-12-06",
+        "quote": "The form asks how the app uses the API and for an app icon. No review timeframe is stated."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://www.dropbox.com/developers/reference/developer-guide"
+   },
+   {
+    "id": "s-reviewer-questions",
+    "stage": "public",
+    "journeyState": "S9",
+    "title": "Answer reviewer questions",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-questions-unknown",
+      "text": "What reviewers ask is unknown: the sources do not describe the review dialogue.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "could impact your app review process."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "s-live-users",
+    "stage": "after_approval",
+    "journeyState": "S11",
+    "title": "Serve production users",
+    "owner": "agent",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-live-expiry",
+      "text": "Access tokens are short-lived. An expired token causes a 401, and the app can re-authenticate without user input if the approval is still valid.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "Dropbox access tokens are short lived, and will expire after a short period of time."
+       },
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "If the token expires - throwing a 401 error - your application may simply re-authenticate as described above."
+       }
+      ],
+      "errorStrings": [
+       "401"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-live-approval",
+      "text": "A user's approval stays valid until the user revokes it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "A user’s approval remains valid until explicitly revoked."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-live-no-own-app",
+      "text": "Do not make end users register their own Dropbox app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "Do *not* instruct your users to register their own Dropbox application to use your app - you just need to register your app once."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Handle user and app token revocation",
+    "recurrence": "as it happens",
+    "claims": [
+     {
+      "id": "s-after-revoke",
+      "text": "Users can revoke an app's authorization. Apps can revoke tokens they hold.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "Authorizations may be revoked by the user, whereas apps may revoke tokens they receive."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Refresh short-lived access tokens",
+    "recurrence": "on every expiry",
+    "claims": [
+     {
+      "id": "s-after-refresh",
+      "text": "Access tokens are short-lived, and the exact expiry is returned by /oauth2/token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "Dropbox access tokens are short lived, and will expire after a short period of time."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Re-review after scope changes",
+    "recurrence": "unknown",
+    "claims": [
+     {
+      "id": "s-after-rereview",
+      "text": "Re-review triggers and any annual requirements are unknown: the sources do not state them.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "s-see-testing",
+       "text": "Only the developer's own account can link while the app is in development status.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://www.dropbox.com/developers/reference/developer-guide",
+         "title": "DBX Platform developer guide",
+         "retrievedAt": "2026-12-06",
+         "quote": "find Development users in the App configuration section and click Enable additional users."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The cited quote only describes enabling additional development users; it does not say that only the developer's own account can link, and enabled users can link while the app is still in development."
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "s-see-private",
+       "text": "Users see the selected scopes on the Dropbox authorization page and consent there.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+         "title": "OAuth | Dropbox API Documentation",
+         "retrievedAt": "2026-12-06",
+         "quote": "This level of access is then communicated to the end user on the Dropbox app authorization page where the user consents to sharing their data."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-see-private-limit",
+       "text": "If the app is at its user limit, the consent screen shows a user limit error.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://github.com/flythenimbus/bramble/issues/155",
+         "title": "Dropbox connect broken: built-in app key hit its dev-status user limit · Issue #155",
+         "retrievedAt": "2026-12-06",
+         "quote": "This app has reached its user limit. Contact the app developer and ask them to use the Dropbox API App Console to increase their app's user limit."
+        }
+       ],
+       "errorStrings": [
+        "This app has reached its user limit. Contact the app developer and ask them to use the Dropbox API App Console to increase their app's user limit."
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-see-oidc",
+       "text": "With OIDC scopes the page is a simpler consent screen. Users with an unverified email are prompted to verify it.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+         "title": "OAuth | Dropbox API Documentation",
+         "retrievedAt": "2026-12-06",
+         "quote": "This level of access is then communicated to the end user on the Dropbox app authorization page where the user consents to sharing their data."
+        },
+        {
+         "url": "https://developers.dropbox.com/oidc-guide",
+         "title": "OpenID Connect | Dropbox API Documentation",
+         "retrievedAt": "2026-12-06",
+         "quote": "If the user has not verified their email address on Dropbox, they will be prompted to do so during the OAuth app authorization flow"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "Neither cited quote says the OIDC consent page is simpler; only the email-verification prompt is backed."
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "s-see-public",
+       "text": "Users see the scopes on the Dropbox authorization page. If the app is frozen, authorization fails.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+         "title": "OAuth | Dropbox API Documentation",
+         "retrievedAt": "2026-12-06",
+         "quote": "This level of access is then communicated to the end user on the Dropbox app authorization page where the user consents to sharing their data."
+        },
+        {
+         "url": "https://www.dropboxforum.com/t5/Dropbox-API-Support-Feedback/App-has-been-frozen-pending-review/td-p/171193",
+         "title": "App has been frozen pending review - Dropbox Community",
+         "retrievedAt": "2026-12-06",
+         "quote": "This app is unable to link additional users because it has been frozen pending review."
+        }
+       ],
+       "errorStrings": [
+        "This app is unable to link additional users because it has been frozen pending review."
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-see-team",
+       "text": "With team scopes, the token is tied to the team, not to the admin who authorized it.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+         "title": "OAuth | Dropbox API Documentation",
+         "retrievedAt": "2026-12-06",
+         "quote": "the resulting token is associated with the team (rather than the administrator who authorized it)."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "after_approval",
+     "claims": [
+      {
+       "id": "s-see-after",
+       "text": "Users stay connected until they revoke the app.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+         "title": "OAuth | Dropbox API Documentation",
+         "retrievedAt": "2026-12-06",
+         "quote": "A user’s approval remains valid until explicitly revoked."
+        },
+        {
+         "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+         "title": "OAuth | Dropbox API Documentation",
+         "retrievedAt": "2026-12-06",
+         "quote": "Authorizations may be revoked by the user, whereas apps may revoke tokens they receive."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "When you connect Dropbox you will be sent to a Dropbox page that lists the access the app is asking for. Read it and choose to allow. If Dropbox asks you to verify your email, do that first. You can remove the app's access later from your Dropbox account. If you see a message that the app has reached its user limit, tell the developer."
+  },
+  "blockers": [
+   {
+    "title": "Development app hits its user limit",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-user-limit-cause",
+     "text": "A development-status app can link only the developer's own account until more users are enabled. When the limit is reached, the consent screen shows: \"This app has reached its user limit. Contact the app developer and ask them to use the Dropbox API App Console to increase their app's user limit.\"",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://www.dropbox.com/developers/reference/developer-guide",
+       "title": "DBX Platform developer guide",
+       "retrievedAt": "2026-12-06",
+       "quote": "find Development users in the App configuration section and click Enable additional users."
+      },
+      {
+       "url": "https://github.com/flythenimbus/bramble/issues/155",
+       "title": "Dropbox connect broken: built-in app key hit its dev-status user limit · Issue #155",
+       "retrievedAt": "2026-12-06",
+       "quote": "This app has reached its user limit. Contact the app developer and ask them to use the Dropbox API App Console to increase their app's user limit."
+      }
+     ],
+     "errorStrings": [
+      "This app has reached its user limit. Contact the app developer and ask them to use the Dropbox API App Console to increase their app's user limit."
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited developer-guide quote does not state that a development app links only the developer's own account; it only names the Enable additional users control."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-user-limit-enable",
+      "text": "In the Developer Console, open Settings, find Development users under App configuration, and click Enable additional users. The app can then link up to 500 users in total.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "find Development users in the App configuration section and click Enable additional users."
+       }
+      ],
+      "basis": "Dropbox developer guide",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote does not mention opening Settings or the 500-user total."
+      }
+     }
+    ]
+   },
+   {
+    "title": "App frozen pending production review",
+    "journeyState": "S10",
+    "cause": {
+     "id": "b-frozen-cause",
+     "text": "After the app links 50 users, the developer has two weeks to apply for and receive production approval. If that does not happen, the app is frozen. Reports show authorization failing with: \"This app is unable to link additional users because it has been frozen pending review.\"",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://www.dropbox.com/developers/reference/developer-guide",
+       "title": "DBX Platform developer guide",
+       "retrievedAt": "2026-12-06",
+       "quote": "Once your app has linked 50 Dropbox users, you will have two weeks to apply for and receive production status approval"
+      },
+      {
+       "url": "https://www.dropboxforum.com/t5/Dropbox-API-Support-Feedback/App-has-been-frozen-pending-review/td-p/171193",
+       "title": "App has been frozen pending review - Dropbox Community",
+       "retrievedAt": "2026-12-06",
+       "quote": "This app is unable to link additional users because it has been frozen pending review."
+      }
+     ],
+     "basis": "Dropbox developer guide (50 users, two weeks)",
+     "errorStrings": [
+      "This app is unable to link additional users because it has been frozen pending review."
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The official quote gives the 50-user, two-week window but does not say the app is frozen if approval is missed, and the forum quote does not tie the freeze to that rule."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-frozen-apply",
+      "text": "Apply for production status. A Dropbox staff answer and a GitHub issue report that unlinking users does not unfreeze the app and only approval does.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://www.dropboxforum.com/t5/Dropbox-API-Support-Feedback/App-has-been-frozen-pending-review/td-p/171193",
+        "title": "App has been frozen pending review - Dropbox Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "This app is unable to link additional users because it has been frozen pending review."
+       },
+       {
+        "url": "https://github.com/edgm74/chorustr-community/issues/562",
+        "title": "chore(dropbox): production approval and branding for the Chorustr Setup app · Issue #562",
+        "retrievedAt": "2026-12-06",
+        "quote": "Unlinking all users does not unfreeze it; only approval does."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quotes come from a forum error message and a GitHub issue; no quote shows a Dropbox staff answer."
+      }
+     },
+     {
+      "id": "b-frozen-early",
+      "text": "Production review does not start until the app has linked at least 50 Dropbox users. Applying earlier is allowed but it waits. A GitHub issue reports a 'Request early review' field on the form for giving a compelling reason.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://www.dropbox.com/developers/reference/developer-guide",
+        "title": "DBX Platform developer guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "it will not be reviewed until your app has linked with at least 50 Dropbox users"
+       },
+       {
+        "url": "https://github.com/edgm74/chorustr-community/issues/562",
+        "title": "chore(dropbox): production approval and branding for the Chorustr Setup app · Issue #562",
+        "retrievedAt": "2026-12-06",
+        "quote": "it is not reviewed until the app has linked 50 users, unless a compelling reason is given in the Request early review field."
+       }
+      ],
+      "basis": "Dropbox developer guide (50 users); GitHub issue for the early review field",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Redirect URI not saved or does not match",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-redirect-cause",
+     "text": "In the new Developer Console, adding an http redirect URI opens a confirmation dialog. If you do not confirm it, the URI is not saved and OAuth fails with invalid_redirect_uri. Dropbox checks the redirect_uri at authorization time, so each URI must be registered exactly.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+       "title": "OAuth | Dropbox API Documentation",
+       "retrievedAt": "2026-12-06",
+       "quote": "Add them under **Redirect URIs** in the OAuth 2 section of the Settings tab."
+      },
+      {
+       "url": "https://github.com/imbue-ai/latchkey/pull/194",
+       "title": "fix(dropbox): repair browser-login on new Developer Console · Pull Request #194 · imbue-ai/latchkey",
+       "retrievedAt": "2026-12-06",
+       "quote": "The new console's redirect-URI \"Add\" opens a confirmation dialog for http URIs, so the URI never gets saved → invalid_redirect_uri."
+      }
+     ],
+     "errorStrings": [
+      "invalid_redirect_uri"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "Neither cited quote says Dropbox checks redirect_uri at authorization time or that URIs must match exactly."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-redirect-fix",
+      "text": "Add each URI under Redirect URIs in the OAuth 2 section of the Settings tab, confirm the dialog for http URIs, and check that the URI shows in the list.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "Add them under **Redirect URIs** in the OAuth 2 section of the Settings tab."
+       },
+       {
+        "url": "https://github.com/imbue-ai/latchkey/pull/194",
+        "title": "fix(dropbox): repair browser-login on new Developer Console · Pull Request #194 · imbue-ai/latchkey",
+        "retrievedAt": "2026-12-06",
+        "quote": "The new console's redirect-URI \"Add\" opens a confirmation dialog for http URIs, so the URI never gets saved → invalid_redirect_uri."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Access token expired",
+    "journeyState": "S11",
+    "cause": {
+     "id": "b-token-expired-cause",
+     "text": "Access tokens are short-lived. An expired access token causes a 401 error. The page gives no fixed expiry; /oauth2/token returns it.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+       "title": "OAuth | Dropbox API Documentation",
+       "retrievedAt": "2026-12-06",
+       "quote": "Dropbox access tokens are short lived, and will expire after a short period of time."
+      },
+      {
+       "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+       "title": "OAuth | Dropbox API Documentation",
+       "retrievedAt": "2026-12-06",
+       "quote": "If the token expires - throwing a 401 error - your application may simply re-authenticate as described above."
+      }
+     ],
+     "errorStrings": [
+      "401"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quotes do not say the page gives no fixed expiry or that /oauth2/token returns the expiry."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-token-offline",
+      "text": "Add token_access_type=offline to the authorization URL to receive a refresh_token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "you’ll need to include `token_access_type=offline` as a parameter on your Authorization URL in order to return a `refresh_token`"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-token-reauth",
+      "text": "The app can re-authenticate. This needs no user input if the approval is still valid, and an approval stays valid until the user revokes it.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "If the token expires - throwing a 401 error - your application may simply re-authenticate as described above."
+       },
+       {
+        "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+        "title": "OAuth | Dropbox API Documentation",
+        "retrievedAt": "2026-12-06",
+        "quote": "A user’s approval remains valid until explicitly revoked."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quotes do not say re-authentication needs no user input."
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-team-token",
+     "text": "Team (Business API) scopes produce a token tied to the team, not to the admin who authorized it.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+       "title": "OAuth | Dropbox API Documentation",
+       "retrievedAt": "2026-12-06",
+       "quote": "the resulting token is associated with the team (rather than the administrator who authorized it)."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-admin-team-approve",
+     "text": "A third-party guide reports that team-level scopes need a Dropbox Business team and an admin to approve them.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://www.dropboxforum.com/t5/Discuss-Dropbox-Developer-API/Need-a-clarity-on-dropbox-app-production-mode/td-p/720545",
+       "title": "Need a clarity on dropbox app production mode - Dropbox Community",
+       "retrievedAt": "2026-12-06",
+       "quote": "in the development mode we can only able to link upto 5 teams only"
+      },
+      {
+       "url": "https://www.activepieces.com/blog/dropbox-api-setup-guide-access-limits-and-errors",
+       "title": "Dropbox API Setup Guide: Access, Limits and Errors",
+       "retrievedAt": "2026-12-06",
+       "quote": "Team-level scopes, though, need a Dropbox Business team and an admin to approve them."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-admin-test-token",
+     "text": "The Generate access token button is disabled if the app uses team scopes and you are not a team admin.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+       "title": "OAuth | Dropbox API Documentation",
+       "retrievedAt": "2026-12-06",
+       "quote": "If your app uses team scopes and you are not a team admin, **Generate access token** is disabled."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "note": "Hello. Our app asks for Dropbox team-level permissions. Please approve the authorization as a team admin. The resulting token is tied to your team, not to your personal account. You can revoke access later."
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "Composio lists Dropbox under managed OAuth, so you do not need to register your own OAuth app or supply a client ID and secret to connect users.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote describes managed auth in general and does not mention that Dropbox is listed."
+     }
+    },
+    {
+     "id": "b-composio-own-app-creds",
+     "text": "If you use your own Dropbox app, the app key and secret are the client_id and client_secret, found in the Developer Console.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+       "title": "OAuth | Dropbox API Documentation",
+       "retrievedAt": "2026-12-06",
+       "quote": "obtaining an app key and secret (a.k.a. `client_id` and `client_secret`) and inputting redirect URIs."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote equates the app key and secret with client_id and client_secret but does not say where they are found."
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as a redirect URI in the Dropbox app and set the same URL as oauth_redirect_uri in your Composio auth config. They must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+       "title": "OAuth | Dropbox API Documentation",
+       "retrievedAt": "2026-12-06",
+       "quote": "Add them under **Redirect URIs** in the OAuth 2 section of the Settings tab."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-legacy",
+     "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote does not mention the legacy v1 callback URL or toolkit defaults."
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [
+    {
+     "topic": "Whether review can happen before 50 linked users",
+     "claims": [
+      "b-frozen-early"
+     ]
+    },
+    {
+     "topic": "Whether review has a stated timeframe",
+     "claims": [
+      "b-frozen-apply"
+     ]
+    }
+   ],
+   "corrections": [],
+   "unknowns": [
+    {
+     "topic": "Exact production review steps and duration",
+     "howToFindOut": "Read the DBX Platform developer guide linked from the OAuth page, or ask Dropbox support through the developer support page. Dropbox says only that it answers nearly all production requests within a few business days."
+    },
+    {
+     "topic": "Whether registration or production review has a fee",
+     "howToFindOut": "Ask Dropbox developer support. No fee appears in the sources read, but Dropbox does not state it is free."
+    },
+    {
+     "topic": "Exact access token lifetime",
+     "howToFindOut": "Read expires_in in the /oauth2/token response."
+    },
+    {
+     "topic": "Whether the early review request is accepted before 50 users",
+     "howToFindOut": "Open the production form in the Developer Console and look for the 'Request early review' field, or ask Dropbox support."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "prerequisites",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "admin_gate",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "consent_screen",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "errors",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "after_approval",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "cost",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "probes": [
+  {
+   "url": "https://www.dropbox.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:44:59.914Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://www.dropbox.com/oauth2/authorize; 3 scopes listed; grant types: authorization_code."
+  },
+  {
+   "url": "https://developers.dropbox.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:45:00.585Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://developers.dropbox.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-06T07:45:01.464Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://docs.dropboxapi.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:45:02.257Z",
+   "status": 200,
+   "summary": "No discovery document (HTTP 200)."
+  },
+  {
+   "url": "https://docs.dropboxapi.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-06T07:45:04.121Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://docs.dropboxapi.com/_mcp/oauth/authorize; 0 scopes listed; PKCE methods: S256; grant types: authorization_code, refresh_token."
+  },
+  {
+   "url": "https://www.dropbox.com/oauth2/authorize?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
+   "at": "2026-12-06T07:45:04.170Z",
+   "status": 200,
+   "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-06T07:46:40.351Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 12556,
+   "probes": 5237,
+   "research": 41146,
+   "draft": 30809,
+   "selfcheck": 28461
+  },
+  "tokens": {
+   "input": 284196,
+   "output": 28974
+  },
+  "sourcesRead": 57,
+  "partial": false
+ }
+}

@@ -121,12 +121,22 @@ async function main() {
     k.was ??= `[${c.tag}] ${c.text}`;
     const before = k.was;
     // A correction applied on an earlier run keeps its review date.
-    const reviewed = /^Reviewed (\d{4}-\d{2}-\d{2}): /.exec(c.check.note ?? "");
-    const date = reviewed && c.check.note!.endsWith(`: ${k.reason}`) ? reviewed[1] : today;
+    // A claim corrected more than once carries one "Reviewed <date>: <reason>" entry per correction.
+    const at = (c.check.note ?? "").indexOf(`: ${k.reason}`);
+    const reviewed = at >= 10 ? /^Reviewed (\d{4}-\d{2}-\d{2})$/.exec(c.check.note!.slice(at - 19, at)) : null;
+    const date = reviewed ? reviewed[1] : today;
     Object.assign(c, k.set);
     if (k.addSources && date === today) c.sources = [...c.sources, ...k.addSources];
-    c.check = { status: k.kind === "citation" ? "confirmed" : "corrected", note: `Reviewed ${date}: ${k.reason}` };
-    c.lastChecked = date;
+    // A claim can be corrected more than once: keep the earlier note, and a
+    // later citation fix never turns a corrected claim back into "confirmed".
+    const line = `Reviewed ${date}: ${k.reason}`;
+    const prior = c.check.note && !c.check.note.includes(k.reason) ? `${c.check.note} ` : "";
+    const keep = c.check.note?.includes(k.reason) ? c.check.note : `${prior}${line}`;
+    c.check = {
+      status: k.kind === "citation" && c.check.status !== "corrected" ? "confirmed" : "corrected",
+      note: keep,
+    };
+    if (date > c.lastChecked) c.lastChecked = date; // never moves back
     const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
     rows.push(
       `| ${slug.toUpperCase()}-${i + 1} | ${slug} | \`${k.claim}\` | ${cell(before)} | ${cell(`[${c.tag}] ${c.text}`)} | ${cell(k.evidence)} | ${k.kind} |`,

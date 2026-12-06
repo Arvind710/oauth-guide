@@ -1,0 +1,3289 @@
+{
+ "schemaVersion": 1,
+ "slug": "zoom",
+ "version": "01M954WF23MZE0QWP4517JBA4M",
+ "origin": "live",
+ "resolved": {
+  "product": "Zoom",
+  "provider": "Zoom",
+  "devDomain": "developers.zoom.us",
+  "authType": "oauth2",
+  "assumption": "I assumed Zoom Meetings and the Zoom REST API (the general Zoom platform). 'Zoom' is the product name and OAuth apps are registered through the Zoom App Marketplace. I did not check marketplace.zoom.us in a search. It is listed as an official domain from general knowledge, not from a source I read.",
+  "alternatives": [
+   {
+    "label": "Zoom Apps (in-client apps that run inside the Zoom client)",
+    "query": "Zoom Apps in-client OAuth"
+   },
+   {
+    "label": "Zoom Contact Center / Zoom Phone APIs",
+    "query": "Zoom Phone API OAuth"
+   }
+  ]
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P5",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-role"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-testing-trigger",
+       "v-testing-review",
+       "v-testing-effort",
+       "v-testing-wait",
+       "v-testing-cost",
+       "v-prereq-role"
+      ]
+     },
+     "trigger": {
+      "id": "v-testing-trigger",
+      "text": "You are in this stage as soon as you create an app and use its development credentials. An unpublished (beta) app can only be used by members of your own Zoom account.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "Use **development credentials** while you are building and testing your app."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "we allow beta app access only to members of the developer's Zoom account."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-testing-review",
+      "text": "No review is needed to add the app to your own account. On the Local Test page select Add App Now, then Allow. Note that adding a scope is itself a request to Zoom's Security Review team, and Zoom may reject scopes it judges unnecessary.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "**To add** the app for your own account, select **Add App Now** and then **Allow**."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "When you add a scope, you are actually submitting a request to the Zoom Security Review team to allow your app to access specific Zoom API endpoints."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "If the Zoom Security Review team determines the requested scope is not necessary for your app, they may reject the scope request."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes show how to add the app to your own account but never say no review is needed, and the scope quotes suggest scope requests themselves go to Security Review."
+      }
+     },
+     "effort": {
+      "id": "v-testing-effort",
+      "text": "Create a General app from Develop > Build an app, choose Admin-managed or User-managed, and set the OAuth redirect URL and OAuth allow list (both required). Generate and copy the Authorization URL on Local Test to share with other users on your account.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "On the **Created apps** page, click **Develop** and select **Build an app**."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "**Admin-managed:** Account admins add and manage the app. Depending on the scope, the app can access and manage the user data of users on their account."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "**OAuth redirect URL (required)**: Enter your development redirect URL or endpoint to set up OAuth between your app and Zoom."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "go to the **Authorization URL** section, and select **Generate** and then **Copy**."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-testing-wait",
+       "text": "No wait is stated in the sources for testing on your own account.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-testing-cost",
+       "text": "No one-off cost for testing is stated in the notes. The cost is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "hard",
+     "difficultyReason": "Hard: review required (review assumed: not confirmed) and wait not published.",
+     "facts": {
+      "reviewRequired": "unknown",
+      "reviewKind": "review",
+      "securityAssessment": "unknown",
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-security-evidence"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-private-trigger",
+       "v-private-review",
+       "v-private-effort",
+       "v-private-wait",
+       "v-private-cost",
+       "v-prereq-security-evidence"
+      ]
+     },
+     "trigger": {
+      "id": "v-private-trigger",
+      "text": "Letting users outside your Zoom account authorize the app before it is published moves you here. You request a Beta for this.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/is-there-a-way-to-allow-users-to-use-zoom-now-length-of-verification-process/132859",
+        "title": "Is there a way to allow users to use Zoom now / length of verification process?",
+        "retrievedAt": "2026-12-06",
+        "quote": "you can request a Beta to allow your users to authorize the application before it is approved and published."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "we allow beta app access only to members of the developer's Zoom account."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-private-review",
+      "text": "A Zoom staff member on the dev forum says you can request a Beta so outside users can authorize before approval. The notes do not say whether Beta needs a full review. One blog says it needs SSDLC evidence, SAST/DAST results and a privacy policy.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/is-there-a-way-to-allow-users-to-use-zoom-now-length-of-verification-process/132859",
+        "title": "Is there a way to allow users to use Zoom now / length of verification process?",
+        "retrievedAt": "2026-12-06",
+        "quote": "you can request a Beta to allow your users to authorize the application before it is approved and published."
+       },
+       {
+        "url": "https://www.tanchunsiong.com/2026/10/what-i-prepared-before-publishing-a-zoom-marketplace-app/",
+        "title": "What I Prepared Before Publishing a Zoom Marketplace App",
+        "retrievedAt": "2026-12-06",
+        "quote": "For Beta, Zoom asks for SSDLC evidence, SAST and DAST results, and your privacy policy."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-private-effort",
+      "text": "Gather the Technical Design evidence listed by Zoom. Use HTTPS and fully-qualified domain names with no localhost.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+        "title": "Security requirements for Zoom Marketplace apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Evidence of Static Application Security Testing (SAST) and/or Dynamic Application Security Testing (DAST). · Third-party penetration testing."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+        "title": "Security requirements for Zoom Marketplace apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Use HTTPS for all URLs. Use fully-qualified domain names (FQDN), avoiding localhost addresses. Do not use ngrok domains, unless you can prove ownership."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The official security-requirements quotes are not tied to Beta; only a non-official blog says what Beta requires."
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-private-wait",
+       "text": "No source gives a wait for Beta approval. It is unknown. Ask Zoom through the developer forum or Marketplace support.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-private-cost",
+       "text": "No fee for Beta is stated in the notes. Zoom's API terms say Zoom performs its own security review at Zoom's sole cost.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://www.zoom.com/en/trust/legal/zoom-api-license-and-tou/",
+         "title": "Zoom API License and Terms of Use",
+         "retrievedAt": "2026-12-06",
+         "quote": "may, at Zoom’s sole cost and discretion, perform monitoring or a security review of your Application(s)"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "very_hard",
+     "difficultyReason": "Very hard: review required and security assessment required.",
+     "facts": {
+      "reviewRequired": true,
+      "reviewKind": "review",
+      "securityAssessment": true,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-domain"
+       },
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-security-evidence"
+       },
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-test-env"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-public-trigger",
+       "v-public-review",
+       "v-public-effort",
+       "v-public-wait",
+       "v-public-cost",
+       "v-prereq-domain",
+       "v-prereq-security-evidence",
+       "v-prereq-test-env"
+      ]
+     },
+     "trigger": {
+      "id": "v-public-trigger",
+      "text": "Publishing to the Zoom Marketplace for general availability moves you here. Unpublished apps cannot be used outside your own account except through a Beta.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "we allow beta app access only to members of the developer's Zoom account."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+        "title": "Submit apps for review",
+        "retrievedAt": "2026-12-06",
+        "quote": "By default, after the app review team approves your app they will publish it to the Marketplace for general availability."
+       },
+       {
+        "url": "https://devforum.zoom.us/t/is-there-a-way-to-allow-users-to-use-zoom-now-length-of-verification-process/132859",
+        "title": "Is there a way to allow users to use Zoom now / length of verification process?",
+        "retrievedAt": "2026-12-06",
+        "quote": "you can request a Beta to allow your users to authorize the application before it is approved and published."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-public-review",
+      "text": "You submit from the App Submission page. The form takes release notes, test account credentials and acceptance of the Marketplace Development Agreement. The security review includes a technical design review and an OAuth scope evaluation for minimum scopes. By default Zoom publishes the app after approval.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+        "title": "Submit apps for review",
+        "retrievedAt": "2026-12-06",
+        "quote": "To submit your app for review, go to your app's build flow **App Submission** page."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+        "title": "Submit apps for review",
+        "retrievedAt": "2026-12-06",
+        "quote": "Provide any login credentials the app review team would need to access your app or domain to test your app."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+        "title": "App Review Process - Distribute - Zoom Developer Docs",
+        "retrievedAt": "2026-12-06",
+        "quote": "The Marketplace Security Review Team verifies that the app only requests the minimum necessary OAuth scopes required for its functionality."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+        "title": "Submit apps for review",
+        "retrievedAt": "2026-12-06",
+        "quote": "By default, after the app review team approves your app they will publish it to the Marketplace for general availability."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-public-effort",
+      "text": "Run the app on production credentials and have your documents ready: privacy policy, support page and Zoom documentation. One app was rejected for not running on production credentials and for its documents. Changing the redirect URL on an approved production app means resubmitting for review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/question-regarding-zoom-marketplace-app-submition/38208",
+        "title": "Question regarding Zoom marketplace app submition",
+        "retrievedAt": "2026-12-06",
+        "quote": "we didn’t run on the production credentials and the other fact, that our documents (privacy policy, support page, zoom documentation, marketplace resources)."
+       },
+       {
+        "url": "https://devforum.zoom.us/t/invalid-redirect-url-4-700-in-prod-but-not-in-dev/100022",
+        "title": "Invalid Redirect URL (4,700) in Prod, but not in Dev",
+        "retrievedAt": "2026-12-06",
+        "quote": "If you have recently added or change data such as redirect URL you will have to resubmit your app for review and have it approved by the marketplace team"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-public-wait",
+       "text": "A Zoom staff member says the Marketplace publishing process typically takes 2-4 weeks. Zoom's blog says submissions get a response within 5 business days and a staff reply cites a 72-hour SLA per submission, with security review taking up to 2 weeks. One team reported 20 days end to end and 4 review rounds.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://devforum.zoom.us/t/is-there-a-way-to-allow-users-to-use-zoom-now-length-of-verification-process/132859",
+         "title": "Is there a way to allow users to use Zoom now / length of verification process?",
+         "retrievedAt": "2026-12-06",
+         "quote": "Our Marketplace Publishing process typically takes between 2-4 weeks, depending on how quickly a developer can respond and resolve our review findings."
+        },
+        {
+         "url": "https://developers.zoom.us/blog/how-long-does-app-review-take/",
+         "title": "How long does the App Review Process take?",
+         "retrievedAt": "2026-12-06",
+         "quote": "The app review submission response time is within 5 business days."
+        },
+        {
+         "url": "https://devforum.zoom.us/t/zoom-app-marketplace-review-process/121554",
+         "title": "Zoom App Marketplace Review Process",
+         "retrievedAt": "2026-12-06",
+         "quote": "We have a 72-hour SLA for every submission. After you complete the functional review, the security review can take up to 2 weeks"
+        },
+        {
+         "url": "https://www.sponja.ai/blog/zoom-app-marketplace-approval",
+         "title": "What it takes to get approved on the Zoom App Marketplace",
+         "retrievedAt": "2026-12-06",
+         "quote": "It took us 20 days end to end across 4 review rounds, even though our Zoom integration had been running in production for weeks before we submitted."
+        }
+       ],
+       "basis": "Zoom staff forum reply (2-4 weeks), Zoom developer blog (5 business days), staff reply (72 hours, up to 2 weeks), one team's report (20 days, 4 rounds)",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "lowDays": 14,
+      "highDays": 28,
+      "unknown": false
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-public-cost",
+       "text": "No Marketplace listing fee is stated in the notes. Zoom's API terms say Zoom performs its own security review at its sole cost. For the Zoom for Government marketplace, Zoom may require a third-party API scan and risk assessment at the developer's own expense.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://www.zoom.com/en/trust/legal/zoom-api-license-and-tou/",
+         "title": "Zoom API License and Terms of Use",
+         "retrievedAt": "2026-12-06",
+         "quote": "may, at Zoom’s sole cost and discretion, perform monitoring or a security review of your Application(s)"
+        },
+        {
+         "url": "https://www.zoom.com/en/trust/marketplace-developer-agreement/",
+         "title": "Marketplace Developer Agreement",
+         "retrievedAt": "2026-12-06",
+         "quote": "Zoom may require you, at your own expense, to submit your Application for a review consisting at least of an API scan by an independent third party approved by Zoom"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "recurring": {
+       "id": "v-public-recurring",
+       "text": "Updates to a published app are reviewed again. Metadata-only changes need only functional review. Scope, feature or data-access changes need functional and security review. Existing users keep their authorization for 90 days.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.zoom.us/docs/distribute/published-apps/updating/",
+         "title": "Updating an App",
+         "retrievedAt": "2026-12-06",
+         "quote": "Changes to scope, features, or data access need to go through both a functional review and a security review and fall within our standard 72 hour response SLA."
+        }
+       ],
+       "basis": "Zoom's updating published apps page (90 days)",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Start now: Own and verify an HTTPS domain for your app URLs.",
+     "S1": "Start now: Own and verify an HTTPS domain for your app URLs.",
+     "S1a": "Start now: Own and verify an HTTPS domain for your app URLs.",
+     "S1b": "Start now: Own and verify an HTTPS domain for your app URLs.",
+     "S2": "Start now: Own and verify an HTTPS domain for your app URLs.",
+     "S3": "Start now: Own and verify an HTTPS domain for your app URLs.",
+     "S4": "Start now: Own and verify an HTTPS domain for your app URLs.",
+     "S5": "Start now: Own and verify an HTTPS domain for your app URLs.",
+     "S6": "Start now: Own and verify an HTTPS domain for your app URLs.",
+     "S7": "Start now: Own and verify an HTTPS domain for your app URLs.",
+     "S8": "Submit the app for review and wait.",
+     "S9": "Answer reviewer findings and fix rejections.",
+     "S10": "Publish after approval.",
+     "S11": "Hand to your coding agent: Connect production users with production credentials (guide as Markdown: /guides/zoom.md).",
+     "S12": "Keep the app compliant and handle removals."
+    },
+    "default": "Start now: Own and verify an HTTPS domain for your app URLs."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": true,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio lists Zoom under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-app-managed",
+     "text": "Composio lists Zoom under managed OAuth, so you do not need to register your own OAuth app or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-app-reasons",
+     "text": "You would need your own Zoom app if you want your own app name, scopes and branding on the consent screen. This is likely, since the notes do not cover Composio's managed app scopes.",
+     "tag": "I",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      },
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "When you add a scope, you are actually submitting a request to the Zoom Security Review team to allow your app to access specific Zoom API endpoints."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-app-callback",
+     "text": "If you register your own app, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "**OAuth redirect URL (required)**: Enter your development redirect URL or endpoint to set up OAuth between your app and Zoom."
+      },
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "**OAuth allow lists (required)**: Add any unique URLs that Zoom should allow as valid redirects for your OAuth flows."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "Any scope you add",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-tier-unknown",
+      "text": "The notes do not list Zoom scopes or assign them tiers. Adding any scope is a request to Zoom's Security Review team, and you must explain each in the Scope Description field.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "When you add a scope, you are actually submitting a request to the Zoom Security Review team to allow your app to access specific Zoom API endpoints."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Request minimal scopes",
+     "tradeoff": "Fewer scopes lower the chance of rejection but limit what the agent can do.",
+     "claims": [
+      {
+       "id": "v-opt-minimal",
+       "text": "Zoom follows a minimal-access principle and may reject scopes it judges unnecessary. The security review checks the app requests only the minimum scopes it needs.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.zoom.us/docs/integrations/create/",
+         "title": "Create an OAuth app",
+         "retrievedAt": "2026-12-06",
+         "quote": "If the Zoom Security Review team determines the requested scope is not necessary for your app, they may reject the scope request."
+        },
+        {
+         "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+         "title": "App Review Process - Distribute - Zoom Developer Docs",
+         "retrievedAt": "2026-12-06",
+         "quote": "The Marketplace Security Review Team verifies that the app only requests the minimum necessary OAuth scopes required for its functionality."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Use user-managed app type",
+     "tradeoff": "User-managed apps reach only the individual user's data, but admins cannot add them for the whole account.",
+     "claims": [
+      {
+       "id": "v-opt-user-managed",
+       "text": "User-managed apps are added by individual users and reach only that user's data. Admin-managed apps are added by account admins and can reach user data across the account. The management type changes available features and scopes.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.zoom.us/docs/integrations/create/",
+         "title": "Create an OAuth app",
+         "retrievedAt": "2026-12-06",
+         "quote": "**Admin-managed:** Account admins add and manage the app. Depending on the scope, the app can access and manage the user data of users on their account."
+        },
+        {
+         "url": "https://developers.zoom.us/docs/integrations/create/",
+         "title": "Create an OAuth app",
+         "retrievedAt": "2026-12-06",
+         "quote": "The app management type affects the features and scopes available to your app."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Use Composio managed app",
+     "tradeoff": "You skip your own Zoom review but depend on Composio's app and its scopes.",
+     "claims": [
+      {
+       "id": "v-opt-managed",
+       "text": "Composio can provide the OAuth app your users authorize, so you do not register your own.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.composio.dev/toolkits/managed-auth",
+         "title": "Composio managed-auth directory",
+         "retrievedAt": "2026-12-06",
+         "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-domain",
+    "item": "Own and verify an HTTPS domain for your app URLs",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-domain-claim",
+      "text": "Zoom requires HTTPS and fully-qualified domain names with no localhost. ngrok domains are allowed only with proof of ownership. Zoom verifies domain ownership at submission.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+        "title": "Security requirements for Zoom Marketplace apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Use HTTPS for all URLs. Use fully-qualified domain names (FQDN), avoiding localhost addresses. Do not use ngrok domains, unless you can prove ownership."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+        "title": "Submit apps for review",
+        "retrievedAt": "2026-12-06",
+        "quote": "To submit your app for review, go to your app's build flow **App Submission** page."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+        "title": "Submit apps for review",
+        "retrievedAt": "2026-12-06",
+        "quote": "Privacy Policy URL\n- Terms of Use URL\n- Redirect URL for OAuth"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-security-docs",
+    "item": "Collect security and privacy evidence for the Technical Design section",
+    "owner": "developer",
+    "leadTime": {
+     "id": "v-start-security-lead",
+     "text": "No source gives a lead time for preparing this evidence. It is unknown. Zoom says security review accuracy of Technical Design documents affects the review length.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://devforum.zoom.us/t/zoom-app-marketplace-review-process/121554",
+       "title": "Zoom App Marketplace Review Process",
+       "retrievedAt": "2026-12-06",
+       "quote": "We have a 72-hour SLA for every submission. After you complete the functional review, the security review can take up to 2 weeks"
+      },
+      {
+       "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+       "title": "Security requirements for Zoom Marketplace apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "Evidence of Static Application Security Testing (SAST) and/or Dynamic Application Security Testing (DAST). · Third-party penetration testing."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "v-start-security-claim",
+      "text": "Zoom asks for SAST/DAST evidence, privacy and security policies and vulnerability management procedures. Missing evidence is a common rejection reason.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+        "title": "Security requirements for Zoom Marketplace apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Evidence of Static Application Security Testing (SAST) and/or Dynamic Application Security Testing (DAST). · Third-party penetration testing."
+       },
+       {
+        "url": "https://devforum.zoom.us/t/zoom-marketplace-app-approval-issue/119113",
+        "title": "Zoom Marketplace app approval issue",
+        "retrievedAt": "2026-12-06",
+        "quote": "the application has failed our Security and Privacy Compliance Review as you did not provide supporting evidence to what you attested in the Technical Design section."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-test-env",
+    "item": "Prepare a reviewer test environment with a test plan and user documentation",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-test-env-claim",
+      "text": "Zoom wants a test environment with the production-ready app, user documentation and a test plan. Reviewers create their own test account, so avoid federated SSO login for them.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/issue-with-app-not-getting-approval-from-zoom/112967",
+        "title": "Issue with app not getting approval from Zoom",
+        "retrievedAt": "2026-12-06",
+        "quote": "This includes access to a test environment where your Production-Ready app is present, user documentation, and a test plan."
+       },
+       {
+        "url": "https://www.sponja.ai/blog/zoom-app-marketplace-approval",
+        "title": "What it takes to get approved on the Zoom App Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "The Zoom review team needs to create their own test account in your app to exercise the integration, and federated SSO does not let them do that."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-role",
+    "item": "Get the Zoom for developers role enabled",
+    "owner": "customer_admin",
+    "claims": [
+     {
+      "id": "v-start-role-claim",
+      "text": "An admin enables the developer role under User Management > Roles > Role Settings > Advanced features. The Developer link only shows if Zoom detects developer permissions.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "go to **User Management** > **Roles** > **Role Settings** > **Advanced features**, and select the **View** and **Edit** checkboxes for **Zoom for developers**."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "The Marketplace only displays the **Developer** link when it detects that the user has the proper developer permissions."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-role",
+    "item": "Hold a Zoom developer role",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-role",
+      "text": "You need a Zoom account and must be the account owner, an account admin, or hold the Zoom for developers role. An admin enables that role under User Management > Roles > Role Settings > Advanced features.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "You are either the Zoom account owner, account admin, or have been assigned the **Zoom for developers** role."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "go to **User Management** > **Roles** > **Role Settings** > **Advanced features**, and select the **View** and **Edit** checkboxes for **Zoom for developers**."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-security-evidence",
+    "item": "Prepare security evidence for Technical Design",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-security-evidence",
+      "text": "Zoom's Technical Design section asks for SAST/DAST evidence, privacy and security policies and vulnerability management procedures. Third-party penetration testing is also listed. One blog says Beta sharing needs SSDLC evidence, SAST/DAST results and a privacy policy.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+        "title": "Security requirements for Zoom Marketplace apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Evidence of Static Application Security Testing (SAST) and/or Dynamic Application Security Testing (DAST). · Third-party penetration testing."
+       },
+       {
+        "url": "https://www.tanchunsiong.com/2026/10/what-i-prepared-before-publishing-a-zoom-marketplace-app/",
+        "title": "What I Prepared Before Publishing a Zoom Marketplace App",
+        "retrievedAt": "2026-12-06",
+        "quote": "For Beta, Zoom asks for SSDLC evidence, SAST and DAST results, and your privacy policy."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-domain",
+    "item": "Verify your domains",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-domain",
+      "text": "Zoom does a one-time check that you own the domains your app calls back. It checks the Privacy Policy URL, Terms of Use URL, OAuth Redirect URL, Chat Subscription Bot URL, Webhook Callback URL and Home URL. You can verify with a TXT record, an uploaded HTML file, a meta tag, or manual approval from Zoom support.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+        "title": "Submit apps for review",
+        "retrievedAt": "2026-12-06",
+        "quote": "To submit your app for review, go to your app's build flow **App Submission** page."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+        "title": "Submit apps for review",
+        "retrievedAt": "2026-12-06",
+        "quote": "Privacy Policy URL\n- Terms of Use URL\n- Redirect URL for OAuth"
+       },
+       {
+        "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+        "title": "Submit apps for review",
+        "retrievedAt": "2026-12-06",
+        "quote": "**Request manual approval from Zoom support**. This is a good option to choose if you do not have permission to update your domain host, web server, or homepage."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-test-env",
+    "item": "Provide a reviewer test environment",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-test-env",
+      "text": "Zoom wants a test environment with the production-ready app, user documentation and a test plan. Apps are rejected when the reviewer cannot test them. One report says reviewers create their own test account, so federated SSO login blocks review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/issue-with-app-not-getting-approval-from-zoom/112967",
+        "title": "Issue with app not getting approval from Zoom",
+        "retrievedAt": "2026-12-06",
+        "quote": "This includes access to a test environment where your Production-Ready app is present, user documentation, and a test plan."
+       },
+       {
+        "url": "https://www.sponja.ai/blog/zoom-app-marketplace-approval",
+        "title": "What it takes to get approved on the Zoom App Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "The Zoom review team needs to create their own test account in your app to exercise the integration, and federated SSO does not let them do that."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-account",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Get developer permissions on a Zoom account",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-account-role",
+      "text": "You need a Zoom account and must be the account owner, an account admin, or hold the Zoom for developers role.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "You are either the Zoom account owner, account admin, or have been assigned the **Zoom for developers** role."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-account-enable",
+      "text": "An admin enables the developer role in the web portal under User Management > Roles > Role Settings > Advanced features, by selecting the View and Edit checkboxes for Zoom for developers.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "go to **User Management** > **Roles** > **Role Settings** > **Advanced features**, and select the **View** and **Edit** checkboxes for **Zoom for developers**."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-account-link",
+      "text": "The Marketplace shows the Developer link only if Zoom detects developer permissions. If it is missing, ask your admin.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "The Marketplace only displays the **Developer** link when it detects that the user has the proper developer permissions."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.zoom.us/docs/integrations/create/"
+   },
+   {
+    "id": "s-register",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Create a General app in the Zoom App Marketplace",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-register-create",
+      "text": "Click Developer, then Develop > Build an app, choose General app and click Create.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "On the **Created apps** page, click **Develop** and select **Build an app**."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-register-type",
+      "text": "On the Basic Info page you choose Admin-managed or User-managed. Admin-managed apps are added by account admins and can reach user data across their account. User-managed apps are added by individual users and reach only that user's data.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "**Admin-managed:** Account admins add and manage the app. Depending on the scope, the app can access and manage the user data of users on their account."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-register-type-recheck",
+      "text": "The management type changes which features and scopes are available, so re-check them if you change it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "The app management type affects the features and scopes available to your app."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-register-creds",
+      "text": "The app gets separate development and production credentials (client ID and secret).",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "Use **development credentials** while you are building and testing your app."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote mentions only development credentials and says nothing about separate production credentials."
+      }
+     }
+    ],
+    "officialLink": "https://developers.zoom.us/docs/integrations/create/"
+   },
+   {
+    "id": "s-composio-redirect",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Register the Composio redirect URI in the Zoom console",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-composio-managed",
+      "text": "Composio lists Zoom under managed OAuth, so it can provide the OAuth app your users authorize. You do not need to register your own app or supply a client ID and secret to connect users through Composio.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-06",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote describes Composio managed OAuth in general and does not say Zoom is a managed-OAuth toolkit."
+      }
+     },
+     {
+      "id": "s-composio-uri",
+      "text": "If you use your own Zoom app with Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the Zoom console and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-legacy",
+      "text": "Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote does not mention the legacy v1 callback or toolkit defaults."
+      }
+     },
+     {
+      "id": "s-composio-mismatch",
+      "text": "A missing or wrong redirect_uri produces Zoom error 4709 'Redirect URI mismatch.'",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth-error-messages/",
+        "title": "OAuth error messages",
+        "retrievedAt": "2026-12-06",
+        "quote": "Redirect URI mismatch."
+       }
+      ],
+      "errorStrings": [
+       "4709",
+       "Redirect URI mismatch."
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote gives only the message text, not the error code 4709 or its cause."
+      }
+     }
+    ],
+    "officialLink": "https://docs.composio.dev/docs/authentication/white-labeling-authentication"
+   },
+   {
+    "id": "s-configure-urls",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Set the OAuth redirect URL and allow list",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-urls-required",
+      "text": "OAuth redirect URL and OAuth allow lists are both required. Strict Mode URL and Subdomain check are optional.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "**OAuth redirect URL (required)**: Enter your development redirect URL or endpoint to set up OAuth between your app and Zoom."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote shows only that the redirect URL is required and says nothing about allow lists, Strict Mode URL or Subdomain check."
+      }
+     },
+     {
+      "id": "s-urls-allow",
+      "text": "The OAuth allow list holds the redirect URLs Zoom will accept. You can enter full URLs or base URLs.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "**OAuth allow lists (required)**: Add any unique URLs that Zoom should allow as valid redirects for your OAuth flows."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not say that full URLs or base URLs can be entered."
+      }
+     },
+     {
+      "id": "s-urls-https",
+      "text": "Zoom's security requirements say URLs must use HTTPS and fully-qualified domain names, with no localhost. ngrok domains are allowed only with proof of ownership, and default herokuapp.com domains should be avoided.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+        "title": "Security requirements for Zoom Marketplace apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Use HTTPS for all URLs. Use fully-qualified domain names (FQDN), avoiding localhost addresses. Do not use ngrok domains, unless you can prove ownership."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not mention herokuapp.com domains."
+      }
+     }
+    ],
+    "officialLink": "https://developers.zoom.us/docs/integrations/create/"
+   },
+   {
+    "id": "s-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Choose minimal scopes and justify each one",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-scopes-request",
+      "text": "Adding a scope is itself a request to Zoom's Security Review team. You must explain why each scope is needed in the Scope Description field.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "When you add a scope, you are actually submitting a request to the Zoom Security Review team to allow your app to access specific Zoom API endpoints."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not mention a Scope Description field or a requirement to explain each scope."
+      }
+     },
+     {
+      "id": "s-scopes-reject",
+      "text": "Zoom may reject scopes it judges unnecessary, following a minimal-access principle.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "If the Zoom Security Review team determines the requested scope is not necessary for your app, they may reject the scope request."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.zoom.us/docs/integrations/create/"
+   },
+   {
+    "id": "s-local-test",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Test the app with your own account on Local Test",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-test-add",
+      "text": "On the Local Test page, select Add App Now and then Allow to add the app to your own account.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "**To add** the app for your own account, select **Add App Now** and then **Allow**."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-beta",
+      "text": "Unpublished (beta) apps can only be used by members of the developer's own Zoom account.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "we allow beta app access only to members of the developer's Zoom account."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-authurl",
+      "text": "To share a test app with other users on your account, select Generate and then Copy in the Authorization URL section of Local Test.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "go to the **Authorization URL** section, and select **Generate** and then **Copy**."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-preview",
+      "text": "You can preview the Marketplace listing page from Local Test with Preview Your App Listing Page.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "select **Preview Your App Listing Page**."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.zoom.us/docs/integrations/create/"
+   },
+   {
+    "id": "s-beta",
+    "stage": "private",
+    "journeyState": "S6",
+    "title": "Request a Beta for users outside your account",
+    "owner": "developer",
+    "checklist": [
+     {
+      "item": "SSDLC evidence",
+      "claim": {
+       "id": "s-beta-ssdlc",
+       "text": "A developer blog (not official) says Beta sharing needs SSDLC evidence, SAST and DAST results, and a privacy policy, plus any three of five other policy or test documents.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://www.tanchunsiong.com/2026/10/what-i-prepared-before-publishing-a-zoom-marketplace-app/",
+         "title": "What I Prepared Before Publishing a Zoom Marketplace App",
+         "retrievedAt": "2026-12-06",
+         "quote": "For Beta, Zoom asks for SSDLC evidence, SAST and DAST results, and your privacy policy."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote does not mention the extra three-of-five documents."
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-beta-request",
+      "text": "Developers can request a Beta so users outside their account can authorize the app before it is approved and published.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/is-there-a-way-to-allow-users-to-use-zoom-now-length-of-verification-process/132859",
+        "title": "Is there a way to allow users to use Zoom now / length of verification process?",
+        "retrievedAt": "2026-12-06",
+        "quote": "you can request a Beta to allow your users to authorize the application before it is approved and published."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://devforum.zoom.us/t/is-there-a-way-to-allow-users-to-use-zoom-now-length-of-verification-process/132859"
+   },
+   {
+    "id": "s-prepare",
+    "stage": "public",
+    "journeyState": "S7",
+    "title": "Prepare the submission package",
+    "owner": "developer",
+    "environment": "prod",
+    "checklist": [
+     {
+      "item": "Privacy policy URL and terms of use URL on a verified domain",
+      "claim": {
+       "id": "s-prep-domains",
+       "text": "Zoom verifies the domains from these app fields: Privacy Policy URL, Terms of Use URL, OAuth Redirect URL, Chat Subscription Bot URL, Webhook Callback URL and Home URL.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+         "title": "Submit apps for review",
+         "retrievedAt": "2026-12-06",
+         "quote": "Privacy Policy URL\n- Terms of Use URL\n- Redirect URL for OAuth"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote lists only Privacy Policy URL, Terms of Use URL and the OAuth redirect URL, not the other three fields."
+       }
+      }
+     },
+     {
+      "item": "Domain ownership verification",
+      "claim": {
+       "id": "s-prep-verify",
+       "text": "Domain verification can be done with a TXT record, an uploaded HTML file, a meta tag, or manual approval from Zoom support.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+         "title": "Submit apps for review",
+         "retrievedAt": "2026-12-06",
+         "quote": "**Request manual approval from Zoom support**. This is a good option to choose if you do not have permission to update your domain host, web server, or homepage."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote mentions only manual approval from Zoom support, not the TXT record, HTML file or meta tag methods."
+       }
+      }
+     },
+     {
+      "item": "Technical Design security evidence",
+      "claim": {
+       "id": "s-prep-security",
+       "text": "The Technical Design section asks for SAST/DAST evidence, privacy and security policies, and vulnerability management procedures. Third-party penetration testing is also listed.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+         "title": "Security requirements for Zoom Marketplace apps",
+         "retrievedAt": "2026-12-06",
+         "quote": "Evidence of Static Application Security Testing (SAST) and/or Dynamic Application Security Testing (DAST). · Third-party penetration testing."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote covers SAST/DAST and penetration testing but not privacy and security policies or vulnerability management procedures."
+       }
+      }
+     },
+     {
+      "item": "Scope justification",
+      "claim": {
+       "id": "s-prep-scopes",
+       "text": "The security review includes a technical design review and an OAuth scope evaluation that checks the app requests only the minimum scopes it needs.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+         "title": "App Review Process - Distribute - Zoom Developer Docs",
+         "retrievedAt": "2026-12-06",
+         "quote": "The Marketplace Security Review Team verifies that the app only requests the minimum necessary OAuth scopes required for its functionality."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote covers the minimum-scope check but does not mention a technical design review."
+       }
+      }
+     },
+     {
+      "item": "Test environment, user documentation and test plan",
+      "claim": {
+       "id": "s-prep-testenv",
+       "text": "Apps are rejected when the reviewer cannot functionally test them. Zoom wants a test environment with the production-ready app, user documentation and a test plan.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://devforum.zoom.us/t/issue-with-app-not-getting-approval-from-zoom/112967",
+         "title": "Issue with app not getting approval from Zoom",
+         "retrievedAt": "2026-12-06",
+         "quote": "This includes access to a test environment where your Production-Ready app is present, user documentation, and a test plan."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote lists what Zoom wants but does not state that apps are rejected when reviewers cannot functionally test them."
+       }
+      }
+     },
+     {
+      "item": "Test account that works without federated SSO",
+      "claim": {
+       "id": "s-prep-sso",
+       "text": "One team reports that reviewers create their own test account in your app, so federated SSO login blocks review. It also says reviewers check every API call against the requested scopes.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://www.sponja.ai/blog/zoom-app-marketplace-approval",
+         "title": "What it takes to get approved on the Zoom App Marketplace",
+         "retrievedAt": "2026-12-06",
+         "quote": "The Zoom review team needs to create their own test account in your app to exercise the integration, and federated SSO does not let them do that."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote does not say reviewers check every API call against the requested scopes."
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-prep-prodcreds",
+      "text": "One app was rejected for not running on production credentials, and for its documents: privacy policy, support page, Zoom documentation and marketplace resources.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/question-regarding-zoom-marketplace-app-submition/38208",
+        "title": "Question regarding Zoom marketplace app submition",
+        "retrievedAt": "2026-12-06",
+        "quote": "we didn’t run on the production credentials and the other fact, that our documents (privacy policy, support page, zoom documentation, marketplace resources)."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prep-cost",
+      "text": "Zoom performs its own Security Review at Zoom's sole cost. For the Zoom for Government marketplace, Zoom may require a third-party API scan and a vulnerability and risk assessment at the developer's own expense. The notes give no price.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://www.zoom.com/en/trust/legal/zoom-api-license-and-tou/",
+        "title": "Zoom API License and Terms of Use",
+        "retrievedAt": "2026-12-06",
+        "quote": "may, at Zoom’s sole cost and discretion, perform monitoring or a security review of your Application(s)"
+       },
+       {
+        "url": "https://www.zoom.com/en/trust/marketplace-developer-agreement/",
+        "title": "Marketplace Developer Agreement",
+        "retrievedAt": "2026-12-06",
+        "quote": "Zoom may require you, at your own expense, to submit your Application for a review consisting at least of an API scan by an independent third party approved by Zoom"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes do not limit the expense clause to the Zoom for Government marketplace or mention a vulnerability and risk assessment."
+      }
+     }
+    ],
+    "officialLink": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/"
+   },
+   {
+    "id": "s-submit",
+    "stage": "public",
+    "journeyState": "S8",
+    "title": "Submit the app for review and wait",
+    "owner": "developer",
+    "estTime": {
+     "id": "s-submit-time",
+     "text": "Zoom's developer blog says submissions get a response within 5 business days. A Zoom staff member said the full publishing process typically takes 2-4 weeks, and one team reported 20 days end to end over 4 review rounds. A Zoom staff reply also cites a 72-hour SLA per submission, with security review after functional review taking up to 2 weeks.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/blog/how-long-does-app-review-take/",
+       "title": "How long does the App Review Process take?",
+       "retrievedAt": "2026-12-06",
+       "quote": "The app review submission response time is within 5 business days."
+      },
+      {
+       "url": "https://devforum.zoom.us/t/is-there-a-way-to-allow-users-to-use-zoom-now-length-of-verification-process/132859",
+       "title": "Is there a way to allow users to use Zoom now / length of verification process?",
+       "retrievedAt": "2026-12-06",
+       "quote": "Our Marketplace Publishing process typically takes between 2-4 weeks, depending on how quickly a developer can respond and resolve our review findings."
+      },
+      {
+       "url": "https://devforum.zoom.us/t/zoom-app-marketplace-review-process/121554",
+       "title": "Zoom App Marketplace Review Process",
+       "retrievedAt": "2026-12-06",
+       "quote": "We have a 72-hour SLA for every submission. After you complete the functional review, the security review can take up to 2 weeks"
+      },
+      {
+       "url": "https://www.sponja.ai/blog/zoom-app-marketplace-approval",
+       "title": "What it takes to get approved on the Zoom App Marketplace",
+       "retrievedAt": "2026-12-06",
+       "quote": "It took us 20 days end to end across 4 review rounds, even though our Zoom integration had been running in production for weeks before we submitted."
+      }
+     ],
+     "basis": "Zoom developer blog, Zoom staff forum replies, and one team's report",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "environment": "prod",
+    "checklist": [
+     {
+      "item": "Release notes for the reviewer",
+      "claim": {
+       "id": "s-submit-notes",
+       "text": "The submission form takes release notes for the reviewer.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+         "title": "Submit apps for review",
+         "retrievedAt": "2026-12-06",
+         "quote": "Provide any login credentials the app review team would need to access your app or domain to test your app."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote is about login credentials, not release notes."
+       }
+      }
+     },
+     {
+      "item": "Test account credentials",
+      "claim": {
+       "id": "s-submit-creds",
+       "text": "The form takes login credentials the review team needs to test your app or domain.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+         "title": "Submit apps for review",
+         "retrievedAt": "2026-12-06",
+         "quote": "Provide any login credentials the app review team would need to access your app or domain to test your app."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Marketplace Development Agreement acceptance",
+      "claim": {
+       "id": "s-submit-agree",
+       "text": "The form requires acceptance of the Marketplace Development Agreement.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+         "title": "Submit apps for review",
+         "retrievedAt": "2026-12-06",
+         "quote": "Provide any login credentials the app review team would need to access your app or domain to test your app."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote is about login credentials and does not mention the Marketplace Development Agreement."
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-submit-where",
+      "text": "You submit from the App Submission page in the build flow. Zoom first does a one-time check that you own the domains it calls back.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+        "title": "Submit apps for review",
+        "retrievedAt": "2026-12-06",
+        "quote": "To submit your app for review, go to your app's build flow **App Submission** page."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not mention a one-time domain ownership check."
+      }
+     },
+     {
+      "id": "s-submit-older",
+      "text": "An older forum thread of unclear date advised leaving a month between finishing development and the go-live date.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/oauth-app-publishing-timelines/13132",
+        "title": "Oauth App Publishing Timelines",
+        "retrievedAt": "2026-12-06",
+        "quote": "give yourself a month between finishing development and the date that you think it will be live."
+       }
+      ],
+      "basis": "older forum thread, date unclear",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/"
+   },
+   {
+    "id": "s-reviewer",
+    "stage": "public",
+    "journeyState": "S9",
+    "title": "Answer reviewer findings and fix rejections",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-reviewer-security",
+      "text": "A common rejection is failing the Security and Privacy Compliance Review because no supporting evidence was given for the Technical Design section. Zoom asks for evidence such as SSDLC, DAST/SAST and security and privacy policies.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/zoom-marketplace-app-approval-issue/119113",
+        "title": "Zoom Marketplace app approval issue",
+        "retrievedAt": "2026-12-06",
+        "quote": "the application has failed our Security and Privacy Compliance Review as you did not provide supporting evidence to what you attested in the Technical Design section."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not list SSDLC, DAST/SAST or security and privacy policies as the evidence Zoom asks for."
+      }
+     },
+     {
+      "id": "s-reviewer-redirect",
+      "text": "A Zoom reply says that changing the redirect URL on a production app means resubmitting for Marketplace approval. The 'Invalid redirect' error (4,700) often appears with production credentials while development credentials work.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/invalid-redirect-url-4-700-in-prod-but-not-in-dev/100022",
+        "title": "Invalid Redirect URL (4,700) in Prod, but not in Dev",
+        "retrievedAt": "2026-12-06",
+        "quote": "If you have recently added or change data such as redirect URL you will have to resubmit your app for review and have it approved by the marketplace team"
+       }
+      ],
+      "errorStrings": [
+       "Invalid redirect"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not mention the 4,700 error or the production vs development credential pattern."
+      }
+     }
+    ],
+    "officialLink": "https://devforum.zoom.us/t/zoom-marketplace-app-approval-issue/119113"
+   },
+   {
+    "id": "s-approved",
+    "stage": "public",
+    "journeyState": "S10",
+    "title": "Publish after approval",
+    "owner": "provider",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-approved-publish",
+      "text": "By default Zoom publishes the app to the Marketplace after approval. A Publish the app by myself option lets you choose the release time.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+        "title": "Submit apps for review",
+        "retrievedAt": "2026-12-06",
+        "quote": "By default, after the app review team approves your app they will publish it to the Marketplace for general availability."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not mention a Publish the app by myself option."
+      }
+     },
+     {
+      "id": "s-approved-redirect-locked",
+      "text": "In one report, the production OAuth Redirect URL field became uneditable after approval. Editing the OAuth Allow Lists for development also changes the production values.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/invalid-redirect-4-700-for-production-app/111210",
+        "title": "Invalid Redirect (4,700) for production app",
+        "retrievedAt": "2026-12-06",
+        "quote": "For the “OAuth Allow Lists” editing the development values also edits the production values, but the same doesn’t happen for “OAuth Redirect URL”."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says development edits do not carry over to the production OAuth Redirect URL, not that the field became uneditable after approval."
+      }
+     }
+    ],
+    "officialLink": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/"
+   },
+   {
+    "id": "s-production",
+    "stage": "after_approval",
+    "journeyState": "S11",
+    "title": "Connect production users with production credentials",
+    "owner": "agent",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-prod-token",
+      "text": "The token endpoint is POST https://zoom.us/oauth/token with a Basic header of client ID:secret. Access tokens expire after one hour.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth/",
+        "title": "OAuth 2.0",
+        "retrievedAt": "2026-12-06",
+        "quote": "Access tokens expire after one hour. After your access token expires, you can follow the refresh flow to get a new one."
+       }
+      ],
+      "basis": "Zoom OAuth docs",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote covers the one-hour expiry but not the token endpoint URL or the Basic header."
+      }
+     },
+     {
+      "id": "s-prod-server",
+      "text": "Token calls must come from your server for confidential clients. Without a backend, use PKCE with a public client ID. A browser call exposes the client secret and fails with a CORS error.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth/",
+        "title": "OAuth 2.0",
+        "retrievedAt": "2026-12-06",
+        "quote": "A browser call exposes your client secret and fails with a CORS error."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote covers only the browser-call risk; it does not mention confidential clients, PKCE or a public client ID."
+      }
+     },
+     {
+      "id": "s-prod-endpoints",
+      "text": "A discovery document at zoom.us lists authorization endpoint https://zoom.us/oauth/authorize and PKCE methods plain and S256.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://zoom.us/.well-known/openid-configuration",
+        "title": "Probe of zoom.us",
+        "retrievedAt": "2026-12-06",
+        "quote": "{\"issuer\":\"https://zoom.us\",\"authorization_endpoint\":\"https://zoom.us/oauth/authorize\",\"device_authorization_endpoint\":\"https://zoom.us/oauth/devicecode\",\"token_endpoint\":\"https://zoom.us/oauth/token\",\"userinfo_endpoint\":\"https://zoom.us/v1/userinfo\",\"revocation_endpoint\":\"https:"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The truncated probe quote shows the authorization endpoint but not the PKCE methods plain and S256."
+      }
+     },
+     {
+      "id": "s-prod-errors",
+      "text": "Errors 4702 and 4704 mean the client ID or secret is wrong or the app does not exist. Error 4705 means the grant type is unsupported at the token endpoint.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth-error-messages/",
+        "title": "OAuth error messages",
+        "retrievedAt": "2026-12-06",
+        "quote": "Invalid client. Invalid client secret. Client ID does not match authenticated client."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth-error-messages/",
+        "title": "OAuth error messages",
+        "retrievedAt": "2026-12-06",
+        "quote": "Grant type is not supported from token endpoint."
+       }
+      ],
+      "errorStrings": [
+       "4702",
+       "4704",
+       "4705"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes give error messages but not the codes 4702, 4704 or 4705, and they do not say the app may not exist."
+      }
+     }
+    ],
+    "officialLink": "https://developers.zoom.us/docs/integrations/oauth/"
+   },
+   {
+    "id": "s-compliance",
+    "stage": "after_approval",
+    "journeyState": "S12",
+    "title": "Keep the app compliant and handle removals",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-compliance-deauth",
+      "text": "When a user removes a production app, Zoom POSTs to your deauthorization endpoint and you must delete that user's data.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth/",
+        "title": "OAuth 2.0",
+        "retrievedAt": "2026-12-06",
+        "quote": "After receiving a [deauthorization webhook event](https://developers.zoom.us/docs/api/marketplace/events/#tag/app_deauthorized/POSTapp_deauthorized), apps must delete all associated user data."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote requires data deletion after a deauthorization event but does not say it fires when a user removes a production app."
+      }
+     }
+    ],
+    "officialLink": "https://developers.zoom.us/docs/integrations/oauth/"
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Refresh tokens before they expire",
+    "recurrence": "every refresh token lifetime",
+    "claims": [
+     {
+      "id": "s-after-refresh",
+      "text": "Refresh tokens expire after 90 days. Always use the newest refresh token. After expiry, send the user back through the authorize URL.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth/",
+        "title": "OAuth 2.0",
+        "retrievedAt": "2026-12-06",
+        "quote": "Refresh tokens expire after 90 days. You should always use the latest refresh token for the next refresh request."
+       }
+      ],
+      "basis": "Zoom OAuth docs",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not say to send the user back through the authorize URL after expiry."
+      }
+     },
+     {
+      "id": "s-after-4711",
+      "text": "Error 4711 'Refresh token invalid.' is caused by a mismatch between token scopes and client scopes.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth-error-messages/",
+        "title": "OAuth error messages",
+        "retrievedAt": "2026-12-06",
+        "quote": "The token scopes do not match with the client scopes."
+       }
+      ],
+      "errorStrings": [
+       "4711",
+       "Refresh token invalid."
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote states the scope-mismatch cause but does not tie it to error code 4711 or the 'Refresh token invalid.' message."
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Delete user data on deauthorization",
+    "recurrence": "each time a user removes the app",
+    "claims": [
+     {
+      "id": "s-after-delete",
+      "text": "Apps must delete all data associated with a user after receiving a deauthorization webhook event.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth/",
+        "title": "OAuth 2.0",
+        "retrievedAt": "2026-12-06",
+        "quote": "After receiving a [deauthorization webhook event](https://developers.zoom.us/docs/api/marketplace/events/#tag/app_deauthorized/POSTapp_deauthorized), apps must delete all associated user data."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Resubmit changes to a published app for review",
+    "recurrence": "each time you change the app",
+    "claims": [
+     {
+      "id": "s-after-rereview",
+      "text": "Metadata-only changes need only functional review. Scope, feature or data-access changes need functional and security review. Existing users keep their authorization for 90 days.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/distribute/published-apps/updating/",
+        "title": "Updating an App",
+        "retrievedAt": "2026-12-06",
+        "quote": "Changes to scope, features, or data access need to go through both a functional review and a security review and fall within our standard 72 hour response SLA."
+       }
+      ],
+      "basis": "Zoom's page on updating published apps",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote covers only scope, feature and data-access changes; it says nothing about metadata-only changes or a 90-day authorization period."
+      }
+     },
+     {
+      "id": "s-after-disabled",
+      "text": "Error 4717 means the app is disabled. You must contact Zoom support to re-enable it.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth-error-messages/",
+        "title": "OAuth error messages",
+        "retrievedAt": "2026-12-06",
+        "quote": "The app has been disabled"
+       }
+      ],
+      "errorStrings": [
+       "4717"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says the app has been disabled but gives neither the code 4717 nor any need to contact Zoom support."
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Revoke tokens when access should end",
+    "claims": [
+     {
+      "id": "s-after-revoke",
+      "text": "Revoke a token with POST https://zoom.us/oauth/revoke, passing token=<access_token> and a Basic header.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth/",
+        "title": "OAuth 2.0",
+        "retrievedAt": "2026-12-06",
+        "quote": "To revoke an access token for all app types, send a POST request to `https://zoom.us/oauth/revoke` with a basic authorization header."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote gives the endpoint and Basic header but not the token=<access_token> parameter."
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Rotate client secret",
+    "claims": [
+     {
+      "id": "s-after-rotation",
+      "text": "The notes do not say how often Zoom requires client secret rotation. This is unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "s-see-testing",
+       "text": "Only members of the developer's own Zoom account can use an unpublished app. They add it with Add App Now and then Allow.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developers.zoom.us/docs/integrations/create/",
+         "title": "Create an OAuth app",
+         "retrievedAt": "2026-12-06",
+         "quote": "we allow beta app access only to members of the developer's Zoom account."
+        },
+        {
+         "url": "https://developers.zoom.us/docs/integrations/create/",
+         "title": "Create an OAuth app",
+         "retrievedAt": "2026-12-06",
+         "quote": "**To add** the app for your own account, select **Add App Now** and then **Allow**."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The Add App Now quote covers adding the app to your own account only, not how other account members add it."
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "s-see-private",
+       "text": "With a Beta, users outside the developer's account can authorize the app before it is approved and published.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://devforum.zoom.us/t/is-there-a-way-to-allow-users-to-use-zoom-now-length-of-verification-process/132859",
+         "title": "Is there a way to allow users to use Zoom now / length of verification process?",
+         "retrievedAt": "2026-12-06",
+         "quote": "you can request a Beta to allow your users to authorize the application before it is approved and published."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "s-see-admin",
+       "text": "For an Admin-managed app, account admins add the app, and it can reach user data across their account. For a User-managed app, individuals add it and it reaches only their data.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developers.zoom.us/docs/integrations/create/",
+         "title": "Create an OAuth app",
+         "retrievedAt": "2026-12-06",
+         "quote": "**Admin-managed:** Account admins add and manage the app. Depending on the scope, the app can access and manage the user data of users on their account."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote covers only Admin-managed apps and makes their access depend on scope; it says nothing about User-managed apps."
+       }
+      },
+      {
+       "id": "s-see-screen",
+       "text": "The exact consent screen wording and any warnings are not described in the notes.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "after_approval",
+     "claims": [
+      {
+       "id": "s-see-reauth",
+       "text": "When a refresh token expires, users are sent back through the authorize URL.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developers.zoom.us/docs/integrations/oauth/",
+         "title": "OAuth 2.0",
+         "retrievedAt": "2026-12-06",
+         "quote": "Refresh tokens expire after 90 days. You should always use the latest refresh token for the next refresh request."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote does not say users are sent back through the authorize URL."
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "You will be asked to connect your Zoom account to our app. Depending on how the app is set up, either your Zoom account admin or you yourself will approve it. Until the app is approved by Zoom, only some users may be able to connect. If asked to sign in again later, that is normal. You can remove the app from your Zoom account at any time."
+  },
+  "blockers": [
+   {
+    "title": "Developer link or build option missing",
+    "journeyState": "S2",
+    "cause": {
+     "id": "b-no-developer-role",
+     "text": "The Marketplace only shows the Developer link when Zoom detects developer permissions. You must be the account owner, an account admin, or hold the Zoom for developers role.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "You are either the Zoom account owner, account admin, or have been assigned the **Zoom for developers** role."
+      },
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "The Marketplace only displays the **Developer** link when it detects that the user has the proper developer permissions."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-enable-dev-role",
+      "text": "Ask an admin to enable the role in the web portal under User Management > Roles > Role Settings > Advanced features, and select the View and Edit checkboxes for Zoom for developers.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "go to **User Management** > **Roles** > **Role Settings** > **Advanced features**, and select the **View** and **Edit** checkboxes for **Zoom for developers**."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "The Marketplace only displays the **Developer** link when it detects that the user has the proper developer permissions."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Redirect URI mismatch",
+    "journeyState": "S4",
+    "cause": {
+     "id": "b-redirect-mismatch",
+     "text": "Zoom returns error 4709 'Redirect URI mismatch.' when redirect_uri is missing or wrong. The OAuth redirect URL and OAuth allow lists are both required fields.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/docs/integrations/oauth-error-messages/",
+       "title": "OAuth error messages",
+       "retrievedAt": "2026-12-06",
+       "quote": "Redirect URI mismatch."
+      },
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "**OAuth redirect URL (required)**: Enter your development redirect URL or endpoint to set up OAuth between your app and Zoom."
+      },
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "**OAuth allow lists (required)**: Add any unique URLs that Zoom should allow as valid redirects for your OAuth flows."
+      }
+     ],
+     "errorStrings": [
+      "4709",
+      "Redirect URI mismatch."
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quotes give the 'Redirect URI mismatch.' message but neither the code 4709 nor the missing-or-wrong cause."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-redirect-fix",
+      "text": "Add the exact redirect URL to both the OAuth redirect URL field and the OAuth allow lists. Zoom requires HTTPS and fully-qualified domain names, not localhost. ngrok domains are allowed only with proof of ownership.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "**OAuth redirect URL (required)**: Enter your development redirect URL or endpoint to set up OAuth between your app and Zoom."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "**OAuth allow lists (required)**: Add any unique URLs that Zoom should allow as valid redirects for your OAuth flows."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+        "title": "Security requirements for Zoom Marketplace apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Use HTTPS for all URLs. Use fully-qualified domain names (FQDN), avoiding localhost addresses. Do not use ngrok domains, unless you can prove ownership."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Invalid client or secret",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-invalid-client",
+     "text": "Errors 4702 and 4704 mean the client ID or secret is wrong, or the app does not exist. The app has separate development and production credentials.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/docs/integrations/oauth-error-messages/",
+       "title": "OAuth error messages",
+       "retrievedAt": "2026-12-06",
+       "quote": "Invalid client. Invalid client secret. Client ID does not match authenticated client."
+      },
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "Use **development credentials** while you are building and testing your app."
+      }
+     ],
+     "errorStrings": [
+      "4702",
+      "4704"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quotes lack the codes 4702 and 4704, any statement that the app may not exist, and any mention of separate production credentials."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-use-matching-creds",
+      "text": "Use the client ID and secret that match the environment you are testing, development or production.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "Use **development credentials** while you are building and testing your app."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth-error-messages/",
+        "title": "OAuth error messages",
+        "retrievedAt": "2026-12-06",
+        "quote": "Invalid client. Invalid client secret. Client ID does not match authenticated client."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Scope request rejected",
+    "journeyState": "S4",
+    "cause": {
+     "id": "b-scope-rejected",
+     "text": "Adding a scope is a request to Zoom's Security Review team. They may reject a scope they judge unnecessary, following a minimal-access principle.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "When you add a scope, you are actually submitting a request to the Zoom Security Review team to allow your app to access specific Zoom API endpoints."
+      },
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "If the Zoom Security Review team determines the requested scope is not necessary for your app, they may reject the scope request."
+      },
+      {
+       "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+       "title": "App Review Process - Distribute - Zoom Developer Docs",
+       "retrievedAt": "2026-12-06",
+       "quote": "The Marketplace Security Review Team verifies that the app only requests the minimum necessary OAuth scopes required for its functionality."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-scope-justify",
+      "text": "Request only the scopes you need and explain each one in the Scope Description field.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/create/",
+        "title": "Create an OAuth app",
+        "retrievedAt": "2026-12-06",
+        "quote": "When you add a scope, you are actually submitting a request to the Zoom Security Review team to allow your app to access specific Zoom API endpoints."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+        "title": "App Review Process - Distribute - Zoom Developer Docs",
+        "retrievedAt": "2026-12-06",
+        "quote": "The Marketplace Security Review Team verifies that the app only requests the minimum necessary OAuth scopes required for its functionality."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quotes do not mention a Scope Description field."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Users outside your account cannot authorize before approval",
+    "journeyState": "S6",
+    "cause": {
+     "id": "b-beta-limit",
+     "text": "Unpublished (beta) apps can only be used by members of the developer's own Zoom account.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "we allow beta app access only to members of the developer's Zoom account."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-request-beta",
+      "text": "Request a Beta so users outside your account can authorize before approval and publishing.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/is-there-a-way-to-allow-users-to-use-zoom-now-length-of-verification-process/132859",
+        "title": "Is there a way to allow users to use Zoom now / length of verification process?",
+        "retrievedAt": "2026-12-06",
+        "quote": "you can request a Beta to allow your users to authorize the application before it is approved and published."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-beta-evidence",
+      "text": "One developer blog says Beta sharing needs SSDLC evidence, SAST and DAST results, and a privacy policy. This is not official.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://www.tanchunsiong.com/2026/10/what-i-prepared-before-publishing-a-zoom-marketplace-app/",
+        "title": "What I Prepared Before Publishing a Zoom Marketplace App",
+        "retrievedAt": "2026-12-06",
+        "quote": "For Beta, Zoom asks for SSDLC evidence, SAST and DAST results, and your privacy policy."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Domain verification before review",
+    "journeyState": "S7",
+    "cause": {
+     "id": "b-domain-verify",
+     "text": "Before review, Zoom does a one-time check that you own the domains in your app fields: Privacy Policy URL, Terms of Use URL, OAuth Redirect URL, Chat Subscription Bot URL, Webhook Callback URL and Home URL.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+       "title": "Submit apps for review",
+       "retrievedAt": "2026-12-06",
+       "quote": "To submit your app for review, go to your app's build flow **App Submission** page."
+      },
+      {
+       "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+       "title": "Submit apps for review",
+       "retrievedAt": "2026-12-06",
+       "quote": "Privacy Policy URL\n- Terms of Use URL\n- Redirect URL for OAuth"
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quotes list only three fields and do not mention a one-time check or the bot, webhook or Home URLs."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-domain-methods",
+      "text": "Verify with a TXT record, an uploaded HTML file, or a meta tag. Or request manual approval from Zoom support if you cannot change your domain host, web server or homepage.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+        "title": "Submit apps for review",
+        "retrievedAt": "2026-12-06",
+        "quote": "**Request manual approval from Zoom support**. This is a good option to choose if you do not have permission to update your domain host, web server, or homepage."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote supports only manual approval from Zoom support, not the TXT, HTML file or meta tag methods."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Review rejected for missing security evidence",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-reject-security",
+     "text": "A common rejection is failing the Security and Privacy Compliance Review because no supporting evidence was given for the Technical Design section.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://devforum.zoom.us/t/zoom-marketplace-app-approval-issue/119113",
+       "title": "Zoom Marketplace app approval issue",
+       "retrievedAt": "2026-12-06",
+       "quote": "the application has failed our Security and Privacy Compliance Review as you did not provide supporting evidence to what you attested in the Technical Design section."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote shows one rejection, not that it is a common one."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-security-evidence",
+      "text": "Provide evidence such as SSDLC, SAST and DAST results, and security and privacy policies. Zoom also lists vulnerability management procedures and third-party penetration testing.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/zoom-marketplace-app-approval-issue/119113",
+        "title": "Zoom Marketplace app approval issue",
+        "retrievedAt": "2026-12-06",
+        "quote": "the application has failed our Security and Privacy Compliance Review as you did not provide supporting evidence to what you attested in the Technical Design section."
+       },
+       {
+        "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+        "title": "Security requirements for Zoom Marketplace apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Evidence of Static Application Security Testing (SAST) and/or Dynamic Application Security Testing (DAST). · Third-party penetration testing."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes support SAST/DAST and third-party penetration testing only, not SSDLC, the policies or vulnerability management procedures."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Review rejected because reviewer cannot test the app",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-reject-functional",
+     "text": "Apps are rejected when the reviewer cannot functionally test them. Zoom wants a test environment with the production-ready app, user documentation and a test plan. One report says federated SSO login blocks reviewers because they create their own test account.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://devforum.zoom.us/t/issue-with-app-not-getting-approval-from-zoom/112967",
+       "title": "Issue with app not getting approval from Zoom",
+       "retrievedAt": "2026-12-06",
+       "quote": "This includes access to a test environment where your Production-Ready app is present, user documentation, and a test plan."
+      },
+      {
+       "url": "https://www.sponja.ai/blog/zoom-app-marketplace-approval",
+       "title": "What it takes to get approved on the Zoom App Marketplace",
+       "retrievedAt": "2026-12-06",
+       "quote": "The Zoom review team needs to create their own test account in your app to exercise the integration, and federated SSO does not let them do that."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-provide-test-access",
+      "text": "Supply test account credentials and release notes in the submission form. Provide a test environment, user documentation and a test plan. Make sure reviewers can sign up without federated SSO.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+        "title": "Submit apps for review",
+        "retrievedAt": "2026-12-06",
+        "quote": "Provide any login credentials the app review team would need to access your app or domain to test your app."
+       },
+       {
+        "url": "https://devforum.zoom.us/t/issue-with-app-not-getting-approval-from-zoom/112967",
+        "title": "Issue with app not getting approval from Zoom",
+        "retrievedAt": "2026-12-06",
+        "quote": "This includes access to a test environment where your Production-Ready app is present, user documentation, and a test plan."
+       },
+       {
+        "url": "https://www.sponja.ai/blog/zoom-app-marketplace-approval",
+        "title": "What it takes to get approved on the Zoom App Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "The Zoom review team needs to create their own test account in your app to exercise the integration, and federated SSO does not let them do that."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "No cited quote mentions release notes in the submission form."
+      }
+     },
+     {
+      "id": "b-prod-creds-docs",
+      "text": "One app was rejected for not running on production credentials and for its privacy policy, support page, Zoom documentation and marketplace resources. Run the submitted app on production credentials and complete those documents.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/question-regarding-zoom-marketplace-app-submition/38208",
+        "title": "Question regarding Zoom marketplace app submition",
+        "retrievedAt": "2026-12-06",
+        "quote": "we didn’t run on the production credentials and the other fact, that our documents (privacy policy, support page, zoom documentation, marketplace resources)."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Invalid redirect on production credentials",
+    "journeyState": "S10",
+    "cause": {
+     "id": "b-prod-redirect",
+     "text": "The OAuth error 'Invalid redirect ... (4,700)' often appears with production credentials while development credentials work. Changing the redirect URL on a production app means resubmitting for Marketplace approval.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://devforum.zoom.us/t/invalid-redirect-url-4-700-in-prod-but-not-in-dev/100022",
+       "title": "Invalid Redirect URL (4,700) in Prod, but not in Dev",
+       "retrievedAt": "2026-12-06",
+       "quote": "If you have recently added or change data such as redirect URL you will have to resubmit your app for review and have it approved by the marketplace team"
+      }
+     ],
+     "errorStrings": [
+      "Invalid redirect",
+      "4,700"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote supports the resubmission point but not that the 4,700 error often appears in production while development works."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-prod-redirect-fix",
+      "text": "Set the final redirect URL before you submit. In one report the production OAuth Redirect URL field became uneditable after approval, and editing the development OAuth Allow Lists also changed the production values.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://devforum.zoom.us/t/invalid-redirect-url-4-700-in-prod-but-not-in-dev/100022",
+        "title": "Invalid Redirect URL (4,700) in Prod, but not in Dev",
+        "retrievedAt": "2026-12-06",
+        "quote": "If you have recently added or change data such as redirect URL you will have to resubmit your app for review and have it approved by the marketplace team"
+       },
+       {
+        "url": "https://devforum.zoom.us/t/invalid-redirect-4-700-for-production-app/111210",
+        "title": "Invalid Redirect (4,700) for production app",
+        "retrievedAt": "2026-12-06",
+        "quote": "For the “OAuth Allow Lists” editing the development values also edits the production values, but the same doesn’t happen for “OAuth Redirect URL”."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes do not say the production OAuth Redirect URL field became uneditable after approval."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Refresh token invalid",
+    "journeyState": "S11",
+    "cause": {
+     "id": "b-refresh-invalid",
+     "text": "Error 4711 'Refresh token invalid.' is caused by a mismatch between token scopes and client scopes.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/docs/integrations/oauth-error-messages/",
+       "title": "OAuth error messages",
+       "retrievedAt": "2026-12-06",
+       "quote": "The token scopes do not match with the client scopes."
+      }
+     ],
+     "errorStrings": [
+      "4711",
+      "Refresh token invalid."
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote states the scope-mismatch cause but does not tie it to error code 4711 or the 'Refresh token invalid.' message."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-refresh-expiry",
+      "text": "Refresh tokens expire after 90 days. Always use the newest refresh token. After expiry, send the user back through the authorize URL.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth/",
+        "title": "OAuth 2.0",
+        "retrievedAt": "2026-12-06",
+        "quote": "Refresh tokens expire after 90 days. You should always use the latest refresh token for the next refresh request."
+       }
+      ],
+      "basis": "Zoom OAuth docs",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote supports the 90-day expiry and using the latest refresh token, but it does not say to send the user back through the authorize URL after expiry."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Browser token call fails",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-cors",
+     "text": "A token call from a browser exposes the client secret and fails with a CORS error.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/docs/integrations/oauth/",
+       "title": "OAuth 2.0",
+       "retrievedAt": "2026-12-06",
+       "quote": "A browser call exposes your client secret and fails with a CORS error."
+      }
+     ],
+     "errorStrings": [
+      "CORS"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-server-or-pkce",
+      "text": "Make token calls from your server for confidential clients. Without a backend, use PKCE with a public client ID.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth/",
+        "title": "OAuth 2.0",
+        "retrievedAt": "2026-12-06",
+        "quote": "A browser call exposes your client secret and fails with a CORS error."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only says a browser call exposes the secret and fails with CORS; it says nothing about PKCE or a public client ID."
+      }
+     }
+    ]
+   },
+   {
+    "title": "App disabled",
+    "journeyState": "S12",
+    "cause": {
+     "id": "b-app-disabled",
+     "text": "Error 4717 means the app has been disabled.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/docs/integrations/oauth-error-messages/",
+       "title": "OAuth error messages",
+       "retrievedAt": "2026-12-06",
+       "quote": "The app has been disabled"
+      }
+     ],
+     "errorStrings": [
+      "4717"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-contact-support",
+      "text": "Contact Zoom support to re-enable the app.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.zoom.us/docs/integrations/oauth-error-messages/",
+        "title": "OAuth error messages",
+        "retrievedAt": "2026-12-06",
+        "quote": "The app has been disabled"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only states the app has been disabled and does not mention contacting Zoom support to re-enable it."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Unsupported grant type",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-grant-type",
+     "text": "Error 4705 means the grant type is not supported by the token endpoint.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/docs/integrations/oauth-error-messages/",
+       "title": "OAuth error messages",
+       "retrievedAt": "2026-12-06",
+       "quote": "Grant type is not supported from token endpoint."
+      }
+     ],
+     "errorStrings": [
+      "4705"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-grant-types",
+      "text": "A probe of the discovery document at zoom.us listed these grant types: authorization_code, refresh_token, device_code and jwt-bearer.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://zoom.us/.well-known/openid-configuration",
+        "title": "Probe of zoom.us",
+        "retrievedAt": "2026-12-06",
+        "quote": "{\"issuer\":\"https://zoom.us\",\"authorization_endpoint\":\"https://zoom.us/oauth/authorize\",\"device_authorization_endpoint\":\"https://zoom.us/oauth/devicecode\",\"token_endpoint\":\"https://zoom.us/oauth/token\",\"userinfo_endpoint\":\"https://zoom.us/v1/userinfo\",\"revocation_endpoint\":\"https:"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited probe excerpt is truncated and does not show any grant types."
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-managed",
+     "text": "If you choose Admin-managed on the Basic Info page, account admins add and manage the app. Depending on scope, it can access user data across their account. User-managed apps are added by individual users and reach only that user's data.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "**Admin-managed:** Account admins add and manage the app. Depending on the scope, the app can access and manage the user data of users on their account."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote covers only Admin-managed apps; it says nothing about the Basic Info page or about User-managed apps reaching only one user's data."
+     }
+    },
+    {
+     "id": "b-admin-type-scopes",
+     "text": "The management type changes which features and scopes are available, so re-check them if you change it.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "The app management type affects the features and scopes available to your app."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-admin-deauth",
+     "text": "When a user removes a production app, Zoom POSTs to your deauthorization endpoint and you must delete that user's data.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developers.zoom.us/docs/integrations/oauth/",
+       "title": "OAuth 2.0",
+       "retrievedAt": "2026-12-06",
+       "quote": "After receiving a [deauthorization webhook event](https://developers.zoom.us/docs/api/marketplace/events/#tag/app_deauthorized/POSTapp_deauthorized), apps must delete all associated user data."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote says apps must delete user data after a deauthorization webhook, but it does not say this happens when a user removes a production app or that Zoom POSTs to your endpoint."
+     }
+    }
+   ],
+   "note": "Our app uses Zoom OAuth. If it is Admin-managed, a Zoom account admin must add the app to your account from the Zoom App Marketplace and review the scopes it requests. Some scopes let the app access user data across the account. Until Zoom publishes the app, only members of the developer's own Zoom account can use it, unless Zoom has granted a Beta. Please contact us with questions."
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "Composio lists Zoom under managed OAuth (managed-app status true as of 2026-12-05). Composio can provide the OAuth app, so you do not need to register your own or supply a client ID and secret to connect users.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote does not mention Zoom or any managed-app status dated 2026-12-05."
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "If you use your own app, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-zoom-fields",
+     "text": "For Zoom, the redirect URL likely goes in both the OAuth redirect URL and OAuth allow lists fields.",
+     "tag": "I",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "**OAuth redirect URL (required)**: Enter your development redirect URL or endpoint to set up OAuth between your app and Zoom."
+      },
+      {
+       "url": "https://developers.zoom.us/docs/integrations/create/",
+       "title": "Create an OAuth app",
+       "retrievedAt": "2026-12-06",
+       "quote": "**OAuth allow lists (required)**: Add any unique URLs that Zoom should allow as valid redirects for your OAuth flows."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-legacy",
+     "text": "Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote does not mention the legacy v1 callback or toolkit defaults."
+     }
+    },
+    {
+     "id": "b-composio-secret-location",
+     "text": "The notes do not say where the client ID and secret are entered in the Composio dashboard for Zoom.",
+     "tag": "?",
+     "sources": [],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "unknown"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [
+    {
+     "topic": "How long Zoom app review takes",
+     "claims": [
+      "b-composio-managed"
+     ]
+    },
+    {
+     "topic": "Who may publish an app",
+     "claims": [
+      "b-no-developer-role",
+      "b-enable-dev-role"
+     ]
+    }
+   ],
+   "corrections": [],
+   "unknowns": [
+    {
+     "topic": "Exact review duration for a new Zoom app",
+     "howToFindOut": "Notes give 2-4 weeks, 5 business days, a 72-hour SLA, and a 20-day report. Submit and track the status in the Marketplace, or ask Zoom support."
+    },
+    {
+     "topic": "Whether the Marketplace charges a fee to publish",
+     "howToFindOut": "Notes say only that Zoom bears its own security review cost. Check the Marketplace Developer Agreement and ask Zoom support."
+    },
+    {
+     "topic": "Which discovery document governs the developer's flow",
+     "howToFindOut": "Use the authorize and token endpoints from the Zoom OAuth docs. Test against the zoom.us endpoints."
+    },
+    {
+     "topic": "Which scopes a given agent use case needs and whether Zoom will approve them",
+     "howToFindOut": "Add scopes in the app's Scopes page with descriptions and watch the Security Review response."
+    },
+    {
+     "topic": "Whether the account owner or admin is required to publish",
+     "howToFindOut": "Check with Zoom support or the Marketplace publishing docs; official notes name the Zoom for developers role as enough to create apps."
+    },
+    {
+     "topic": "Where to enter the client ID and secret in Composio for Zoom",
+     "howToFindOut": "Open the Composio dashboard auth config for the Zoom toolkit and read the Composio docs."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "admin_gate",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "consent_screen",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "cost",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "probes": [
+  {
+   "url": "https://zoom.us/.well-known/openid-configuration",
+   "at": "2026-12-06T07:42:50.950Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://zoom.us/oauth/authorize; 3 scopes listed; PKCE methods: plain, S256; grant types: authorization_code, refresh_token, urn:ietf:params:oauth:grant-type:device_code, urn:ietf:params:oauth:grant-type:jwt-bearer."
+  },
+  {
+   "url": "https://developers.zoom.us/.well-known/openid-configuration",
+   "at": "2026-12-06T07:42:51.380Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://www.zoom.com/api/episerver/connect/authorize; 6 scopes listed; PKCE methods: S256; grant types: authorization_code, refresh_token, client_credentials."
+  },
+  {
+   "url": "https://support.zoom.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:42:52.220Z",
+   "status": 200,
+   "summary": "No discovery document (HTTP 200)."
+  },
+  {
+   "url": "https://support.zoom.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-06T07:42:53.781Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://zoom.us/oauth/authorize?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
+   "at": "2026-12-06T07:42:54.321Z",
+   "status": 200,
+   "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-06T07:44:47.325Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 10519,
+   "probes": 3980,
+   "research": 40514,
+   "draft": 39437,
+   "selfcheck": 36403
+  },
+  "tokens": {
+   "input": 270654,
+   "output": 40112
+  },
+  "sourcesRead": 69,
+  "partial": false
+ }
+}

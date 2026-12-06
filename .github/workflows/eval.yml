@@ -1,0 +1,85 @@
+name: eval
+
+# Live-agent evaluation (eval.md §4.5). Manual only: it spends Anthropic credit
+# (about $0.70 per app). Opens a pull request with the report for review.
+on:
+  workflow_dispatch:
+    inputs:
+      set:
+        description: "App set"
+        type: choice
+        options: [dev, heldout]
+        default: dev
+      apps:
+        description: "Optional comma-separated subset (dev set only), e.g. Asana,Box"
+        type: string
+        default: ""
+      label:
+        description: "Optional label, e.g. after-fixes (a second held-out run needs one)"
+        type: string
+        default: ""
+      rerun:
+        description: "Held-out re-run for an infrastructure failure only: the app(s) to re-run"
+        type: string
+        default: ""
+      model_draft:
+        description: "Optional draft-stage model override (a priced model ID)"
+        type: string
+        default: ""
+      model_selfcheck:
+        description: "Optional self-check model override (a priced model ID)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: eval
+  cancel-in-progress: false
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      LEDGER: "off" # spend is in each run's summary line; the local ledger is not in CI
+      SET: ${{ inputs.set }}
+      APPS: ${{ inputs.apps }}
+      LABEL: ${{ inputs.label }}
+      RERUN: ${{ inputs.rerun }}
+      MODEL_DRAFT: ${{ inputs.model_draft }}
+      MODEL_SELFCHECK: ${{ inputs.model_selfcheck }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Run the evaluation
+        run: |
+          args=(--set "$SET")
+          [ -n "$APPS" ] && args+=(--apps "$APPS")
+          [ -n "$LABEL" ] && args+=(--label "$LABEL")
+          [ -n "$RERUN" ] && args+=(--rerun "$RERUN")
+          pnpm -s eval "${args[@]}" | tee eval.log
+
+      - name: Open a pull request with the report
+        if: always()
+        run: |
+          [ -z "$(git status --porcelain docs/eval-results)" ] && { echo "No results to commit."; exit 0; }
+          branch="eval/${SET}-$(date -u +%Y-%m-%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add docs/eval-results
+          git commit -m "docs(eval): ${SET} evaluation results"
+          git push -u origin "$branch"
+          gh pr create --title "docs(eval): ${SET} evaluation results" \
+            --body "Automatic metrics from \`pnpm eval --set ${SET}\`. Judged columns are graded in this pull request (eval.md §4.4)."

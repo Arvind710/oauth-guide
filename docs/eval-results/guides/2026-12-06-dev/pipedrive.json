@@ -1,0 +1,2338 @@
+{
+ "schemaVersion": 1,
+ "slug": "pipedrive",
+ "version": "01M952WMJQV73E1SYMDBPYXR4Z",
+ "origin": "live",
+ "resolved": {
+  "product": "Pipedrive",
+  "provider": "Pipedrive",
+  "devDomain": "pipedrive.readme.io",
+  "authType": "oauth2",
+  "alternatives": []
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P5",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-sandbox"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-testing",
+       "v-review-testing",
+       "v-effort-testing",
+       "v-wait-testing",
+       "v-cost-oneoff-testing",
+       "v-prereq-sandbox"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-testing",
+      "text": "Creating an app in Developer Hub starts this stage. You need a developer sandbox account first.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Get your developer sandbox account"
+       },
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register your app in Developer Hub to get the `client_id`, `client_secret` and subsequently, choose relevant scopes for your app"
+       },
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+        "title": "Registering a private app - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "You must have a developer sandbox account for app creation to see Developer Hub."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-testing",
+      "text": "The notes do not describe any review for building and testing in the sandbox. Review is unknown for this stage.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "unknown"
+      }
+     },
+     "effort": {
+      "id": "v-effort-testing",
+      "text": "Register the app in Developer Hub to get a client_id and client_secret, choose scopes, then implement the OAuth flow to get an access_token and refresh_token. The create-pipedrive-app CLI generates the full OAuth flow.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register your app in Developer Hub to get the `client_id`, `client_secret` and subsequently, choose relevant scopes for your app"
+       },
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Now you should have the `access_token` and `refresh_token` necessary for making requests to Pipedrive’s API."
+       },
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "create-pipedrive-app generates the full OAuth flow — including the HMAC-signed state parameter, token exchange, and refresh"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-testing",
+       "text": "No wait is documented for this stage. Wait is unknown; request a sandbox account to find out how fast it is issued.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-testing",
+       "text": "No one-off cost is stated in the notes for the sandbox. Unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-sandbox"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-private",
+       "v-review-private",
+       "v-effort-private",
+       "v-wait-private",
+       "v-cost-oneoff-private",
+       "v-prereq-sandbox"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-private",
+      "text": "Registering the app as a private app in Developer Hub puts it here. It can be shared with any Pipedrive company by a direct unlisted install link.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+        "title": "Registering a private app - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "This tab has two required fields – App name and OAuth Callback URL."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote lists the two required form fields and says nothing about sharing through a direct unlisted install link."
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-private",
+      "text": "Private apps skip app approval. A forum reply says a private app set to Live lets other companies install it without being listed in Marketplace.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+        "title": "Registering a private app - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "This tab has two required fields – App name and OAuth Callback URL."
+       },
+       {
+        "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+        "title": "Is app review required for OAuth app to be found by any user? - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "A private app can be transitioned to “Live” status, which allows other companies to install it as well, but it won’t be listed in Marketplace"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "Neither cited quote says private apps skip app approval; one lists required form fields and the other only says a Live private app can be installed by other companies without a Marketplace listing."
+      }
+     },
+     "effort": {
+      "id": "v-effort-private",
+      "text": "The private app registration form has two required fields: App name and OAuth Callback URL. For Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in the auth config.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+        "title": "Registering a private app - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "This tab has two required fields – App name and OAuth Callback URL."
+       },
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-private",
+       "text": "No review wait applies to private apps because approval is skipped.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+         "title": "Registering a private app - Getting started - ReadMe",
+         "retrievedAt": "2026-12-06",
+         "quote": "This tab has two required fields – App name and OAuth Callback URL."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The cited quote lists the required form fields and does not establish that private apps skip approval or have no review wait."
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-private",
+       "text": "No one-off cost is stated in the official notes for private apps. Unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "hard",
+     "difficultyReason": "Hard: review required and wait not published.",
+     "facts": {
+      "reviewRequired": true,
+      "reviewKind": "review",
+      "securityAssessment": "unknown",
+      "anyFee": false,
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-testaccts"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-public",
+       "v-review-public",
+       "v-effort-public",
+       "v-wait-public",
+       "v-cost-oneoff-public",
+       "v-prereq-testaccts"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-public",
+      "text": "Listing in the Pipedrive Marketplace as a public app triggers review. An unlisted public-type app also still needs approval before other companies can use it, per a forum reply.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "To get access to the users’ data, the app must be registered in the Pipedrive Marketplace as this is where the app installation (i.e. access-granting) process starts."
+       },
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "App approval process"
+       },
+       {
+        "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+        "title": "Is app review required for OAuth app to be found by any user? - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "A private app can be transitioned to “Live” status, which allows other companies to install it as well, but it won’t be listed in Marketplace"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited forum quote is about private apps going Live and does not say an unlisted public-type app needs approval."
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-public",
+      "text": "Public apps go through Pipedrive's App approval process. The checklist covers OAuth 2.0, no use of user API tokens, refreshing once the 60-minute access token expires, minimal scopes, and tested install and uninstall flows. A third party reports apps requesting unused scopes are rejected. Rejections come by email with reasons, which must be fixed before resubmitting.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+        "title": "App approval process - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "Provide our team with fully functional and up-to-date test accounts that we will use to properly asses your app and its functionality with Pipedrive"
+       },
+       {
+        "url": "https://github.com/qoretechnologies/module-v8/pull/249",
+        "title": "fix(pipedrive): request only the OAuth2 scopes the app uses - Pull Request #249",
+        "retrievedAt": "2026-12-06",
+        "quote": "Pipedrive's Marketplace review rejects apps that request scopes their functionality does not use, and users see every scope on the consent page."
+       },
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+        "title": "App approval process - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "Before the app can be submitted again, you’ll need to resolve the reason(s) for the rejection"
+       }
+      ],
+      "basis": "Pipedrive approval process page",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited official quote only covers test accounts, so the checklist items (OAuth 2.0, no user API tokens, 60-minute token refresh, minimal scopes, install and uninstall flows) and email delivery of rejections are not in the quotes."
+      }
+     },
+     "effort": {
+      "id": "v-effort-public",
+      "text": "Prepare a working OAuth 2.0 app, minimal scopes, test accounts and a contact person. Public apps converted from private go back to draft and need review. Users outside the owning account may see 'App is not found' while the app is in draft.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+        "title": "App approval process - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "Provide our team with fully functional and up-to-date test accounts that we will use to properly asses your app and its functionality with Pipedrive"
+       },
+       {
+        "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+        "title": "Is app review required for OAuth app to be found by any user? - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "Some of our Pipedrive clientIds give us App is not found."
+       }
+      ],
+      "errorStrings": [
+       "App is not found"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "States a number without saying where it comes from."
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-public",
+       "text": "Pipedrive's docs say public app review may take up to 21 business days. Developers report reviews running about 28 days, and more than 2 months with no feedback.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+         "title": "App approval process - Getting started - ReadMe",
+         "retrievedAt": "2026-12-06",
+         "quote": "Due to a surge in demand and ongoing vacations, public app reviews may take up to 21 business days."
+        },
+        {
+         "url": "https://devcommunity.pipedrive.com/t/marketplace-app-review-timeline-2-weeks-no-updates-yet/20214",
+         "title": "Marketplace app review timeline - 2 weeks, no updates yet - Pipedrive Developers' Community",
+         "retrievedAt": "2026-12-06",
+         "quote": "The website says it can take up to 21 business days. However, they seem to have a lot of new submissions on their hands because ours is about 28 days into the process."
+        },
+        {
+         "url": "https://devcommunity.pipedrive.com/t/public-app-review-pending-for-2-months/20728",
+         "title": "Public App Review Pending for 2+ Months - Pipedrive Developers' Community",
+         "retrievedAt": "2026-12-06",
+         "quote": "It has been showing “In Review” ever since, and it’s now been more than 2 months without any reviewer feedback or update."
+        },
+        {
+         "url": "https://devcommunity.pipedrive.com/t/public-app-callpal-in-review-since-august-24-any-update/20746",
+         "title": "Public app \"CallPal\" in review since August 24 — any update? - Pipedrive Developers' Community",
+         "retrievedAt": "2026-12-06",
+         "quote": "the Developer Hub still shows it as “In review”, well past the usual 21 business days."
+        }
+       ],
+       "basis": "Pipedrive approval page plus three forum reports",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-public",
+       "text": "A third-party analysis of the Developer Agreement found no listing fee. Costs are build time, hosting and review preparation.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://crmbooster.io/en/blog/pipedrive-marketplace/",
+         "title": "The Pipedrive Marketplace: how apps get there and what building one costs",
+         "retrievedAt": "2026-12-06",
+         "quote": "Listing is not the expensive part — the Pipedrive Developer Agreement contains no listing fee."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote only says the Developer Agreement has no listing fee and does not name build time, hosting or review preparation as the costs."
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Start now: Request a developer sandbox account.",
+     "S1": "Start now: Request a developer sandbox account.",
+     "S1a": "Start now: Request a developer sandbox account.",
+     "S1b": "Start now: Request a developer sandbox account.",
+     "S2": "Start now: Request a developer sandbox account.",
+     "S3": "Start now: Request a developer sandbox account.",
+     "S4": "Start now: Request a developer sandbox account.",
+     "S5": "Start now: Request a developer sandbox account.",
+     "S6": "Start now: Request a developer sandbox account.",
+     "S7": "Start now: Request a developer sandbox account.",
+     "S8": "Wait for the Marketplace review.",
+     "S9": "Fix rejection reasons and resubmit.",
+     "S10": "Get approved and go live.",
+     "S11": "Share a private app by install link.",
+     "S12": "Maintain the approved app."
+    },
+    "default": "Start now: Request a developer sandbox account."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": false,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio has no managed OAuth app for Pipedrive: you must create your own OAuth app and add its credentials to a Composio auth config.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-app",
+     "text": "Yes. Composio has no managed OAuth app for Pipedrive, so you must create your own OAuth app and add its credentials to a Composio auth config.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote describes Composio providing managed OAuth apps in general and does not say Pipedrive lacks one."
+     }
+    },
+    {
+     "id": "v-need-redirect",
+     "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in the Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-marketplace",
+     "text": "Pipedrive says the app must be registered in the Marketplace for access to user data, because installation starts there.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+       "title": "OAuth 2.0 overview",
+       "retrievedAt": "2026-12-06",
+       "quote": "To get access to the users’ data, the app must be registered in the Pipedrive Marketplace as this is where the app installation (i.e. access-granting) process starts."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "Pipedrive scopes (all)",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-tiers-unknown",
+      "text": "Scopes are chosen when you register the app and are listed on a separate 'Scopes and permission explanations' page that was not read. Tiers are unknown. The discovery document lists 16 scopes.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "A set of permissions that will be allowed"
+       },
+       {
+        "url": "https://oauth.pipedrive.com/.well-known/oauth-authorization-server",
+        "title": "Probe of oauth.pipedrive.com",
+        "retrievedAt": "2026-12-06",
+        "quote": "{\"issuer\":\"https://oauth.pipedrive.com\",\"authorization_endpoint\":\"https://oauth.pipedrive.com/oauth/authorize\",\"token_endpoint\":\"https://oauth.pipedrive.com/oauth/token\",\"revocation_endpoint\":\"https://oauth.pipedrive.com/oauth/revoke\",\"registration_endpoint\":\"https://oauth.pipedr"
+       }
+      ],
+      "basis": "discovery document scope count",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quotes do not say scopes are chosen at registration or name a separate scopes page, and the truncated probe quote does not show a scope count of 16."
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Request only the scopes you use",
+     "tradeoff": "Lower rejection risk, but the agent can reach less data.",
+     "claims": [
+      {
+       "id": "v-opt-minimal-scopes",
+       "text": "The approval checklist asks for minimal scopes, and a third party reports apps requesting unused scopes are rejected.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+         "title": "App approval process - Getting started - ReadMe",
+         "retrievedAt": "2026-12-06",
+         "quote": "Provide our team with fully functional and up-to-date test accounts that we will use to properly asses your app and its functionality with Pipedrive"
+        },
+        {
+         "url": "https://github.com/qoretechnologies/module-v8/pull/249",
+         "title": "fix(pipedrive): request only the OAuth2 scopes the app uses - Pull Request #249",
+         "retrievedAt": "2026-12-06",
+         "quote": "Pipedrive's Marketplace review rejects apps that request scopes their functionality does not use, and users see every scope on the consent page."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The cited official quote is about test accounts and does not mention minimal scopes; only the third-party rejection report is supported."
+       }
+      }
+     ]
+    },
+    {
+     "title": "Use a private app set to Live",
+     "tradeoff": "Avoids Marketplace review, but the app is not listed and installs go through a direct link.",
+     "claims": [
+      {
+       "id": "v-opt-private",
+       "text": "Private apps skip app approval and can be shared with any Pipedrive company by a direct unlisted install link.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+         "title": "Registering a private app - Getting started - ReadMe",
+         "retrievedAt": "2026-12-06",
+         "quote": "This tab has two required fields – App name and OAuth Callback URL."
+        },
+        {
+         "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+         "title": "Is app review required for OAuth app to be found by any user? - Pipedrive Developers' Community",
+         "retrievedAt": "2026-12-06",
+         "quote": "A private app can be transitioned to “Live” status, which allows other companies to install it as well, but it won’t be listed in Marketplace"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "Neither quote says private apps skip approval or can be shared by a direct unlisted install link."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-sandbox",
+    "item": "Request a developer sandbox account",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-sandbox-claim",
+      "text": "A developer sandbox account is needed before Developer Hub and app creation are available. Turnaround is unknown.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+        "title": "Registering a private app - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "You must have a developer sandbox account for app creation to see Developer Hub."
+       },
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Get your developer sandbox account"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-review-prep",
+    "item": "Prepare test accounts and read the approval process",
+    "owner": "developer",
+    "leadTime": {
+     "id": "v-start-review-lead",
+     "text": "Public review may take up to 21 business days per Pipedrive, and developers report longer waits.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+       "title": "App approval process - Getting started - ReadMe",
+       "retrievedAt": "2026-12-06",
+       "quote": "Due to a surge in demand and ongoing vacations, public app reviews may take up to 21 business days."
+      },
+      {
+       "url": "https://devcommunity.pipedrive.com/t/marketplace-app-review-timeline-2-weeks-no-updates-yet/20214",
+       "title": "Marketplace app review timeline - 2 weeks, no updates yet - Pipedrive Developers' Community",
+       "retrievedAt": "2026-12-06",
+       "quote": "The website says it can take up to 21 business days. However, they seem to have a lot of new submissions on their hands because ours is about 28 days into the process."
+      },
+      {
+       "url": "https://devcommunity.pipedrive.com/t/public-app-review-pending-for-2-months/20728",
+       "title": "Public App Review Pending for 2+ Months - Pipedrive Developers' Community",
+       "retrievedAt": "2026-12-06",
+       "quote": "It has been showing “In Review” ever since, and it’s now been more than 2 months without any reviewer feedback or update."
+      }
+     ],
+     "basis": "Pipedrive approval page and forum reports",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "v-start-review-claim",
+      "text": "Reviewers need working test accounts and a contact person, so prepare them before submitting.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+        "title": "App approval process - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "Provide our team with fully functional and up-to-date test accounts that we will use to properly asses your app and its functionality with Pipedrive"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote covers test accounts but does not mention a contact person."
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-sandbox",
+    "item": "Get a developer sandbox account",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-sandbox",
+      "text": "A developer sandbox account is required to see Developer Hub and create an app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+        "title": "Registering a private app - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "You must have a developer sandbox account for app creation to see Developer Hub."
+       },
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Get your developer sandbox account"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-testaccts",
+    "item": "Provide working test accounts and a contact person",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-testaccts",
+      "text": "Reviewers need fully functional, up-to-date test accounts and a contact person.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+        "title": "App approval process - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "Provide our team with fully functional and up-to-date test accounts that we will use to properly asses your app and its functionality with Pipedrive"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote covers fully functional, up-to-date test accounts but does not mention a contact person."
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-sandbox-account",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Get a developer sandbox account",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-sandbox-required",
+      "text": "A developer sandbox account is required to see Developer Hub and create an app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+        "title": "Registering a private app - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "You must have a developer sandbox account for app creation to see Developer Hub."
+       },
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Get your developer sandbox account"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-sandbox-purpose",
+      "text": "Sandbox accounts can be requested to build and develop an integration with Pipedrive and for basic maintenance afterward.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.pipedrive.com/t/release-my-app-for-beta-testing/4807",
+        "title": "Release my app for beta testing - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "b) building and developing integration with Pipedrive and then for basic maintenance of your app afterward (this option gives you access to the Marketplace Manager)."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-sandbox-wait",
+      "text": "How long it takes to get a sandbox account is unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ],
+    "officialLink": "https://pipedrive.readme.io/docs/marketplace-oauth-api"
+   },
+   {
+    "id": "s-register-app",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Register the app in Developer Hub",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-register-hub",
+      "text": "Register your app in Developer Hub to get the client_id and client_secret, then choose scopes for your app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register your app in Developer Hub to get the `client_id`, `client_secret` and subsequently, choose relevant scopes for your app"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-register-oauth2",
+      "text": "OAuth 2.0 is the required authorization protocol for all public apps in the Pipedrive Marketplace.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "The required authorization protocol for all public apps available in the Pipedrive Marketplace is the industry-standard OAuth 2.0 protocol."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-register-private-fields",
+      "text": "For a private app, the registration form has two required fields: App name and OAuth Callback URL.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+        "title": "Registering a private app - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "This tab has two required fields – App name and OAuth Callback URL."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-register-separate-docs",
+      "text": "Pipedrive has separate docs pages for registering a public app and a private app. The maintainers have not read either page.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Registering a public app / Registering a private app"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-register-composio-none",
+      "text": "Composio has no managed OAuth app for Pipedrive, so you must create your own OAuth app and add its credentials to a Composio auth config.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-06",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote describes Composio-managed OAuth apps generally and does not establish that none exists for Pipedrive."
+      }
+     }
+    ],
+    "officialLink": "https://pipedrive.readme.io/docs/marketplace-oauth-api"
+   },
+   {
+    "id": "s-composio-redirect",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Register the Composio redirect URI in Developer Hub",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-redirect-uri",
+      "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI (the OAuth Callback URL field in Pipedrive) and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       },
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+        "title": "Registering a private app - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "This tab has two required fields – App name and OAuth Callback URL."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-legacy",
+      "text": "Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote does not mention the legacy v1 callback URL or toolkit defaults."
+      }
+     }
+    ],
+    "officialLink": "https://pipedrive.readme.io/docs/marketplace-oauth-api"
+   },
+   {
+    "id": "s-choose-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Choose minimal scopes",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-scopes-at-registration",
+      "text": "Scopes are chosen when you register the app. A separate page, Scopes and permission explanations, lists them.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "A set of permissions that will be allowed"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote 'A set of permissions that will be allowed' does not say scopes are chosen at registration or name a separate scopes page."
+      }
+     },
+     {
+      "id": "s-scopes-count",
+      "text": "The discovery document lists 16 scopes.",
+      "tag": "T-probe",
+      "sources": [
+       {
+        "url": "https://oauth.pipedrive.com/.well-known/oauth-authorization-server",
+        "title": "Probe of oauth.pipedrive.com",
+        "retrievedAt": "2026-12-06",
+        "quote": "{\"issuer\":\"https://oauth.pipedrive.com\",\"authorization_endpoint\":\"https://oauth.pipedrive.com/oauth/authorize\",\"token_endpoint\":\"https://oauth.pipedrive.com/oauth/token\",\"revocation_endpoint\":\"https://oauth.pipedrive.com/oauth/revoke\",\"registration_endpoint\":\"https://oauth.pipedr"
+       }
+      ],
+      "basis": "probe of the Pipedrive OAuth discovery document",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-minimal",
+      "text": "The approval checklist asks for minimal scopes.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+        "title": "App approval process - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "Provide our team with fully functional and up-to-date test accounts that we will use to properly asses your app and its functionality with Pipedrive"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote is about test accounts and does not mention minimal scopes."
+      }
+     }
+    ],
+    "officialLink": "https://pipedrive.readme.io/docs/marketplace-oauth-api"
+   },
+   {
+    "id": "s-test-own-account",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Test the OAuth flow with your own account",
+    "owner": "agent",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-test-tokens",
+      "text": "After implementing the OAuth flow you get an access_token and a refresh_token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Now you should have the `access_token` and `refresh_token` necessary for making requests to Pipedrive’s API."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-bearer",
+      "text": "Send the token as a Bearer token in the Authorization header to the company-specific domain, for example https://{COMPANYDOMAIN}.pipedrive.com/api/v1/deals.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "GET https://{COMPANYDOMAIN}.pipedrive.com/api/v1/deals -H 'Authorization: Bearer v1u:AQIABHj...'"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-cli",
+      "text": "The create-pipedrive-app CLI generates the full OAuth flow, including an HMAC-signed state parameter, token exchange and refresh.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "create-pipedrive-app generates the full OAuth flow — including the HMAC-signed state parameter, token exchange, and refresh"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-endpoints",
+      "text": "The discovery document lists the authorization endpoint https://oauth.pipedrive.com/oauth/authorize, PKCE methods S256 and plain, and grant types authorization_code and refresh_token.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://oauth.pipedrive.com/.well-known/oauth-authorization-server",
+        "title": "Probe of oauth.pipedrive.com",
+        "retrievedAt": "2026-12-06",
+        "quote": "{\"issuer\":\"https://oauth.pipedrive.com\",\"authorization_endpoint\":\"https://oauth.pipedrive.com/oauth/authorize\",\"token_endpoint\":\"https://oauth.pipedrive.com/oauth/token\",\"revocation_endpoint\":\"https://oauth.pipedrive.com/oauth/revoke\",\"registration_endpoint\":\"https://oauth.pipedr"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote is cut off before any PKCE methods or grant types, so only the authorization endpoint is shown in it."
+      }
+     },
+     {
+      "id": "s-test-token-company",
+      "text": "Each access_token is bound to the granting user, their company, the app, a set of permissions and an expiration date. The company is the one the user is logged into when authorizing.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "if a user is connected to multiple accounts, then it’s dependent on the company they’re logged into when authorizing the app"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only says the company is the one the user is logged into; it does not list user, app, permissions or expiration as token bindings."
+      }
+     }
+    ],
+    "officialLink": "https://pipedrive.readme.io/docs/marketplace-oauth-api"
+   },
+   {
+    "id": "s-private-share",
+    "stage": "private",
+    "journeyState": "S11",
+    "title": "Share a private app by install link",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-private-no-approval",
+      "text": "Private apps skip app approval and can be shared with any Pipedrive company by a direct unlisted install link.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+        "title": "Registering a private app - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "This tab has two required fields – App name and OAuth Callback URL."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote is about the two required registration fields and says nothing about skipping approval or unlisted install links."
+      }
+     },
+     {
+      "id": "s-private-live",
+      "text": "A forum reply says a private app set to Live status lets other companies install it without Marketplace listing or review.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+        "title": "Is app review required for OAuth app to be found by any user? - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "A private app can be transitioned to “Live” status, which allows other companies to install it as well, but it won’t be listed in Marketplace"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says a Live private app can be installed by other companies without a Marketplace listing, but it does not mention skipping review."
+      }
+     }
+    ],
+    "officialLink": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app"
+   },
+   {
+    "id": "s-prepare-submission",
+    "stage": "public",
+    "journeyState": "S7",
+    "title": "Prepare the public app submission",
+    "owner": "developer",
+    "checklist": [
+     {
+      "item": "OAuth 2.0 used, with no use of user API tokens",
+      "claim": {
+       "id": "s-check-oauth",
+       "text": "The approval checklist requires OAuth 2.0 and no use of user API tokens.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+         "title": "App approval process - Getting started - ReadMe",
+         "retrievedAt": "2026-12-06",
+         "quote": "Provide our team with fully functional and up-to-date test accounts that we will use to properly asses your app and its functionality with Pipedrive"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The cited quote is about test accounts, not OAuth 2.0 or API tokens."
+       }
+      }
+     },
+     {
+      "item": "Refresh of the access token on expiry",
+      "claim": {
+       "id": "s-check-refresh",
+       "text": "The approval checklist requires refreshing once the 60-minute access token expires.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+         "title": "App approval process - Getting started - ReadMe",
+         "retrievedAt": "2026-12-06",
+         "quote": "Provide our team with fully functional and up-to-date test accounts that we will use to properly asses your app and its functionality with Pipedrive"
+        }
+       ],
+       "basis": "Pipedrive app approval process page",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The cited quote is about test accounts and states no 60-minute expiry or refresh requirement."
+       }
+      }
+     },
+     {
+      "item": "Minimal scopes with justification",
+      "claim": {
+       "id": "s-check-scopes",
+       "text": "The approval checklist requires minimal scopes.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+         "title": "App approval process - Getting started - ReadMe",
+         "retrievedAt": "2026-12-06",
+         "quote": "Provide our team with fully functional and up-to-date test accounts that we will use to properly asses your app and its functionality with Pipedrive"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The cited quote is about test accounts and says nothing about minimal scopes."
+       }
+      }
+     },
+     {
+      "item": "Tested install and uninstall flows",
+      "claim": {
+       "id": "s-check-flows",
+       "text": "The approval checklist requires tested install and uninstall flows.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+         "title": "App approval process - Getting started - ReadMe",
+         "retrievedAt": "2026-12-06",
+         "quote": "Provide our team with fully functional and up-to-date test accounts that we will use to properly asses your app and its functionality with Pipedrive"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The cited quote is about test accounts and says nothing about install or uninstall flows."
+       }
+      }
+     },
+     {
+      "item": "Working test accounts and a contact person for reviewers",
+      "claim": {
+       "id": "s-check-accounts",
+       "text": "Reviewers need fully functional and up-to-date test accounts and a contact person.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+         "title": "App approval process - Getting started - ReadMe",
+         "retrievedAt": "2026-12-06",
+         "quote": "Provide our team with fully functional and up-to-date test accounts that we will use to properly asses your app and its functionality with Pipedrive"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote supports the test accounts requirement but does not mention a contact person."
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-prep-registered",
+      "text": "The app must be registered in the Pipedrive Marketplace to get access to user data, because the install process starts there.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "To get access to the users’ data, the app must be registered in the Pipedrive Marketplace as this is where the app installation (i.e. access-granting) process starts."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prep-docs",
+      "text": "Pipedrive has a dedicated App approval process page. The maintainers have not read all of it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "App approval process"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prep-unused-scopes",
+      "text": "Apps that request scopes they do not use are reported to be rejected in review. This is a third-party claim.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/qoretechnologies/module-v8/pull/249",
+        "title": "fix(pipedrive): request only the OAuth2 scopes the app uses - Pull Request #249",
+        "retrievedAt": "2026-12-06",
+        "quote": "Pipedrive's Marketplace review rejects apps that request scopes their functionality does not use, and users see every scope on the consent page."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prep-cost",
+      "text": "A third-party analysis found no listing fee in the Pipedrive Developer Agreement. Costs are build time, hosting and review preparation.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://crmbooster.io/en/blog/pipedrive-marketplace/",
+        "title": "The Pipedrive Marketplace: how apps get there and what building one costs",
+        "retrievedAt": "2026-12-06",
+        "quote": "Listing is not the expensive part — the Pipedrive Developer Agreement contains no listing fee."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only says the agreement has no listing fee; it does not list build time, hosting and review preparation as the costs."
+      }
+     },
+     {
+      "id": "s-prep-draft",
+      "text": "Public apps converted from private go back to draft status and need review. Some client IDs returned App is not found for users outside the owning account while the app was in draft.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+        "title": "Is app review required for OAuth app to be found by any user? - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "Some of our Pipedrive clientIds give us App is not found."
+       }
+      ],
+      "errorStrings": [
+       "App is not found"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only says some client IDs returned App is not found; it does not mention draft status or conversion from private to public."
+      }
+     }
+    ],
+    "officialLink": "https://pipedrive.readme.io/docs/marketplace-oauth-api"
+   },
+   {
+    "id": "s-wait-review",
+    "stage": "public",
+    "journeyState": "S8",
+    "title": "Wait for the Marketplace review",
+    "owner": "provider",
+    "estTime": {
+     "id": "s-review-wait",
+     "text": "Pipedrive's docs say public app review may take up to 21 business days. Developers report waits of about 28 days and of more than 2 months with no feedback.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+       "title": "App approval process - Getting started - ReadMe",
+       "retrievedAt": "2026-12-06",
+       "quote": "Due to a surge in demand and ongoing vacations, public app reviews may take up to 21 business days."
+      },
+      {
+       "url": "https://devcommunity.pipedrive.com/t/marketplace-app-review-timeline-2-weeks-no-updates-yet/20214",
+       "title": "Marketplace app review timeline - 2 weeks, no updates yet - Pipedrive Developers' Community",
+       "retrievedAt": "2026-12-06",
+       "quote": "The website says it can take up to 21 business days. However, they seem to have a lot of new submissions on their hands because ours is about 28 days into the process."
+      },
+      {
+       "url": "https://devcommunity.pipedrive.com/t/public-app-review-pending-for-2-months/20728",
+       "title": "Public App Review Pending for 2+ Months - Pipedrive Developers' Community",
+       "retrievedAt": "2026-12-06",
+       "quote": "It has been showing “In Review” ever since, and it’s now been more than 2 months without any reviewer feedback or update."
+      },
+      {
+       "url": "https://devcommunity.pipedrive.com/t/public-app-callpal-in-review-since-august-24-any-update/20746",
+       "title": "Public app \"CallPal\" in review since August 24 — any update? - Pipedrive Developers' Community",
+       "retrievedAt": "2026-12-06",
+       "quote": "the Developer Hub still shows it as “In review”, well past the usual 21 business days."
+      }
+     ],
+     "basis": "Pipedrive approval process page and three forum reports",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "s-wait-docs",
+      "text": "Pipedrive's docs say public app reviews may take up to 21 business days, and blame demand and vacations.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+        "title": "App approval process - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "Due to a surge in demand and ongoing vacations, public app reviews may take up to 21 business days."
+       }
+      ],
+      "basis": "Pipedrive approval process page",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-wait-reports",
+      "text": "Developers reported apps still In Review after about 28 days, after more than 2 months, and past 21 business days, some with no reply to emails to the Marketplace team.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://devcommunity.pipedrive.com/t/marketplace-app-review-timeline-2-weeks-no-updates-yet/20214",
+        "title": "Marketplace app review timeline - 2 weeks, no updates yet - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "The website says it can take up to 21 business days. However, they seem to have a lot of new submissions on their hands because ours is about 28 days into the process."
+       },
+       {
+        "url": "https://devcommunity.pipedrive.com/t/public-app-review-pending-for-2-months/20728",
+        "title": "Public App Review Pending for 2+ Months - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "It has been showing “In Review” ever since, and it’s now been more than 2 months without any reviewer feedback or update."
+       },
+       {
+        "url": "https://devcommunity.pipedrive.com/t/public-app-callpal-in-review-since-august-24-any-update/20746",
+        "title": "Public app \"CallPal\" in review since August 24 — any update? - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "the Developer Hub still shows it as “In review”, well past the usual 21 business days."
+       }
+      ],
+      "basis": "three Pipedrive community forum reports",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "None of the cited quotes mention unanswered emails to the Marketplace team."
+      }
+     },
+     {
+      "id": "s-wait-reminder",
+      "text": "One developer reported an automated Final reminder: send your app for review! email while the app was already in review. This is a reported quirk, not documented behaviour.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.pipedrive.com/t/public-app-callpal-in-review-since-august-24-any-update/20746",
+        "title": "Public app \"CallPal\" in review since August 24 — any update? - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "On October 11 we also received an automated “Final reminder: send your app for review!” email, even though the app is already in review"
+       }
+      ],
+      "errorStrings": [
+       "Final reminder: send your app for review!"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://pipedrive.readme.io/docs/marketplace-app-approval-process"
+   },
+   {
+    "id": "s-handle-feedback",
+    "stage": "public",
+    "journeyState": "S9",
+    "title": "Fix rejection reasons and resubmit",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-feedback-email",
+      "text": "A rejection is sent by email with the reasons.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+        "title": "App approval process - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "Before the app can be submitted again, you’ll need to resolve the reason(s) for the rejection"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says rejection reasons must be resolved before resubmitting but does not say a rejection is sent by email."
+      }
+     },
+     {
+      "id": "s-feedback-fix",
+      "text": "You must resolve the reasons for the rejection before the app can be submitted again.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+        "title": "App approval process - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "Before the app can be submitted again, you’ll need to resolve the reason(s) for the rejection"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://pipedrive.readme.io/docs/marketplace-app-approval-process"
+   },
+   {
+    "id": "s-approved-live",
+    "stage": "public",
+    "journeyState": "S10",
+    "title": "Get approved and go live",
+    "owner": "provider",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-approved-needed",
+      "text": "A forum reply says an unlisted public-type app still needs approval before other companies can use it.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+        "title": "Is app review required for OAuth app to be found by any user? - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "A private app can be transitioned to “Live” status, which allows other companies to install it as well, but it won’t be listed in Marketplace"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote is about Live private apps and says nothing about unlisted public apps needing approval."
+      }
+     }
+    ],
+    "officialLink": "https://pipedrive.readme.io/docs/marketplace-oauth-api"
+   },
+   {
+    "id": "s-ongoing",
+    "stage": "after_approval",
+    "journeyState": "S12",
+    "title": "Maintain the approved app",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-ongoing-docs",
+      "text": "Pipedrive has docs on updating approved apps, deleting an app and handling user uninstallation. The maintainers have not read them.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Updating approved apps"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only shows an 'Updating approved apps' page; it does not show docs on deleting an app or handling uninstallation."
+      }
+     }
+    ],
+    "officialLink": "https://pipedrive.readme.io/docs/marketplace-oauth-api"
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Follow Pipedrive's rules for updating approved apps",
+    "recurrence": "When you change the app",
+    "claims": [
+     {
+      "id": "s-after-updates",
+      "text": "Pipedrive has docs on updating approved apps. Whether an update triggers re-review is unknown.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Updating approved apps"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Refresh access tokens",
+    "recurrence": "Each time the access token expires",
+    "claims": [
+     {
+      "id": "s-after-refresh",
+      "text": "The approval checklist requires refreshing once the 60-minute access token expires.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+        "title": "App approval process - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "Provide our team with fully functional and up-to-date test accounts that we will use to properly asses your app and its functionality with Pipedrive"
+       }
+      ],
+      "basis": "Pipedrive app approval process page",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote is about test accounts and states no 60-minute expiry or refresh requirement."
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Handle user uninstallation",
+    "claims": [
+     {
+      "id": "s-after-uninstall",
+      "text": "Pipedrive has docs on handling user uninstallation. Recurring re-verification or annual assessments are not mentioned in the notes and are unknown.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Updating approved apps"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote shows only 'Updating approved apps', not docs on handling user uninstallation."
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "u-testing-own",
+       "text": "A Pipedrive user must grant the app access to their data. Which screens they see for an unapproved app is unknown.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+         "title": "OAuth 2.0 overview",
+         "retrievedAt": "2026-12-06",
+         "quote": "A Pipedrive user must grant access to their data for the app."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "u-testing-notfound",
+       "text": "Users outside the owning account may get App is not found if the app is still in draft status.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+         "title": "Is app review required for OAuth app to be found by any user? - Pipedrive Developers' Community",
+         "retrievedAt": "2026-12-06",
+         "quote": "Some of our Pipedrive clientIds give us App is not found."
+        }
+       ],
+       "errorStrings": [
+        "App is not found"
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote only says some client IDs returned App is not found; it does not tie this to draft status."
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "u-private-link",
+       "text": "Other companies install a private app through a direct unlisted install link.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+         "title": "Registering a private app - Getting started - ReadMe",
+         "retrievedAt": "2026-12-06",
+         "quote": "This tab has two required fields – App name and OAuth Callback URL."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The cited quote is about the two required registration fields and says nothing about install links."
+       }
+      },
+      {
+       "id": "u-private-scopes",
+       "text": "Users are reported to see every requested scope on the consent page.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://github.com/qoretechnologies/module-v8/pull/249",
+         "title": "fix(pipedrive): request only the OAuth2 scopes the app uses - Pull Request #249",
+         "retrievedAt": "2026-12-06",
+         "quote": "Pipedrive's Marketplace review rejects apps that request scopes their functionality does not use, and users see every scope on the consent page."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "u-public-company",
+       "text": "The access granted applies to the company the user is logged into when authorizing.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+         "title": "OAuth 2.0 overview",
+         "retrievedAt": "2026-12-06",
+         "quote": "if a user is connected to multiple accounts, then it’s dependent on the company they’re logged into when authorizing the app"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "u-public-scopes",
+       "text": "Users are reported to see every requested scope on the consent page.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://github.com/qoretechnologies/module-v8/pull/249",
+         "title": "fix(pipedrive): request only the OAuth2 scopes the app uses - Pull Request #249",
+         "retrievedAt": "2026-12-06",
+         "quote": "Pipedrive's Marketplace review rejects apps that request scopes their functionality does not use, and users see every scope on the consent page."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "after_approval",
+     "claims": [
+      {
+       "id": "u-after-unknown",
+       "text": "What users see after approval beyond the consent page is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "When you connect Pipedrive, you will be asked to log in and approve access to your Pipedrive data for this app. The access applies to the company you are logged into at that moment, so check you are in the right company first. The consent page lists the permissions the app asks for. If you see an App is not found message, tell us, as the app may still be in draft."
+  },
+  "blockers": [
+   {
+    "title": "Cannot see Developer Hub without a sandbox account",
+    "journeyState": "S2",
+    "cause": {
+     "id": "b-no-sandbox",
+     "text": "A developer sandbox account is required to see Developer Hub and create an app.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+       "title": "Registering a private app - Getting started - ReadMe",
+       "retrievedAt": "2026-12-06",
+       "quote": "You must have a developer sandbox account for app creation to see Developer Hub."
+      },
+      {
+       "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+       "title": "OAuth 2.0 overview",
+       "retrievedAt": "2026-12-06",
+       "quote": "Get your developer sandbox account"
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-get-sandbox",
+      "text": "Get a developer sandbox account first (step 1 of the documented path), then register the app in Developer Hub.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Get your developer sandbox account"
+       },
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+        "title": "OAuth 2.0 overview",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register your app in Developer Hub to get the `client_id`, `client_secret` and subsequently, choose relevant scopes for your app"
+       },
+       {
+        "url": "https://devcommunity.pipedrive.com/t/release-my-app-for-beta-testing/4807",
+        "title": "Release my app for beta testing - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "b) building and developing integration with Pipedrive and then for basic maintenance of your app afterward (this option gives you access to the Marketplace Manager)."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "App not found for users outside the owning account",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-app-not-found",
+     "text": "Some client IDs returned 'App is not found' for users outside the owning account. A Pipedrive reply asked whether the app was in draft status, and said public apps converted from private go back to draft and need review.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+       "title": "Is app review required for OAuth app to be found by any user? - Pipedrive Developers' Community",
+       "retrievedAt": "2026-12-06",
+       "quote": "Some of our Pipedrive clientIds give us App is not found."
+      }
+     ],
+     "errorStrings": [
+      "App is not found"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote only says some client IDs returned App is not found; the Pipedrive reply about draft status and private-to-public conversion is not in the cited quote."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-app-not-found-fix",
+      "text": "Check the app status in Developer Hub. A forum reply says an unlisted public-type app still needs approval before other companies can use it, while a private app set to Live works for other companies without review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+        "title": "Is app review required for OAuth app to be found by any user? - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "Some of our Pipedrive clientIds give us App is not found."
+       },
+       {
+        "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+        "title": "Is app review required for OAuth app to be found by any user? - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "A private app can be transitioned to “Live” status, which allows other companies to install it as well, but it won’t be listed in Marketplace"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Public app review takes longer than documented",
+    "journeyState": "S9",
+    "cause": {
+     "id": "b-review-slow",
+     "text": "Pipedrive's docs say public app review may take up to 21 business days. Developers on the forum reported apps still 'In Review' after about 28 days, after more than 2 months, and past 21 business days with no reply to emails.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+       "title": "App approval process - Getting started - ReadMe",
+       "retrievedAt": "2026-12-06",
+       "quote": "Due to a surge in demand and ongoing vacations, public app reviews may take up to 21 business days."
+      },
+      {
+       "url": "https://devcommunity.pipedrive.com/t/marketplace-app-review-timeline-2-weeks-no-updates-yet/20214",
+       "title": "Marketplace app review timeline - 2 weeks, no updates yet - Pipedrive Developers' Community",
+       "retrievedAt": "2026-12-06",
+       "quote": "The website says it can take up to 21 business days. However, they seem to have a lot of new submissions on their hands because ours is about 28 days into the process."
+      },
+      {
+       "url": "https://devcommunity.pipedrive.com/t/public-app-review-pending-for-2-months/20728",
+       "title": "Public App Review Pending for 2+ Months - Pipedrive Developers' Community",
+       "retrievedAt": "2026-12-06",
+       "quote": "It has been showing “In Review” ever since, and it’s now been more than 2 months without any reviewer feedback or update."
+      },
+      {
+       "url": "https://devcommunity.pipedrive.com/t/public-app-callpal-in-review-since-august-24-any-update/20746",
+       "title": "Public app \"CallPal\" in review since August 24 — any update? - Pipedrive Developers' Community",
+       "retrievedAt": "2026-12-06",
+       "quote": "the Developer Hub still shows it as “In review”, well past the usual 21 business days."
+      }
+     ],
+     "basis": "Pipedrive approval process page plus three Pipedrive community forum threads",
+     "errorStrings": [
+      "In Review"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-review-slow-plan",
+      "text": "Plan for review to take longer than 21 business days. Likely, a private app set to Live is a way to let other companies install without review, but it will not be listed in Marketplace.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+        "title": "App approval process - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "Due to a surge in demand and ongoing vacations, public app reviews may take up to 21 business days."
+       },
+       {
+        "url": "https://devcommunity.pipedrive.com/t/public-app-review-pending-for-2-months/20728",
+        "title": "Public App Review Pending for 2+ Months - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "It has been showing “In Review” ever since, and it’s now been more than 2 months without any reviewer feedback or update."
+       },
+       {
+        "url": "https://devcommunity.pipedrive.com/t/public-app-callpal-in-review-since-august-24-any-update/20746",
+        "title": "Public app \"CallPal\" in review since August 24 — any update? - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "the Developer Hub still shows it as “In review”, well past the usual 21 business days."
+       },
+       {
+        "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+        "title": "Is app review required for OAuth app to be found by any user? - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "A private app can be transitioned to “Live” status, which allows other companies to install it as well, but it won’t be listed in Marketplace"
+       },
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+        "title": "Registering a private app - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "This tab has two required fields – App name and OAuth Callback URL."
+       }
+      ],
+      "basis": "Pipedrive approval process page and forum reports",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-review-reminder-quirk",
+      "text": "One developer reported getting an automated 'Final reminder: send your app for review!' email while the app was already in review. This is a reported quirk, not documented behaviour.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.pipedrive.com/t/public-app-callpal-in-review-since-august-24-any-update/20746",
+        "title": "Public app \"CallPal\" in review since August 24 — any update? - Pipedrive Developers' Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "On October 11 we also received an automated “Final reminder: send your app for review!” email, even though the app is already in review"
+       }
+      ],
+      "errorStrings": [
+       "Final reminder: send your app for review!"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "App rejected in review",
+    "journeyState": "S9",
+    "cause": {
+     "id": "b-rejected",
+     "text": "Official docs say a rejection is sent by email with reasons. A third-party source claims apps requesting scopes they do not use are rejected.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+       "title": "App approval process - Getting started - ReadMe",
+       "retrievedAt": "2026-12-06",
+       "quote": "Before the app can be submitted again, you’ll need to resolve the reason(s) for the rejection"
+      },
+      {
+       "url": "https://github.com/qoretechnologies/module-v8/pull/249",
+       "title": "fix(pipedrive): request only the OAuth2 scopes the app uses - Pull Request #249",
+       "retrievedAt": "2026-12-06",
+       "quote": "Pipedrive's Marketplace review rejects apps that request scopes their functionality does not use, and users see every scope on the consent page."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-rejected-fix",
+      "text": "Resolve the rejection reasons before submitting again.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+        "title": "App approval process - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "Before the app can be submitted again, you’ll need to resolve the reason(s) for the rejection"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-checklist",
+      "text": "Before submitting, meet the approval checklist: OAuth 2.0, no use of user API tokens, refresh once the 60-minute access token expires, minimal scopes, and tested install and uninstall flows. Also provide working test accounts and a contact person.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+        "title": "App approval process - Getting started - ReadMe",
+        "retrievedAt": "2026-12-06",
+        "quote": "Provide our team with fully functional and up-to-date test accounts that we will use to properly asses your app and its functionality with Pipedrive"
+       }
+      ],
+      "basis": "Pipedrive app approval process page",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [],
+   "note": ""
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-not-managed",
+     "text": "Composio has no managed OAuth app for Pipedrive. You must create your own OAuth app and add its credentials to a Composio auth config.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-creds",
+     "text": "Register the app in Developer Hub to get the client_id and client_secret. These go into the Composio auth config.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api",
+       "title": "OAuth 2.0 overview",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register your app in Developer Hub to get the `client_id`, `client_secret` and subsequently, choose relevant scopes for your app"
+      },
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the OAuth Callback URL in Developer Hub, and set the same URL as oauth_redirect_uri in the Composio auth config. They must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add, so do not rely on a default that differs.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+       "title": "Registering a private app - Getting started - ReadMe",
+       "retrievedAt": "2026-12-06",
+       "quote": "This tab has two required fields – App name and OAuth Callback URL."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [
+    {
+     "topic": "Review time: documented 21 business days versus reported longer waits",
+     "claims": [
+      "b-review-slow"
+     ]
+    }
+   ],
+   "corrections": [],
+   "unknowns": [
+    {
+     "topic": "Whether any admin approval step applies to customer companies",
+     "howToFindOut": "The notes do not mention one. Test an install on a second sandbox company, or ask Pipedrive developer support."
+    },
+    {
+     "topic": "Contents of the App approval process and scopes pages beyond the checklist",
+     "howToFindOut": "Read the App approval process page and the Scopes and permission explanations page on pipedrive.readme.io."
+    },
+    {
+     "topic": "Whether Pipedrive charges any fee",
+     "howToFindOut": "Only a third-party source says there is no listing fee. Read the Pipedrive Developer Agreement or ask Pipedrive."
+    },
+    {
+     "topic": "How to get a reply when review stalls",
+     "howToFindOut": "Ask on the Pipedrive developer community forum or email the Marketplace team. Reported emails got no reply."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "admin_gate",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "scopes",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "tokens",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "errors",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "consent_screen",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "cost",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "probes": [
+  {
+   "url": "https://oauth.pipedrive.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:07:59.447Z",
+   "status": 200,
+   "summary": "No discovery document (HTTP 200)."
+  },
+  {
+   "url": "https://oauth.pipedrive.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-06T07:08:00.740Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://oauth.pipedrive.com/oauth/authorize; 16 scopes listed; PKCE methods: S256, plain; grant types: authorization_code, refresh_token."
+  },
+  {
+   "url": "https://pipedrive.readme.io/.well-known/openid-configuration",
+   "at": "2026-12-06T07:08:01.018Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://pipedrive.readme.io/.well-known/oauth-authorization-server",
+   "at": "2026-12-06T07:08:01.635Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://developers.pipedrive.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:08:02.054Z",
+   "status": 200,
+   "summary": "No discovery document (HTTP 200)."
+  },
+  {
+   "url": "https://developers.pipedrive.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-06T07:08:03.285Z",
+   "status": 200,
+   "summary": "No discovery document (HTTP 200)."
+  },
+  {
+   "url": "https://oauth.pipedrive.com/oauth/authorize?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
+   "at": "2026-12-06T07:08:03.614Z",
+   "status": 200,
+   "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-06T07:11:00.484Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 10974,
+   "probes": 4584,
+   "research": 117463,
+   "draft": 30845,
+   "selfcheck": 32707
+  },
+  "tokens": {
+   "input": 211753,
+   "output": 26736
+  },
+  "sourcesRead": 46,
+  "partial": false
+ }
+}

@@ -1,0 +1,340 @@
+{
+ "meta": {
+  "commit": "cfaf68962f9441e21ee9f192ccfe6bc013742cbf",
+  "keyCommit": null,
+  "set": "dev",
+  "label": null,
+  "rerun": null,
+  "date": "2026-12-06"
+ },
+ "aggregate": {
+  "n": 8,
+  "LE3": {
+   "median": 113.8,
+   "max": 192,
+   "gate": true
+  },
+  "LE4": {
+   "met": 8,
+   "of": 8
+  },
+  "LE5": {
+   "met": 8,
+   "of": 8
+  },
+  "LE6": {
+   "inventedUrls": 0
+  },
+  "LE2candidates": 9,
+  "LE10": {
+   "median": 71.8
+  },
+  "LE11": {
+   "median": 0.7,
+   "total": 5.727
+  },
+  "LE12": {
+   "partial": 0
+  }
+ },
+ "apps": [
+  {
+   "app": "Asana",
+   "runId": "01M952BTAKFXZE5VAJJKSKVC4J",
+   "outcome": "done",
+   "slug": "asana",
+   "version": "01M952C4HVMQ8HGX6NYV4QH38W",
+   "pattern": "P5",
+   "resolvedProduct": "Asana",
+   "fullGuideS": 102.3,
+   "firstSectionS": 70.3,
+   "costUsd": 0.7396,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [
+    {
+     "claimId": "v-public-wait",
+     "path": "sections.verdict.byStage[2].wait.claim",
+     "tag": "S",
+     "quantity": "6 weeks",
+     "text": "Asana aims to give an initial response within one week, but reviews can take far longer. One developer reported about 6 weeks with no reply, and a forum reply cited a backlog. Another reported many months without a response."
+    },
+    {
+     "claimId": "v-start-submit-lead",
+     "path": "sections.startNow[0].leadTime",
+     "tag": "S",
+     "quantity": "6 weeks",
+     "text": "Asana aims to respond within one week, but developers reported waits of about 6 weeks and longer."
+    },
+    {
+     "claimId": "s-wait-time",
+     "path": "sections.steps[7].estTime",
+     "tag": "S",
+     "quantity": "6 weeks",
+     "text": "Asana aims to give an initial response within one week. Two forum reports describe waits of about 6 weeks and many months."
+    },
+    {
+     "claimId": "s-wait-reports",
+     "path": "sections.steps[7].claims[1]",
+     "tag": "R",
+     "quantity": "6 weeks",
+     "text": "One developer reported about 6 weeks with no reply, and a forum reply cited a backlog. Another reported many months with no response."
+    },
+    {
+     "claimId": "b-review-wait",
+     "path": "sections.blockers[4].cause",
+     "tag": "S",
+     "quantity": "6 weeks",
+     "text": "Asana aims to give an initial response to app submissions within one week, and review may take longer depending on app complexity. Developers reported about 6 weeks with no reply, and another reported many months with no response. An Asana forum reply cited a backlog of app reviews."
+    }
+   ],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 5,
+    "claimsJudged": 91,
+    "downgraded": 4,
+    "corrected": 1,
+    "hedgedAfter": 11
+   },
+   "violations": []
+  },
+  {
+   "app": "Calendly",
+   "runId": "01M952EY8H8CP3SYN417GCEYJZ",
+   "outcome": "done",
+   "slug": "calendly",
+   "version": "01M952F6DKAAR6WSYY01H6072X",
+   "pattern": "P1",
+   "resolvedProduct": "Calendly",
+   "fullGuideS": 93.4,
+   "firstSectionS": 60.2,
+   "costUsd": 0.6297,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 98,
+    "downgraded": 7,
+    "corrected": 0,
+    "hedgedAfter": 26
+   },
+   "violations": []
+  },
+  {
+   "app": "Spotify",
+   "runId": "01M952HSGDZVZ7V2E10RH04F8G",
+   "outcome": "done",
+   "slug": "spotify",
+   "version": "01M952JAG39TZ9H00P5KT1R7HK",
+   "pattern": "P5",
+   "resolvedProduct": "Spotify Web API",
+   "fullGuideS": 101,
+   "firstSectionS": 66.5,
+   "costUsd": 0.7602,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [
+    {
+     "claimId": "s-test-limit",
+     "path": "sections.steps[4].claims[4]",
+     "tag": "R",
+     "quantity": "5 users",
+     "text": "TechCrunch reports Development Mode allows only 5 users, down from 25. A secondary source says each app supports 5 authorized users. Check the official docs."
+    },
+    {
+     "claimId": "s-submit-wait-reports",
+     "path": "sections.steps[6].claims[3]",
+     "tag": "R",
+     "quantity": "2 weeks",
+     "text": "Reported waits include a first rejection after 2 weeks and a 10-day wait after a Rejected status with no reason emailed."
+    }
+   ],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 2,
+    "claimsJudged": 88,
+    "downgraded": 7,
+    "corrected": 0,
+    "hedgedAfter": 22
+   },
+   "violations": []
+  },
+  {
+   "app": "Discord",
+   "runId": "01M952MW49RY9G6ZY1HNN0FRHA",
+   "outcome": "done",
+   "slug": "discord",
+   "version": "01M952N3SWWSVY5QXHHN5B6K6Z",
+   "pattern": "P5",
+   "resolvedProduct": "Discord",
+   "fullGuideS": 120.6,
+   "firstSectionS": 76.3,
+   "costUsd": 0.7135,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [
+    {
+     "claimId": "v-public-trigger",
+     "path": "sections.verdict.byStage[2].trigger",
+     "tag": "S",
+     "quantity": "10,000 users",
+     "text": "A public bot that needs more than 100 servers needs verification. Verified bots have no maximum number of guilds. Privileged intents need review only at 10,000 users, and then the owner has 90 days to apply."
+    },
+    {
+     "claimId": "b-intent-review",
+     "path": "sections.blockers[3].recovery[0]",
+     "tag": "S",
+     "quantity": "10,000 users",
+     "text": "Privileged intents need review only at 10,000 users. Once the threshold is reached, the owner has 90 days to apply."
+    }
+   ],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 2,
+    "claimsJudged": 107,
+    "downgraded": 2,
+    "corrected": 1,
+    "hedgedAfter": 7
+   },
+   "violations": []
+  },
+  {
+   "app": "Box",
+   "runId": "01M952RHYJRRN0NEF2Y5CCD5YE",
+   "outcome": "done",
+   "slug": "box",
+   "version": "01M952RXFJ9CTGC4GE8JY3BP96",
+   "pattern": "P1",
+   "resolvedProduct": "Box",
+   "fullGuideS": 122.8,
+   "firstSectionS": 73.3,
+   "costUsd": 0.7577,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 104,
+    "downgraded": 28,
+    "corrected": 1,
+    "hedgedAfter": 34
+   },
+   "violations": []
+  },
+  {
+   "app": "Pipedrive",
+   "runId": "01M952W9VP2D3MFGJ7J78BTG8F",
+   "outcome": "done",
+   "slug": "pipedrive",
+   "version": "01M952WMJQV73E1SYMDBPYXR4Z",
+   "pattern": "P5",
+   "resolvedProduct": "Pipedrive",
+   "fullGuideS": 192,
+   "firstSectionS": 142,
+   "costUsd": 0.6061,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 83,
+    "downgraded": 37,
+    "corrected": 0,
+    "hedgedAfter": 45
+   },
+   "violations": []
+  },
+  {
+   "app": "Figma",
+   "runId": "01M95325CWSFTDT6JBSNJD7GWB",
+   "outcome": "done",
+   "slug": "figma",
+   "version": "01M9532HFVFJZRDTAQDCDKQXE0",
+   "pattern": "P5",
+   "resolvedProduct": "Figma",
+   "fullGuideS": 127.8,
+   "firstSectionS": 78.6,
+   "costUsd": 0.7882,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 114,
+    "downgraded": 9,
+    "corrected": 0,
+    "hedgedAfter": 21
+   },
+   "violations": []
+  },
+  {
+   "app": "Intercom",
+   "runId": "01M953627G95RRV5HP1WV8EM82",
+   "outcome": "done",
+   "slug": "intercom",
+   "version": "01M9536AWK10Z8Z5R609ZRZTZM",
+   "pattern": "P5",
+   "resolvedProduct": "Intercom",
+   "fullGuideS": 106.9,
+   "firstSectionS": 67.9,
+   "costUsd": 0.7319,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 112,
+    "downgraded": 21,
+    "corrected": 0,
+    "hedgedAfter": 27
+   },
+   "violations": []
+  }
+ ]
+}

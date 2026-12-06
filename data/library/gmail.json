@@ -10,14 +10,8 @@
     "authType": "oauth2",
     "assumption": "I took 'Gmail' to mean the Gmail API, which reads and sends a user's mail. Google also has a separate Gmail Postmaster Tools API, which is for sender reputation data.",
     "alternatives": [
-      {
-        "label": "Gmail Postmaster Tools API (sender domain reputation data)",
-        "query": "Gmail Postmaster Tools"
-      },
-      {
-        "label": "Google Workspace (other Google apps, e.g. Calendar or Drive)",
-        "query": "Google Calendar"
-      }
+      { "label": "Gmail Postmaster Tools API (sender domain reputation data)", "query": "Gmail Postmaster Tools" },
+      { "label": "Google Workspace (other Google apps, e.g. Calendar or Drive)", "query": "Google Calendar" }
     ]
   },
   "inputs": {
@@ -204,12 +198,7 @@
             "securityAssessment": false,
             "anyFee": false,
             "oneOffCostUsd": null,
-            "prerequisites": [
-              {
-                "kind": "legal_entity",
-                "claimId": "v-private-prereq-workspace"
-              }
-            ],
+            "prerequisites": [{ "kind": "legal_entity", "claimId": "v-private-prereq-workspace" }],
             "endUserWarning": false,
             "ineligibleAccountTypes": ["personal"],
             "claimIds": [
@@ -291,18 +280,22 @@
           "wait": {
             "claim": {
               "id": "v-private-wait",
-              "text": "No review wait is stated for internal apps. A vendor claims internal apps skip the 7-day token expiry and the test-user cap.",
-              "tag": "R",
+              "text": "No review wait is stated for Internal apps. Google's 7-day refresh-token expiry applies to apps with the External user type in Testing status, not to Internal apps.",
+              "tag": "S",
               "sources": [
                 {
-                  "url": "https://www.unipile.com/google-oauth-refresh-token/",
-                  "title": "Google OAuth Refresh Token: Expiration, 7-Day Limit & Lifetime Explained (2026)",
-                  "retrievedAt": "2026-12-05",
-                  "quote": "Internal apps are not subject to the 7-day expiration or the 100 test user cap."
+                  "url": "https://developers.google.com/identity/protocols/oauth2",
+                  "title": "Using OAuth 2.0 to Access Google APIs",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "A Google Cloud Platform project with an OAuth consent screen configured for an external user type and a publishing status of \"Testing\" is issued a refresh token expiring in 7 days"
                 }
               ],
-              "lastChecked": "2026-12-05",
-              "check": { "status": "confirmed" }
+              "basis": "Google's OAuth 2.0 overview: refresh tokens for External apps in Testing expire in 7 days",
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: The vendor sentence it cited is no longer on the page; restated from Google's own rule. Reviewed 2026-12-06: Adds the basis for the 7-day figure (the stricter quantity rule now reads \"7-day\" as a quantity)."
+              }
             },
             "unknown": true
           },
@@ -454,58 +447,73 @@
                 "quote": "Privacy policy on a different domain than the home page"
               },
               {
-                "url": "https://singhamandeep.com/google-oauth-unverified-app-warning/",
-                "title": "Fix The Google OAuth \"App Isn't Verified\" Warning (2026)",
-                "retrievedAt": "2026-12-05",
-                "quote": "Scope justification is too general"
-              },
-              {
-                "url": "https://singhamandeep.com/google-oauth-brand-verification/",
-                "title": "Google OAuth Brand Verification Guide (2026)",
-                "retrievedAt": "2026-12-05",
-                "quote": "Authorized domains in Search Console don't cover every domain used across homepage, privacy policy, ToS, and redirect URIs"
-              },
-              {
                 "url": "https://discuss.google.dev/t/oauth-app-verification-stuck-under-review-6-weeks-after-resubmission-no-trust-safety-response/401881",
                 "title": "OAuth app verification stuck \"under review\" 6+ weeks after resubmission",
                 "retrievedAt": "2026-12-05",
                 "quote": "the demo video was rejected as not sufficiently demonstrating scope usage."
+              },
+              {
+                "url": "https://singhamandeep.com/google-oauth-unverified-app-warning/",
+                "title": "Fix The Google OAuth \"App Isn't Verified\" Warning (2026)",
+                "retrievedAt": "2026-12-06",
+                "quote": "For sensitive scopes, Google's sensitive scope verification guide asks for two things in the Verification Center: a detailed justification for each requested scope, including why a narrower scope is not enough, and a demo video."
+              },
+              {
+                "url": "https://singhamandeep.com/google-oauth-brand-verification/",
+                "title": "Google OAuth Brand Verification Guide (2026)",
+                "retrievedAt": "2026-12-06",
+                "quote": "Every domain on the consent screen and in the redirect URIs must be verified through Google Search Console."
+              },
+              {
+                "url": "https://singhamandeep.com/google-oauth-brand-verification/",
+                "title": "Google OAuth Brand Verification Guide (2026)",
+                "retrievedAt": "2026-12-06",
+                "quote": "The privacy policy must be on the same domain as the home page, and must disclose how the app accesses, uses, stores or shares Google user data."
               }
             ],
-            "lastChecked": "2026-12-05",
+            "lastChecked": "2026-12-06",
             "check": {
               "status": "corrected",
-              "note": "Reviewed 2026-12-05: \"Set the app to In production\" is the Audience page's Publish app button (GC6); \"brand mismatch\" was not what the cited page says."
+              "note": "Reviewed 2026-12-05: \"Set the app to In production\" is the Audience page's Publish app button (GC6); \"brand mismatch\" was not what the cited page says. Reviewed 2026-12-06: The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim."
             }
           },
           "wait": {
             "claim": {
               "id": "v-public-wait",
-              "text": "Sensitive-scope review is reported at 2-4 weeks or 4-6 weeks, and one developer reports more than 7 weeks. The restricted-scope assessment is reported at 4 to 8 weeks. Google gives no guaranteed figure in the notes.",
-              "tag": "R",
+              "text": "Google says sensitive scope verification can take up to 10 days, and restricted-scope verification, which includes an annual third-party security assessment, can potentially take several weeks. Reports run longer: one developer was under review for more than 7 weeks, and a vendor budgets 4 to 8 weeks for the assessment.",
+              "tag": "S",
               "sources": [
                 {
-                  "url": "https://www.unipile.com/integrating-google-oauth-2-0-user-authentication-into-your-app/",
-                  "title": "Google OAuth Verification & Gmail API Credentials (2026)",
-                  "retrievedAt": "2026-12-05",
-                  "quote": "typically 2-4 weeks when your submission is complete"
+                  "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+                  "title": "Sensitive scope verification",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "The sensitive scope verification process can take up to 10 days to complete."
+                },
+                {
+                  "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+                  "title": "Restricted scope verification",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "For this reason, the restricted scopes verification process can potentially take several weeks to complete."
                 },
                 {
                   "url": "https://discuss.google.dev/t/oauth-verification-under-review-for-7-weeks-with-no-trust-safety-email-sensitive-scopes-analytics-readonly-adwords/402693",
                   "title": "OAuth verification \"under review\" for 7+ weeks with no Trust & Safety email",
-                  "retrievedAt": "2026-12-05",
+                  "retrievedAt": "2026-12-06",
                   "quote": "Our OAuth app verification has been “under review” for more than 7 weeks, which is beyond the stated 4-6 week review period."
                 },
                 {
                   "url": "https://truto.one/google/",
                   "title": "Google Workspace API Integration — A Better Nylas Alternative",
-                  "retrievedAt": "2026-12-05",
+                  "retrievedAt": "2026-12-06",
                   "quote": "Budget four to eight weeks and a four-figure fee."
                 }
               ],
-              "basis": "vendor blogs and a developer forum report",
-              "lastChecked": "2026-12-05",
-              "check": { "status": "confirmed" }
+              "basis": "Google's sensitive and restricted scope verification pages; a forum report and a vendor estimate",
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Said Google gives no figure; Google's verification pages now give one for each review. The 2-4/4-6 week vendor figures are kept in the step and blocker that report them."
+              }
             },
             "lowDays": 14,
             "highDays": 56,
@@ -965,12 +973,15 @@
               {
                 "url": "https://singhamandeep.com/google-oauth-brand-verification/",
                 "title": "Google OAuth Brand Verification Guide (2026)",
-                "retrievedAt": "2026-12-05",
-                "quote": "Authorized domains in Search Console don't cover every domain used across homepage, privacy policy, ToS, and redirect URIs"
+                "retrievedAt": "2026-12-06",
+                "quote": "Every domain on the consent screen and in the redirect URIs must be verified through Google Search Console."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim."
+            }
           }
         ]
       },
@@ -1541,15 +1552,18 @@
             "tag": "R",
             "sources": [
               {
-                "url": "https://www.unipile.com/google-oauth-refresh-token/",
-                "title": "Google OAuth Refresh Token: Expiration, 7-Day Limit & Lifetime Explained (2026)",
-                "retrievedAt": "2026-12-05",
-                "quote": "In testing mode: 7 days maximum, regardless of use"
+                "url": "https://developers.google.com/identity/protocols/oauth2",
+                "title": "Using OAuth 2.0 to Access Google APIs",
+                "retrievedAt": "2026-12-06",
+                "quote": "A Google Cloud Platform project with an OAuth consent screen configured for an external user type and a publishing status of \"Testing\" is issued a refresh token expiring in 7 days"
               }
             ],
             "errorStrings": ["invalid_grant"],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: The vendor quote is no longer on its page; the claim rests on Google's own documentation."
+            }
           },
           {
             "id": "s-test-cap",
@@ -1641,19 +1655,22 @@
           },
           {
             "id": "s-internal-vendor",
-            "text": "A vendor says Internal apps are not subject to the 7-day token expiry or the 100 test-user cap.",
-            "tag": "R",
+            "text": "Google issues 7-day refresh tokens to apps with the External user type in Testing status, so the expiry does not apply to Internal apps.",
+            "tag": "I",
             "sources": [
               {
-                "url": "https://www.unipile.com/google-oauth-refresh-token/",
-                "title": "Google OAuth Refresh Token: Expiration, 7-Day Limit & Lifetime Explained (2026)",
-                "retrievedAt": "2026-12-05",
-                "quote": "Internal apps are not subject to the 7-day expiration or the 100 test user cap."
+                "url": "https://developers.google.com/identity/protocols/oauth2",
+                "title": "Using OAuth 2.0 to Access Google APIs",
+                "retrievedAt": "2026-12-06",
+                "quote": "A Google Cloud Platform project with an OAuth consent screen configured for an external user type and a publishing status of \"Testing\" is issued a refresh token expiring in 7 days"
               }
             ],
             "basis": "vendor blog claim",
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: The vendor claim it reported is no longer on the vendor's page (and its 100-user part had no other source); restated as an inference from Google's rule."
+            }
           },
           {
             "id": "s-admin-restrict",
@@ -1764,12 +1781,15 @@
                 {
                   "url": "https://singhamandeep.com/google-oauth-unverified-app-warning/",
                   "title": "Fix The Google OAuth \"App Isn't Verified\" Warning (2026)",
-                  "retrievedAt": "2026-12-05",
-                  "quote": "Scope justification is too general"
+                  "retrievedAt": "2026-12-06",
+                  "quote": "For sensitive scopes, Google's sensitive scope verification guide asks for two things in the Verification Center: a detailed justification for each requested scope, including why a narrower scope is not enough, and a demo video."
                 }
               ],
-              "lastChecked": "2026-12-05",
-              "check": { "status": "confirmed" }
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed",
+                "note": "Reviewed 2026-12-06: The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim."
+              }
             }
           },
           {
@@ -1875,12 +1895,21 @@
               {
                 "url": "https://singhamandeep.com/google-oauth-brand-verification/",
                 "title": "Google OAuth Brand Verification Guide (2026)",
-                "retrievedAt": "2026-12-05",
-                "quote": "Authorized domains in Search Console don't cover every domain used across homepage, privacy policy, ToS, and redirect URIs"
+                "retrievedAt": "2026-12-06",
+                "quote": "App name, logo, home page, privacy policy and authorized domains are checked separately from scopes, and prepared before you submit."
+              },
+              {
+                "url": "https://singhamandeep.com/google-oauth-brand-verification/",
+                "title": "Google OAuth Brand Verification Guide (2026)",
+                "retrievedAt": "2026-12-06",
+                "quote": "Every domain on the consent screen and in the redirect URIs must be verified through Google Search Console."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim."
+            }
           },
           {
             "id": "s-composio-brand-blocker",
@@ -1896,12 +1925,15 @@
               {
                 "url": "https://singhamandeep.com/google-oauth-brand-verification/",
                 "title": "Google OAuth Brand Verification Guide (2026)",
-                "retrievedAt": "2026-12-05",
-                "quote": "Authorized domains in Search Console don't cover every domain used across homepage, privacy policy, ToS, and redirect URIs"
+                "retrievedAt": "2026-12-06",
+                "quote": "Every domain on the consent screen and in the redirect URIs must be verified through Google Search Console."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim."
+            }
           },
           {
             "id": "s-cost-google",
@@ -1982,21 +2014,33 @@
         "owner": "provider",
         "estTime": {
           "id": "s-wait-estimate",
-          "text": "A vendor blog says sensitive-scope review (gmail.send, gmail.readonly, gmail.modify) typically takes 2-4 weeks if the submission is complete. Another page from the same vendor says 4-6 weeks, so the figures conflict.",
-          "tag": "R",
+          "text": "Google says sensitive scope verification can take up to 10 days. Reported times are longer: a vendor blog says 2-4 weeks for a complete submission, and a developer cites a stated 4-6 week review period.",
+          "tag": "S",
           "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "title": "Sensitive scope verification",
+              "retrievedAt": "2026-12-06",
+              "quote": "The sensitive scope verification process can take up to 10 days to complete."
+            },
             {
               "url": "https://www.unipile.com/integrating-google-oauth-2-0-user-authentication-into-your-app/",
               "title": "Google OAuth Verification & Gmail API Credentials (2026)",
-              "retrievedAt": "2026-12-05",
+              "retrievedAt": "2026-12-06",
               "quote": "typically 2-4 weeks when your submission is complete"
+            },
+            {
+              "url": "https://discuss.google.dev/t/oauth-verification-under-review-for-7-weeks-with-no-trust-safety-email-sensitive-scopes-analytics-readonly-adwords/402693",
+              "title": "OAuth verification \"under review\" for 7+ weeks with no Trust & Safety email",
+              "retrievedAt": "2026-12-06",
+              "quote": "Our OAuth app verification has been “under review” for more than 7 weeks, which is beyond the stated 4-6 week review period."
             }
           ],
-          "basis": "Quoted from Google OAuth Verification & Gmail API Credentials (2026)",
-          "lastChecked": "2026-12-05",
+          "basis": "Google's sensitive scope verification page; a vendor blog and a developer forum post for reported times",
+          "lastChecked": "2026-12-06",
           "check": {
             "status": "corrected",
-            "note": "The note says both the 2-4 week and 4-6 week figures come from the same vendor, not from two different vendors."
+            "note": "The note says both the 2-4 week and 4-6 week figures come from the same vendor, not from two different vendors. Reviewed 2026-12-06: The 4-6 week figure was attributed to a second vendor page that does not exist; it comes from a developer forum post. Google now publishes an official figure (up to 10 days)."
           }
         },
         "environment": "prod",
@@ -2575,18 +2619,15 @@
               "title": "Using OAuth 2.0 to Access Google APIs",
               "retrievedAt": "2026-12-05",
               "quote": "a publishing status of \"Testing\" is issued a refresh token expiring in 7 days"
-            },
-            {
-              "url": "https://www.unipile.com/google-oauth-refresh-token/",
-              "title": "Google OAuth Refresh Token: Expiration, 7-Day Limit & Lifetime Explained (2026)",
-              "retrievedAt": "2026-12-05",
-              "quote": "In testing mode: 7 days maximum, regardless of use"
             }
           ],
           "basis": "Google's OAuth 2.0 documentation",
           "errorStrings": ["invalid_grant"],
-          "lastChecked": "2026-12-05",
-          "check": { "status": "confirmed" }
+          "lastChecked": "2026-12-06",
+          "check": {
+            "status": "confirmed",
+            "note": "Reviewed 2026-12-06: The vendor quote is no longer on its page; the claim rests on Google's own documentation."
+          }
         },
         "recovery": [
           {
@@ -2599,16 +2640,13 @@
                 "title": "Implement server-side authorization | Gmail",
                 "retrievedAt": "2026-12-05",
                 "quote": "it must send a request with the `approval_prompt` query parameter set to `force`."
-              },
-              {
-                "url": "https://www.unipile.com/google-oauth-refresh-token/",
-                "title": "Google OAuth Refresh Token: Expiration, 7-Day Limit & Lifetime Explained (2026)",
-                "retrievedAt": "2026-12-05",
-                "quote": "In testing mode: 7 days maximum, regardless of use"
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: The vendor quote is no longer on its page; the claim rests on Google's own documentation."
+            }
           },
           {
             "id": "b-testing-7day-exception",
@@ -2622,8 +2660,12 @@
                 "quote": "a publishing status of \"Testing\" is issued a refresh token expiring in 7 days"
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "basis": "Google's OAuth 2.0 overview: refresh tokens for External apps in Testing expire in 7 days",
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: Adds the basis for the 7-day figure (the stricter quantity rule now reads \"7-day\" as a quantity)."
+            }
           }
         ]
       },
@@ -2810,26 +2852,35 @@
               "quote": "localhost or non-https homepage / privacy policy — the reviewer cannot reach it, and it is an immediate rejection"
             },
             {
-              "url": "https://singhamandeep.com/google-oauth-unverified-app-warning/",
-              "title": "Fix The Google OAuth \"App Isn't Verified\" Warning (2026)",
-              "retrievedAt": "2026-12-05",
-              "quote": "Scope justification is too general"
-            },
-            {
-              "url": "https://singhamandeep.com/google-oauth-brand-verification/",
-              "title": "Google OAuth Brand Verification Guide (2026)",
-              "retrievedAt": "2026-12-05",
-              "quote": "Authorized domains in Search Console don't cover every domain used across homepage, privacy policy, ToS, and redirect URIs"
-            },
-            {
               "url": "https://discuss.google.dev/t/oauth-app-verification-stuck-under-review-6-weeks-after-resubmission-no-trust-safety-response/401881",
               "title": "OAuth app verification stuck \"under review\" 6+ weeks after resubmission",
               "retrievedAt": "2026-12-05",
               "quote": "the demo video was rejected as not sufficiently demonstrating scope usage."
+            },
+            {
+              "url": "https://singhamandeep.com/google-oauth-unverified-app-warning/",
+              "title": "Fix The Google OAuth \"App Isn't Verified\" Warning (2026)",
+              "retrievedAt": "2026-12-06",
+              "quote": "For sensitive scopes, Google's sensitive scope verification guide asks for two things in the Verification Center: a detailed justification for each requested scope, including why a narrower scope is not enough, and a demo video."
+            },
+            {
+              "url": "https://singhamandeep.com/google-oauth-brand-verification/",
+              "title": "Google OAuth Brand Verification Guide (2026)",
+              "retrievedAt": "2026-12-06",
+              "quote": "Every domain on the consent screen and in the redirect URIs must be verified through Google Search Console."
+            },
+            {
+              "url": "https://singhamandeep.com/google-oauth-brand-verification/",
+              "title": "Google OAuth Brand Verification Guide (2026)",
+              "retrievedAt": "2026-12-06",
+              "quote": "The privacy policy must be on the same domain as the home page, and must disclose how the app accesses, uses, stores or shares Google user data."
             }
           ],
-          "lastChecked": "2026-12-05",
-          "check": { "status": "confirmed" }
+          "lastChecked": "2026-12-06",
+          "check": {
+            "status": "confirmed",
+            "note": "Reviewed 2026-12-06: The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim."
+          }
         },
         "recovery": [
           {
@@ -2840,12 +2891,15 @@
               {
                 "url": "https://singhamandeep.com/google-oauth-unverified-app-warning/",
                 "title": "Fix The Google OAuth \"App Isn't Verified\" Warning (2026)",
-                "retrievedAt": "2026-12-05",
-                "quote": "Scope justification is too general"
+                "retrievedAt": "2026-12-06",
+                "quote": "For sensitive scopes, Google's sensitive scope verification guide asks for two things in the Verification Center: a detailed justification for each requested scope, including why a narrower scope is not enough, and a demo video."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim."
+            }
           },
           {
             "id": "b-rejection-fix-domains",
@@ -2855,12 +2909,21 @@
               {
                 "url": "https://singhamandeep.com/google-oauth-brand-verification/",
                 "title": "Google OAuth Brand Verification Guide (2026)",
-                "retrievedAt": "2026-12-05",
-                "quote": "Authorized domains in Search Console don't cover every domain used across homepage, privacy policy, ToS, and redirect URIs"
+                "retrievedAt": "2026-12-06",
+                "quote": "Every domain on the consent screen and in the redirect URIs must be verified through Google Search Console."
+              },
+              {
+                "url": "https://singhamandeep.com/google-oauth-brand-verification/",
+                "title": "Google OAuth Brand Verification Guide (2026)",
+                "retrievedAt": "2026-12-06",
+                "quote": "App name, logo, home page, privacy policy and authorized domains are checked separately from scopes, and prepared before you submit."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim."
+            }
           },
           {
             "id": "b-rejection-fix-video",
@@ -2890,21 +2953,45 @@
         "journeyState": "S10",
         "cause": {
           "id": "b-review-wait",
-          "text": "Reported sensitive-scope review times vary: one vendor blog says 2-4 weeks for a complete submission, while another page from the same vendor says 4-6 weeks, so the figures conflict. One developer reported more than 7 weeks under review with no Trust & Safety email, and another reported 6+ weeks of silence after resubmitting.",
-          "tag": "R",
+          "text": "Google says sensitive scope verification can take up to 10 days and restricted-scope verification can take several weeks. Reported times are longer: a vendor blog says 2-4 weeks for a complete submission, one developer reported more than 7 weeks under review with no Trust & Safety email, and another reported 6+ weeks of silence after resubmitting.",
+          "tag": "S",
           "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "title": "Sensitive scope verification",
+              "retrievedAt": "2026-12-06",
+              "quote": "The sensitive scope verification process can take up to 10 days to complete."
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+              "title": "Restricted scope verification",
+              "retrievedAt": "2026-12-06",
+              "quote": "For this reason, the restricted scopes verification process can potentially take several weeks to complete."
+            },
             {
               "url": "https://www.unipile.com/integrating-google-oauth-2-0-user-authentication-into-your-app/",
               "title": "Google OAuth Verification & Gmail API Credentials (2026)",
-              "retrievedAt": "2026-12-05",
+              "retrievedAt": "2026-12-06",
               "quote": "typically 2-4 weeks when your submission is complete"
+            },
+            {
+              "url": "https://discuss.google.dev/t/oauth-verification-under-review-for-7-weeks-with-no-trust-safety-email-sensitive-scopes-analytics-readonly-adwords/402693",
+              "title": "OAuth verification \"under review\" for 7+ weeks with no Trust & Safety email",
+              "retrievedAt": "2026-12-06",
+              "quote": "Our OAuth app verification has been “under review” for more than 7 weeks, which is beyond the stated 4-6 week review period."
+            },
+            {
+              "url": "https://discuss.google.dev/t/oauth-app-verification-stuck-under-review-6-weeks-after-resubmission-no-trust-safety-response/401881",
+              "title": "OAuth app verification stuck \"under review\" 6+ weeks after resubmission",
+              "retrievedAt": "2026-12-06",
+              "quote": "the demo video was rejected as not sufficiently demonstrating scope usage."
             }
           ],
-          "basis": "Quoted from Google OAuth Verification & Gmail API Credentials (2026)",
-          "lastChecked": "2026-12-05",
+          "basis": "Google's verification pages; a vendor blog and two developer forum posts for reported times",
+          "lastChecked": "2026-12-06",
           "check": {
             "status": "corrected",
-            "note": "Note n36 says the 2-4 week and 4-6 week figures come from two pages of the same vendor, not from two different vendors."
+            "note": "Note n36 says the 2-4 week and 4-6 week figures come from two pages of the same vendor, not from two different vendors. Reviewed 2026-12-06: Sibling of the sample's wait correction: same misattributed 4-6 week figure, and Google's official figures were missing."
           }
         },
         "recovery": [
@@ -3296,14 +3383,8 @@
     },
     "evidence": {
       "conflicts": [
-        {
-          "topic": "Sensitive-scope review duration",
-          "claims": ["b-review-wait"]
-        },
-        {
-          "topic": "Security assessment cost range",
-          "claims": ["b-casa-cost-reported"]
-        }
+        { "topic": "Sensitive-scope review duration", "claims": ["b-review-wait"] },
+        { "topic": "Security assessment cost range", "claims": ["b-casa-cost-reported"] }
       ],
       "corrections": [
         {
@@ -3336,10 +3417,7 @@
           "topic": "Whether a Composio customer can pass brand verification with the Composio callback",
           "howToFindOut": "Ask Composio support, or use your own redirect domain through a custom flow."
         },
-        {
-          "topic": "review",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
+        { "topic": "review", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
         {
           "topic": "test_mode",
           "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
@@ -3348,20 +3426,12 @@
           "topic": "prerequisites",
           "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
         },
-        {
-          "topic": "errors",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
-        {
-          "topic": "wait",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
-        {
-          "topic": "cost",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        }
+        { "topic": "errors", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
+        { "topic": "wait", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
+        { "topic": "cost", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." }
       ]
-    }
+    },
+    "followUps": []
   },
   "probes": [
     {
@@ -3409,13 +3479,7 @@
       "draft": "claude-sonnet-5-5",
       "selfcheck": "claude-opus-5-5"
     },
-    "stageTimingsMs": {
-      "resolve": 15776,
-      "probes": 4105,
-      "research": 137880,
-      "draft": 45165,
-      "selfcheck": 34914
-    },
+    "stageTimingsMs": { "resolve": 15776, "probes": 4105, "research": 137880, "draft": 45165, "selfcheck": 34914 },
     "tokens": { "input": 313076, "output": 42744 },
     "sourcesRead": 67,
     "partial": false,

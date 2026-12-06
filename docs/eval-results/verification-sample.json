@@ -1,0 +1,965 @@
+{
+ "seed": 20261205,
+ "drawnOn": "2026-12-06",
+ "sample": [
+  {
+   "n": 1,
+   "guide": "gmail",
+   "stratum": "path",
+   "path": "sections.verdict.byStage[1].blockedWayOut",
+   "id": "v-private-blocked",
+   "tag": "T",
+   "text": "A personal account cannot use the Internal path because 'Make internal' is disabled without a Workspace organisation. Use a Workspace organisation, or stay in Testing, or go public with verification.",
+   "sources": [
+    {
+     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc7",
+     "quote": "Observed first-hand: Without a Google Workspace organisation, 'Make internal' is disabled, so a personal account has no Internal path; test users count toward a 100-user cap over the app's lifetime. On screen: \"Make internal\""
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 2,
+   "guide": "gmail",
+   "stratum": "path",
+   "path": "sections.verdict.byStage[0].reviewRequired",
+   "id": "v-testing-review",
+   "tag": "T",
+   "text": "While the app is in Testing, the Verification Center says verification is not required, even with a restricted scope configured.",
+   "sources": [
+    {
+     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc5",
+     "quote": "Observed first-hand: While the app is in Testing, the Verification Center says verification is not required, even with a restricted scope configured. On screen: \"Verification is not required\""
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 3,
+   "guide": "gmail",
+   "stratum": "time",
+   "path": "sections.verdict.byStage[0].effort",
+   "id": "v-testing-effort",
+   "tag": "T",
+   "text": "Set up the consent screen under Google Auth platform > Branding, create an OAuth client ID, and add test users. The test-user email must be turned into a chip with Enter before Save works.",
+   "sources": [
+    {
+     "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+     "quote": "In the Google API Console, go to Menu menu > Google Auth platform > Branding."
+    },
+    {
+     "url": "https://developers.google.com/workspace/gmail/api/auth/web-server",
+     "quote": "click Create credentials > OAuth client ID to create your OAuth 2.0 credentials"
+    },
+    {
+     "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+     "quote": "Under Test users, click Add users."
+    },
+    {
+     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc10",
+     "quote": "Observed first-hand: In the Audience page, a test user's email must be turned into a chip (press Enter) before Save works; a repeat save can show 'Ineligible accounts not added' even though the account is listed. On screen: \"Ineligible accounts not added\""
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 4,
+   "guide": "gmail",
+   "stratum": "time",
+   "path": "sections.steps[8].estTime",
+   "id": "s-wait-estimate",
+   "tag": "R",
+   "text": "A vendor blog says sensitive-scope review (gmail.send, gmail.readonly, gmail.modify) typically takes 2-4 weeks if the submission is complete. Another page from the same vendor says 4-6 weeks, so the figures conflict.",
+   "basis": "Quoted from Google OAuth Verification & Gmail API Credentials (2026)",
+   "sources": [
+    {
+     "url": "https://www.unipile.com/integrating-google-oauth-2-0-user-authentication-into-your-app/",
+     "quote": "typically 2-4 weeks when your submission is complete"
+    }
+   ],
+   "checkStatus": "corrected"
+  },
+  {
+   "n": 5,
+   "guide": "gmail",
+   "stratum": "cost",
+   "path": "sections.afterApproval[0].claims[0]",
+   "id": "s-reverify",
+   "tag": "S",
+   "text": "Apps requesting restricted scopes must complete re-verification annually.",
+   "basis": "Google verification help page",
+   "sources": [
+    {
+     "url": "https://support.google.com/cloud/answer/9110914",
+     "quote": "Apps requesting restricted scopes data need to complete “re-verification” annually."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 6,
+   "guide": "gmail",
+   "stratum": "steps",
+   "path": "sections.steps[7].claims[4]",
+   "id": "s-composio-brand-blocker",
+   "tag": "I",
+   "text": "With Composio's callback, brand verification likely cannot succeed for composio.dev, so a production app likely needs your own redirect domain.",
+   "sources": [
+    {
+     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc3",
+     "quote": "Observed first-hand: Registering Composio's callback URI adds composio.dev as an authorized domain on the Branding page; brand verification requires proving ownership of authorized domains in Search Console, which a Composio customer cannot do for composio.dev."
+    },
+    {
+     "url": "https://singhamandeep.com/google-oauth-brand-verification/",
+     "quote": "Authorized domains in Search Console don't cover every domain used across homepage, privacy policy, ToS, and redirect URIs"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 7,
+   "guide": "gmail",
+   "stratum": "steps",
+   "path": "sections.steps[4].claims[3]",
+   "id": "s-scope-send-avoids",
+   "tag": "I",
+   "text": "Using gmail.send instead of a restricted scope likely avoids the security assessment, according to a vendor.",
+   "sources": [
+    {
+     "url": "https://developer.nylas.com/docs/cookbook/use-cases/build/fix-google-access-denied/",
+     "quote": "Sending mail only needs the sensitive gmail.send scope, which avoids the security assessment entirely"
+    },
+    {
+     "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+     "quote": "Restricted scopes | Grant access to highly-sensitive or extensive user data or actions. | check | check | check"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 8,
+   "guide": "gmail",
+   "stratum": "usersSee",
+   "path": "sections.usersSee.byStage[2].claims[1]",
+   "id": "s-see-brand",
+   "tag": "S",
+   "text": "Non-sensitive-only apps need brand verification if they want to show an app name and logo on the consent screen.",
+   "sources": [
+    {
+     "url": "https://support.google.com/cloud/answer/9110914",
+     "quote": "you will need to complete a lighter-weight verification process known as \"brand-verification\"."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 9,
+   "guide": "gmail",
+   "stratum": "composio",
+   "path": "sections.needOwnApp.claims[3]",
+   "id": "v-own-redirect",
+   "tag": "S",
+   "text": "If you use your own app with Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config.",
+   "sources": [
+    {
+     "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+     "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 10,
+   "guide": "gmail",
+   "stratum": "blockers",
+   "path": "sections.blockers[4].recovery[3]",
+   "id": "b-verif-materials",
+   "tag": "R",
+   "text": "Reported: sensitive-scope verification needs verified domains, a public homepage, a privacy policy, a justification for each scope and a demo video.",
+   "sources": [
+    {
+     "url": "https://ssojet.com/blog/google-oauth-consent-screen-issues-verification-requirements",
+     "quote": "verified domains, public home page, privacy policy, per-scope justification, demo video"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 11,
+   "guide": "github",
+   "stratum": "path",
+   "path": "sections.verdict.byStage[2].reviewRequired",
+   "id": "v-public-review",
+   "tag": "T",
+   "text": "No review is needed for a plain OAuth app. Only the optional Marketplace listing is reviewed. New apps show trust signals on the authorise screen: \"Not owned or operated by GitHub\", \"Created less than a day ago\", \"Fewer than 10 GitHub users\".",
+   "sources": [
+    {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+     "quote": "Click **Register application**."
+    },
+    {
+     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh4",
+     "quote": "Observed first-hand: The authorise screen shows trust signals for a new app and the redirect domain: \"Not owned or operated by GitHub\", \"Created less than a day ago\", \"Fewer than 10 GitHub users\", \"Authorizing will redirect to https://backend.composio.dev\". On screen: \"Fewer than 10 GitHub users\""
+    },
+    {
+     "url": "https://github.com/orgs/community/discussions/169005",
+     "quote": "it’s not uncommon for reviews to take: 3–5 weeks or even longer"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 12,
+   "guide": "github",
+   "stratum": "path",
+   "path": "sections.verdict.byStage[0].reviewRequired",
+   "id": "v-testing-review",
+   "tag": "S",
+   "text": "No review step exists in registration. Clicking Register application is the last step.",
+   "sources": [
+    {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+     "quote": "Click **Register application**."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 13,
+   "guide": "github",
+   "stratum": "time",
+   "path": "sections.verdict.byStage[1].effort",
+   "id": "v-private-effort",
+   "tag": "S",
+   "text": "The effort is asking an organization owner to approve the app. Members of organizations that enforce SAML SSO may also need to authenticate through their identity provider.",
+   "sources": [
+    {
+     "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+     "quote": "organization members and outside collaborators cannot authorize OAuth app access to organization resources"
+    },
+    {
+     "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/installing-an-oauth-app-in-your-organization",
+     "quote": "you may be prompted to authenticate through your identity provider before you can authorize an OAuth app."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 14,
+   "guide": "github",
+   "stratum": "time",
+   "path": "sections.steps[6].estTime",
+   "id": "s-org-approval-time",
+   "tag": "?",
+   "text": "How long organization owner approval takes is unknown. No source gives a time.",
+   "sources": [],
+   "checkStatus": "unknown"
+  },
+  {
+   "n": 15,
+   "guide": "github",
+   "stratum": "cost",
+   "path": "sections.afterApproval[1].claims[0]",
+   "id": "s-aa-idle",
+   "tag": "S",
+   "text": "The refresh token expires after 6 months without use, and the user must then re-authorize.",
+   "basis": "GitHub docs on authorizing OAuth apps",
+   "sources": [
+    {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+     "quote": "The access token expires after eight hours, and the refresh token expires after six months without use."
+    },
+    {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+     "quote": "you will receive a `bad_refresh_token` error."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 16,
+   "guide": "github",
+   "stratum": "steps",
+   "path": "sections.steps[4].claims[2]",
+   "id": "s-pkce",
+   "tag": "S",
+   "text": "The state parameter is strongly recommended. PKCE is strongly recommended, and only S256 is supported.",
+   "sources": [
+    {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+     "quote": "Must be `S256` - the `plain` code challenge method is not supported."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 17,
+   "guide": "github",
+   "stratum": "steps",
+   "path": "sections.steps[4].claims[0]",
+   "id": "s-scope-format",
+   "tag": "S",
+   "text": "The scope parameter is a space-delimited list. If you omit it, it defaults to an empty list for users who have not authorized any scopes for the app.",
+   "sources": [
+    {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+     "quote": "A space-delimited list of [scopes]. If not provided, `scope` defaults to an empty list for users that have not authorized any scopes for the application."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 18,
+   "guide": "github",
+   "stratum": "usersSee",
+   "path": "sections.usersSee.byStage[2].claims[0]",
+   "id": "s-u-public-any",
+   "tag": "T",
+   "text": "Any GitHub user could authorise a newly registered app at once, with no review step.",
+   "sources": [
+    {
+     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github.md#gh2",
+     "quote": "Observed first-hand: Registering an OAuth app under a personal account took about 2 minutes with no review and no legal prompt; any GitHub user could authorise it at once, and a Marketplace listing is optional. The app belongs to the account that created it (\"Transfer ownership\" exists). On…"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 19,
+   "guide": "github",
+   "stratum": "composio",
+   "path": "sections.composio.callbackUri",
+   "id": "composio.redirect-uri",
+   "tag": "S",
+   "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Composio's GitHub toolkit page shows the legacy callback https://backend.composio.dev/api/v1/auth-apps/add, which still works if you use it in both places.",
+   "sources": [
+    {
+     "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+     "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+    },
+    {
+     "url": "https://docs.composio.dev/toolkits/github",
+     "quote": "https://backend.composio.dev/api/v1/auth-apps/add"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 20,
+   "guide": "github",
+   "stratum": "blockers",
+   "path": "sections.blockers[5].cause",
+   "id": "b-device-disabled",
+   "tag": "S",
+   "text": "Device flow is off by default. If it is not enabled in the app settings, the device flow returns device_flow_disabled.",
+   "sources": [
+    {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+     "quote": "If your OAuth app will use the device flow to identify and authorize users, click **Enable Device Flow**."
+    },
+    {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+     "quote": "`device_flow_disabled` | Device flow has not been enabled in the app's settings."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 21,
+   "guide": "notion",
+   "stratum": "path",
+   "path": "sections.verdict.byStage[0].reviewRequired",
+   "id": "v-testing-review",
+   "tag": "T",
+   "text": "No review applies: a public OAuth connection was installable in any workspace immediately after creation. Only a Marketplace listing is reviewed.",
+   "sources": [
+    {
+     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+     "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional."
+    }
+   ],
+   "checkStatus": "corrected"
+  },
+  {
+   "n": 22,
+   "guide": "notion",
+   "stratum": "path",
+   "path": "sections.verdict.byStage[2].trigger",
+   "id": "v-public-trigger",
+   "tag": "S",
+   "text": "Choosing the installation scope 'Any workspace' makes a public connection that any workspace can use. Only such connections can be listed on the Marketplace.",
+   "sources": [
+    {
+     "url": "https://developers.notion.com/guides/get-started/authorization",
+     "quote": "either **Any workspace** or **Or select 1 or more workspaces**. This can't be changed after creation."
+    },
+    {
+     "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+     "quote": "You can create and use a public connection without listing it."
+    },
+    {
+     "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+     "quote": "Only public connections with an installation scope of **Any workspace** can be listed on the Marketplace."
+    },
+    {
+     "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+     "quote": "Only public connections with an installation scope of Any workspace can be listed on the Marketplace."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 23,
+   "guide": "notion",
+   "stratum": "time",
+   "path": "sections.verdict.byStage[2].effort",
+   "id": "v-public-effort",
+   "tag": "?",
+   "text": "To list, go to Listings > Connections in the Marketplace listing dashboard, select Publish a connection under Drafts, fill in the details, save, then submit for review. A listing cannot be edited while its submission waits for review. Rejections can come from brand or trademark issues, quality concerns or unmet baseline criteria; Notion emails the reason and you can resubmit.",
+   "sources": [
+    {
+     "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+     "quote": "Under **Drafts**, select **Publish a connection**."
+    },
+    {
+     "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+     "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns"
+    },
+    {
+     "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
+     "quote": "You can't edit a listing while its submission is waiting for review."
+    },
+    {
+     "url": "https://developers.notion.com/guides/get-started/marketplace-listing",
+     "quote": "You can’t edit a listing while its submission is waiting for review."
+    },
+    {
+     "url": "https://developers.notion.com/guides/get-started/publishing-integrations-to-notions-integration-gallery",
+     "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns to situations where the baseline connection criteria isn’t met."
+    }
+   ],
+   "checkStatus": "downgraded"
+  },
+  {
+   "n": 24,
+   "guide": "notion",
+   "stratum": "time",
+   "path": "sections.verdict.byStage[0].effort",
+   "id": "v-testing-effort",
+   "tag": "T",
+   "text": "Create the connection, choose its capabilities on the Configuration tab, then copy the OAuth client ID and OAuth client secret. The workspace you are in becomes the development workspace and cannot be changed later.",
+   "sources": [
+    {
+     "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+     "quote": "The workspace you're in becomes the connection's **development workspace**. It can't be changed later"
+    },
+    {
+     "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+     "quote": "choose the connection's capabilities on the **Configuration** tab. Then copy your **OAuth client ID** and **OAuth client secret**"
+    },
+    {
+     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n1",
+     "quote": "Observed first-hand: A Notion connection can use an API token (workspace-scoped, one workspace, not Marketplace-eligible) or OAuth (user-scoped, multiple workspaces, Marketplace-eligible); an agent serving many users needs OAuth. The development workspace cannot be changed later. On screen: \"OAuth…"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 25,
+   "guide": "notion",
+   "stratum": "cost",
+   "path": "sections.afterApproval[0].claims[0]",
+   "id": "s-rotate-tokens",
+   "tag": "S",
+   "text": "Refreshing returns a new access token and a new refresh token, and re-authorization may return a new pair. Save the new values each time.",
+   "sources": [
+    {
+     "url": "https://developers.notion.com/guides/get-started/authorization",
+     "quote": "Refreshing an access token will generate a new access token and a new refresh token."
+    },
+    {
+     "url": "https://developers.notion.com/guides/get-started/authorization",
+     "quote": "This includes re-authorization of the same connection, where Notion may return a new `access_token` and `refresh_token`."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 26,
+   "guide": "notion",
+   "stratum": "steps",
+   "path": "sections.steps[7].claims[0]",
+   "id": "s-public-no-review",
+   "tag": "T",
+   "text": "A public OAuth connection was installable in any workspace immediately after creation, with no review.",
+   "sources": [
+    {
+     "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+     "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
+    },
+    {
+     "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+     "quote": "You can create and use a public connection without listing it."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 27,
+   "guide": "notion",
+   "stratum": "steps",
+   "path": "sections.steps[2].claims[1]",
+   "id": "s-composio-legacy",
+   "tag": "S",
+   "text": "Composio's Notion toolkit page shows the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. It still works if you use it in both places.",
+   "sources": [
+    {
+     "url": "https://docs.composio.dev/toolkits/notion",
+     "quote": "add the redirect URI `https://backend.composio.dev/api/v1/auth-apps/add`. Use it exactly as shown: HTTPS, no trailing slash, no fragments or wildcards. It must exactly match the `oauth_redirect_uri` field in your Composio auth config."
+    },
+    {
+     "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+     "quote": "Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 28,
+   "guide": "notion",
+   "stratum": "usersSee",
+   "path": "sections.usersSee.byStage[0].claims[2]",
+   "id": "s-see-picker",
+   "tag": "S",
+   "text": "The page picker only shows pages and databases the user has full access to.",
+   "sources": [
+    {
+     "url": "https://developers.notion.com/guides/get-started/authorization",
+     "quote": "The page picker only displays pages or databases to which a user has full access"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 29,
+   "guide": "notion",
+   "stratum": "composio",
+   "path": "sections.needOwnApp.claims[3]",
+   "id": "v-needownapp-redirect",
+   "tag": "S",
+   "text": "For your own app with Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. They must match exactly.",
+   "sources": [
+    {
+     "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+     "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+    },
+    {
+     "url": "https://docs.composio.dev/toolkits/notion",
+     "quote": "add the redirect URI `https://backend.composio.dev/api/v1/auth-apps/add`. Use it exactly as shown: HTTPS, no trailing slash, no fragments or wildcards. It must exactly match the `oauth_redirect_uri` field in your Composio auth config."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 30,
+   "guide": "notion",
+   "stratum": "blockers",
+   "path": "sections.blockers[1].cause",
+   "id": "b-invalid-client",
+   "tag": "R",
+   "text": "A community report says an invalid_client error at the token exchange usually means the integration was created as Internal instead of Public. This is not confirmed by official docs.",
+   "sources": [
+    {
+     "url": "https://community.latenode.com/t/getting-invalid-client-error-during-notion-oauth-token-exchange/32465",
+     "quote": "Make sure you’ve got a “Public integration” set up, not an “Internal integration” - internal ones don’t work with OAuth and you’ll get those invalid_client errors"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 31,
+   "guide": "outlook",
+   "stratum": "path",
+   "path": "sections.verdict.byStage[1].reviewRequired",
+   "id": "v-review-private",
+   "tag": "S",
+   "text": "No Microsoft review is described for a single-tenant app. Users who have not consented are asked to consent after signing in. Some tenants require admin consent and then show AADSTS90094 or 'Need admin approval' to non-admin users.",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+     "quote": "Select **Register** to complete the initial app registration."
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+     "quote": "If the user or administrator didn't consent to any permission, they're asked to consent to the required permissions."
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/answers/questions/5884635/admin-consent-is-required-for-the-permissions-requ",
+     "quote": "If Do not allow user consent is selected, non-admin users will always see “Need admin approval” / AADSTS90094."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 32,
+   "guide": "outlook",
+   "stratum": "path",
+   "path": "sections.verdict.byStage[1].trigger",
+   "id": "v-trigger-private",
+   "tag": "S",
+   "text": "Choosing 'Accounts in this organizational directory only' makes a single-tenant app for users and guests in your own tenant.",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+     "quote": "Select this option if you're building an application for use only by users (or guests) in *your* tenant."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 33,
+   "guide": "outlook",
+   "stratum": "time",
+   "path": "sections.verdict.byStage[1].effort",
+   "id": "v-effort-private",
+   "tag": "S",
+   "text": "A tenant admin can fix 'Need admin approval' by selecting 'Grant admin consent for <Organization>' in Enterprise applications. Also check that 'Assignment required' is off or that the user is assigned. Avoid prompt=consent, which can block non-admin users with AADSTS90094 even after tenant-wide admin consent.",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/answers/questions/5884635/admin-consent-is-required-for-the-permissions-requ",
+     "quote": "If Do not allow user consent is selected, non-admin users will always see “Need admin approval” / AADSTS90094."
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/answers/questions/5847660/bug-report-prompt-consent-blocks-non-admin-users-e",
+     "quote": "non-admin users are blocked with the \"Need admin approval\" (AADSTS90094) screen, even when a Global Administrator has already granted tenant-wide admin consent"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 34,
+   "guide": "outlook",
+   "stratum": "time",
+   "path": "sections.verdict.byStage[0].effort",
+   "id": "v-effort-testing",
+   "tag": "S",
+   "text": "Go to Identity > Applications > App registrations > New registration. Leave Redirect URI empty, then add it under Manage > Authentication > Platform configurations > Add a platform. Save the client ID, a credential for web apps, and the redirect URI.",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+     "quote": "Browse to **Identity** > **Applications** > **App registrations** and select **New registration**."
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+     "quote": "Don't enter anything for **Redirect URI (optional)**. You'll configure a redirect URI in the next section."
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+     "quote": "Under **Platform configurations**, select **Add a platform**."
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+     "quote": "A client secret (application password), a certificate, or a federated identity credential. This property isn't needed for public clients like native, mobile, and single page applications."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 35,
+   "guide": "outlook",
+   "stratum": "cost",
+   "path": "sections.afterApproval[0].claims[0]",
+   "id": "s-after-refresh",
+   "tag": "S",
+   "text": "Replace the old refresh token with the newly returned one so refresh tokens stay valid as long as possible.",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+     "quote": "Replace the old refresh token with this newly acquired refresh token to ensure your refresh tokens remain valid for as long as possible."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 36,
+   "guide": "outlook",
+   "stratum": "steps",
+   "path": "sections.steps[1].claims[1]",
+   "id": "s-register-selfservice",
+   "tag": "S",
+   "text": "Registration is self-service. The page describes no approval step.",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+     "quote": "Select **Register** to complete the initial app registration."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 37,
+   "guide": "outlook",
+   "stratum": "steps",
+   "path": "sections.steps[7].checklist[0].claim",
+   "id": "s-check-mpn",
+   "tag": "S",
+   "text": "Publisher verification needs a verified Partner Center account (MPN). Use the global Partner ID, because location-specific MPN IDs are not supported.",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+     "quote": "In Partner Center Account settings > Tenants, confirm the app-registration tenant is associated with that same PGA."
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/answers/questions/6037926/publisher-verification-fails-with-mpn-id-has-not-c",
+     "quote": "An app registered by a personal Microsoft account cannot be publisher verified."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 38,
+   "guide": "outlook",
+   "stratum": "usersSee",
+   "path": "sections.usersSee.byStage[2].claims[0]",
+   "id": "s-users-public",
+   "tag": "R",
+   "text": "Apps that read mail need admin consent in most tenants, so many users may be asked to get an admin to approve.",
+   "sources": [
+    {
+     "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+     "quote": "Apps that read files, mail or calendars need admin consent in most tenants now."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 39,
+   "guide": "outlook",
+   "stratum": "composio",
+   "path": "sections.needOwnApp.claims[3]",
+   "id": "v-own-app-redirect",
+   "tag": "S",
+   "text": "If you use your own app with Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. They must match exactly.",
+   "sources": [
+    {
+     "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+     "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 40,
+   "guide": "outlook",
+   "stratum": "blockers",
+   "path": "sections.blockers[0].recovery[1]",
+   "id": "b-register-role",
+   "tag": "S",
+   "text": "The least privileged role that can register an app is Cloud Application Administrator.",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+     "quote": "Cloud Application Administrator is the least privileged role supported to complete the steps in this article."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 41,
+   "guide": "shopify",
+   "stratum": "path",
+   "path": "sections.verdict.byStage[0].reviewRequired",
+   "id": "v-review-testing",
+   "tag": "S",
+   "text": "Custom distribution needs no approval, and it covers installs on dev stores. Dev stores let you install and test apps on any plan without risk to a live store.",
+   "sources": [
+    {
+     "url": "https://shopify.dev/docs/apps/launch/distribution",
+     "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+    },
+    {
+     "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+     "quote": "Dev stores let you install and test your apps in realistic Shopify conditions on any plan without risk to a live store."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 42,
+   "guide": "shopify",
+   "stratum": "path",
+   "path": "sections.verdict.byStage[1].trigger",
+   "id": "v-trigger-private",
+   "tag": "S",
+   "text": "You move here when you install the app on a live store with custom distribution: one store, or several stores in the same Plus organization.",
+   "sources": [
+    {
+     "url": "https://shopify.dev/docs/apps/launch/distribution",
+     "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores | Custom | ... | No | Can't charge merchants through Shopify's app billing system"
+    },
+    {
+     "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+     "quote": "Optional: to limit your app to a single store, clear Allow multi-store installs for one Plus organization."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 43,
+   "guide": "shopify",
+   "stratum": "time",
+   "path": "sections.verdict.byStage[0].effort",
+   "id": "v-effort-testing",
+   "tag": "S",
+   "text": "Partner staff need the 'Build and manage apps' permission to create apps and the 'Development stores' permission to create dev stores. Add the redirect URL as an allowed redirection URL in the Partner Dashboard. Register the Composio callback there too.",
+   "sources": [
+    {
+     "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+     "quote": "Partner staff members need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores."
+    },
+    {
+     "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+     "quote": "The complete URL specified here must be added to your app as an allowed redirection URL, as defined in the Partner Dashboard."
+    },
+    {
+     "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+     "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 44,
+   "guide": "shopify",
+   "stratum": "time",
+   "path": "sections.steps[7].estTime",
+   "id": "s-est-review",
+   "tag": "S",
+   "text": "Reported waits vary: a Shopify staff reply gave about 30 days, a Shopify post gave 1 to 1.5 months as an example, and Shopify's confirmation email says up to 2 weeks, which developers report is often exceeded, with some reviews taking 4-6+ weeks. Shopify's help centre gives no duration.",
+   "basis": "community forum posts and a Shopify staff reply",
+   "sources": [
+    {
+     "url": "https://community.shopify.dev/t/app-submission-submission-delay/32609",
+     "quote": "The current waiting time for submissions is ~30 days, but we’re working on strategies to improve this."
+    },
+    {
+     "url": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+     "quote": "For example currently it’s 1 to 1.5 month wait."
+    },
+    {
+     "url": "https://community.shopify.dev/t/shopify-app-review-taking-more-than-2-weeks-is-this-normal/29646",
+     "quote": "I received the confirmation email saying that the review process can take up to 2 weeks."
+    },
+    {
+     "url": "https://community.shopify.dev/t/app-store-review-updates-new-tools-to-speed-up-submissions/33472",
+     "quote": "When an app is in review for 4-6+ weeks, it puts developers in a difficult position."
+    },
+    {
+     "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+     "quote": "During the review process your app changes status: Draft, Submitted, Reviewed, and Published."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 45,
+   "guide": "shopify",
+   "stratum": "cost",
+   "path": "sections.afterApproval[3].claims[0]",
+   "id": "s-aa-audit",
+   "tag": "S",
+   "text": "An app might be selected for an audit, with required changes based on the App Store requirements.",
+   "sources": [
+    {
+     "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+     "quote": "Your app might be selected for an audit."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 46,
+   "guide": "shopify",
+   "stratum": "steps",
+   "path": "sections.steps[4].claims[1]",
+   "id": "s-callback-checks",
+   "tag": "S",
+   "text": "Reject the callback if any security check fails: nonce and cookie match, valid hmac, and a shop hostname that ends in myshopify.com and contains only a-z, 0-9, periods and hyphens.",
+   "sources": [
+    {
+     "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+     "quote": "The shop parameter is a valid shop hostname, ends with myshopify.com, and doesn't contain characters other than letters (a-z), numbers (0-9), periods, and hyphens."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 47,
+   "guide": "shopify",
+   "stratum": "steps",
+   "path": "sections.steps[1].claims[2]",
+   "id": "s-app-url",
+   "tag": "S",
+   "text": "On install, Shopify sends a GET request to the App URL set in the Partner Dashboard, with shop, timestamp and hmac query parameters.",
+   "sources": [
+    {
+     "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+     "quote": "your app receives a GET request to the App URL path that you specify in the Partner Dashboard. The request includes the shop, timestamp, and hmac query parameters."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 48,
+   "guide": "shopify",
+   "stratum": "usersSee",
+   "path": "sections.usersSee.byStage[1].claims[0]",
+   "id": "s-see-private",
+   "tag": "I",
+   "text": "The store owner receives an install link from you and authorizes the requested permissions on a grant screen.",
+   "sources": [
+    {
+     "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+     "quote": "If you selected Custom distribution, then generate an install link and send it to the store owner."
+    },
+    {
+     "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+     "quote": "Depending on your app's configuration, the grant screen may display before or during your authorization code request."
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 49,
+   "guide": "shopify",
+   "stratum": "composio",
+   "path": "sections.composio.claims[2]",
+   "id": "b-composio-legacy",
+   "tag": "S",
+   "text": "Composio's Shopify toolkit page shows the legacy callback https://backend.composio.dev/api/v1/auth-apps/add, which still works if you use it in both places.",
+   "sources": [
+    {
+     "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+     "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+    }
+   ],
+   "checkStatus": "confirmed"
+  },
+  {
+   "n": 50,
+   "guide": "shopify",
+   "stratum": "blockers",
+   "path": "sections.blockers[8].recovery[1]",
+   "id": "b-rejection-resubmit",
+   "tag": "R",
+   "text": "One developer was blocked from resubmitting until a set date after a rejection over an Account UI Extension block that did not appear on the customer account page.",
+   "sources": [
+    {
+     "url": "https://community.shopify.dev/t/has-anyone-experienced-an-unfair-app-review-process-like-this-with-shopify/39909",
+     "quote": "I have now been told that I cannot resubmit my app until November 21."
+    }
+   ],
+   "checkStatus": "confirmed"
+  }
+ ]
+}

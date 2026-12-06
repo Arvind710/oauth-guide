@@ -258,12 +258,7 @@
             "securityAssessment": true,
             "anyFee": "unknown",
             "oneOffCostUsd": null,
-            "prerequisites": [
-              {
-                "kind": "off_console",
-                "claimId": "v-prereq-marketplace-profile"
-              }
-            ],
+            "prerequisites": [{ "kind": "off_console", "claimId": "v-prereq-marketplace-profile" }],
             "endUserWarning": true,
             "ineligibleAccountTypes": [],
             "claimIds": [
@@ -344,7 +339,7 @@
           "effort": {
             "id": "v-public-effort",
             "text": "To list, go to Listings > Connections in the Marketplace listing dashboard, select Publish a connection under Drafts, fill in the details, save, then submit for review. A listing cannot be edited while its submission waits for review. Rejections can come from brand or trademark issues, quality concerns or unmet baseline criteria; Notion emails the reason and you can resubmit.",
-            "tag": "?",
+            "tag": "S",
             "sources": [
               {
                 "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing.md",
@@ -377,10 +372,10 @@
                 "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns to situations where the baseline connection criteria isn’t met."
               }
             ],
-            "lastChecked": "2026-12-05",
+            "lastChecked": "2026-12-06",
             "check": {
-              "status": "downgraded",
-              "note": "The cited quotes only cover 'Under Drafts, select Publish a connection', the edit lock and the rejection reasons; they do not establish the Listings > Connections path, the save/submit steps, or that Notion emails the reason and allows resubmission."
+              "status": "corrected",
+              "note": "The cited quotes only cover 'Under Drafts, select Publish a connection', the edit lock and the rejection reasons; they do not establish the Listings > Connections path, the save/submit steps, or that Notion emails the reason and allows resubmission. Reviewed 2026-12-06: Tagged ? although Notion's Marketplace listing guide states every step it describes; the hedge was unnecessary."
             }
           },
           "wait": {
@@ -1087,10 +1082,7 @@
               }
             ],
             "lastChecked": "2026-12-05",
-            "check": {
-              "status": "confirmed",
-              "note": "Reviewed 2026-12-05: Same as NOTION-6."
-            }
+            "check": { "status": "confirmed", "note": "Reviewed 2026-12-05: Same as NOTION-6." }
           },
           {
             "id": "s-composio-legacy",
@@ -1129,10 +1121,7 @@
               }
             ],
             "lastChecked": "2026-12-05",
-            "check": {
-              "status": "corrected",
-              "note": "Reviewed 2026-12-05: Same as NOTION-3."
-            }
+            "check": { "status": "corrected", "note": "Reviewed 2026-12-05: Same as NOTION-3." }
           }
         ],
         "officialLink": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview"
@@ -1226,10 +1215,7 @@
               }
             ],
             "lastChecked": "2026-12-05",
-            "check": {
-              "status": "corrected",
-              "note": "Reviewed 2026-12-05: Same as NOTION-1."
-            }
+            "check": { "status": "corrected", "note": "Reviewed 2026-12-05: Same as NOTION-1." }
           },
           {
             "id": "s-auth-url",
@@ -1848,10 +1834,7 @@
                 }
               ],
               "lastChecked": "2026-12-05",
-              "check": {
-                "status": "confirmed",
-                "note": "Reviewed 2026-12-05: Same as NOTION-9."
-              }
+              "check": { "status": "confirmed", "note": "Reviewed 2026-12-05: Same as NOTION-9." }
             },
             {
               "id": "s-see-select-pages",
@@ -2535,18 +2518,9 @@
           "topic": "Notion rate limits and costs for OAuth apps",
           "howToFindOut": "Check the Notion API request limits page and pricing page."
         },
-        {
-          "topic": "tokens",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
-        {
-          "topic": "review",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
-        {
-          "topic": "errors",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
+        { "topic": "tokens", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
+        { "topic": "review", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
+        { "topic": "errors", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
         {
           "topic": "test_mode",
           "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
@@ -2555,16 +2529,11 @@
           "topic": "prerequisites",
           "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
         },
-        {
-          "topic": "cost",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
-        {
-          "topic": "wait",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        }
+        { "topic": "cost", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
+        { "topic": "wait", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." }
       ]
-    }
+    },
+    "followUps": []
   },
   "probes": [
     {
@@ -2618,13 +2587,7 @@
       "draft": "claude-sonnet-5-5",
       "selfcheck": "claude-opus-5-5"
     },
-    "stageTimingsMs": {
-      "resolve": 12125,
-      "probes": 3894,
-      "research": 34082,
-      "draft": 37844,
-      "selfcheck": 30365
-    },
+    "stageTimingsMs": { "resolve": 12125, "probes": 3894, "research": 34082, "draft": 37844, "selfcheck": 30365 },
     "tokens": { "input": 212702, "output": 30206 },
     "sourcesRead": 57,
     "partial": false,

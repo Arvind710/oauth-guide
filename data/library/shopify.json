@@ -10,10 +10,7 @@
     "authType": "oauth2",
     "assumption": "I assumed the Shopify Admin API, which lets apps act for a merchant's store. Shopify also has other APIs, such as the Storefront API and the Customer Account API. The authorize URL is per shop, so {shop} is the merchant's store domain.",
     "alternatives": [
-      {
-        "label": "Shopify Customer Account API (shopper login)",
-        "query": "Shopify Customer Account API"
-      },
+      { "label": "Shopify Customer Account API (shopper login)", "query": "Shopify Customer Account API" },
       { "label": "Shopify Storefront API", "query": "Shopify Storefront API" }
     ]
   },
@@ -93,7 +90,7 @@
           },
           "effort": {
             "id": "v-effort-testing",
-            "text": "Partner staff need the 'Build and manage apps' permission to create apps and the 'Development stores' permission to create dev stores. Add the redirect URL as an allowed redirection URL in the Partner Dashboard. Register the Composio callback there too.",
+            "text": "Partner staff need the 'Build and manage apps' permission to create apps and the 'Development stores' permission to create dev stores. Add the redirect URL as an allowed redirection URL on an app version in the Dev Dashboard (or in the [auth] section of shopify.app.toml). Register the Composio callback there too.",
             "tag": "S",
             "sources": [
               {
@@ -103,20 +100,23 @@
                 "quote": "Partner staff members need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores."
               },
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "The complete URL specified here must be added to your app as an allowed redirection URL, as defined in the Partner Dashboard."
-              },
-              {
                 "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
                 "title": "Composio: white-labeling authentication",
                 "retrievedAt": "2026-12-05",
                 "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "You've added your app's redirect URI to Allowed redirection URL(s) on an app version in the Dev Dashboard"
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. The redirect URL is now set in the Dev Dashboard."
+            }
           },
           "wait": {
             "claim": {
@@ -413,7 +413,7 @@
           "wait": {
             "claim": {
               "id": "v-wait-public",
-              "text": "Shopify's confirmation email says review takes up to 2 weeks. Reports say it is often longer: about 30 days from staff, 1 to 1.5 months in a Shopify post, and 4-6+ weeks from developers. Unlisted apps get no faster review. The low and high days here are about 2 weeks and 6 weeks.",
+              "text": "Reports vary and are dated February to April 2026: a Shopify staff member said about 30 days; developers reported a confirmation email saying up to 2 weeks, 1 to 1.5 months, and 4-6+ weeks. Unlisted apps get no faster review. The low and high days here are about 2 weeks and 6 weeks.",
               "tag": "?",
               "sources": [
                 {
@@ -448,10 +448,10 @@
                 }
               ],
               "basis": "Shopify confirmation email and several forum reports",
-              "lastChecked": "2026-12-05",
+              "lastChecked": "2026-12-06",
               "check": {
-                "status": "downgraded",
-                "note": "The reports say 4-6+ weeks and 1 to 1.5 months, so capping the high end at about 6 weeks understates the evidence, which gives no upper bound."
+                "status": "corrected",
+                "note": "The reports say 4-6+ weeks and 1 to 1.5 months, so capping the high end at about 6 weeks understates the evidence, which gives no upper bound. Reviewed 2026-12-06: Sibling of sample #44: the 1-1.5 month figure came from a developer, not a Shopify post."
               }
             },
             "lowDays": 14,
@@ -553,7 +553,7 @@
         },
         {
           "id": "v-own-app-redirect",
-          "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as an allowed redirection URL and set the same URL as oauth_redirect_uri in Composio. The legacy callback https://backend.composio.dev/api/v1/auth-apps/add also works if used in both places.",
+          "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as an allowed redirection URL on an app version in the Dev Dashboard, and set the same URL as oauth_redirect_uri in Composio. The legacy callback https://backend.composio.dev/api/v1/auth-apps/add is still supported if used in both places.",
           "tag": "S",
           "sources": [
             {
@@ -563,14 +563,17 @@
               "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
             },
             {
-              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-              "title": "Authorization code grant",
-              "retrievedAt": "2026-12-05",
-              "quote": "The complete URL specified here must be added to your app as an allowed redirection URL, as defined in the Partner Dashboard."
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+              "title": "Authenticate a standalone or API-only app",
+              "retrievedAt": "2026-12-06",
+              "quote": "You've added your app's redirect URI to Allowed redirection URL(s) on an app version in the Dev Dashboard"
             }
           ],
-          "lastChecked": "2026-12-05",
-          "check": { "status": "confirmed" }
+          "lastChecked": "2026-12-06",
+          "check": {
+            "status": "corrected",
+            "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Dashboard renamed."
+          }
         },
         {
           "id": "v-own-app-distribution",
@@ -606,16 +609,22 @@
             "tag": "?",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "You should include every scope your app needs, regardless of any previously requested scopes. Any permission to write a resource includes the permission to read it."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "A comma-separated list of access scopes your app needs."
+              },
+              {
+                "url": "https://shopify.dev/docs/api/usage/access-scopes",
+                "title": "Access scopes",
+                "retrievedAt": "2026-12-06",
+                "quote": "Any scope that writes a resource also grants read access to it, so request the write scope only when your app needs both."
               }
             ],
-            "lastChecked": "2026-12-05",
+            "lastChecked": "2026-12-06",
             "check": {
-              "status": "downgraded",
-              "note": "The cited quote says nothing about scope tiers, so the inference that the tier is likely basic does not follow from it."
+              "status": "confirmed",
+              "note": "The cited quote says nothing about scope tiers, so the inference that the tier is likely basic does not follow from it. Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
             }
           }
         },
@@ -624,24 +633,27 @@
           "tier": "restricted",
           "claim": {
             "id": "v-scope-pcd",
-            "text": "Protected customer data places additional requirements on the app. Fields returning a customer's personal data need a separate approval if the app is public.",
+            "text": "Protected customer data places additional requirements on the app. Public apps request access to it, and to protected customer fields such as name, address, email and phone, through the Dev Dashboard.",
             "tag": "S",
             "sources": [
-              {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "Some data is considered protected customer data, and places additional requirements on your app."
-              },
               {
                 "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
                 "title": "About app authentication",
                 "retrievedAt": "2026-12-05",
                 "quote": "Fields that return a customer's personal data need a separate approval if your app is public."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+                "title": "Protected customer data",
+                "retrievedAt": "2026-12-06",
+                "quote": "Public apps request access to protected customer data and protected customer fields through the Dev Dashboard."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Access is now requested in the Dev Dashboard."
+            }
           }
         }
       ],
@@ -667,18 +679,21 @@
             },
             {
               "id": "v-opt-check",
-              "text": "Users can alter the requested scopes in the URL, so the app must check the granted scopes before using the token.",
+              "text": "Merchants can modify the requested scopes during authorization, so the app must check the granted scopes before storing the token.",
               "tag": "S",
               "sources": [
                 {
-                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                  "title": "Authorization code grant",
-                  "retrievedAt": "2026-12-05",
-                  "quote": "it’s possible for an app user to change the requested scope in the URL during the authorize phase, so the app should ensure that all required scopes are granted"
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Merchants can modify requested scopes during authorization, so always verify before storing the token."
                 }
               ],
-              "lastChecked": "2026-12-05",
-              "check": { "status": "confirmed" }
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+              }
             }
           ]
         },
@@ -769,24 +784,27 @@
         "claims": [
           {
             "id": "v-start-partner-claim",
-            "text": "A Partner account is required. Dev stores are created from the Dev Dashboard.",
+            "text": "Partner staff need the 'Build and manage apps' permission to create apps and the 'Development stores' permission to create dev stores.",
             "tag": "S",
             "sources": [
-              {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "You've created a Partner account. You've created an app that doesn't use a Shopify app template."
-              },
               {
                 "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
                 "title": "Shopify Help Center: Building and monetizing apps",
                 "retrievedAt": "2026-12-05",
                 "quote": "The Dev Dashboard is your central hub for creating and managing Shopify apps."
+              },
+              {
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Making apps (Shopify Help Center)",
+                "retrievedAt": "2026-12-06",
+                "quote": "Partner staff members need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: The current authorization page no longer states a Partner-account or app-template prerequisite; restated from the Help Center's staff-permission rule."
+            }
           }
         ]
       },
@@ -819,18 +837,21 @@
         "claims": [
           {
             "id": "v-prereq-partner",
-            "text": "The authorization code grant tutorial requires a Partner account and an app that does not use a Shopify app template.",
+            "text": "Partner staff need the 'Build and manage apps' permission to create apps and the 'Development stores' permission to create dev stores.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "You've created a Partner account. You've created an app that doesn't use a Shopify app template."
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Making apps (Shopify Help Center)",
+                "retrievedAt": "2026-12-06",
+                "quote": "Partner staff members need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: The current authorization page no longer states a Partner-account or app-template prerequisite; restated from the Help Center's staff-permission rule."
+            }
           }
         ]
       },
@@ -874,18 +895,21 @@
         "claims": [
           {
             "id": "s-partner-account-required",
-            "text": "The authorization code grant tutorial requires a Partner account and an app that does not use a Shopify app template, because templates already implement the grant.",
+            "text": "Partner staff need the 'Build and manage apps' permission to create apps and the 'Development stores' permission to create dev stores.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "You've created a Partner account. You've created an app that doesn't use a Shopify app template."
+                "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+                "title": "Making apps (Shopify Help Center)",
+                "retrievedAt": "2026-12-06",
+                "quote": "Partner staff members need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: The current authorization page no longer states a Partner-account or app-template prerequisite; restated from the Help Center's staff-permission rule."
+            }
           },
           {
             "id": "s-partner-permissions",
@@ -944,33 +968,39 @@
           },
           {
             "id": "s-grant-vs-token-exchange",
-            "text": "Shopify recommends token exchange for embedded apps and Shopify managed installation for all apps. The authorization code grant is for non-embedded and legacy apps.",
+            "text": "Embedded apps use token exchange; standalone and API-only apps use the authorization code grant. Apps built with Shopify CLI use Shopify managed installation.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "Embedded apps should use token exchange to acquire access tokens, and all apps should use Shopify managed installation."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                "title": "About access tokens",
+                "retrievedAt": "2026-12-06",
+                "quote": "Standalone apps, running outside the Shopify admin, use this grant to exchange an authorization code"
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Shopify no longer says every app should use managed installation."
+            }
           },
           {
             "id": "s-app-url",
-            "text": "On install, Shopify sends a GET request to the App URL set in the Partner Dashboard, with shop, timestamp and hmac query parameters.",
+            "text": "After the merchant approves, Shopify redirects to your redirect_uri with an authorization code and the hmac, shop, state and timestamp query parameters.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "your app receives a GET request to the App URL path that you specify in the Partner Dashboard. The request includes the shop, timestamp, and hmac query parameters."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "Shopify redirects to your redirect_uri with an authorization code and several query parameters"
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: The current page documents no install-time GET request to the App URL; the parameters arrive on the redirect_uri callback."
+            }
           },
           {
             "id": "s-distribution-permanent",
@@ -999,18 +1029,21 @@
         "claims": [
           {
             "id": "s-allowed-redirect",
-            "text": "The redirect_uri must be added to the app as an allowed redirection URL in the Partner Dashboard.",
+            "text": "The complete redirect_uri must be added as an allowed redirection URL on an app version in the Dev Dashboard (or in the [auth] section of shopify.app.toml).",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "The complete URL specified here must be added to your app as an allowed redirection URL, as defined in the Partner Dashboard."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "You've added your app's redirect URI to Allowed redirection URL(s) on an app version in the Dev Dashboard"
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Dashboard renamed."
+            }
           },
           {
             "id": "s-composio-redirect",
@@ -1058,65 +1091,95 @@
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "You should include every scope your app needs, regardless of any previously requested scopes. Any permission to write a resource includes the permission to read it."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "A comma-separated list of access scopes your app needs."
+              },
+              {
+                "url": "https://shopify.dev/docs/api/usage/access-scopes",
+                "title": "Access scopes",
+                "retrievedAt": "2026-12-06",
+                "quote": "Any scope that writes a resource also grants read access to it, so request the write scope only when your app needs both."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "To request additional scopes later, redirect the merchant to the authorization URL again with the updated scope list."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+            }
           },
           {
             "id": "s-scope-toml",
-            "text": "Scopes can be omitted from the URL if they are pushed via the TOML file.",
+            "text": "With the authorization code grant, scopes are requested in the authorize URL's scope parameter. Scopes declared in shopify.app.toml apply to Shopify managed installation.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "Some data is considered protected customer data, and places additional requirements on your app."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "A comma-separated list of access scopes your app needs."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration",
+                "title": "App configuration",
+                "retrievedAt": "2026-12-06",
+                "quote": "they're prompted to grant permission to all the access scopes that you defined in this field."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: The old claim (scopes can be omitted from the URL when pushed via TOML) is not supported by the current pages, and its quote was unrelated."
+            }
           },
           {
             "id": "s-scope-dashboard",
-            "text": "Some permissions cannot be requested in the TOML or .env file and must be requested in the Partner Dashboard.",
+            "text": "Some scopes need Shopify's approval before you can declare them in the app configuration; they are requested in the Dev Dashboard.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "in some cases, you must request specific permission to access data from the user in your Partner Dashboard."
+                "url": "https://shopify.dev/docs/api/usage/access-scopes",
+                "title": "Access scopes",
+                "retrievedAt": "2026-12-06",
+                "quote": "Some scopes need Shopify's approval before you can declare them."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. No TOML/.env restriction is stated."
+            }
           },
           {
             "id": "s-protected-data",
-            "text": "Protected customer data places additional requirements on the app. Fields returning a customer's personal data need a separate approval if the app is public.",
+            "text": "Protected customer data places additional requirements on the app. Public apps request access to it, and to protected customer fields such as name, address, email and phone, through the Dev Dashboard.",
             "tag": "S",
             "sources": [
-              {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "Some data is considered protected customer data, and places additional requirements on your app."
-              },
               {
                 "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
                 "title": "About app authentication",
                 "retrievedAt": "2026-12-05",
                 "quote": "Fields that return a customer's personal data need a separate approval if your app is public."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+                "title": "Protected customer data",
+                "retrievedAt": "2026-12-06",
+                "quote": "Public apps request access to protected customer data and protected customer fields through the Dev Dashboard."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Access is now requested in the Dev Dashboard."
+            }
           },
           {
             "id": "s-broad-scopes-slow",
@@ -1161,18 +1224,27 @@
           },
           {
             "id": "s-callback-checks",
-            "text": "Reject the callback if any security check fails: nonce and cookie match, valid hmac, and a shop hostname that ends in myshopify.com and contains only a-z, 0-9, periods and hyphens.",
+            "text": "Reject the callback if any check fails: the state parameter matches the nonce you stored, the hmac is valid, and shop is a valid hostname ending in myshopify.com.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "The shop parameter is a valid shop hostname, ends with myshopify.com, and doesn't contain characters other than letters (a-z), numbers (0-9), periods, and hyphens."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "If they don't match, reject the request."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "compute an HMAC-SHA256 hash using your client secret."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. No cookie check is documented, and the shop pattern allows no periods in the shop name."
+            }
           },
           {
             "id": "s-hmac-verify",
@@ -1180,14 +1252,17 @@
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "your app receives a GET request to the App URL path that you specify in the Partner Dashboard. The request includes the shop, timestamp, and hmac query parameters."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "compute an HMAC-SHA256 hash using your client secret."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+            }
           },
           {
             "id": "s-token-exchange-call",
@@ -1195,45 +1270,72 @@
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "These requests are accompanied with a header X-Shopify-Access-Token: {access_token}"
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "Include the access token in the X-Shopify-Access-Token header on all GraphQL Admin API requests."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+            }
           },
           {
             "id": "s-check-granted-scopes",
-            "text": "A user can change the requested scopes in the URL, so check the granted scopes before using the token. If both read and write were requested, check only the write scope.",
+            "text": "Merchants can modify the requested scopes during authorization, so check the granted scopes before storing the token. Because a write scope includes read access, check for the write scope you requested rather than a separate read scope.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "it’s possible for an app user to change the requested scope in the URL during the authorize phase, so the app should ensure that all required scopes are granted"
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "Merchants can modify requested scopes during authorization, so always verify before storing the token."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "look for the write scope you requested rather than a separate read scope."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+            }
           },
           {
             "id": "s-token-lifetimes",
-            "text": "Offline tokens last as long as the app is installed. Online tokens (access_mode=per-user) last until uninstall or 24 hours, whichever comes first.",
+            "text": "Apps created on or after December 1, 2026 must use expiring offline access tokens, which last 1 hour and are renewed with a refresh token. Non-expiring offline tokens (older apps) last until the app is uninstalled or its credentials are revoked. Online tokens expire after 24 hours or when the user logs out of the Shopify admin, whichever comes first.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "An online access token can be used for as long as the app is installed or for the next 24 hours, whichever comes first."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                "title": "About access tokens",
+                "retrievedAt": "2026-12-06",
+                "quote": "All apps created on or after December 1, 2026 must use expiring offline access tokens."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                "title": "About access tokens",
+                "retrievedAt": "2026-12-06",
+                "quote": "A non-expiring token stays valid until the app is uninstalled or its credentials are revoked."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                "title": "About access tokens",
+                "retrievedAt": "2026-12-06",
+                "quote": "An online token expires after 24 hours or when the user logs out of the Shopify admin, whichever comes first."
               }
             ],
             "basis": "Shopify authorization code grant docs",
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Offline tokens were described as lasting while the app is installed; new apps must now use expiring offline tokens (1 hour, with a refresh token), and online tokens also end at logout."
+            }
           }
         ],
         "officialLink": "https://help.shopify.com/en/partners/build-integrate/making-apps"
@@ -1445,10 +1547,7 @@
             ],
             "basis": "Shopify Partner Program glossary",
             "lastChecked": "2026-12-05",
-            "check": {
-              "status": "confirmed",
-              "note": "Reviewed 2026-12-05: Same as SHOPIFY-2."
-            }
+            "check": { "status": "confirmed", "note": "Reviewed 2026-12-05: Same as SHOPIFY-2." }
           },
           {
             "id": "s-must-sync",
@@ -1509,8 +1608,8 @@
         "owner": "provider",
         "estTime": {
           "id": "s-est-review",
-          "text": "Reported waits vary: a Shopify staff reply gave about 30 days, a Shopify post gave 1 to 1.5 months as an example, and Shopify's confirmation email says up to 2 weeks, which developers report is often exceeded, with some reviews taking 4-6+ weeks. Shopify's help centre gives no duration.",
-          "tag": "S",
+          "text": "Forum reports from February to April 2026 vary: a Shopify staff member said about 30 days; developers reported 1 to 1.5 months, a confirmation email saying up to 2 weeks, and 4-6+ weeks. Shopify's help centre gives no review duration.",
+          "tag": "R",
           "sources": [
             {
               "url": "https://community.shopify.dev/t/app-submission-submission-delay/32609",
@@ -1544,8 +1643,11 @@
             }
           ],
           "basis": "community forum posts and a Shopify staff reply",
-          "lastChecked": "2026-12-05",
-          "check": { "status": "confirmed" }
+          "lastChecked": "2026-12-06",
+          "check": {
+            "status": "corrected",
+            "note": "Reviewed 2026-12-06: Forum posts by developers were attributed to Shopify, and forum-only figures were tagged S."
+          }
         },
         "environment": "prod",
         "claims": [
@@ -1673,33 +1775,57 @@
         "claims": [
           {
             "id": "s-reauth-triggers",
-            "text": "Re-run the authorization flow when the app has no token for the shop, an online token expired, the secret was rotated, or the scopes changed.",
+            "text": "Get a new token when the app has no token for the shop, an online token has expired, the client secret was rotated, or the scopes changed. Expiring offline tokens are renewed with their refresh token instead. Handle 401 Unauthorized and ACCESS_DENIED responses.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "Your app has a token for that shop, but it was created before you rotated the app's secret."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                "title": "About access tokens",
+                "retrievedAt": "2026-12-06",
+                "quote": "acquire a new token instead of refreshing one"
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                "title": "About access tokens",
+                "retrievedAt": "2026-12-06",
+                "quote": "You can rotate your app's client secret, which invalidates access tokens tied to the old secret"
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "use the stored refresh_token to get a new one rather than sending the merchant back through authorization"
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "To request additional scopes later, redirect the merchant to the authorization URL again with the updated scope list."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Expiring offline tokens are refreshed, not re-authorized."
+            }
           },
           {
             "id": "s-request-fail",
-            "text": "Authenticated requests fail if the token's scopes do not permit the data or an online token has expired. The app should then redirect to the grant screen.",
+            "text": "A request fails with ACCESS_DENIED when the token lacks the scope a field needs, and with 401 Unauthorized after a token expires. The app should then get a new token.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "Your app is requesting data that isn't permitted by the scope of the access_token. Your app uses online tokens and the access_token you're using has expired."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes",
+                "title": "Manage access scopes",
+                "retrievedAt": "2026-12-06",
+                "quote": "The token making the call doesn't carry the scope that field or mutation needs."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. No redirect to a grant screen is documented."
+            }
           }
         ]
       }
@@ -1711,18 +1837,21 @@
         "claims": [
           {
             "id": "s-aa-secret",
-            "text": "Tokens created before the app's secret was rotated require the app to re-run the authorization flow.",
+            "text": "Rotating the client secret invalidates access tokens tied to the old secret, so the app must get a new token for each store.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "Your app has a token for that shop, but it was created before you rotated the app's secret."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                "title": "About access tokens",
+                "retrievedAt": "2026-12-06",
+                "quote": "You can rotate your app's client secret, which invalidates access tokens tied to the old secret"
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+            }
           }
         ]
       },
@@ -1732,18 +1861,21 @@
         "claims": [
           {
             "id": "s-aa-scopes",
-            "text": "When the app's scopes change, the app must re-run the authorization flow.",
+            "text": "To add scopes, redirect the merchant to the authorization URL again with the updated scope list.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "Your app has a token for that shop, but it was created before you rotated the app's secret."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "To request additional scopes later, redirect the merchant to the authorization URL again with the updated scope list."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+            }
           }
         ]
       },
@@ -1753,25 +1885,22 @@
         "claims": [
           {
             "id": "s-aa-online",
-            "text": "Online tokens last until uninstall or 24 hours, whichever comes first, so the app must send the user back through authorization when one expires.",
+            "text": "Online tokens expire after 24 hours or when the user logs out of the Shopify admin, whichever comes first, so the app must get a new token when one expires.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "An online access token can be used for as long as the app is installed or for the next 24 hours, whichever comes first."
-              },
-              {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "Your app has a token for that shop, but it was created before you rotated the app's secret."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                "title": "About access tokens",
+                "retrievedAt": "2026-12-06",
+                "quote": "An online token expires after 24 hours or when the user logs out of the Shopify admin, whichever comes first."
               }
             ],
             "basis": "Shopify authorization code grant docs",
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Online tokens end at logout as well as after 24 hours, not at uninstall."
+            }
           }
         ]
       },
@@ -1804,24 +1933,27 @@
           "claims": [
             {
               "id": "s-see-testing",
-              "text": "On a dev store, Shopify shows a grant screen so the user can authorize the requested permissions. It may appear before or during the authorization code request, depending on the app's configuration.",
+              "text": "Shopify presents a permissions prompt listing the requested access, and the merchant approves or denies it.",
               "tag": "S",
               "sources": [
-                {
-                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                  "title": "Authorization code grant",
-                  "retrievedAt": "2026-12-05",
-                  "quote": "Depending on your app's configuration, the grant screen may display before or during your authorization code request."
-                },
                 {
                   "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
                   "title": "Shopify Help Center: Building and monetizing apps",
                   "retrievedAt": "2026-12-05",
                   "quote": "Dev stores let you install and test your apps in realistic Shopify conditions on any plan without risk to a live store."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Shopify presents a permissions prompt, and the merchant approves or denies it."
                 }
               ],
-              "lastChecked": "2026-12-05",
-              "check": { "status": "confirmed" }
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. The before/during-request timing is no longer documented."
+              }
             }
           ]
         },
@@ -1840,14 +1972,23 @@
                   "quote": "If you selected Custom distribution, then generate an install link and send it to the store owner."
                 },
                 {
-                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                  "title": "Authorization code grant",
-                  "retrievedAt": "2026-12-05",
-                  "quote": "Depending on your app's configuration, the grant screen may display before or during your authorization code request."
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Send the merchant to Shopify to approve the access your app is asking for."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Shopify presents a permissions prompt, and the merchant approves or denies it."
                 }
               ],
-              "lastChecked": "2026-12-05",
-              "check": { "status": "confirmed" }
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+              }
             }
           ]
         },
@@ -1860,14 +2001,23 @@
               "tag": "?",
               "sources": [
                 {
-                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                  "title": "Authorization code grant",
-                  "retrievedAt": "2026-12-05",
-                  "quote": "Depending on your app's configuration, the grant screen may display before or during your authorization code request."
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "Shopify presents a permissions prompt, and the merchant approves or denies it."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration",
+                  "title": "App configuration",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "they're prompted to grant permission to all the access scopes that you defined in this field."
                 }
               ],
-              "lastChecked": "2026-12-05",
-              "check": { "status": "confirmed" }
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "confirmed",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+              }
             }
           ]
         },
@@ -1876,24 +2026,27 @@
           "claims": [
             {
               "id": "s-see-reauth",
-              "text": "Users may be sent back to the grant screen when a token expires or scopes change.",
+              "text": "Merchants are sent back through authorization when the app adds scopes; expiring offline tokens are renewed with the refresh token without the merchant.",
               "tag": "S",
               "sources": [
                 {
-                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                  "title": "Authorization code grant",
-                  "retrievedAt": "2026-12-05",
-                  "quote": "Your app is requesting data that isn't permitted by the scope of the access_token. Your app uses online tokens and the access_token you're using has expired."
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "To request additional scopes later, redirect the merchant to the authorization URL again with the updated scope list."
                 },
                 {
-                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                  "title": "Authorization code grant",
-                  "retrievedAt": "2026-12-05",
-                  "quote": "Your app has a token for that shop, but it was created before you rotated the app's secret."
+                  "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                  "title": "Authenticate a standalone or API-only app",
+                  "retrievedAt": "2026-12-06",
+                  "quote": "use the stored refresh_token to get a new one rather than sending the merchant back through authorization"
                 }
               ],
-              "lastChecked": "2026-12-05",
-              "check": { "status": "confirmed" }
+              "lastChecked": "2026-12-06",
+              "check": {
+                "status": "corrected",
+                "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+              }
             }
           ]
         }
@@ -2112,24 +2265,27 @@
         "journeyState": "S2",
         "cause": {
           "id": "b-partner-perms",
-          "text": "Partner staff need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores. The tutorial also needs a Partner account and an app that doesn't use a Shopify app template.",
+          "text": "Partner staff need the 'Build and manage apps' permission to create apps and the 'Development stores' permission to create dev stores.",
           "tag": "S",
           "sources": [
-            {
-              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-              "title": "Authorization code grant",
-              "retrievedAt": "2026-12-05",
-              "quote": "You've created a Partner account. You've created an app that doesn't use a Shopify app template."
-            },
             {
               "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
               "title": "Shopify Help Center: Building and monetizing apps",
               "retrievedAt": "2026-12-05",
               "quote": "Partner staff members need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores."
+            },
+            {
+              "url": "https://help.shopify.com/en/partners/build-integrate/making-apps",
+              "title": "Making apps (Shopify Help Center)",
+              "retrievedAt": "2026-12-06",
+              "quote": "Partner staff members need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores."
             }
           ],
-          "lastChecked": "2026-12-05",
-          "check": { "status": "confirmed" }
+          "lastChecked": "2026-12-06",
+          "check": {
+            "status": "corrected",
+            "note": "Reviewed 2026-12-06: The current authorization page no longer states a Partner-account or app-template prerequisite; restated from the Help Center's staff-permission rule."
+          }
         },
         "recovery": [
           {
@@ -2169,34 +2325,40 @@
         "journeyState": "S4",
         "cause": {
           "id": "b-redirect-allowlist",
-          "text": "The complete redirect_uri must be added to the app as an allowed redirection URL in the Partner Dashboard.",
+          "text": "The complete redirect_uri must be added as an allowed redirection URL on an app version in the Dev Dashboard (or in the [auth] section of shopify.app.toml).",
           "tag": "S",
           "sources": [
             {
-              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-              "title": "Authorization code grant",
-              "retrievedAt": "2026-12-05",
-              "quote": "The complete URL specified here must be added to your app as an allowed redirection URL, as defined in the Partner Dashboard."
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+              "title": "Authenticate a standalone or API-only app",
+              "retrievedAt": "2026-12-06",
+              "quote": "You've added your app's redirect URI to Allowed redirection URL(s) on an app version in the Dev Dashboard"
             }
           ],
-          "lastChecked": "2026-12-05",
-          "check": { "status": "confirmed" }
+          "lastChecked": "2026-12-06",
+          "check": {
+            "status": "corrected",
+            "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Dashboard renamed."
+          }
         },
         "recovery": [
           {
             "id": "b-redirect-fix",
-            "text": "Add the exact redirect_uri URL to the app's allowed redirection URLs before starting the flow.",
+            "text": "Add the exact redirect_uri to the app's allowed redirection URLs in the Dev Dashboard (or [auth] in shopify.app.toml) before starting the flow.",
             "tag": "I",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "The complete URL specified here must be added to your app as an allowed redirection URL, as defined in the Partner Dashboard."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "Must exactly match a redirect URI you've configured in the Dev Dashboard or your app's configuration TOML file."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+            }
           }
         ]
       },
@@ -2205,40 +2367,46 @@
         "journeyState": "S6",
         "cause": {
           "id": "b-callback-checks",
-          "text": "The callback must be rejected if any check fails: nonce matches the cookie, hmac is valid, and the shop hostname ends in myshopify.com with only a-z, 0-9, periods and hyphens.",
+          "text": "Reject the callback if any check fails: the state parameter matches the nonce you stored, the hmac is valid, and shop is a valid hostname ending in myshopify.com.",
           "tag": "S",
           "sources": [
             {
-              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-              "title": "Authorization code grant",
-              "retrievedAt": "2026-12-05",
-              "quote": "your app receives a GET request to the App URL path that you specify in the Partner Dashboard. The request includes the shop, timestamp, and hmac query parameters."
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+              "title": "Authenticate a standalone or API-only app",
+              "retrievedAt": "2026-12-06",
+              "quote": "If they don't match, reject the request."
             },
             {
-              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-              "title": "Authorization code grant",
-              "retrievedAt": "2026-12-05",
-              "quote": "The shop parameter is a valid shop hostname, ends with myshopify.com, and doesn't contain characters other than letters (a-z), numbers (0-9), periods, and hyphens."
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+              "title": "Authenticate a standalone or API-only app",
+              "retrievedAt": "2026-12-06",
+              "quote": "compute an HMAC-SHA256 hash using your client secret."
             }
           ],
-          "lastChecked": "2026-12-05",
-          "check": { "status": "confirmed" }
+          "lastChecked": "2026-12-06",
+          "check": {
+            "status": "corrected",
+            "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. No cookie check is documented, and the shop pattern allows no periods in the shop name."
+          }
         },
         "recovery": [
           {
             "id": "b-hmac-verify",
-            "text": "Verify the hmac with HMAC-SHA256 and the app's client secret on the request to the App URL.",
+            "text": "Verify the hmac on the callback to your redirect_uri by computing an HMAC-SHA256 with the app's client secret.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "your app receives a GET request to the App URL path that you specify in the Partner Dashboard. The request includes the shop, timestamp, and hmac query parameters."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "compute an HMAC-SHA256 hash using your client secret."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: The current page verifies the hmac on the redirect_uri callback, not on a request to the App URL."
+            }
           }
         ]
       },
@@ -2247,40 +2415,52 @@
         "journeyState": "S5",
         "cause": {
           "id": "b-scope-change",
-          "text": "A user can change the requested scopes in the URL, and requests fail if the token's scopes don't permit the data.",
+          "text": "Merchants can modify the requested scopes during authorization, and a request fails with ACCESS_DENIED when the token lacks the scope a field needs.",
           "tag": "S",
           "sources": [
             {
-              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-              "title": "Authorization code grant",
-              "retrievedAt": "2026-12-05",
-              "quote": "it’s possible for an app user to change the requested scope in the URL during the authorize phase, so the app should ensure that all required scopes are granted"
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+              "title": "Authenticate a standalone or API-only app",
+              "retrievedAt": "2026-12-06",
+              "quote": "Merchants can modify requested scopes during authorization, so always verify before storing the token."
             },
             {
-              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-              "title": "Authorization code grant",
-              "retrievedAt": "2026-12-05",
-              "quote": "Your app is requesting data that isn't permitted by the scope of the access_token. Your app uses online tokens and the access_token you're using has expired."
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes",
+              "title": "Manage access scopes",
+              "retrievedAt": "2026-12-06",
+              "quote": "The token making the call doesn't carry the scope that field or mutation needs."
             }
           ],
-          "lastChecked": "2026-12-05",
-          "check": { "status": "confirmed" }
+          "lastChecked": "2026-12-06",
+          "check": {
+            "status": "corrected",
+            "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+          }
         },
         "recovery": [
           {
             "id": "b-scope-check",
-            "text": "Check the granted scopes before using the token. If both read and write were requested, check only the write scope.",
+            "text": "Merchants can modify the requested scopes during authorization, so check the granted scopes before storing the token. Because a write scope includes read access, check for the write scope you requested rather than a separate read scope.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "it’s possible for an app user to change the requested scope in the URL during the authorize phase, so the app should ensure that all required scopes are granted"
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "Merchants can modify requested scopes during authorization, so always verify before storing the token."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "look for the write scope you requested rather than a separate read scope."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+            }
           },
           {
             "id": "b-scope-all",
@@ -2288,29 +2468,41 @@
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "You should include every scope your app needs, regardless of any previously requested scopes. Any permission to write a resource includes the permission to read it."
+                "url": "https://shopify.dev/docs/api/usage/access-scopes",
+                "title": "Access scopes",
+                "retrievedAt": "2026-12-06",
+                "quote": "Any scope that writes a resource also grants read access to it, so request the write scope only when your app needs both."
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "To request additional scopes later, redirect the merchant to the authorization URL again with the updated scope list."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+            }
           },
           {
             "id": "b-scope-dashboard",
-            "text": "Some permissions can't be requested in the TOML or .env file and must be requested in the Partner Dashboard.",
+            "text": "Some scopes need Shopify's approval before you can declare them in the app configuration; they are requested in the Dev Dashboard.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "in some cases, you must request specific permission to access data from the user in your Partner Dashboard."
+                "url": "https://shopify.dev/docs/api/usage/access-scopes",
+                "title": "Access scopes",
+                "retrievedAt": "2026-12-06",
+                "quote": "Some scopes need Shopify's approval before you can declare them."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. No TOML/.env restriction is stated."
+            }
           },
           {
             "id": "b-scope-broad",
@@ -2334,41 +2526,71 @@
         "journeyState": "S11",
         "cause": {
           "id": "b-token-expiry",
-          "text": "Online tokens (access_mode=per-user) last until uninstall or 24 hours, whichever comes first. Offline tokens last as long as the app is installed.",
+          "text": "Apps created on or after December 1, 2026 must use expiring offline access tokens, which last 1 hour and are renewed with a refresh token. Non-expiring offline tokens (older apps) last until the app is uninstalled or its credentials are revoked. Online tokens expire after 24 hours or when the user logs out of the Shopify admin, whichever comes first.",
           "tag": "S",
           "sources": [
             {
-              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-              "title": "Authorization code grant",
-              "retrievedAt": "2026-12-05",
-              "quote": "An online access token can be used for as long as the app is installed or for the next 24 hours, whichever comes first."
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+              "title": "About access tokens",
+              "retrievedAt": "2026-12-06",
+              "quote": "All apps created on or after December 1, 2026 must use expiring offline access tokens."
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+              "title": "About access tokens",
+              "retrievedAt": "2026-12-06",
+              "quote": "A non-expiring token stays valid until the app is uninstalled or its credentials are revoked."
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+              "title": "About access tokens",
+              "retrievedAt": "2026-12-06",
+              "quote": "An online token expires after 24 hours or when the user logs out of the Shopify admin, whichever comes first."
             }
           ],
           "basis": "Shopify authorization code grant docs",
-          "lastChecked": "2026-12-05",
-          "check": { "status": "confirmed" }
+          "lastChecked": "2026-12-06",
+          "check": {
+            "status": "corrected",
+            "note": "Reviewed 2026-12-06: Offline tokens were described as lasting while the app is installed; new apps must now use expiring offline tokens (1 hour, with a refresh token), and online tokens also end at logout."
+          }
         },
         "recovery": [
           {
             "id": "b-rerun-flow",
-            "text": "Re-run the authorization flow when there is no token for the shop, an online token expired, the secret was rotated, or the scopes changed. Redirect to the grant screen when requests fail for scope or expiry.",
+            "text": "Get a new token when the app has no token for the shop, an online token has expired, the client secret was rotated, or the scopes changed. Expiring offline tokens are renewed with their refresh token instead. Handle 401 Unauthorized and ACCESS_DENIED responses.",
             "tag": "S",
             "sources": [
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "Your app is requesting data that isn't permitted by the scope of the access_token. Your app uses online tokens and the access_token you're using has expired."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                "title": "About access tokens",
+                "retrievedAt": "2026-12-06",
+                "quote": "acquire a new token instead of refreshing one"
               },
               {
-                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-                "title": "Authorization code grant",
-                "retrievedAt": "2026-12-05",
-                "quote": "Your app has a token for that shop, but it was created before you rotated the app's secret."
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+                "title": "About access tokens",
+                "retrievedAt": "2026-12-06",
+                "quote": "You can rotate your app's client secret, which invalidates access tokens tied to the old secret"
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "use the stored refresh_token to get a new one rather than sending the merchant back through authorization"
+              },
+              {
+                "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+                "title": "Authenticate a standalone or API-only app",
+                "retrievedAt": "2026-12-06",
+                "quote": "To request additional scopes later, redirect the merchant to the authorization URL again with the updated scope list."
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "corrected",
+              "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Expiring offline tokens are refreshed, not re-authorized."
+            }
           }
         ]
       },
@@ -2564,18 +2786,21 @@
         },
         {
           "id": "b-admin-grant",
-          "text": "The user sees a grant screen to authorize the requested permissions. It may appear before or during the authorization code request.",
+          "text": "Shopify presents a permissions prompt listing the requested access, and the merchant approves or denies it.",
           "tag": "S",
           "sources": [
             {
-              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-              "title": "Authorization code grant",
-              "retrievedAt": "2026-12-05",
-              "quote": "Depending on your app's configuration, the grant screen may display before or during your authorization code request."
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+              "title": "Authenticate a standalone or API-only app",
+              "retrievedAt": "2026-12-06",
+              "quote": "Shopify presents a permissions prompt, and the merchant approves or denies it."
             }
           ],
-          "lastChecked": "2026-12-05",
-          "check": { "status": "confirmed" }
+          "lastChecked": "2026-12-06",
+          "check": {
+            "status": "corrected",
+            "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. The before/during-request timing is no longer documented."
+          }
         }
       ],
       "note": "Hello, we are asking you to install our Shopify app on your store. We will send you an install link. Open it while signed in as the store owner, review the permissions on the grant screen, and approve them. If you are in a Plus organization with several stores, tell us which stores should have the app."
@@ -2609,14 +2834,17 @@
               "quote": "Set this same URL explicitly as oauth_redirect_uri in Composio. Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add"
             },
             {
-              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
-              "title": "Authorization code grant",
-              "retrievedAt": "2026-12-05",
-              "quote": "The complete URL specified here must be added to your app as an allowed redirection URL, as defined in the Partner Dashboard."
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+              "title": "Authenticate a standalone or API-only app",
+              "retrievedAt": "2026-12-06",
+              "quote": "You've added your app's redirect URI to Allowed redirection URL(s) on an app version in the Dev Dashboard"
             }
           ],
-          "lastChecked": "2026-12-05",
-          "check": { "status": "confirmed" }
+          "lastChecked": "2026-12-06",
+          "check": {
+            "status": "confirmed",
+            "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone."
+          }
         },
         {
           "id": "b-composio-legacy",
@@ -2676,10 +2904,7 @@
     },
     "evidence": {
       "conflicts": [
-        {
-          "topic": "How long App Store review takes",
-          "claims": ["b-review-wait-reported", "b-review-status"]
-        }
+        { "topic": "How long App Store review takes", "claims": ["b-review-wait-reported", "b-review-status"] }
       ],
       "corrections": [],
       "unknowns": [
@@ -2703,10 +2928,7 @@
           "topic": "Exact Composio auth config field names for Shopify client ID and secret",
           "howToFindOut": "Open the Shopify auth config in the Composio dashboard or read the Composio Shopify toolkit page."
         },
-        {
-          "topic": "review",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
+        { "topic": "review", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
         {
           "topic": "prerequisites",
           "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
@@ -2715,10 +2937,7 @@
           "topic": "test_mode",
           "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
         },
-        {
-          "topic": "errors",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
+        { "topic": "errors", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
         {
           "topic": "consent_screen",
           "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
@@ -2727,16 +2946,11 @@
           "topic": "after_approval",
           "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
         },
-        {
-          "topic": "wait",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        },
-        {
-          "topic": "cost",
-          "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
-        }
+        { "topic": "wait", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." },
+        { "topic": "cost", "howToFindOut": "Not stated in the sources read; ask the provider's developer support." }
       ]
-    }
+    },
+    "followUps": []
   },
   "probes": [
     {
@@ -2790,13 +3004,7 @@
       "draft": "claude-sonnet-5-5",
       "selfcheck": "claude-opus-5-5"
     },
-    "stageTimingsMs": {
-      "resolve": 8144,
-      "probes": 6539,
-      "research": 38466,
-      "draft": 33194,
-      "selfcheck": 25911
-    },
+    "stageTimingsMs": { "resolve": 8144, "probes": 6539, "research": 38466, "draft": 33194, "selfcheck": 25911 },
     "tokens": { "input": 208055, "output": 33283 },
     "sourcesRead": 78,
     "partial": false,

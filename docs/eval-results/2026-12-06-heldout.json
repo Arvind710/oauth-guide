@@ -1,0 +1,378 @@
+{
+ "meta": {
+  "commit": "36e4ecfb083a2cd640efa6bad259c817867d5bc0",
+  "keyCommit": "b4e6e3a2c60f44ce0e33abc809b2a05c02eff4db",
+  "set": "heldout",
+  "label": null,
+  "rerun": null,
+  "date": "2026-12-06",
+  "complete": true
+ },
+ "aggregate": {
+  "n": 8,
+  "LE3": {
+   "median": 114.3,
+   "max": 130,
+   "gate": true
+  },
+  "LE4": {
+   "met": 8,
+   "of": 8
+  },
+  "LE5": {
+   "met": 8,
+   "of": 8
+  },
+  "LE6": {
+   "inventedUrls": 0
+  },
+  "LE2candidates": 14,
+  "LE10": {
+   "median": 72.5
+  },
+  "LE11": {
+   "median": 0.8,
+   "total": 6.244
+  },
+  "LE12": {
+   "partial": 0
+  }
+ },
+ "apps": [
+  {
+   "app": "Jira",
+   "runId": "01M954AB2G2R865Y2096JFWE80",
+   "outcome": "done",
+   "slug": "jira",
+   "version": "01M954AN29N9VQNGX0TG2RSBHS",
+   "pattern": "P2",
+   "resolvedProduct": "Jira",
+   "fullGuideS": 115.6,
+   "firstSectionS": 72.5,
+   "costUsd": 0.9057,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 2,
+    "candidatesAfter": 0,
+    "claimsJudged": 119,
+    "downgraded": 33,
+    "corrected": 0,
+    "hedgedAfter": 41
+   },
+   "violations": []
+  },
+  {
+   "app": "Slack",
+   "runId": "01M954DVYN4881Y6PMN0J6RBRK",
+   "outcome": "done",
+   "slug": "slack",
+   "version": "01M954E5ZFQKHGS805P6SW74AE",
+   "pattern": "P5",
+   "resolvedProduct": "Slack",
+   "fullGuideS": 112.1,
+   "firstSectionS": 74,
+   "costUsd": 0.7701,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [
+    {
+     "claimId": "v-public-prereq-installs",
+     "path": "sections.startNow[2].claims[0]",
+     "tag": "S",
+     "quantity": "28 days",
+     "text": "Marketplace submission needs installs on 10 or more active workspaces, used in the last 28 days. Submissions below this are not reviewed."
+    },
+    {
+     "claimId": "s-usage-threshold",
+     "path": "sections.steps[5].claims[0]",
+     "tag": "S",
+     "quantity": "28 days",
+     "text": "Marketplace submission needs installs on 10 or more active workspaces. An active workspace was used in the last 28 days. Apps below this are blocked from submitting."
+    },
+    {
+     "claimId": "s-usage-mau",
+     "path": "sections.steps[5].claims[1]",
+     "tag": "S",
+     "quantity": "30 days",
+     "text": "Slack will not review submissions that meet its low-usage criteria: fewer than 10 active workspaces and fewer than 20 monthly active users. Apps that miss the thresholds cannot resubmit for 30 days."
+    },
+    {
+     "claimId": "s-review-time",
+     "path": "sections.steps[8].estTime",
+     "tag": "S",
+     "quantity": "6 weeks",
+     "text": "Preliminary review takes up to 10 business days. Functional review takes up to 10 weeks for new submissions and 6 weeks for resubmissions of published apps."
+    },
+    {
+     "claimId": "s-wait-anecdote",
+     "path": "sections.steps[8].claims[2]",
+     "tag": "R",
+     "quantity": "6 years",
+     "text": "One report from about 6 years ago says approval took 2 weeks. Treat it as outdated."
+    },
+    {
+     "claimId": "s-resubmit-wait",
+     "path": "sections.afterApproval[0].claims[1]",
+     "tag": "S",
+     "quantity": "6 weeks",
+     "text": "Functional review of resubmissions of published apps takes up to 6 weeks."
+    },
+    {
+     "claimId": "b-market-lowusage",
+     "path": "sections.blockers[4].cause",
+     "tag": "S",
+     "quantity": "28 days",
+     "text": "Slack does not review submissions with fewer than 10 active workspaces and fewer than 20 monthly active users. An active workspace was used in the last 28 days. Apps that miss the thresholds cannot resubmit for 30 days."
+    },
+    {
+     "claimId": "b-market-lowusage",
+     "path": "sections.blockers[4].cause",
+     "tag": "S",
+     "quantity": "30 days",
+     "text": "Slack does not review submissions with fewer than 10 active workspaces and fewer than 20 monthly active users. An active workspace was used in the last 28 days. Apps that miss the thresholds cannot resubmit for 30 days."
+    }
+   ],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 8,
+    "candidatesAfter": 8,
+    "claimsJudged": 109,
+    "downgraded": 5,
+    "corrected": 0,
+    "hedgedAfter": 13
+   },
+   "violations": []
+  },
+  {
+   "app": "HubSpot",
+   "runId": "01M954H9F6JY69THHVWHF5JNXP",
+   "outcome": "done",
+   "slug": "hubspot",
+   "version": "01M954HM4E0WBC2ZNWGF9G48NS",
+   "pattern": "P5",
+   "resolvedProduct": "HubSpot",
+   "fullGuideS": 130,
+   "firstSectionS": 78.9,
+   "costUsd": 0.7894,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [
+    {
+     "claimId": "b-review-slow",
+     "path": "sections.blockers[6].cause",
+     "tag": "S",
+     "quantity": "60 days",
+     "text": "HubSpot says the Ecosystem Quality team will complete an initial review within 10 business days, and the whole review and feedback process should take no more than 60 days from when feedback is shared. Developers report listings stuck in 'In review' past the stated window."
+    }
+   ],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 2,
+    "candidatesAfter": 1,
+    "claimsJudged": 101,
+    "downgraded": 36,
+    "corrected": 1,
+    "hedgedAfter": 43
+   },
+   "violations": []
+  },
+  {
+   "app": "Salesforce",
+   "runId": "01M954N8DBYH7DCT0JKBGAHA0T",
+   "outcome": "done",
+   "slug": "salesforce",
+   "version": "01M954NHJ9QY39C0T0ZS7M38YA",
+   "pattern": "P5",
+   "resolvedProduct": "Salesforce Platform (REST API)",
+   "fullGuideS": 121,
+   "firstSectionS": 72.5,
+   "costUsd": 0.8395,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 3,
+    "candidatesAfter": 0,
+    "claimsJudged": 112,
+    "downgraded": 36,
+    "corrected": 0,
+    "hedgedAfter": 52
+   },
+   "violations": []
+  },
+  {
+   "app": "Xero",
+   "runId": "01M954RYJ641YFAT8Q5W7ST02D",
+   "outcome": "done",
+   "slug": "xero",
+   "version": "01M954S7DBH4AZM2F41177GQGE",
+   "pattern": "P5",
+   "resolvedProduct": "Xero Accounting API",
+   "fullGuideS": 104.7,
+   "firstSectionS": 60.8,
+   "costUsd": 0.6498,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [
+    {
+     "claimId": "s-partner-conflicts",
+     "path": "sections.steps[6].claims[2]",
+     "tag": "S",
+     "quantity": "25 connections",
+     "text": "Other blogs give 25 connections per app or 2 uncertified apps per organisation. These conflict with Xero's official 5 and are unverified."
+    },
+    {
+     "claimId": "s-aa-security-update",
+     "path": "sections.afterApproval[1].claims[1]",
+     "tag": "S",
+     "quantity": "1,000 connections",
+     "text": "Xero's security requirements update applies to apps with more than 1,000 connections, all Practice Manager and Tax API consumers, and multi-organisation apps on Advanced or higher."
+    }
+   ],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 3,
+    "candidatesAfter": 2,
+    "claimsJudged": 86,
+    "downgraded": 4,
+    "corrected": 0,
+    "hedgedAfter": 15
+   },
+   "violations": []
+  },
+  {
+   "app": "Zoom",
+   "runId": "01M954W4S879F5DF01J25Y8ZXC",
+   "outcome": "done",
+   "slug": "zoom",
+   "version": "01M954WF23MZE0QWP4517JBA4M",
+   "pattern": "P5",
+   "resolvedProduct": "Zoom",
+   "fullGuideS": 126.9,
+   "firstSectionS": 79.7,
+   "costUsd": 0.9275,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 1,
+    "candidatesAfter": 0,
+    "claimsJudged": 121,
+    "downgraded": 57,
+    "corrected": 0,
+    "hedgedAfter": 66
+   },
+   "violations": []
+  },
+  {
+   "app": "Dropbox",
+   "runId": "01M95500QQK1614ZG20MM0GDP6",
+   "outcome": "done",
+   "slug": "dropbox",
+   "version": "01M9550D09DT0M6D6TQD8QJ7XN",
+   "pattern": "P5",
+   "resolvedProduct": "Dropbox",
+   "fullGuideS": 113,
+   "firstSectionS": 69.9,
+   "costUsd": 0.6712,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [
+    {
+     "claimId": "v-private-prereq-users",
+     "path": "sections.startNow[2].claims[0]",
+     "tag": "S",
+     "quantity": "500 users",
+     "text": "In the Developer Console, open Settings, find Development users under App configuration, and click Enable additional users. The app can then link up to 500 users in total."
+    },
+    {
+     "claimId": "s-private-dev-status",
+     "path": "sections.steps[4].claims[0]",
+     "tag": "S",
+     "quantity": "500 users",
+     "text": "A new app is in development status and can link only to the developer's own account. In Settings, under App configuration, find Development users and click Enable additional users. The app can then link up to 500 users in total."
+    }
+   ],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 3,
+    "candidatesAfter": 2,
+    "claimsJudged": 96,
+    "downgraded": 14,
+    "corrected": 0,
+    "hedgedAfter": 19
+   },
+   "violations": []
+  },
+  {
+   "app": "Linear",
+   "runId": "01M9553F3CDP4G89YEJ82SRTCJ",
+   "outcome": "done",
+   "slug": "linear",
+   "version": "01M9553NWZG47GRY3J0KEEPD2Q",
+   "pattern": "P1",
+   "resolvedProduct": "Linear",
+   "fullGuideS": 106.4,
+   "firstSectionS": 65.3,
+   "costUsd": 0.6913,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [
+    {
+     "claimId": "s-test-tokens",
+     "path": "sections.steps[5].claims[5]",
+     "tag": "S",
+     "quantity": "30 days",
+     "text": "Authorization-code access tokens last 24 hours by default and are renewed with a refresh token. Client-credentials tokens last 30 days and have no refresh token."
+    }
+   ],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 1,
+    "candidatesAfter": 1,
+    "claimsJudged": 116,
+    "downgraded": 15,
+    "corrected": 0,
+    "hedgedAfter": 19
+   },
+   "violations": []
+  }
+ ]
+}

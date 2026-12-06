@@ -1,0 +1,2964 @@
+{
+ "schemaVersion": 1,
+ "slug": "jira",
+ "version": "01M954AN29N9VQNGX0TG2RSBHS",
+ "origin": "live",
+ "resolved": {
+  "product": "Jira",
+  "provider": "Atlassian",
+  "devDomain": "developer.atlassian.com",
+  "authType": "oauth2",
+  "assumption": "Assumed Jira Cloud (the Jira platform REST API with OAuth 2.0 3LO), not Jira Data Center or Jira Service Management. Cloud is the usual target for third-party apps. The docs found cover Jira Cloud only. I did not check Data Center.",
+  "alternatives": [
+   {
+    "label": "Jira Service Management (Atlassian Cloud)",
+    "query": "Jira Service Management"
+   },
+   {
+    "label": "Confluence (Atlassian Cloud)",
+    "query": "Confluence"
+   }
+  ]
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P2",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "easy",
+     "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-testing-trigger",
+       "v-testing-review",
+       "v-testing-effort",
+       "v-testing-wait",
+       "v-testing-cost-oneoff"
+      ]
+     },
+     "trigger": {
+      "id": "v-testing-trigger",
+      "text": "A new 3LO app is private by default, so only the creator can install and use it. This is the testing stage.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-testing-review",
+      "text": "No review is needed while the app is private and only the creator uses it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-testing-effort",
+      "text": "Create the app in the developer console with Create then OAuth 2.0 integration. Enter an app name and a grant type. Then open Authorization, click Configure next to OAuth 2.0 (3LO), enter the Callback URL and save. Add APIs under Permissions.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "select the **Create** dropdown and choose **OAuth 2.0 integration** to create an OAuth 2.0 (3LO) app."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Enter an app name and choose the **OAuth 2.0 (3LO) grant type** for your app."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Enter the **Callback URL**. Set this to any URL that is accessible by the app."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Select **Permissions** in the left menu. Next to the API you want to add, select **Add**."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-testing-wait",
+       "text": "No wait is stated for the private stage. The creator can use the app right away.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-06",
+         "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The inference that the creator can use the app right away is stated as certain, not as likely, and no source states immediate availability."
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-testing-cost-oneoff",
+       "text": "No cost for creating or testing a private app is stated in the sources. Cost is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite, end users see an unverified-app warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-private-prereq-privacy"
+       }
+      ],
+      "endUserWarning": true,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-private-trigger",
+       "v-private-review",
+       "v-private-effort",
+       "v-private-wait",
+       "v-private-cost-oneoff",
+       "v-private-prereq-privacy"
+      ]
+     },
+     "trigger": {
+      "id": "v-private-trigger",
+      "text": "Any Atlassian user other than the creator needs sharing enabled. Without it, a second account fails.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "If you want to distribute your app to other users, you must enable sharing."
+       },
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-06",
+        "quote": "When I test this with a user who did not create the app, I am seeing a failure."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-private-review",
+      "text": "You can share a 3LO app with known customers without approval by giving them the authorization link. Atlassian staff said so in 2022.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
+        "title": "Sharing of OAuth 2.0 (3LO) app does not show warning that the app has not yet been reviewed by Atlassian",
+        "retrievedAt": "2026-12-06",
+        "quote": "You can share the app without going through the approval procedure."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+       }
+      ],
+      "basis": "Atlassian staff reply in a 2022 forum thread",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-private-effort",
+      "text": "Under Distribution, turn on the toggle in the Enable sharing section. Then copy the Authorization URL and send it to users. The authorize URL needs prompt=consent, audience=api.atlassian.com, response_type=code and a state value.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "`prompt`: (*required*) Set to `consent` so that the screen prompting the user to grant access will display."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-private-wait",
+       "text": "No wait is stated for enabling sharing. It is a toggle in the console.",
+       "tag": "I",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-06",
+         "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-private-cost-oneoff",
+       "text": "No fee for enabling sharing is stated in the sources. Cost is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "hard",
+     "difficultyReason": "Hard: review required (review assumed: not confirmed) and wait not published, 2 off-console prerequisites.",
+     "facts": {
+      "reviewRequired": "unknown",
+      "reviewKind": "listing",
+      "securityAssessment": "unknown",
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-private-prereq-privacy"
+       },
+       {
+        "kind": "off_console",
+        "claimId": "v-public-prereq-testinstance"
+       }
+      ],
+      "endUserWarning": true,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-public-trigger",
+       "v-public-review",
+       "v-public-effort",
+       "v-public-wait",
+       "v-public-cost-oneoff",
+       "v-private-prereq-privacy",
+       "v-public-prereq-testinstance"
+      ]
+     },
+     "trigger": {
+      "id": "v-public-trigger",
+      "text": "Approval is needed only to remove the 'not reviewed by Atlassian' warning. Users of an unapproved shared app see that warning.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+       },
+       {
+        "url": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
+        "title": "Sharing of OAuth 2.0 (3LO) app does not show warning that the app has not yet been reviewed by Atlassian",
+        "retrievedAt": "2026-12-06",
+        "quote": "You can share the app without going through the approval procedure."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-public-review",
+      "text": "To get the integration reviewed and approved, follow the Marketplace guide for listing a third-party integration. On Publish a new app, choose 'My app isn't directly installable'. A full informative listing is not needed to submit. A listing for a 3LO app is informational only.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Note, you don't need an informative Atlassian Marketplace listing to submit your integration for approval."
+       },
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "On the **Publish a new app** page, select **My app isn't directly installable** to see the following options"
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "they will appear as informational listings only, with limited Marketplace features."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-public-effort",
+      "text": "The Marketplace form asks for App Key, Version number, Build number, App file location or info URL, Name and Compatible application. A developer also reported creating a ticket on ecosystem.atlassian.net with request type 'Distribute apps using Cloud APIs'.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "App Key - the unique identifier for the Marketplace app. This value can't be altered once you set it."
+       },
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-06",
+        "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-public-wait",
+       "text": "No official review wait is stated. Reports: about one week with no acknowledgement in 2020, and a backlog apology in January 2021. A 5 to 10 business day figure applies to Marketplace listing review, and it is not confirmed for 3LO tickets. Ask in the ticket for the current turnaround.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+         "title": "List a third-party integration on the Atlassian Marketplace",
+         "retrievedAt": "2026-12-06",
+         "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+        },
+        {
+         "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+         "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+         "retrievedAt": "2026-12-06",
+         "quote": "At this point I’ve been waiting about a week (created last sunday), to see movement on this ticket."
+        },
+        {
+         "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+         "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+         "retrievedAt": "2026-12-06",
+         "quote": "we’re very sorry for the delays in processing 3LO app approvals. I’m happy to say that we’ve now cleaned up the backlog"
+        },
+        {
+         "url": "https://community.developer.atlassian.com/t/can-multiple-users-use-oauth2-0-app/50613",
+         "title": "Can Multiple users use oauth2.0 app - Jira Cloud - The Atlassian Developer Community",
+         "retrievedAt": "2026-12-06",
+         "quote": "Typically you should hear from a support member in 5 - 10 business days"
+        }
+       ],
+       "basis": "forum reports from 2020 and 2021, and a quoted Marketplace doc figure",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-public-cost-oneoff",
+       "text": "No fee for 3LO approval is stated in the sources. Cost is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Start now: Publish a privacy policy on your own domain.",
+     "S1": "Start now: Publish a privacy policy on your own domain.",
+     "S1a": "Start now: Publish a privacy policy on your own domain.",
+     "S1b": "Start now: Publish a privacy policy on your own domain.",
+     "S2": "Start now: Publish a privacy policy on your own domain.",
+     "S3": "Start now: Publish a privacy policy on your own domain.",
+     "S4": "Start now: Publish a privacy policy on your own domain.",
+     "S5": "Start now: Publish a privacy policy on your own domain.",
+     "S6": "Start now: Publish a privacy policy on your own domain.",
+     "S7": "Start now: Publish a privacy policy on your own domain.",
+     "S8": "Submit the integration and wait for review.",
+     "S9": "Answer reviewer questions.",
+     "S10": "Confirm approval and go live.",
+     "S11": "Hand to your coding agent: Connect production users and store tokens safely (guide as Markdown: /guides/jira.md).",
+     "S12": "You've reached the end of the path. See After approval for ongoing obligations."
+    },
+    "default": "Start now: Publish a privacy policy on your own domain."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": true,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio lists Jira under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-ownapp-composio",
+     "text": "Composio lists Jira under managed OAuth, so you do not need to register your own app or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-ownapp-why",
+     "text": "You need your own 3LO app if you want your own branding and client credentials. Then register the Composio callback URL as the redirect URI and set the same URL as oauth_redirect_uri in the Composio auth config.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "Enter the **Callback URL**. Set this to any URL that is accessible by the app."
+      },
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "the *redirect_uri* must match this URL."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "No cited quote says you need your own app for branding or your own client credentials; the quotes only cover the redirect URI setup."
+     }
+    },
+    {
+     "id": "v-ownapp-no-byo",
+     "text": "Atlassian says apps that collect API tokens or tell customers to create their own 3LO apps break its security requirements and acceptable use policy. It asks for one distributable 3LO app.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "Build a single, distributable 3LO app for your integration."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "read:jira-work",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-read-jira-work",
+      "text": "read:jira-work is a common scope for reading issues. The sources give no sensitivity tier for it, and a missing scope here causes authorize errors.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-authentication-forbidden-error/58579",
+        "title": "OAuth 2 Authentication, forbidden error? - Jira Cloud - The Atlassian Developer Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "I think the problem is your redirect_uri. It must be HTTPS and it must match what was provided in the developer console."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote is about the redirect_uri; no source calls read:jira-work a common scope for reading issues, and the forum only says a missing scope is a common cause of errors, not that it always causes them."
+      }
+     }
+    },
+    {
+     "scope": "offline_access",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-offline-access",
+      "text": "Add offline_access to the scope parameter to get a refresh token. The sources give no tier for it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "To get a refresh token in your initial authorization flow, add `offline_access` to the **scope** parameter of the authorization URL."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Use the narrowest scopes",
+     "tradeoff": "Fewer scopes mean fewer features, and changing scopes later forces re-consent.",
+     "claims": [
+      {
+       "id": "v-opt-narrow",
+       "text": "The scope parameter may only use scopes already added under Permissions. Changing scopes makes users who already consented re-consent. The user's own Jira permissions limit the app regardless of scopes.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-06",
+         "quote": "Only choose from the scopes that you have already added to the APIs for your app in the developer console."
+        },
+        {
+         "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-06",
+         "quote": "the permissions held by the user an app is acting for always constrain the app, regardless of the app's scopes."
+        },
+        {
+         "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-06",
+         "quote": "users who previously consented to the scopes will need to re-consent to the new scopes."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Use Composio's managed app",
+     "tradeoff": "You skip registration and review, but you do not control the app's branding or credentials.",
+     "claims": [
+      {
+       "id": "v-opt-managed",
+       "text": "Composio can provide the OAuth app that users authorize.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.composio.dev/toolkits/managed-auth",
+         "title": "Composio managed-auth directory",
+         "retrievedAt": "2026-12-06",
+         "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Use resource-level grants",
+     "tradeoff": "Consent covers only the selected sites, whereas account-level grants can cover multiple sites.",
+     "claims": [
+      {
+       "id": "v-opt-resource",
+       "text": "Resource-level grants limit consent to the site or sites the user selects on the consent screen.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-06",
+         "quote": "Resource-level grant: The user’s consent is limited to the specific site(s) they select on the consent screen."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-privacy",
+    "item": "Publish a privacy policy on your own domain",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-privacy-claim",
+      "text": "A privacy policy link on your own domain is needed for sharing and approval requests. Atlassian staff said it is mandatory for new submissions as of January 2021.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-06",
+        "quote": "A link to your privacy policy hosted on your own domain - Your account ID"
+       },
+       {
+        "url": "https://community.developer.atlassian.com/t/can-multiple-users-use-oauth2-0-app/50613",
+        "title": "Can Multiple users use oauth2.0 app - Jira Cloud - The Atlassian Developer Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "If your SaaS application is the client, then you can use the privacy policy of the whole product."
+       }
+      ],
+      "basis": "Atlassian staff reply in a January 2021 forum thread",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-testinstance",
+    "item": "Prepare a test instance for Atlassian reviewers",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-testinstance-claim",
+      "text": "Reviewers need access to a test instance of your software. Providing it up front speeds review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-ticket",
+    "item": "Submit the distribution approval request early if you want no warning",
+    "owner": "developer",
+    "leadTime": {
+     "id": "v-start-ticket-lead",
+     "text": "No official wait is stated. Forum reports describe about a week with no reply in 2020 and a backlog in 2021.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+       "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+       "retrievedAt": "2026-12-06",
+       "quote": "At this point I’ve been waiting about a week (created last sunday), to see movement on this ticket."
+      },
+      {
+       "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+       "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+       "retrievedAt": "2026-12-06",
+       "quote": "we’re very sorry for the delays in processing 3LO app approvals. I’m happy to say that we’ve now cleaned up the backlog"
+      }
+     ],
+     "basis": "forum reports from 2020 and 2021",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "v-start-ticket-claim",
+      "text": "The request goes through the Marketplace third-party integration guide, and a developer reported using a ticket on ecosystem.atlassian.net.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Note, you don't need an informative Atlassian Marketplace listing to submit your integration for approval."
+       },
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-06",
+        "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-private-prereq-privacy",
+    "item": "Host a privacy policy on your own domain",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-private-prereq-privacy",
+      "text": "A privacy policy URL is needed when you enable sharing. A SaaS client may use its product-wide privacy policy.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/can-multiple-users-use-oauth2-0-app/50613",
+        "title": "Can Multiple users use oauth2.0 app - Jira Cloud - The Atlassian Developer Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "If your SaaS application is the client, then you can use the privacy policy of the whole product."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-public-prereq-testinstance",
+    "item": "Provide a test instance of your software",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-public-prereq-testinstance",
+      "text": "Atlassian reviewers need access to a test instance of your software to run through setup. Providing it up front speeds review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-create-app",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Create the OAuth 2.0 integration in the developer console",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-create-app-menu",
+      "text": "In the developer console, select the Create dropdown and choose OAuth 2.0 integration to create a 3LO app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "select the **Create** dropdown and choose **OAuth 2.0 integration** to create an OAuth 2.0 (3LO) app."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-grant",
+      "text": "Enter an app name and choose the OAuth 2.0 (3LO) grant type: account-level or resource-level.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Enter an app name and choose the **OAuth 2.0 (3LO) grant type** for your app."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-grant-scope",
+      "text": "A resource-level grant limits consent to the site or sites the user selects on the consent screen. Account-level grants can cover multiple sites.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Resource-level grant: The user’s consent is limited to the specific site(s) they select on the consent screen."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-single",
+      "text": "Atlassian says to build one distributable 3LO app for your integration. Apps that collect API tokens or tell customers to create their own 3LO apps break its security requirements and acceptable use policy.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Build a single, distributable 3LO app for your integration."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-composio",
+      "text": "Composio lists Jira under managed OAuth, so you may not need to register your own app to connect users. If you register your own, follow the steps below.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-06",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+   },
+   {
+    "id": "s-callback",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Set the callback URL and register the Composio redirect URI",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-callback-console",
+      "text": "Go to Authorization in the left menu, click Configure next to OAuth 2.0 (3LO), enter the Callback URL and click Save changes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Enter the **Callback URL**. Set this to any URL that is accessible by the app."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-callback-composio",
+      "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the Callback URL in the console. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-callback-legacy",
+      "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-callback-match",
+      "text": "The redirect_uri in requests must match the configured callback URL.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "the *redirect_uri* must match this URL."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-callback-https",
+      "text": "A community answer says authorize errors often come from a redirect_uri that is not HTTPS or does not match the developer console.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-authentication-forbidden-error/58579",
+        "title": "OAuth 2 Authentication, forbidden error? - Jira Cloud - The Atlassian Developer Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "I think the problem is your redirect_uri. It must be HTTPS and it must match what was provided in the developer console."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+   },
+   {
+    "id": "s-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Add APIs and choose scopes",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-scopes-add",
+      "text": "Select Permissions in the left menu and select Add next to the API you want. Individual scopes are then added or removed with Configure.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Select **Permissions** in the left menu. Next to the API you want to add, select **Add**."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-only",
+      "text": "The scope parameter may only use scopes already added to the app's APIs. Multiple scopes are space-separated.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Only choose from the scopes that you have already added to the APIs for your app in the developer console."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-docs",
+      "text": "The scopes each operation needs are listed in the 'OAuth scopes required' field of the API docs. Operations marked 'Apps can't access this REST resource' cannot be used with 3LO.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "If the operation has the statement *Apps can't access this REST resource*, you can't use it with OAuth 2.0 (3LO)."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-user-perm",
+      "text": "The permissions of the user the app acts for always constrain the app, regardless of its scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "the permissions held by the user an app is acting for always constrain the app, regardless of the app's scopes."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-offline",
+      "text": "To get a refresh token, add offline_access to the scope parameter of the authorization URL.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "To get a refresh token in your initial authorization flow, add `offline_access` to the **scope** parameter of the authorization URL."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-reconsent",
+      "text": "Changing scopes forces users who already consented to re-consent.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "users who previously consented to the scopes will need to re-consent to the new scopes."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-missing",
+      "text": "A community answer names a missing scope such as read:jira-work in the app's permissions as a common cause of authorize errors.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-authentication-forbidden-error/58579",
+        "title": "OAuth 2 Authentication, forbidden error? - Jira Cloud - The Atlassian Developer Community",
+        "retrievedAt": "2026-12-06",
+        "quote": "I think the problem is your redirect_uri. It must be HTTPS and it must match what was provided in the developer console."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote only discusses the redirect_uri and says nothing about a missing read:jira-work scope."
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+   },
+   {
+    "id": "s-test-own",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Test the flow with your own account",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-test-private",
+      "text": "A new 3LO app is private by default: only the creator can install and use it. No review is needed for this.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-authurl",
+      "text": "The authorize URL needs prompt=consent for the consent screen to show. It also needs audience=api.atlassian.com, response_type=code and a state value.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "`prompt`: (*required*) Set to `consent` so that the screen prompting the user to grant access will display."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-flow",
+      "text": "Only the authorization code flow is supported. The implicit flow is not, so standalone mobile and JS-only apps are affected.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "OAuth 2.0 (3LO) currently supports the code grant flow only. It does not support the implicit grant flow."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-token",
+      "text": "Exchange the code by POSTing JSON to https://auth.atlassian.com/oauth/token. The response gives access_token, expires_in in seconds and scope. The page gives no fixed access-token lifetime.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "\"expires_in\": <expiry time of access_token in second>,"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-api",
+      "text": "API calls go through api.atlassian.com using a cloudid from accessible-resources, not the site domain.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Jira apps: `https://api.atlassian.com/ex/jira/{cloudid}/{api}`"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-pkce",
+      "text": "The discovery document lists the PKCE method S256.",
+      "tag": "T-probe",
+      "sources": [
+       {
+        "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+        "title": "Probe of auth.atlassian.com",
+        "retrievedAt": "2026-12-06",
+        "quote": "{\"authorization_endpoint\":\"https://auth.atlassian.com/authorize\",\"claims_supported\":[\"aud\",\"auth_time\",\"created_at\",\"email\",\"email_verified\",\"exp\",\"family_name\",\"given_name\",\"iat\",\"identities\",\"iss\",\"name\",\"nickname\",\"phone_number\",\"picture\",\"sub\"],\"code_challenge_methods_support"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+   },
+   {
+    "id": "s-share",
+    "stage": "private",
+    "journeyState": "S7",
+    "title": "Enable sharing for known pilot users",
+    "owner": "developer",
+    "checklist": [
+     {
+      "item": "Privacy policy URL",
+      "claim": {
+       "id": "s-share-privacy-check",
+       "text": "A privacy policy URL is needed when you enable sharing. A SaaS client may use its product-wide privacy policy.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://community.developer.atlassian.com/t/can-multiple-users-use-oauth2-0-app/50613",
+         "title": "Can Multiple users use oauth2.0 app - Jira Cloud - The Atlassian Developer Community",
+         "retrievedAt": "2026-12-06",
+         "quote": "If your SaaS application is the client, then you can use the privacy policy of the whole product."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-share-toggle",
+      "text": "Under Distribution, turn on the toggle in the Enable sharing section. Then copy the Authorization URL and send it to users.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-share-need",
+      "text": "Testers other than the owner need sharing enabled. No tester allow-list or user cap was found on the page.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "If you want to distribute your app to other users, you must enable sharing."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-share-fail",
+      "text": "A private app fails for any Atlassian user other than its creator until sharing is enabled.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-06",
+        "quote": "When I test this with a user who did not create the app, I am seeing a failure."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-share-noapproval",
+      "text": "Per Atlassian staff in 2022, you can share a 3LO app without Marketplace approval by giving users the authorization link. Approval is needed only to avoid the 'not reviewed' warning.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
+        "title": "Sharing of OAuth 2.0 (3LO) app does not show warning that the app has not yet been reviewed by Atlassian",
+        "retrievedAt": "2026-12-06",
+        "quote": "You can share the app without going through the approval procedure."
+       }
+      ],
+      "basis": "Atlassian staff reply on the community forum, 2022",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-share-notlisted",
+      "text": "Sharing a 3LO app does not list it on the Marketplace.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "they will appear as informational listings only, with limited Marketplace features."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+   },
+   {
+    "id": "s-prepare",
+    "stage": "public",
+    "journeyState": "S7",
+    "title": "Prepare the approval submission",
+    "owner": "developer",
+    "environment": "prod",
+    "checklist": [
+     {
+      "item": "Callback URL",
+      "claim": {
+       "id": "s-prep-cb",
+       "text": "The ticket developer first supplied a callback URL.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+         "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+         "retrievedAt": "2026-12-06",
+         "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Vendor name",
+      "claim": {
+       "id": "s-prep-vendor",
+       "text": "The ticket developer supplied a vendor name.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+         "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+         "retrievedAt": "2026-12-06",
+         "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Privacy policy on your own domain",
+      "claim": {
+       "id": "s-prep-privacy",
+       "text": "Atlassian staff said 3LO requests require a privacy policy link hosted on your own domain, mandatory for new submissions as of January 2021.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+         "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+         "retrievedAt": "2026-12-06",
+         "quote": "A link to your privacy policy hosted on your own domain - Your account ID"
+        }
+       ],
+       "basis": "Atlassian staff reply, January 2021",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Atlassian account ID",
+      "claim": {
+       "id": "s-prep-acct",
+       "text": "Atlassian staff said your account ID is mandatory for new submissions as of January 2021.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+         "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+         "retrievedAt": "2026-12-06",
+         "quote": "A link to your privacy policy hosted on your own domain - Your account ID"
+        }
+       ],
+       "basis": "Atlassian staff reply, January 2021",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Personal data storage statement",
+      "claim": {
+       "id": "s-prep-pd",
+       "text": "The ticket developer also stated whether the app stores personal data.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+         "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+         "retrievedAt": "2026-12-06",
+         "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Test instance access",
+      "claim": {
+       "id": "s-prep-test",
+       "text": "Atlassian reviewers need access to a test instance of your software to run through setup. Providing it up front speeds review.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+         "title": "List a third-party integration on the Atlassian Marketplace",
+         "retrievedAt": "2026-12-06",
+         "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-prep-listing",
+      "text": "A full informative Marketplace listing is not needed to submit a 3LO integration for approval.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Note, you don't need an informative Atlassian Marketplace listing to submit your integration for approval."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prep-form",
+      "text": "The Marketplace submission form asks for App Key, Version number, Build number, App file location or info URL, Name and Compatible application.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "App Key - the unique identifier for the Marketplace app. This value can't be altered once you set it."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prep-demo",
+      "text": "Whether a demo video or security assessment is required is unknown: no note mentions either.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+   },
+   {
+    "id": "s-submit",
+    "stage": "public",
+    "journeyState": "S8",
+    "title": "Submit the integration and wait for review",
+    "owner": "developer",
+    "estTime": {
+     "id": "s-submit-time",
+     "text": "No official review wait is stated. A developer reported waiting about a week with no acknowledgement in February 2020. A 5 to 10 business day figure applies to Marketplace listing review and may not apply to 3LO tickets.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+       "title": "List a third-party integration on the Atlassian Marketplace",
+       "retrievedAt": "2026-12-06",
+       "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+      },
+      {
+       "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+       "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+       "retrievedAt": "2026-12-06",
+       "quote": "At this point I’ve been waiting about a week (created last sunday), to see movement on this ticket."
+      },
+      {
+       "url": "https://community.developer.atlassian.com/t/can-multiple-users-use-oauth2-0-app/50613",
+       "title": "Can Multiple users use oauth2.0 app - Jira Cloud - The Atlassian Developer Community",
+       "retrievedAt": "2026-12-06",
+       "quote": "Typically you should hear from a support member in 5 - 10 business days"
+      }
+     ],
+     "basis": "one 2020 forum report and a forum quote of the Marketplace submission doc",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-submit-path",
+      "text": "On the Marketplace Publish a new app page, select My app isn't directly installable to submit a third-party integration.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "On the **Publish a new app** page, select **My app isn't directly installable** to see the following options"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-submit-ticket",
+      "text": "One developer created a ticket at ecosystem.atlassian.net with request type 'Distribute apps using Cloud APIs'.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-06",
+        "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-submit-backlog",
+      "text": "In January 2021 an Atlassian staff member apologised for delays in 3LO approvals and said the backlog was cleared. No fixed turnaround was given.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-06",
+        "quote": "we’re very sorry for the delays in processing 3LO app approvals. I’m happy to say that we’ve now cleaned up the backlog"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-submit-fifo",
+      "text": "A reply in 2020 said tickets are handled first-in-first-out.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-06",
+        "quote": "At this point I’ve been waiting about a week (created last sunday), to see movement on this ticket."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/"
+   },
+   {
+    "id": "s-questions",
+    "stage": "public",
+    "journeyState": "S9",
+    "title": "Answer reviewer questions",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-questions-test",
+      "text": "Reviewers will want access to a test instance to run through setup and configuration.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-questions-other",
+      "text": "The kinds of reviewer questions beyond that are unknown from the notes.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ]
+   },
+   {
+    "id": "s-approved",
+    "stage": "public",
+    "journeyState": "S10",
+    "title": "Confirm approval and go live",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-approved-warning",
+      "text": "Users who install an unapproved 3LO integration are warned that Atlassian has not reviewed the app. Atlassian staff said the warning is shown unless the app is approved and listed.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+       },
+       {
+        "url": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
+        "title": "Sharing of OAuth 2.0 (3LO) app does not show warning that the app has not yet been reviewed by Atlassian",
+        "retrievedAt": "2026-12-06",
+        "quote": "For 3LO apps, the listing is informational only with limited Marketplace features."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-approved-listing",
+      "text": "A Marketplace listing for a 3LO app is informational only, with limited features.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "they will appear as informational listings only, with limited Marketplace features."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "s-production",
+    "stage": "after_approval",
+    "journeyState": "S11",
+    "title": "Connect production users and store tokens safely",
+    "owner": "agent",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-prod-rotate",
+      "text": "Refresh tokens rotate. Each refresh invalidates the old refresh token, so the app must store the new one.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "| Inactivity expiry time   | 90 days    |"
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Every new refresh token returned invalidates the refresh token used to get the new access token."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prod-concurrent",
+      "text": "Refreshing the same token from concurrent workflows invalidates the older one, which looks like early expiry and returns 401.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://community.atlassian.com/forums/Jira-questions/Jira-OAuth-2-0-3LO-access-token-getting-expired-within-10/qaq-p/3140774",
+        "title": "Jira OAuth 2.0 (3LO) access token getting expired within 10 minutes (returns 401 Unauthorized)",
+        "retrievedAt": "2026-12-06",
+        "quote": "Don't refresh the same OAuth token in multiple or concurrent workflows"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only advises against concurrent refreshes; it does not say the older token is invalidated, that this looks like early expiry, or that a 401 is returned."
+      }
+     },
+     {
+      "id": "s-prod-admin",
+      "text": "Org and site admins can see who authorized the app on the Connected apps page at admin.atlassian.com. They cannot revoke a single user's grant there and can only uninstall the app.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "An admin can't revoke a user's access to an app through the Connected Apps user screen."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only says admins can't revoke a user's access through the Connected Apps user screen; it does not mention seeing who authorized, admin.atlassian.com, or that uninstalling is the only option."
+      }
+     }
+    ]
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Keep refresh tokens active and rotate them correctly",
+    "recurrence": "continuous",
+    "claims": [
+     {
+      "id": "s-after-inactivity",
+      "text": "The refresh token inactivity expiry is 90 days by default, and the reuse leeway is 10 minutes.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "| Inactivity expiry time   | 90 days    |"
+       }
+      ],
+      "basis": "Atlassian 3LO docs token table",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote gives the 90-day inactivity expiry but not the 10-minute reuse leeway."
+      }
+     },
+     {
+      "id": "s-after-invalid",
+      "text": "A failed refresh returns 403 invalid_grant. Causes are a changed password, an expired refresh token, or an unsaved rotating token.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "`403 Forbidden` with `{\"error\": \"invalid_grant\", \"error_description\": \"Unknown or invalid refresh token.\"`"
+       }
+      ],
+      "errorStrings": [
+       "403 Forbidden",
+       "invalid_grant"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote shows the 403 invalid_grant response but lists none of the stated causes."
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Re-consent after scope changes",
+    "recurrence": "whenever scopes change",
+    "claims": [
+     {
+      "id": "s-after-reconsent",
+      "text": "Users who consented to earlier scopes must re-consent to new scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "users who previously consented to the scopes will need to re-consent to the new scopes."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Uninstall before deleting the app",
+    "recurrence": "when retiring the app",
+    "claims": [
+     {
+      "id": "s-after-delete",
+      "text": "An app can only be deleted when it is not installed anywhere.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "You can only delete an app if it's not installed anywhere."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Annual assessments or re-verification",
+    "claims": [
+     {
+      "id": "s-after-unknown",
+      "text": "Any recurring re-verification or annual assessment requirement is unknown: no note states one.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "s-see-testing",
+       "text": "A private app can only be installed and used by its creator.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-06",
+         "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "s-see-private-warn",
+       "text": "Users who install an unapproved 3LO integration see a warning that Atlassian has not reviewed the app.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-06",
+         "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-see-private-bug",
+       "text": "The warning did not appear for one reporter, and Atlassian raised bug FRGE-743 for it.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
+         "title": "Sharing of OAuth 2.0 (3LO) app does not show warning that the app has not yet been reviewed by Atlassian",
+         "retrievedAt": "2026-12-06",
+         "quote": "For 3LO apps, the listing is informational only with limited Marketplace features."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The cited quote is about informational listings and says nothing about the missing warning or bug FRGE-743."
+       }
+      },
+      {
+       "id": "s-see-consent",
+       "text": "The consent screen shows when the authorize URL includes prompt=consent.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-06",
+         "quote": "`prompt`: (*required*) Set to `consent` so that the screen prompting the user to grant access will display."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "s-see-public",
+       "text": "Atlassian staff said users get the unreviewed warning unless the app is approved and listed.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
+         "title": "Sharing of OAuth 2.0 (3LO) app does not show warning that the app has not yet been reviewed by Atlassian",
+         "retrievedAt": "2026-12-06",
+         "quote": "For 3LO apps, the listing is informational only with limited Marketplace features."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The cited quote is about informational listings and does not state that users get the warning unless the app is approved and listed."
+       }
+      },
+      {
+       "id": "s-see-sites",
+       "text": "With a resource-level grant, consent is limited to the sites the user selects on the consent screen.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-06",
+         "quote": "Resource-level grant: The user’s consent is limited to the specific site(s) they select on the consent screen."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "after_approval",
+     "claims": [
+      {
+       "id": "s-see-admin",
+       "text": "Admins can see who authorized the app on the Connected apps page but can only uninstall it, not revoke one user's grant.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-06",
+         "quote": "An admin can't revoke a user's access to an app through the Connected Apps user screen."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote only says admins can't revoke a user's access via the Connected Apps user screen; seeing who authorized and uninstall-only are not in it."
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "You will be asked to sign in to Atlassian and approve access for our app to your Jira site. Until Atlassian has reviewed the app, you may see a warning that it has not been reviewed. You may be able to pick which site to grant access to. The app can only do what your own Jira permissions allow. Your Atlassian admin can see the app on the Connected apps page."
+  },
+  "blockers": [
+   {
+    "title": "Private app fails for any user other than the creator",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-private-default",
+     "text": "A new 3LO app is private by default, so only its creator can install and use it. Other users must wait until sharing is enabled.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it."
+      },
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "If you want to distribute your app to other users, you must enable sharing."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-enable-sharing",
+      "text": "To let other users install it, turn on the toggle in the Enable sharing section under Distribution, then copy the Authorization URL and send it to users.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only mentions the Enable sharing toggle; the Distribution location and copying and sending the Authorization URL are not in it."
+      }
+     },
+     {
+      "id": "b-second-account-fail",
+      "text": "One developer saw a failure when testing with a second Atlassian account that did not create the app, before sharing was enabled.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-06",
+        "quote": "When I test this with a user who did not create the app, I am seeing a failure."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote reports a failure for a non-creator user but does not say this happened before sharing was enabled."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Users see a not-reviewed warning",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-unreviewed-warning",
+     "text": "Users who try to install an unapproved 3LO integration are warned that the app has not yet been reviewed by Atlassian.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-share-without-approval",
+      "text": "Per Atlassian staff in 2022, you can share a 3LO app without approval by giving users the authorization link. Approval is needed only to avoid the warning.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
+        "title": "Sharing of OAuth 2.0 (3LO) app does not show warning that the app has not yet been reviewed by Atlassian",
+        "retrievedAt": "2026-12-06",
+        "quote": "You can share the app without going through the approval procedure."
+       }
+      ],
+      "basis": "Atlassian staff post from 2022",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says the app can be shared without approval but does not mention the authorization link or that approval is needed only to avoid the warning."
+      }
+     },
+     {
+      "id": "b-submit-review",
+      "text": "To get approval, follow the Marketplace guide for listing a third-party integration. On the Publish a new app page, choose 'My app isn't directly installable'. A full informative listing is not needed to submit.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Note, you don't need an informative Atlassian Marketplace listing to submit your integration for approval."
+       },
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "On the **Publish a new app** page, select **My app isn't directly installable** to see the following options"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-review-prereqs",
+      "text": "The Marketplace submission form asks for App Key, Version number, Build number, App file location or info URL, Name and Compatible application. Reviewers need access to a test instance of your software.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "App Key - the unique identifier for the Marketplace app. This value can't be altered once you set it."
+       },
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes cover App Key and test-instance access but not the other listed form fields."
+      }
+     },
+     {
+      "id": "b-ticket-details",
+      "text": "Reported: the sharing ticket is created on ecosystem.atlassian.net with request type 'Distribute apps using Cloud APIs'. Staff said a privacy policy link on your own domain and your account ID were mandatory for new submissions as of Jan 2021.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-06",
+        "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+       },
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-06",
+        "quote": "A link to your privacy policy hosted on your own domain - Your account ID"
+       }
+      ],
+      "basis": "community thread with Atlassian staff reply, Jan 2021",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes give the ticket location and the privacy policy and account ID items but do not say these were mandatory or date them to Jan 2021."
+      }
+     },
+     {
+      "id": "b-wait-reports",
+      "text": "No official review wait is stated. One developer reported waiting about a week with no acknowledgement in Feb 2020. In Jan 2021 staff apologised for delays and said the backlog was cleared.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-06",
+        "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+       },
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-06",
+        "quote": "At this point I’ve been waiting about a week (created last sunday), to see movement on this ticket."
+       },
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-06",
+        "quote": "we’re very sorry for the delays in processing 3LO app approvals. I’m happy to say that we’ve now cleaned up the backlog"
+       }
+      ],
+      "basis": "community thread reports from Feb 2020 and Jan 2021",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-warning-not-shown",
+      "text": "One reporter did not see the unreviewed warning on a shared app, and Atlassian raised bug FRGE-743 for it.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
+        "title": "Sharing of OAuth 2.0 (3LO) app does not show warning that the app has not yet been reviewed by Atlassian",
+        "retrievedAt": "2026-12-06",
+        "quote": "For 3LO apps, the listing is informational only with limited Marketplace features."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote is about informational listings and says nothing about the missing warning or bug FRGE-743."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Authorize request fails on redirect or scope",
+    "journeyState": "S6",
+    "cause": {
+     "id": "b-authorize-errors",
+     "text": "A community answer says authorize errors often come from a redirect_uri that is not HTTPS or does not match the developer console. The other common cause is a missing scope such as read:jira-work in the app's permissions.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://community.developer.atlassian.com/t/oauth-2-authentication-forbidden-error/58579",
+       "title": "OAuth 2 Authentication, forbidden error? - Jira Cloud - The Atlassian Developer Community",
+       "retrievedAt": "2026-12-06",
+       "quote": "I think the problem is your redirect_uri. It must be HTTPS and it must match what was provided in the developer console."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote covers the HTTPS and matching redirect_uri cause but not the missing-scope cause such as read:jira-work."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-match-callback",
+      "text": "Set the Callback URL under Authorization, Configure next to OAuth 2.0 (3LO), and use exactly that URL as redirect_uri in requests.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Enter the **Callback URL**. Set this to any URL that is accessible by the app."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "the *redirect_uri* must match this URL."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes support entering a Callback URL that redirect_uri must match, but not the Authorization > Configure next to OAuth 2.0 (3LO) navigation."
+      }
+     },
+     {
+      "id": "b-scope-added",
+      "text": "The scope parameter may only use scopes already added to the app under Permissions. Add the API with Add, then add scopes with Configure.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Select **Permissions** in the left menu. Next to the API you want to add, select **Add**."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Only choose from the scopes that you have already added to the APIs for your app in the developer console."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes support adding the API with Add and using only added scopes, but not adding scopes with Configure."
+      }
+     },
+     {
+      "id": "b-authorize-params",
+      "text": "The authorize URL needs prompt=consent, audience=api.atlassian.com, response_type=code and a state value.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "`prompt`: (*required*) Set to `consent` so that the screen prompting the user to grant access will display."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only covers prompt=consent, not audience, response_type or state."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Refresh token rejected",
+    "journeyState": "S10",
+    "cause": {
+     "id": "b-invalid-grant",
+     "text": "A failed refresh returns 403 invalid_grant with 'Unknown or invalid refresh token.' Causes listed are a changed password, an expired refresh token, or a new rotating token that was not saved.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "`403 Forbidden` with `{\"error\": \"invalid_grant\", \"error_description\": \"Unknown or invalid refresh token.\"`"
+      }
+     ],
+     "errorStrings": [
+      "403 Forbidden",
+      "invalid_grant",
+      "Unknown or invalid refresh token."
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote shows the 403 invalid_grant response but lists none of the stated causes."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-offline-access",
+      "text": "Add offline_access to the scope parameter of the authorization URL to get a refresh token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "To get a refresh token in your initial authorization flow, add `offline_access` to the **scope** parameter of the authorization URL."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-store-new-refresh",
+      "text": "Each new refresh token invalidates the one used to get it, so store the new one every time. The inactivity expiry is 90 days by default and the reuse leeway is 10 minutes.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "| Inactivity expiry time   | 90 days    |"
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Every new refresh token returned invalidates the refresh token used to get the new access token."
+       }
+      ],
+      "basis": "Atlassian 3LO docs token table",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes support rotation and the 90-day inactivity expiry but not the 10-minute reuse leeway."
+      }
+     },
+     {
+      "id": "b-no-concurrent-refresh",
+      "text": "Reported: refreshing the same token from concurrent workflows invalidates the older one, which looks like early expiry and returns 401.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://community.atlassian.com/forums/Jira-questions/Jira-OAuth-2-0-3LO-access-token-getting-expired-within-10/qaq-p/3140774",
+        "title": "Jira OAuth 2.0 (3LO) access token getting expired within 10 minutes (returns 401 Unauthorized)",
+        "retrievedAt": "2026-12-06",
+        "quote": "Don't refresh the same OAuth token in multiple or concurrent workflows"
+       }
+      ],
+      "errorStrings": [
+       "401"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only advises against concurrent refreshes; it does not say the older token is invalidated or that a 401 is returned."
+      }
+     },
+     {
+      "id": "b-reconsent",
+      "text": "If the user's grant is no longer valid, the user must authorize again. Changing scopes also forces users who already consented to re-consent.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "users who previously consented to the scopes will need to re-consent to the new scopes."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "`403 Forbidden` with `{\"error\": \"invalid_grant\", \"error_description\": \"Unknown or invalid refresh token.\"`"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The inference that users must authorize again after an invalid grant is stated with certainty rather than as likely, and the quotes do not state it directly."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Implicit flow or standalone client not supported",
+    "journeyState": "S6",
+    "cause": {
+     "id": "b-code-only",
+     "text": "OAuth 2.0 (3LO) supports the code grant flow only, not the implicit grant flow.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "OAuth 2.0 (3LO) currently supports the code grant flow only. It does not support the implicit grant flow."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-backend-exchange",
+      "text": "Standalone mobile and JS-only apps are likely affected. Exchange the code on a server by POSTing JSON to https://auth.atlassian.com/oauth/token.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "OAuth 2.0 (3LO) currently supports the code grant flow only. It does not support the implicit grant flow."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "\"expires_in\": <expiry time of access_token in second>,"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quotes support no implicit flow and an expires_in field, but not the token endpoint URL, the JSON POST or the server-side exchange."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Customers told to create their own 3LO app",
+    "journeyState": "S2",
+    "cause": {
+     "id": "b-own-app-policy",
+     "text": "Atlassian says apps that collect API tokens or tell customers to create their own 3LO apps break its security requirements and acceptable use policy.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "Build a single, distributable 3LO app for your integration."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote only says to build a single distributable app; it says nothing about collecting API tokens or breaking the security requirements or acceptable use policy."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-single-app",
+      "text": "Build a single, distributable 3LO app for your integration.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "Build a single, distributable 3LO app for your integration."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "App cannot be deleted while installed",
+    "journeyState": "S12",
+    "cause": {
+     "id": "b-delete-installed",
+     "text": "An app can only be deleted if it is not installed anywhere.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "You can only delete an app if it's not installed anywhere."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-admin-uninstall",
+      "text": "Admins cannot revoke a single user's grant on the Connected apps page and can only uninstall the app.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-06",
+        "quote": "An admin can't revoke a user's access to an app through the Connected Apps user screen."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says admins can't revoke a user's access on the Connected Apps screen, but not that uninstalling is their only option."
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-no-gate",
+     "text": "The notes describe no required tenant-wide admin approval or allow-list step for a shared 3LO app. Users consent on the consent screen.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "Resource-level grant: The user’s consent is limited to the specific site(s) they select on the consent screen."
+      },
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+      },
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quotes cannot establish that no admin approval step exists, and the claim states this absence as fact rather than as likely."
+     }
+    },
+    {
+     "id": "b-admin-visibility",
+     "text": "Org and site admins can see who authorized the app on the Connected apps page at admin.atlassian.com.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "An admin can't revoke a user's access to an app through the Connected Apps user screen."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote does not say admins can see who authorized the app or mention admin.atlassian.com."
+     }
+    },
+    {
+     "id": "b-admin-uninstall-only",
+     "text": "Admins can't revoke a single user's grant there and can only uninstall the app.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "An admin can't revoke a user's access to an app through the Connected Apps user screen."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote supports that admins can't revoke a user's access there, but not that they can only uninstall the app."
+     }
+    }
+   ],
+   "note": ""
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "Composio lists Jira under managed OAuth, so it can provide the OAuth app your users authorize. You don't need to register your own or supply a client ID and secret to connect users.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote says Composio can provide the OAuth app for a toolkit, but it does not say Jira is listed under managed OAuth."
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "If you use your own OAuth app, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the Callback URL in the Atlassian developer console and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "Enter the **Callback URL**. Set this to any URL that is accessible by the app."
+      },
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "the *redirect_uri* must match this URL."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-legacy",
+     "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Don't rely on a default that differs from what you registered.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote does not mention the legacy v1 callback or any toolkit defaults."
+     }
+    },
+    {
+     "id": "b-composio-own-app-policy",
+     "text": "Using your own app means a single 3LO app you share with your users, not asking each customer to create one.",
+     "tag": "I",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-06",
+       "quote": "Build a single, distributable 3LO app for your integration."
+      },
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [
+    {
+     "topic": "Whether users see the not-reviewed warning on a shared unapproved app",
+     "claims": [
+      "b-unreviewed-warning",
+      "b-warning-not-shown"
+     ]
+    }
+   ],
+   "corrections": [],
+   "unknowns": [
+    {
+     "topic": "Official review turnaround for 3LO sharing approval",
+     "howToFindOut": "Ask on the ecosystem.atlassian.net ticket or the Atlassian developer community. The notes give only old reports and a Marketplace figure of unclear scope."
+    },
+    {
+     "topic": "Whether the 5 to 10 business day Marketplace support figure applies to 3LO approvals",
+     "howToFindOut": "Read the Marketplace submission doc directly or ask Atlassian support in the ticket."
+    },
+    {
+     "topic": "Fixed access token lifetime",
+     "howToFindOut": "Read the expires_in value in the token response, since the docs page gives no fixed lifetime."
+    },
+    {
+     "topic": "Cost of 3LO approval or Marketplace submission",
+     "howToFindOut": "Check the Marketplace documentation and developer console. No note states a cost."
+    },
+    {
+     "topic": "Tester or user cap for shared apps",
+     "howToFindOut": "Ask Atlassian developer support. The notes found no tester allow-list or user cap."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "errors",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "tokens",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "prerequisites",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "cost",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "probes": [
+  {
+   "url": "https://developer.atlassian.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:33:07.276Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://developer.atlassian.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-06T07:33:08.184Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://support.atlassian.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:33:08.507Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://support.atlassian.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-06T07:33:11.867Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:33:13.835Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://auth.atlassian.com/authorize; 14 scopes listed; PKCE methods: S256."
+  },
+  {
+   "url": "https://auth.atlassian.com/authorize?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
+   "at": "2026-12-06T07:33:14.184Z",
+   "status": 202,
+   "summary": "Probe inconclusive: authorize endpoint returned HTTP 202."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-06T07:34:52.587Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 10205,
+   "probes": 7213,
+   "research": 38484,
+   "draft": 37393,
+   "selfcheck": 29404
+  },
+  "tokens": {
+   "input": 288441,
+   "output": 35499
+  },
+  "sourcesRead": 58,
+  "partial": false
+ }
+}

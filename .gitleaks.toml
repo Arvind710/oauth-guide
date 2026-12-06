@@ -5,10 +5,14 @@
 # docs.github.com; they are not credentials, and later commits scrub them
 # (scripts/lib-recording.ts scrubTokens). .gitleaksignore pins those findings
 # by commit, which breaks when commits are rebased, so the file is excluded by
-# path instead. No other path is excluded.
+# path instead. The evaluation reports also name the answer key's git commit
+# (a 40-hex SHA on a line saying "key commit"), which the generic rule reads
+# as an API key; only that line shape is allowed.
 [extend]
 useDefault = true
 
 [allowlist]
-description = "Recorded GitHub run quoting documented example tokens"
+description = "Recorded GitHub run quoting documented example tokens; the answer-key commit SHA in evaluation reports"
 paths = ['''^tests/fixtures/runs/github\.json$''']
+regexTarget = "line"
+regexes = ['''(?i)(keyCommit|answer key commit)["`:\s]+[0-9a-f]{40}["`]''']

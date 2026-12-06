@@ -371,6 +371,22 @@ Deviations: one-click Cursor / VS Code install links replaced by copyable config
 
 **Human:** review the verification table, especially corrections.
 
+**Outcome (2026-12-06).** Done except a manual dispatch of `health.yml` (runs after merge). Spend **$12.08 against ~$7.40 (+63%)**. Runs cost ~$0.75 per app against $0.45 planned; the maintainer approved the overrun before the held-out run. Total $21.19 of $25.
+
+| Check | Result |
+|---|---|
+| Held-out gates ([report](eval-results/2026-12-06-heldout.md)) | LE-1 **7/8**, LE-3 median 114 s, LE-4–6 met. **LE-2 missed: 1** invented number (Xero). Diagnosed and fixed per eval.md §4.6; no second run (budget). |
+| Held-out judged | LE-7 19/22 (target 20; three hedged "unknown" where the key says No), LE-8 0, LE-9 83 %. |
+| Development set ([report](eval-results/2026-12-06-dev.md)) | Automatic gates met; LE-2 1 (Spotify "10-day", found by hand). |
+| Verification ([verification.md](verification.md)) | VS-2 0 (gate met); VS-1 5; VS-4 89 % (target 95 %, missed). 66 library corrections. Shopify rewrote its authorization docs after the guide was written. |
+| Copilot ([report](eval-results/2026-12-06-copilot.md)) | CG-1 5/8 strict (rubric listed one copy of repeated facts), 8/8 judged; CG-2 4/4; CG-3 2/3. |
+
+Deviations:
+- Added `pnpm check-quotes` (re-fetches every cited quote) for the sibling checks and the health job; it found the Shopify and vendor-blog drift.
+- The self-check now ends with a code pass on numbers (`hedgeUnsupportedNumbers`): re-quote from a note on a cited page, else hedge. The quantity detector reads hyphenated and spelled-out numbers.
+- The pipeline returns the guide as drafted for LE-13; the dev run's before/after counts predate this and are marked invalid.
+- `review-library` keeps every review note and never moves `lastChecked` back.
+
 ### M9 · Hardening and submission (1.5 h, ~$4.50)
 
 **Tasks**
