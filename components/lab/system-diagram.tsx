@@ -7,16 +7,15 @@ import { cn } from "cn";
 import { fmtDays, fmtMinutes, stepsFor, summarize, type Answers } from "@/lib/lab/path";
 import { OWNERS, type LabGuide, type LabOwner, type LabStep } from "@/lib/schema/guide-v2";
 import { useLab } from "./lab-context";
+import { PhaseChart } from "./phase-chart";
 import { OWNER, ownerLabel } from "./owner";
 
 const EFFORT_DOTS = { none: 0, low: 1, medium: 2, high: 3 } as const;
-/** Working minutes per day, to put hands-on time and waiting on one calendar axis. */
-const WORKDAY_MIN = 6 * 60;
 
 /**
  * The whole path at a glance (NewP idea 4): totals for the chosen path, a
- * swimlane of every step by who does it, and a calendar bar showing where the
- * time goes. Selecting a node shows its time, effort and blockers; "Go to
+ * swimlane of every step by who does it, and a phase chart showing where the
+ * time goes (phase-chart.tsx). Selecting a node shows its time, effort and blockers; "Go to
  * step" jumps to it in the timeline. Everything is computed from the steps.
  */
 export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Answers }) {
@@ -26,24 +25,6 @@ export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Answ
   const all = phases.flatMap((p) => p.steps);
   const card = useStepCards();
   const number = new Map(all.map((s, i) => [s.id, i + 1]));
-
-  const span = phases.flatMap((p, i) => {
-    const active = p.steps.reduce<[number, number]>(
-      (a, s) => [a[0] + s.time.activeMin[0], a[1] + s.time.activeMin[1]],
-      [0, 0],
-    );
-    const wait = p.steps.reduce<[number, number]>(
-      (a, s) => [a[0] + (s.time.waitDays?.[0] ?? 0), a[1] + (s.time.waitDays?.[1] ?? 0)],
-      [0, 0],
-    );
-    return [
-      { id: p.id, n: i + 1, kind: p.kind, title: p.title, active, wait, days: active[1] / WORKDAY_MIN + wait[1] },
-    ];
-  });
-  const totalDays = span.reduce((n, s) => n + s.days, 0) || 1;
-  // A "start now" phase runs alongside the phases up to launch: name them from the guide, not a fixed range.
-  const main = span.filter((s) => s.kind === "core" || s.kind === "launch").map((s) => s.n);
-  const alongside = main.length > 1 ? `${main[0]}–${main.at(-1)}` : String(main[0] ?? "");
 
   return (
     <section aria-labelledby="diagram-h" className="space-y-5">
@@ -56,55 +37,7 @@ export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Answ
         </p>
       </div>
 
-      <div>
-        <p className="mb-1.5 text-sm font-medium">Where the time goes, from start to running in production</p>
-        <div
-          className="flex h-9 w-full overflow-hidden rounded-md border"
-          role="img"
-          aria-label={span
-            .map((s) => `${s.title}: ${fmtMinutes(s.active)} work, ${fmtDays(s.wait)} waiting`)
-            .join("; ")}
-        >
-          {span.map((s, i) => (
-            <div
-              key={s.id}
-              style={{ flexGrow: Math.max(s.days / totalDays, 0.05) }}
-              className={cn(
-                "flex min-w-0 basis-0 items-center justify-center border-r px-1 text-[11px] font-semibold last:border-r-0",
-                s.kind === "ongoing"
-                  ? "border-l-2 border-l-foreground/40 bg-[repeating-linear-gradient(45deg,transparent,transparent_4px,var(--color-muted)_4px,var(--color-muted)_8px)]"
-                  : s.wait[1] > 0
-                    ? "bg-sky-200 text-sky-950 dark:bg-sky-900 dark:text-sky-50"
-                    : i % 2
-                      ? "bg-muted"
-                      : "bg-muted/60",
-              )}
-              title={`${s.title}: ${fmtMinutes(s.active)} work, ${fmtDays(s.wait)} waiting`}
-            >
-              {s.n}
-              {s.kind === "ongoing" && <span className="ml-1 font-normal">after launch</span>}
-            </div>
-          ))}
-        </div>
-        <ol className="mt-2 grid gap-x-4 gap-y-0.5 text-xs sm:grid-cols-2">
-          {span.map((s) => (
-            <li key={s.id}>
-              <span className="font-semibold">{s.n}.</span> {s.title}: {fmtMinutes(s.active)} work
-              {s.wait[1] > 0 && (
-                <span className="font-medium text-sky-800 dark:text-sky-300">, {fmtDays(s.wait)} waiting</span>
-              )}
-              {s.kind === "parallel" && alongside && (
-                <span className="text-muted-foreground"> (alongside {alongside})</span>
-              )}
-              {s.kind === "ongoing" && <span className="text-muted-foreground"> (after launch, recurring)</span>}
-            </li>
-          ))}
-        </ol>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Widths use the upper estimates, counting a working day as 6 hours. Blue is waiting on someone else; striped is
-          upkeep after launch.
-        </p>
-      </div>
+      <PhaseChart guide={guide} choice={choice} />
 
       <Legend owners={lanes} provider={guide.provider} />
       <div className="overflow-x-auto rounded-lg border">
