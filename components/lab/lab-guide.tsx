@@ -17,12 +17,12 @@ import { Timeline } from "./timeline";
  * details → where you are → every step. State lives in LabProvider.
  */
 export function LabGuideView() {
-  const { guide, choice, setChoice } = useLab();
+  const { guide, choice, setChoice, answered } = useLab();
 
   return (
     <div className="space-y-10">
       <div id="path" className="scroll-mt-20">
-        <PathPicker guide={guide} choice={choice} onChoice={setChoice} />
+        <PathPicker guide={guide} choice={choice} onChoice={setChoice} answered={answered} />
       </div>
 
       <div id="glance" className="scroll-mt-20">
@@ -100,15 +100,40 @@ function HaveReady() {
 }
 
 /**
- * The developer's app details, typed once and used everywhere. Open while
- * they are still the examples; once changed, folded to one line so the
- * steps move up.
+ * The developer's app details, typed once and used everywhere. Folded to one
+ * line (marked "examples" until changed) with Edit, so the steps move up.
  */
 function AppDetails() {
   const { guide, inputs, setInputs } = useLab();
   const [editing, setEditing] = useState(false);
   const isExample = guide.fields.every((f) => inputs[f.id] === f.default);
-  const open = editing || isExample;
+  if (!editing)
+    return (
+      <section id="details" aria-labelledby="inputs-h" className="scroll-mt-20 rounded-lg border px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="min-w-0 flex-1 truncate text-sm">
+            <span id="inputs-h" className="font-semibold">
+              Your app&apos;s details:
+            </span>{" "}
+            {isExample && (
+              <span className="mr-1 rounded bg-amber-100 px-1 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+                examples
+              </span>
+            )}
+            <span className="font-mono text-xs text-muted-foreground">
+              {guide.fields
+                .filter((f) => !f.wide)
+                .map((f) => inputs[f.id])
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+          </p>
+          <Button type="button" variant="outline" size="sm" onClick={() => setEditing(true)} aria-expanded={false}>
+            <Pencil aria-hidden="true" /> {isExample ? "Add yours" : "Edit"}
+          </Button>
+        </div>
+      </section>
+    );
   return (
     <section id="details" aria-labelledby="inputs-h" className="scroll-mt-20 rounded-lg border p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -121,47 +146,22 @@ function AppDetails() {
             Nothing leaves this browser.
           </p>
         </div>
-        {!isExample && (
-          <Button type="button" variant="outline" size="sm" onClick={() => setEditing(!editing)} aria-expanded={open}>
-            {editing ? (
-              "Done"
-            ) : (
-              <>
-                <Pencil aria-hidden="true" /> Edit
-              </>
-            )}
-          </Button>
-        )}
+        <Button type="button" size="sm" onClick={() => setEditing(false)} aria-expanded>
+          Done
+        </Button>
       </div>
-      {open ? (
-        <>
-          {isExample && (
-            <p className="mt-3 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
-              These are examples. Replace them with your app&apos;s details and everything below updates.
-            </p>
-          )}
-          <div className="mt-3 grid gap-3 sm:grid-cols-2" onFocus={() => setEditing(true)}>
-            {guide.fields.map((f) => (
-              <div key={f.id} className={f.wide ? "sm:col-span-2" : undefined}>
-                <Field
-                  label={f.label}
-                  value={inputs[f.id] ?? ""}
-                  placeholder={f.placeholder}
-                  onChange={(v) => setInputs({ ...inputs, [f.id]: v })}
-                />
-              </div>
-            ))}
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        {guide.fields.map((f) => (
+          <div key={f.id} className={f.wide ? "sm:col-span-2" : undefined}>
+            <Field
+              label={f.label}
+              value={inputs[f.id] ?? ""}
+              placeholder={f.placeholder}
+              onChange={(v) => setInputs({ ...inputs, [f.id]: v })}
+            />
           </div>
-        </>
-      ) : (
-        <p className="mt-2 truncate font-mono text-xs text-muted-foreground">
-          {guide.fields
-            .filter((f) => !f.wide)
-            .map((f) => inputs[f.id])
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-      )}
+        ))}
+      </div>
     </section>
   );
 }

@@ -15,7 +15,16 @@ const STATUS: Record<Exclude<Claim["check"]["status"], "confirmed">, { label: st
  * <details>, so they work without JavaScript and with the keyboard; each link
  * opens the source at the quoted words (lib/text-fragment.ts).
  */
-export function ClaimText({ claim, as: Tag = "span" }: { claim: Claim; as?: "span" | "p" | "div" }) {
+export function ClaimText({
+  claim,
+  as: Tag = "span",
+  sourceChangedOn,
+}: {
+  claim: Claim;
+  as?: "span" | "p" | "div";
+  /** Set when the weekly source check found the quote gone from its page (lib/health/quotes.ts). */
+  sourceChangedOn?: string;
+}) {
   const status = claim.check.status === "confirmed" ? null : STATUS[claim.check.status];
   return (
     <Tag
@@ -29,6 +38,14 @@ export function ClaimText({ claim, as: Tag = "span" }: { claim: Claim; as?: "spa
         <span className={`ml-1.5 text-xs ${status.className}`}>
           ({status.label}
           {claim.check.note ? `: ${claim.check.note}` : ""})
+        </span>
+      )}
+      {sourceChangedOn && (
+        <span
+          className="ml-1.5 rounded bg-amber-100 px-1 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200"
+          title={`On ${sourceChangedOn}, the quoted words were no longer on the source page. Check the source before relying on this.`}
+        >
+          source changed since checked
         </span>
       )}
       {claim.sources.length > 0 && (

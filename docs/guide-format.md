@@ -212,6 +212,20 @@ The run page shows the stages with their times, pages read, claims checked x of 
 | Memory | The chat survives a reload (kept in your browser), with Clear. |
 | Research it | When the guide doesn't cover a question: a short search of official docs and developer reports, self-checked, shown as "Researched, not tested" with sources; the guide itself doesn't change. |
 
+## 2l. Review round, 2026-12-07
+
+| Change | Why |
+|---|---|
+| Header shows "Ask the copilot" on guide pages; ticking Done moves to the next step; Stuck? sits beside Done; source links open at the quoted sentence (text fragments, with a start-only fallback). | Review feedback a–e. |
+| "Start here" and "Your app's details" fold to one line once answered ("Your answers: … · Change"; "Your app's details: examples · Add yours"). "Start at step 1" removed; "Continue at step N" once started. | They took a screen of space on every visit. |
+| "Your guide at a glance" (was "Your steps on one map"). The time bar includes the after-launch phase (striped), and "alongside" is computed, not fixed. | Trello's bar showed 3 of 4 phases. |
+| Key figures carry an **estimate** mark when more than half of their upper time comes from steps whose basis is "Estimate". | Most times, library included, are estimates; the figures shouldn't look measured. |
+| The copilot's step is an optional attachment ("Add a step"), set by Stuck? or chosen; questions need no step. | Like attaching a file in a chat. |
+| Home: "Tailor it" removed; the page's three questions do that job. | One place for the questions. |
+| **Exact labels (g1):** research keeps the provider's create-an-app page screen by screen (menu path, button and field labels, what appears after), verbatim. Compose may set `where` and `expect` only from the step's cited claims; code drops a path any part of which isn't in them, and an expected result with under 70 % of its words in them. | Agent guides had 2 paths in 33 actions and no expected results. |
+| **Forums (h):** pass B reads Stack Overflow, provider forums and GitHub issues for exact error strings and their fixes, from the last two years, dated in the claim and tagged R. Not used for the order of steps. | Errors are where developers get stuck; forums have the exact strings. |
+| **Source changed (f1):** the guide page asks `/api/guides/{slug}/health`; if the last check is over a week old, the server re-reads every cited page after responding and records claims whose quote is gone. Those show "source changed since checked" (and "a source has changed" on the step). Unreadable pages don't count. | Guides go stale silently; the weekly GitHub job only reported it. |
+
 ## 3. Evidence levels
 
 | Level | Steps |

@@ -1,6 +1,9 @@
 "use client";
 
+import { Pencil } from "lucide-react";
+import { useState } from "react";
 import { cn } from "cn";
+import { Button } from "@/components/ui/button";
 import { invalidReason, type Answers } from "@/lib/lab/path";
 import type { LabGuide, Question } from "@/lib/schema/guide-v2";
 
@@ -18,26 +21,74 @@ export function questionsTitle(n: number): string {
   return `${w[0].toUpperCase()}${w.slice(1)} question${n === 1 ? "" : "s"}`;
 }
 
-/** The guide's questions, as controls that drive the whole page. */
+/**
+ * The guide's questions, as controls that drive the whole page. Open on a
+ * first visit; once answered, folded to one line of answers with "Change",
+ * so the steps move up.
+ */
 export function PathPicker({
   guide,
   choice,
   onChoice,
+  answered,
 }: {
   guide: LabGuide;
   choice: Answers;
   onChoice: (a: Answers) => void;
+  answered: boolean;
 }) {
+  const [editing, setEditing] = useState<boolean | null>(null);
   const invalid = invalidReason(guide, choice);
+  const open = editing ?? (!answered || !!invalid);
   const rating = guide.rating;
   const level = rating?.levels.find((l) => l.value === choice.rating?.[0]);
   const toneOf = (value?: string) => TONE[rating?.levels.find((l) => l.value === value)?.tone ?? "low"];
   const n = guide.questions.length;
+  if (!open)
+    return (
+      <section aria-labelledby="path-h" className="rounded-lg border bg-muted/30 px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="min-w-0 text-sm">
+            <span id="path-h" className="font-semibold">
+              Your answers:
+            </span>{" "}
+            {guide.questions
+              .map((q) => {
+                const picked = q.options.filter((o) => choice[q.id]?.includes(o.value));
+                return q.kind === "multi" && picked.length > 2
+                  ? `${picked.length} ${q.id === guide.scopeQuestion || q.id === rating?.question ? "scopes" : "choices"}`
+                  : picked.map((o) => o.label).join(", ") || "none";
+              })
+              .join(" · ")}
+            {rating && level && (
+              <span className={cn("ml-2 rounded px-1.5 text-xs font-medium", TONE[level.tone])}>{level.value}</span>
+            )}
+          </p>
+          <Button type="button" size="sm" variant="outline" onClick={() => setEditing(true)} aria-expanded={false}>
+            <Pencil aria-hidden="true" /> Change
+          </Button>
+        </div>
+      </section>
+    );
   return (
     <section aria-labelledby="path-h" className="rounded-lg border bg-muted/30 p-4">
-      <h2 id="path-h" className="text-lg font-semibold">
-        Start here: {COUNT[n] ?? n} question{n === 1 ? "" : "s"} about your app
-      </h2>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <h2 id="path-h" className="text-lg font-semibold">
+          Start here: {COUNT[n] ?? n} question{n === 1 ? "" : "s"} about your app
+        </h2>
+        {!invalid && (
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => {
+              onChoice(choice); // stores the answers, kept as they are
+              setEditing(false);
+            }}
+          >
+            {answered ? "Done" : "Use these answers"}
+          </Button>
+        )}
+      </div>
       <p className="text-sm text-muted-foreground">
         Your answers decide which steps you need. The map, the times and the step list below all change to match.
       </p>

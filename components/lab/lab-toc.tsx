@@ -9,7 +9,7 @@ import { questionsTitle } from "./path-picker";
 
 const TOP = [
   { id: "path", title: "Questions" },
-  { id: "glance", title: "Your steps on one map" },
+  { id: "glance", title: "Your guide at a glance" },
   { id: "before", title: "Have these ready" },
   { id: "details", title: "Your app's details" },
 ];

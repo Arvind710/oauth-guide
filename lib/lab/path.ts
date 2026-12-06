@@ -191,16 +191,36 @@ export interface KeyFigure {
   note: string;
   /** The exact range behind a rounded value. */
   exact?: string;
+  /** Most of the time behind it is estimated, not measured or stated by a source. */
+  estimate?: boolean;
+}
+
+const isEstimate = (s: LabStep) => /^estimate/i.test(s.time.basis);
+
+/**
+ * Whether a figure rests mostly on estimates: over half of its upper-bound
+ * time (waiting days if it has any, else hands-on minutes) comes from steps
+ * whose time basis says "Estimate".
+ */
+function mostlyEstimated(steps: LabStep[], by: "wait" | "active"): boolean {
+  const amount = (s: LabStep) => (by === "wait" ? (s.time.waitDays?.[1] ?? 0) : s.time.activeMin[1]);
+  const total = steps.reduce((n, s) => n + amount(s), 0);
+  if (total === 0) return false;
+  return steps.filter(isEstimate).reduce((n, s) => n + amount(s), 0) / total > 0.5;
 }
 
 /** The three figures at the top of a guide: time to a first connection, time to launch, and the share only you can do. */
 export function keyFigures(guide: LabGuide, c: Answers): KeyFigure[] {
   const sum = summarize(guide, c);
+  const phases = stepsFor(guide, c);
+  const of = (kinds: string[]) => phases.filter((p) => kinds.includes(p.kind)).flatMap((p) => p.steps);
   const first: KeyFigure = {
     value: aboutMinutes(sum.firstConnection.activeMin),
     note: "to your first working connection",
     exact: `${fmtMinutes(sum.firstConnection.activeMin)} hands-on, no waiting`,
+    estimate: mostlyEstimated(of(["core"]), "active"),
   };
+  const launchSteps = of(["core", "parallel", "launch"]);
   const as = guide.launch.as.labels[c[guide.launch.as.question]?.[0] ?? ""] ?? "";
   const launch: KeyFigure =
     guide.launch.none && guide.launch.noneWhen && applies(guide.launch.noneWhen, c)
@@ -210,10 +230,12 @@ export function keyFigures(guide: LabGuide, c: Answers): KeyFigure[] {
             value: fmtDaysLong(sum.launch.waitDays),
             note: `to launch ${as}, mostly waiting on ${guide.provider}`,
             exact: `${fmtDays(sum.launch.waitDays)} waiting, plus ${fmtMinutes(sum.launch.activeMin)} of work`,
+            estimate: mostlyEstimated(launchSteps, "wait"),
           }
         : {
             value: fmtMinutes(sum.launch.activeMin),
             note: `to launch ${as}; no ${guide.provider} review`,
+            estimate: mostlyEstimated(launchSteps, "active"),
           };
   const you: KeyFigure = {
     value: `${sum.byOwner["you-only"]} of ${sum.steps} steps`,

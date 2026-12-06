@@ -16,7 +16,7 @@ For every step ID listed under "Steps", return one entry:
 - short: two or three words for a diagram node.
 - why: one line on why the step exists, in plain words.
 - ownerWhy: why this person or party has to do it (e.g. "needs your signature on the provider's terms"), or null.
-- actions: what to do, in order, imperative. "where" is a console path ("Settings › Developer settings › OAuth Apps") only when a claim gives it, else null. "expect" is what the developer should see when it worked, only when a claim says so, else null. Never invent button labels, menu names or URLs.
+- actions: what to do, in order, imperative, with the console's exact button and field labels in quotes when a claim or its quote gives them (Click "New OAuth App"). "where" is the console path ("Settings › Developer settings › OAuth Apps"), copied word for word from a cited claim or quote, else null. "expect" is what the developer should see when it worked ("The app page shows a Client ID"), in the source's words, only when a cited claim or quote says so, else null. Code drops any "where" or "expect" whose words aren't in the step's cited claims, so never paraphrase labels and never invent them.
 - minutesLow/minutesHigh: hands-on minutes for the step. If a claim states the time, set minutesClaimId to it. Otherwise give a modest estimate with estimateNote saying what it rests on (e.g. "a short web form"), or null for both when you can't tell.
 - claimIds: the claims the step's text rests on.
 

@@ -50,20 +50,30 @@ export function LabHeader() {
       <dl className="mt-6 grid gap-3 sm:grid-cols-3" aria-label="For your answers">
         {figures.map((f) => (
           <div key={f.note} className="rounded-lg border p-3" title={f.exact}>
-            <dt className="text-lg font-semibold tabular-nums">{f.value}</dt>
+            <dt className="flex flex-wrap items-baseline gap-x-2 text-lg font-semibold tabular-nums">
+              {f.value}
+              {f.estimate && (
+                <span
+                  className="rounded border border-dashed px-1 text-[11px] font-normal text-muted-foreground"
+                  title="Most of this time is estimated: no source states it and it wasn't measured. Each step shows its basis."
+                >
+                  estimate
+                </span>
+              )}
+            </dt>
             <dd className="text-sm text-muted-foreground">{f.note}</dd>
           </div>
         ))}
       </dl>
       <p className="mt-5 max-w-prose leading-relaxed">{guide.intro}</p>
-      {current && n && (
+      {started && current && n && (
         <button
           type="button"
           onClick={() => goTo(current)}
           className="mt-3 inline-flex items-center gap-1 text-sm font-medium underline underline-offset-2"
         >
           <ArrowDown className="size-4" aria-hidden="true" />
-          {started ? `Continue at step ${n}` : "Start at step 1"}
+          Continue at step {n}
         </button>
       )}
     </header>

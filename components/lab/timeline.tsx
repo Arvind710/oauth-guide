@@ -57,6 +57,7 @@ function Step({ step }: { step: LabStep }) {
     confirm,
     current,
     helpWith,
+    sourceChanged,
   } = useLab();
   const n = number.get(step.id)!;
   const done = doneIds.includes(step.id);
@@ -253,11 +254,21 @@ function Step({ step }: { step: LabStep }) {
             <details className="mt-3 max-w-prose text-sm" open={step.claims.some((c) => c.tag === "?")}>
               <summary className="cursor-pointer text-muted-foreground">
                 Evidence ({step.claims.length}): {[...new Set(step.claims.map((c) => c.tag))].join(" · ")}
+                {step.claims.some((c) => sourceChanged.ids.has(c.id)) && (
+                  <span className="ml-2 rounded bg-amber-100 px-1 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+                    a source has changed
+                  </span>
+                )}
               </summary>
               <ul className="mt-2 space-y-2 border-l-2 pl-3">
                 {step.claims.map((c) => (
                   <li key={c.id}>
-                    <ClaimText claim={c} />
+                    <ClaimText
+                      claim={c}
+                      {...(sourceChanged.ids.has(c.id) && sourceChanged.checkedOn
+                        ? { sourceChangedOn: sourceChanged.checkedOn }
+                        : {})}
+                    />
                   </li>
                 ))}
               </ul>
