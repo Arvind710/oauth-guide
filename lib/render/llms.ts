@@ -9,7 +9,7 @@ const SOURCE_NOTE: Record<GuideSummary["source"], string> = {
 /** llms.txt (llmstxt.org): H1, summary blockquote, then a list of Markdown guide links. */
 export function renderLlmsTxt(guides: GuideSummary[], base: string): string {
   const lines = [
-    "# oauth-path",
+    "# oauth-guide",
     "",
     "> Evidence-tagged guides to getting a provider OAuth app approved: whether review applies, how long it takes, what it costs and what blocks it, by audience (testing, private, public). Every claim carries a tag ([T] tested, [T-probe] automated check, [S] official source, [R] reported, [I] inferred, [?] unverified) and its sources.",
     "",

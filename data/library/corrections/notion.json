@@ -6,7 +6,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
           "title": "Hands-on test N2 (2026-12-05)",
           "retrievedAt": "2026-12-06",
           "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional."
@@ -25,7 +25,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
           "title": "Hands-on test N2 (2026-12-05)",
           "retrievedAt": "2026-12-06",
           "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional."
@@ -170,7 +170,7 @@
     "set": { "tag": "T" },
     "addSources": [
       {
-        "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+        "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
         "title": "Hands-on test N3 (2026-12-05)",
         "retrievedAt": "2026-12-06",
         "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""
@@ -186,7 +186,7 @@
     "set": { "tag": "T" },
     "addSources": [
       {
-        "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+        "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
         "title": "Hands-on test N3 (2026-12-05)",
         "retrievedAt": "2026-12-06",
         "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""

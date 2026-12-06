@@ -59,7 +59,7 @@
                 "quote": "The selected user account does not exist in the \"Microsoft Services\" tenant."
               },
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/microsoft.md#m1",
                 "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"
@@ -213,7 +213,7 @@
                 "quote": "The selected user account does not exist in the \"Microsoft Services\" tenant."
               },
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/microsoft.md#m1",
                 "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"
@@ -735,7 +735,7 @@
                 "quote": "The selected user account does not exist in the \"Microsoft Services\" tenant."
               },
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/microsoft.md#m1",
                 "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"
@@ -848,7 +848,7 @@
                 "quote": "The selected user account does not exist in the \"Microsoft Services\" tenant."
               },
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/microsoft.md#m1",
                 "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"
@@ -946,7 +946,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/microsoft.md#m1",
                 "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"
@@ -1830,7 +1830,7 @@
           "tag": "T",
           "sources": [
             {
-              "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+              "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/microsoft.md#m1",
               "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
               "retrievedAt": "2026-12-05",
               "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"
@@ -1856,7 +1856,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/microsoft.md#m1",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/microsoft.md#m1",
                 "title": "Hands-on test M1: Microsoft Entra admin center (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A personal Microsoft account cannot register an app: the Entra admin center repeatedly shows AADSTS16000, and a banner says creating applications outside a directory is deprecated. The developer first needs a directory (tenant) from a work or school account, the Microsoft 365…"

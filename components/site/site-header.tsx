@@ -13,7 +13,7 @@ export function SiteHeader() {
       </a>
       <div className="mx-auto flex h-14 max-w-[90rem] items-center justify-between px-4 sm:px-6">
         <Link href="/" className="font-semibold tracking-tight">
-          oauth-path
+          oauth-guide
         </Link>
         <nav aria-label="Site" className="flex items-center gap-2 text-sm">
           <HeaderActions />

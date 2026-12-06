@@ -9,7 +9,7 @@ describe("renderMarkdown", () => {
     ["P1", p1Guide],
     ["P3", p3Guide],
   ] as const)("%s matches its snapshot", (_n, make) => {
-    expect(renderMarkdown(make(), { baseUrl: "https://oauth-path-guides.vercel.app" })).toMatchSnapshot();
+    expect(renderMarkdown(make(), { baseUrl: "https://oauth-guide-hub.vercel.app" })).toMatchSnapshot();
   });
 
   it("contains every claim's text, tag and source URL", () => {
@@ -74,9 +74,9 @@ describe("escapeMarkdown (EC-K02)", () => {
 
 describe("forwardable notes", () => {
   it("renders the admin note with when-it-applies and the link, without tags", () => {
-    const note = renderAdminNote(p3Guide(), "https://oauth-path-guides.vercel.app/guides/fixture-mail");
+    const note = renderAdminNote(p3Guide(), "https://oauth-guide-hub.vercel.app/guides/fixture-mail");
     expect(note).toBe(
-      "Please allow the app so our team can connect their mailboxes.\n\nWhen this applies:\n- Organisation admins can block apps that have not been verified.\n\nDetails: https://oauth-path-guides.vercel.app/guides/fixture-mail",
+      "Please allow the app so our team can connect their mailboxes.\n\nWhen this applies:\n- Organisation admins can block apps that have not been verified.\n\nDetails: https://oauth-guide-hub.vercel.app/guides/fixture-mail",
     );
   });
 

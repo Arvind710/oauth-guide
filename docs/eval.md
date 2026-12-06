@@ -2,7 +2,7 @@
 
 > **Status:** Accepted · **Last updated:** 2026-12-05 · **Owner:** project maintainer
 >
-> **Summary.** This document defines how oauth-path shows that it works. Accuracy is the gate and coverage comes second ([product.md §15](product.md#15-measurement)). There are four evaluations:
+> **Summary.** This document defines how oauth-guide shows that it works. Accuracy is the gate and coverage comes second ([product.md §15](product.md#15-measurement)). There are four evaluations:
 > 1. **Verification sample:** about 50 claims drawn from the five library guides, each checked against a hands-on test or by re-reading the primary source.
 > 2. **Live-agent evaluation:** eight apps the agent was never tuned on, scored against an answer key frozen before any run.
 > 3. **Copilot grounding check.**
@@ -244,7 +244,7 @@ The result is reported as missed: no re-run of the held-out set to improve the s
 
 | Item | Specification |
 |---|---|
-| Reader | One person not involved in building oauth-path, ideally a developer. No name or identifying detail is published (role only). |
+| Reader | One person not involved in building oauth-guide, ideally a developer. No name or identifying detail is published (role only). |
 | Material | The production Gmail guide page; no briefing beyond "this is a guide to getting a Gmail OAuth app approved". |
 | Time | 5 minutes of reading, then three questions. |
 | Questions | (1) What would you do first? (2) Roughly how long until real users can connect, and why? (3) What could block you? |
@@ -315,7 +315,7 @@ The held-out report's per-app table has these columns: app · pattern (agent / k
 
 ## 11. After launch
 
-These are not measured in this project. They are the metrics that would continue the evaluation if oauth-path ran inside Composio ([product.md §15](product.md#15-measurement)):
+These are not measured in this project. They are the metrics that would continue the evaluation if oauth-guide ran inside Composio ([product.md §15](product.md#15-measurement)):
 - **North star, path accuracy:** the share of "Did this match your experience?" answers that are yes, per stage and per toolkit (A27).
 - **Supply health:** % of BYO OAuth toolkits with a guide checked in the last 90 days (`health.yml`).
 - **Correction rate** per guide version, and confident-wrong reports.

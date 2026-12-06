@@ -68,7 +68,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
                 "title": "Hands-on test N2 (2026-12-05)",
                 "retrievedAt": "2026-12-06",
                 "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional."
@@ -98,7 +98,7 @@
                 "quote": "choose the connection's capabilities on the **Configuration** tab. Then copy your **OAuth client ID** and **OAuth client secret**"
               },
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n1",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n1",
                 "title": "Hands-on test N1 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A Notion connection can use an API token (workspace-scoped, one workspace, not Marketplace-eligible) or OAuth (user-scoped, multiple workspaces, Marketplace-eligible); an agent serving many users needs OAuth. The development workspace cannot be changed later. On screen: \"OAuth…"
@@ -114,7 +114,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
                   "title": "Hands-on test N2 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
@@ -189,7 +189,7 @@
                 "quote": "Only those workspaces can install it, and it cannot be listed on the Marketplace."
               },
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
                 "title": "Hands-on test N3 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see, so an agent whose users select nothing connects but finds no content. The footer names the redirect domain and says Notion does not review third-party connections. On…"
@@ -479,7 +479,7 @@
           "tag": "T",
           "sources": [
             {
-              "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n1",
+              "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n1",
               "title": "Hands-on test N1 (2026-12-05)",
               "retrievedAt": "2026-12-05",
               "quote": "Observed first-hand: A Notion connection can use an API token (workspace-scoped, one workspace, not Marketplace-eligible) or OAuth (user-scoped, multiple workspaces, Marketplace-eligible); an agent serving many users needs OAuth. The development workspace cannot be changed later. On screen: \"OAuth…"
@@ -547,7 +547,7 @@
                 "quote": "choose the connection's capabilities on the **Configuration** tab. Then copy your **OAuth client ID** and **OAuth client secret**"
               },
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
                 "title": "Hands-on test N2 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
@@ -572,7 +572,7 @@
                 "quote": "choose the connection's capabilities on the **Configuration** tab. Then copy your **OAuth client ID** and **OAuth client secret**"
               },
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
                 "title": "Hands-on test N2 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
@@ -591,7 +591,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
                 "title": "Hands-on test N2 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
@@ -610,7 +610,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
                 "title": "Hands-on test N2 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
@@ -644,13 +644,13 @@
                   "quote": "a prompt describes the connection capabilities, presented to the user as what the connection would like to be able to do in the workspace."
                 },
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
                   "title": "Hands-on test N3 (2026-12-05)",
                   "retrievedAt": "2026-12-06",
                   "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""
                 },
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
                   "title": "Hands-on test N3 (2026-12-05)",
                   "retrievedAt": "2026-12-06",
                   "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""
@@ -903,7 +903,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n1",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n1",
                 "title": "Hands-on test N1 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A Notion connection can use an API token (workspace-scoped, one workspace, not Marketplace-eligible) or OAuth (user-scoped, multiple workspaces, Marketplace-eligible); an agent serving many users needs OAuth. The development workspace cannot be changed later. On screen: \"OAuth…"
@@ -924,7 +924,7 @@
                 "quote": "The workspace you're in becomes the connection's **development workspace**. It can't be changed later"
               },
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n1",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n1",
                 "title": "Hands-on test N1 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A Notion connection can use an API token (workspace-scoped, one workspace, not Marketplace-eligible) or OAuth (user-scoped, multiple workspaces, Marketplace-eligible); an agent serving many users needs OAuth. The development workspace cannot be changed later. On screen: \"OAuth…"
@@ -939,7 +939,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
                 "title": "Hands-on test N2 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
@@ -1154,7 +1154,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
                 "title": "Hands-on test N2 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
@@ -1208,7 +1208,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
                 "title": "Hands-on test N2 (2026-12-05)",
                 "retrievedAt": "2026-12-06",
                 "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional."
@@ -1341,7 +1341,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n4",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n4",
                 "title": "Hands-on test N4 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: Cancelling an authorisation that Composio did not start returns to Composio with \"Connection failed: Invalid state\"; this is expected. On screen: \"Invalid state\""
@@ -1444,7 +1444,7 @@
             "tag": "T",
             "sources": [
               {
-                "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
                 "title": "Hands-on test N2 (2026-12-05)",
                 "retrievedAt": "2026-12-05",
                 "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
@@ -1821,13 +1821,13 @@
                   "quote": "a prompt describes the connection capabilities, presented to the user as what the connection would like to be able to do in the workspace."
                 },
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
                   "title": "Hands-on test N3 (2026-12-05)",
                   "retrievedAt": "2026-12-06",
                   "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""
                 },
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
                   "title": "Hands-on test N3 (2026-12-05)",
                   "retrievedAt": "2026-12-06",
                   "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""
@@ -1842,7 +1842,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
                   "title": "Hands-on test N3 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see, so an agent whose users select nothing connects but finds no content. The footer names the redirect domain and says Notion does not review third-party connections. On…"
@@ -1877,7 +1877,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
                   "title": "Hands-on test N3 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see, so an agent whose users select nothing connects but finds no content. The footer names the redirect domain and says Notion does not review third-party connections. On…"
@@ -1913,7 +1913,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
                   "title": "Hands-on test N2 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
@@ -2118,7 +2118,7 @@
           "tag": "T",
           "sources": [
             {
-              "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+              "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
               "title": "Hands-on test N3 (2026-12-05)",
               "retrievedAt": "2026-12-05",
               "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see, so an agent whose users select nothing connects but finds no content. The footer names the redirect domain and says Notion does not review third-party connections. On…"
@@ -2469,7 +2469,7 @@
           "tag": "T",
           "sources": [
             {
-              "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n4",
+              "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n4",
               "title": "Hands-on test N4 (2026-12-05)",
               "retrievedAt": "2026-12-05",
               "quote": "Observed first-hand: Cancelling an authorisation that Composio did not start returns to Composio with \"Connection failed: Invalid state\"; this is expected. On screen: \"Invalid state\""

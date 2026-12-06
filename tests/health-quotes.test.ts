@@ -5,11 +5,11 @@ import { MemoryStore } from "@/lib/store/memory";
 
 const g = loadLabGuide("github")!;
 const claims = g.phases.flatMap((p) => p.steps.flatMap((s) => s.claims));
-const quoted = claims.find((c) => c.sources.some((s) => s.quote && !s.url.includes("oauth-path")))!;
+const quoted = claims.find((c) => c.sources.some((s) => s.quote && !s.url.includes("oauth-guide")))!;
 
 describe("source check (f1)", () => {
   it("flags a claim whose quote is gone, and counts unreadable pages apart", async () => {
-    const target = quoted.sources.find((s) => !s.url.includes("oauth-path"))!.url.split("#")[0];
+    const target = quoted.sources.find((s) => !s.url.includes("oauth-guide"))!.url.split("#")[0];
     const h = await checkGuideQuotes(
       g,
       async (url) => (url === target ? "a page that now says something else entirely ".repeat(20) : null),

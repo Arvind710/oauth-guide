@@ -2,7 +2,7 @@
 
 > **Status:** Ready · **Last updated:** 2026-12-06 · **Owner:** project maintainer
 >
-> **Summary.** How to show oauth-path live: what was rehearsed (and what never is), a pre-flight checklist, the demo path, and what to do when a live run fails. Decision A35 in [architecture.md](architecture.md#1-decisions); the run modes are in [architecture §15](architecture.md#15-demo-and-reviewer-setup).
+> **Summary.** How to show oauth-guide live: what was rehearsed (and what never is), a pre-flight checklist, the demo path, and what to do when a live run fails. Decision A35 in [architecture.md](architecture.md#1-decisions); the run modes are in [architecture §15](architecture.md#15-demo-and-reviewer-setup).
 
 ## 1. Rehearsal
 
@@ -16,7 +16,7 @@
 
 | Check | How | Expected |
 |---|---|---|
-| Health | `curl https://oauth-path-guides.vercel.app/api/health` | `"status":"ok"`, `"mode":"full"`, `anthropic`, `redis` and `ipHashSalt` all `true` |
+| Health | `curl https://oauth-guide-hub.vercel.app/api/health` | `"status":"ok"`, `"mode":"full"`, `anthropic`, `redis` and `ipHashSalt` all `true` |
 | Model credit | Anthropic Console → Usage | Headroom for at least three runs (~$0.80 each) |
 | Daily cap | `GEN_PER_DAY` in Vercel (production: 5) | Today's count well under the cap; if several people will generate, raise it and redeploy now (env changes apply on the next deployment) |
 | Library | Open `/guides/gmail` | It renders; the copilot panel opens |

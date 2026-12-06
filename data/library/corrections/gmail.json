@@ -5,7 +5,7 @@
       "tag": "T",
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc1",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc1",
           "title": "Hands-on test GC1 (2026-12-05)",
           "retrievedAt": "2026-12-06",
           "quote": "Your app will start in testing mode and will only be available to users you add to the list of test users."
@@ -22,7 +22,7 @@
     "set": { "tag": "T" },
     "addSources": [
       {
-        "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc5",
+        "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc5",
         "title": "Hands-on test GC5 (2026-12-05)",
         "retrievedAt": "2026-12-06",
         "quote": "Verification is not required since your app is configured with a Testing publishing status."
@@ -445,7 +445,7 @@
     "set": {
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc6",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc6",
           "title": "Hands-on test GC6: Google Cloud console (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "Observed first-hand: Publishing the app is disabled until Branding is complete (home page, privacy policy, authorized domains)."
@@ -498,7 +498,7 @@
     "set": {
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc6",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc6",
           "title": "Hands-on test GC6: Google Cloud console (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "Observed first-hand: Publishing the app is disabled until Branding is complete (home page, privacy policy, authorized domains)."
@@ -567,7 +567,7 @@
     "set": {
       "sources": [
         {
-          "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc3",
+          "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc3",
           "title": "Hands-on test GC3: Google Cloud console (2026-12-05)",
           "retrievedAt": "2026-12-05",
           "quote": "Observed first-hand: Registering Composio's callback URI adds composio.dev as an authorized domain on the Branding page; brand verification requires proving ownership of authorized domains in Search Console, which a Composio customer cannot do for composio.dev."

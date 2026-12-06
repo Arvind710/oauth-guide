@@ -58,7 +58,7 @@ describe("/llms.txt", () => {
   it("lists every guide as a Markdown link", async () => {
     const res = await llms();
     const text = await res.text();
-    expect(text.startsWith("# oauth-path\n\n> ")).toBe(true);
+    expect(text.startsWith("# oauth-guide\n\n> ")).toBe(true);
     expect(text).toContain(`(${siteUrl()}/guides/github.md)`);
     expect(text).toContain(`(${siteUrl()}/guides/gmail.md)`);
   });

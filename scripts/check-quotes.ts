@@ -20,10 +20,10 @@ const LIBRARY = ["gmail", "github", "notion", "outlook", "shopify"];
 export type QuoteStatus = "present" | "missing" | "unreadable" | "skipped";
 
 async function fetchText(url: string): Promise<string | null> {
-  if (url.includes("github.com/Arvind710/oauth-path")) return null; // our own hands-on logs: checked locally
+  if (url.includes("github.com/Arvind710/oauth-guide")) return null; // our own hands-on logs: checked locally
   try {
     const r = await fetch(url, {
-      headers: { "user-agent": "oauth-path-quote-check", accept: "text/html", "accept-language": "en-US,en;q=0.9" },
+      headers: { "user-agent": "oauth-guide-quote-check", accept: "text/html", "accept-language": "en-US,en;q=0.9" },
       redirect: "follow",
     });
     if (!r.ok) return null;
@@ -57,7 +57,7 @@ async function main() {
         const key = s.url.split("#")[0];
         if (!pages.has(key)) pages.set(key, fetchText(key));
         const page = await pages.get(key)!;
-        const status: QuoteStatus = key.includes("github.com/Arvind710/oauth-path")
+        const status: QuoteStatus = key.includes("github.com/Arvind710/oauth-guide")
           ? "skipped"
           : page === null
             ? "unreadable"

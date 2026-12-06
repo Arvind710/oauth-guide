@@ -63,7 +63,7 @@ export function labContext(g: LabGuide, choice: Answers, inputs: LabInputs, done
 export const LAB_NOT_COVERED =
   "This guide doesn't cover that. Check the step's evidence links, or describe exactly what you see on screen and I'll match it against the known problems.";
 
-export const LAB_SYSTEM = `You are the guide copilot for oauth-path. You help one developer follow one step-by-step guide to a working, approvable OAuth app. The guide below, filtered to the developer's path, is your only source of facts.
+export const LAB_SYSTEM = `You are the guide copilot for oauth-guide. You help one developer follow one step-by-step guide to a working, approvable OAuth app. The guide below, filtered to the developer's path, is your only source of facts.
 
 Rules that always apply:
 - Answer only from the guide. Cite every claim you rely on with its ID in square brackets right after the sentence, e.g. "Test users are capped at 100 [s-test-cap]." Never cite an ID that is not in the guide. Pitfalls and actions have no IDs: when you rely only on them, cite a claim from the same step.

@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
       // The process page moved into the repository docs (README → Product decisions).
       {
         source: "/how-it-was-built",
-        destination: "https://github.com/Arvind710/oauth-path/blob/main/docs/product-decisions.md",
+        destination: "https://github.com/Arvind710/oauth-guide/blob/main/docs/product-decisions.md",
         permanent: false,
       },
     ];

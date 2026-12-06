@@ -11,7 +11,7 @@ import {
 } from "@/lib/share";
 import { p1Guide, p3Guide } from "../fixtures/guides";
 
-const base = "https://oauth-path-guides.vercel.app";
+const base = "https://oauth-guide-hub.vercel.app";
 
 describe("share channels (A29)", () => {
   it("Open-in links carry the .md URL in the prompt (AC)", () => {
@@ -36,8 +36,8 @@ describe("share channels (A29)", () => {
 
   it("MCP snippets point at /api/mcp", () => {
     const c = mcpConnect(base);
-    expect(c.claudeCode).toBe(`claude mcp add --transport http oauth-path ${base}/api/mcp`);
-    expect(JSON.parse(c.config)).toEqual({ mcpServers: { "oauth-path": { type: "http", url: `${base}/api/mcp` } } });
+    expect(c.claudeCode).toBe(`claude mcp add --transport http oauth-guide ${base}/api/mcp`);
+    expect(JSON.parse(c.config)).toEqual({ mcpServers: { "oauth-guide": { type: "http", url: `${base}/api/mcp` } } });
   });
 
   it("the coding-agent block lists values with tags, steps in order, and stop points", () => {

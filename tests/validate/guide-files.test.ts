@@ -20,7 +20,7 @@ const write = (dir: string, name: string, value: unknown) =>
 const errorsOf = async () => (await validateGuideFiles(root)).flatMap((r) => r.errors);
 
 /** Library guides cite a hands-on log section for every T claim (M5). */
-const LOG = "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/fixture.md#fx1";
+const LOG = "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/fixture.md#fx1";
 function libraryGuide(g = p1Guide()) {
   for (const { claim: c } of collectClaims(g))
     if (c.tag === "T") c.sources = [{ url: LOG, title: "Hands-on", retrievedAt: "2026-12-05", quote: c.text }];

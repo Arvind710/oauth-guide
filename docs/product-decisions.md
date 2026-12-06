@@ -1,6 +1,6 @@
 # Product decisions
 
-How oauth-path was built: a product process in 16 steps, hands-on tests in four provider consoles, a fact-check of 50 library claims and a live evaluation on 8 apps kept back from tuning. Misses are reported as misses.
+How oauth-guide was built: a product process in 16 steps, hands-on tests in four provider consoles, a fact-check of 50 library claims and a live evaluation on 8 apps kept back from tuning. Misses are reported as misses.
 
 After review, the library guides moved to a timeline format: questions about your app, then only the steps you need, each with its time, who does it and the fix for each known problem, rebuilt from hands-on runs in each provider's console ([guide-format.md](guide-format.md)).
 

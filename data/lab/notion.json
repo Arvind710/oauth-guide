@@ -242,7 +242,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n1",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n1",
                   "title": "Hands-on test N1 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: A Notion connection can use an API token (workspace-scoped, one workspace, not Marketplace-eligible) or OAuth (user-scoped, multiple workspaces, Marketplace-eligible); an agent serving many users needs OAuth. The development workspace cannot be changed later. On screen: \"OAuth…"
@@ -404,7 +404,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
                   "title": "Hands-on test N2 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
@@ -421,7 +421,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno4",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion-lab.md#lno4",
                   "title": "Hands-on log: Notion end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Read user information including email addresses"
@@ -511,7 +511,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno1",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion-lab.md#lno1",
                   "title": "Hands-on log: Notion end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Token expiration"
@@ -528,7 +528,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion-lab.md#lno2",
                   "title": "Hands-on log: Notion end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Or select 1 or more workspaces"
@@ -568,7 +568,7 @@
                   "quote": "The workspace you're in becomes the connection's **development workspace**. It can't be changed later"
                 },
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n1",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n1",
                   "title": "Hands-on test N1 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: A Notion connection can use an API token (workspace-scoped, one workspace, not Marketplace-eligible) or OAuth (user-scoped, multiple workspaces, Marketplace-eligible); an agent serving many users needs OAuth. The development workspace cannot be changed later. On screen: \"OAuth…"
@@ -621,7 +621,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n2",
                   "title": "Hands-on test N2 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: A public OAuth connection was installable in any workspace immediately after creation, with no review; a Marketplace listing is optional. Permissions are capabilities (read, update, insert content; comments; user information with or without email), not scope strings. Creating…"
@@ -667,7 +667,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion-lab.md#lno3",
                   "title": "Hands-on log: Notion end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Duplicate a Notion page to a user's workspace during OAuth"
@@ -724,7 +724,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno5",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion-lab.md#lno5",
                   "title": "Hands-on log: Notion end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "The copy button copies it while it stays masked"
@@ -900,13 +900,13 @@
                   "quote": "a prompt describes the connection capabilities, presented to the user as what the connection would like to be able to do in the workspace."
                 },
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
                   "title": "Hands-on test N3 (2026-12-05)",
                   "retrievedAt": "2026-12-06",
                   "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""
                 },
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
                   "title": "Hands-on test N3 (2026-12-05)",
                   "retrievedAt": "2026-12-06",
                   "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see. On screen: \"Cancel\", \"Select pages\""
@@ -941,7 +941,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
                   "title": "Hands-on test N3 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see, so an agent whose users select nothing connects but finds no content. The footer names the redirect domain and says Notion does not review third-party connections. On…"
@@ -958,7 +958,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion.md#n3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion.md#n3",
                   "title": "Hands-on test N3 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: On the consent screen the primary button is \"Select pages\": users choose which pages the agent can see, so an agent whose users select nothing connects but finds no content. The footer names the redirect domain and says Notion does not review third-party connections. On…"
@@ -1045,7 +1045,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno6",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion-lab.md#lno6",
                   "title": "Hands-on log: Notion end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "View workspace users"
@@ -1062,7 +1062,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno9",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion-lab.md#lno9",
                   "title": "Hands-on log: Notion end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Cancel returns `access_denied`"
@@ -1079,7 +1079,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno10",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion-lab.md#lno10",
                   "title": "Hands-on log: Notion end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Missing or invalid redirect_uri."
@@ -1253,7 +1253,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno7",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion-lab.md#lno7",
                   "title": "Hands-on log: Notion end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Notion's token response has no `expires_in`"
@@ -1270,7 +1270,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno11",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion-lab.md#lno11",
                   "title": "Hands-on log: Notion end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Invalid token redirection params"
@@ -1681,7 +1681,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/notion-lab.md#lno12",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/notion-lab.md#lno12",
                   "title": "Hands-on log: Notion end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "will be deactivated and removed from all workspaces it has been added to"

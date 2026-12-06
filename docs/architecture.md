@@ -2,7 +2,7 @@
 
 > **Status:** Accepted · **Last updated:** 2026-12-06 · **Owner:** project maintainer
 >
-> **Summary.** oauth-path is a Next.js application on Vercel that serves evidence-tagged guides to a provider OAuth app a developer's users can actually connect to. One agent pipeline (Claude via the Messages API, with Anthropic's server-side web search and fetch) produces both a reviewed **library** of guides and **live** guides for any app on request. Every guide is claim-level JSON: each claim carries an evidence tag, its sources and a self-check result, and HTML, Markdown and MCP views are all renders of that JSON. A copilot panel acts as a **journey navigator** over the guide without ever becoming a second source of truth. This document records every architecture decision with its reason and trace, and specifies the contracts (data model, pipeline stages, API, storage, CI/CD) needed to build the system without further questions.
+> **Summary.** oauth-guide is a Next.js application on Vercel that serves evidence-tagged guides to a provider OAuth app a developer's users can actually connect to. One agent pipeline (Claude via the Messages API, with Anthropic's server-side web search and fetch) produces both a reviewed **library** of guides and **live** guides for any app on request. Every guide is claim-level JSON: each claim carries an evidence tag, its sources and a self-check result, and HTML, Markdown and MCP views are all renders of that JSON. A copilot panel acts as a **journey navigator** over the guide without ever becoming a second source of truth. This document records every architecture decision with its reason and trace, and specifies the contracts (data model, pipeline stages, API, storage, CI/CD) needed to build the system without further questions.
 
 ---
 
@@ -117,7 +117,7 @@ The single decision log for the system (there is no separate ADR folder). "Trace
 | # | Decision | Reason | Trace |
 |---|---|---|---|
 | A16 | **CI/CD:** GitHub Actions for checks; Vercel Git integration for deploys (a preview per pull request, production on `main`); `main` is protected. Merge gates: typecheck, lint, build, unit tests (no LLM calls), guide-data validation, secret scan. The LLM evaluation runs only on manual dispatch. A weekly scheduled health job runs without LLM calls. | Every merge is deployable and checked; model spend happens only on purpose. | G8, accuracy guardrail |
-| A17 | **Name:** `oauth-path` (repository, package, page title). | Names the idea: the path to an approvable OAuth app. | — |
+| A17 | **Name:** `oauth-guide` (repository, package, page title, MCP server; site `oauth-guide-hub.vercel.app`, since `oauth-guide.vercel.app` belongs to another account). Renamed from `oauth-path` on 2026-12-07 (user); `oauth-path-guides.vercel.app` stays as an alias so shared links work. Hands-on records keep the names used at the time. | A guide is what the developer gets; "path" was our own word. | — |
 | A18 | **Document depth:** contracts and diagrams; prompts are specified as responsibilities and rules, with the full text living in code. | Prompts change during tuning; contracts don't. | — |
 | A19 | **Engineering conventions:** pnpm with a committed lockfile; Node 24 LTS pinned (`engines`, `.nvmrc`); TypeScript `strict`; environment validated with Zod at startup; `.env.example` committed; ESLint + Prettier + Vitest enforced in CI (no pre-commit hooks: CI is the single gate); Conventional Commits; a pull-request template (tests, evidence tags on new claims, no secrets); Dependabot (npm and Actions, weekly); MIT `LICENSE`; `SECURITY.md`. | Standard, reviewable hygiene with no local setup friction. | G8 |
 | A33 | **Scope: every feature in this document is in scope.** The implementation plan sets build order only (core first). The risk against the 6–8 h budget is stated in the README's limitations. | Owner's decision. | G9 (stated risk) |
@@ -140,7 +140,7 @@ flowchart LR
   admin["Customer admin"]
   pilot["Pilot end user"]
 
-  subgraph vercel["Vercel: oauth-path (Next.js, Node runtime)"]
+  subgraph vercel["Vercel: oauth-guide (Next.js, Node runtime)"]
     web["Pages: home, guide, live run, how it was built"]
     api["API routes: runs, copilot, errors, feedback, mcp"]
     pipe["Agent pipeline P0-P5"]
@@ -177,7 +177,7 @@ flowchart LR
 ## 3. Repository layout and components
 
 ```
-oauth-path/
+oauth-guide/
 ├── app/
 │   ├── page.tsx                      # home: search, Tailor it, error lookup, OAuth primer, library list
 │   ├── guides/[slug]/page.tsx        # latest guide: TOC | guide | copilot panel
@@ -647,7 +647,7 @@ The Markdown render is canonical text: it contains every claim with its tag and 
 
 ## 10. Product journeys
 
-These are journeys *through oauth-path*. The journey *to an OAuth app* is [product.md §4](product.md#4-developer-journey-state-network); the state labels show which provider states each screen serves.
+These are journeys *through oauth-guide*. The journey *to an OAuth app* is [product.md §4](product.md#4-developer-journey-state-network); the state labels show which provider states each screen serves.
 
 ```mermaid
 flowchart TD
@@ -704,7 +704,7 @@ Library apps: `gmail` (P3), `github` (P1), `notion` (P1), `outlook` (P4), `shopi
 | Secrets | `ANTHROPIC_API_KEY` and Redis tokens only in Vercel environment variables (and the key as a GitHub secret for `eval.yml`). `lib/env.ts` validates at startup; nothing secret reaches the client bundle. `.env*` is gitignored; gitleaks runs on every push. |
 | Personal data | No accounts. Stored: salted IP hashes for rate limiting, anonymous feedback counts. Not stored: chat transcripts, navigator state, pasted reviewer emails. |
 | Prompt injection | Fetched pages and probe responses are wrapped as data in prompts; the system prompt says they are never instructions. Outputs are schema-constrained, and URLs must come from tool results (INV-4). The copilot cannot call any tool that contacts a provider. |
-| Probe safety (SSRF) | HTTPS only; the hostname must resolve to public IP ranges (private, loopback and link-local are rejected after DNS resolution); GET only; at most 3 redirects, each re-checked; 5 s timeout; 256 KB response cap; no cookies or credentials; a dummy `client_id` such as `oauth-path-probe`; an identifying User-Agent without personal data. |
+| Probe safety (SSRF) | HTTPS only; the hostname must resolve to public IP ranges (private, loopback and link-local are rejected after DNS resolution); GET only; at most 3 redirects, each re-checked; 5 s timeout; 256 KB response cap; no cookies or credentials; a dummy `client_id` such as `oauth-guide-probe`; an identifying User-Agent without personal data. |
 | Abuse | A10 limits; generation requests validated (length, characters); a global daily cap protects spend. |
 | Output safety | All links rendered with `rel="noopener noreferrer"`; Markdown rendered with HTML disabled. |
 | Hands-on evidence | Published screenshots are cropped of account details; no client secrets were ever captured. |

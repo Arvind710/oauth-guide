@@ -32,7 +32,7 @@ These decisions apply to the build process; product and system decisions are in 
 | IP3 | **Git:** one branch and pull request per milestone (`m1-foundation`, …), merged with green CI and a preview link. Conventional Commits; commits carry the Claude co-author line. |
 | IP4 | **Cadence:** while a pull request is in review, the next milestone proceeds on a branch stacked on it and is rebased after merge. Review feedback is applied before merge. |
 | IP5 | **Overruns:** if a milestone exceeds its estimate by more than 50 %, work pauses with a status report and options (simplify, defer, continue). |
-| IP6 | **Visibility:** the GitHub repository (`Arvind710/oauth-path`) stays private until submission; it is made public after a full-history secret scan (M9). |
+| IP6 | **Visibility:** the GitHub repository (`Arvind710/oauth-guide`) stays private until submission; it is made public after a full-history secret scan (M9). |
 | IP7 | **Anthropic access:** an API key created by the maintainer, placed in `.env.local` by the maintainer (never read, printed or committed by the agent), in Vercel environment variables and as a GitHub Actions secret for `eval.yml`. |
 | IP8 | **Budget:** $25 total Anthropic spend for development, library generation, evaluation and rehearsal, enforced by a usage ledger with a hard stop ([§6](#6-budget-and-usage-ledger)), plus a spend limit set by the maintainer in the Claude Console. |
 | IP9 | **Accounts:** Vercel (Hobby), Upstash via the Vercel Marketplace, Composio (API key used only to resolve open question Q1). |
@@ -42,7 +42,7 @@ These decisions apply to the build process; product and system decisions are in 
 | IP13 | **Doc order:** `edge-cases.md` and `eval.md` are written **before** building (M0), so tests and the evaluation harness are built against them. |
 | IP14 | **Evidence:** published screenshots have GitHub handles, emails and account names redacted; originals stay outside the repository. The maintainer approves the redacted set. |
 | IP15 | **Model tests in CI:** responses from 2–3 real runs are recorded as fixtures; CI replays them, with no network and no spend. |
-| IP16 | **URL:** `oauth-path.vercel.app` (a suffixed name if taken). *M1 outcome:* `oauth-path.vercel.app` belongs to another account; Vercel assigned `oauth-path-seven.vercel.app`, so the production domain is **`oauth-path-guides.vercel.app`** (maintainer's choice). |
+| IP16 | **URL:** `oauth-path.vercel.app` (a suffixed name if taken). *M1 outcome:* `oauth-path.vercel.app` belongs to another account; Vercel assigned `oauth-path-seven.vercel.app`, so the production domain is **`oauth-guide-hub.vercel.app`** (maintainer's choice). |
 | IP17 | **Library content:** Microsoft guide = **Outlook** (mail + calendar; Teams and OneDrive share the provider path). Shopify guide defaults to a **public app**, with the per-store custom app as the private branch. |
 
 ---
@@ -55,7 +55,7 @@ These decisions apply to the build process; product and system decisions are in 
 
 | When | Action | Why it is human-only |
 |---|---|---|
-| Before M1 | Create the Anthropic API key; set a Console spend limit of $25; put the key in `oauth-path/.env.local` | Secret handling, billing |
+| Before M1 | Create the Anthropic API key; set a Console spend limit of $25; put the key in `oauth-guide/.env.local` | Secret handling, billing |
 | M1 | `vercel login`; create/link the Vercel project to the GitHub repository; accept any terms | Account identity, terms |
 | M1 | Add Upstash Redis from the Vercel Marketplace (free tier) to the project | Account, terms |
 | M1 | Add `ANTHROPIC_API_KEY` to Vercel environment variables (Production + Preview) and as a repository secret | Secret handling |
@@ -139,7 +139,7 @@ Each milestone lists **tasks** (with paths), **acceptance criteria** (AC, all mu
 ### M1 · Foundation and CI/CD (2.0 h)
 
 **Tasks**
-1. Initialise git in `oauth-path/`. Create the private GitHub repository `Arvind710/oauth-path` (`gh repo create --private`) and push the existing docs as the first commit (`docs: product and architecture`).
+1. Initialise git in `oauth-guide/`. Create the private GitHub repository `Arvind710/oauth-guide` (`gh repo create --private`) and push the existing docs as the first commit (`docs: product and architecture`).
 2. Scaffold Next.js (App Router, TypeScript strict, ESLint, Tailwind) with pnpm. Add Prettier, Vitest, shadcn/ui (init + `button`, `dropdown-menu`, `sheet`, `tabs`, `tooltip`, `badge`, `card`, `input`, `collapsible`), and theme switching that follows the system.
 3. `.nvmrc` (24), `engines.node: ">=24 <25"`, `packageManager: pnpm@9`.
 4. `lib/env.ts`: Zod-validated environment with every variable optional except where a feature needs it. Feature checks such as `hasAnthropic()` and `hasRedis()` report whether a variable is set, never its value.
@@ -148,7 +148,7 @@ Each milestone lists **tasks** (with paths), **acceptance criteria** (AC, all mu
 7. `app/api/health/route.ts` (reports booleans only).
 8. Repository hygiene: `LICENSE` (MIT), `SECURITY.md`, `.env.example`, `.gitignore` (includes `.env*` except `.env.example`, and `.ledger/`), `.github/pull_request_template.md`, `.github/dependabot.yml`.
 9. `.github/workflows/ci.yml`: install (pnpm cache) → typecheck → lint → format check → test → `validate-guides` (no-op until M2) → build → gitleaks.
-10. Vercel: link the project (`vercel link`), set the project name `oauth-path`, confirm Node 24, Git integration on. Upstash added by the maintainer; environment variables pulled with `vercel env pull` for local development.
+10. Vercel: link the project (`vercel link`), set the project name `oauth-guide`, confirm Node 24, Git integration on. Upstash added by the maintainer; environment variables pulled with `vercel env pull` for local development.
 11. Branch protection on `main` (`gh api`): pull request required, `ci` check required, linear history. *M1 outcome:* GitHub's free plan doesn't offer branch protection for private repositories, so it is applied in M9 when the repository becomes public. Until then: merge commits are disabled (squash/rebase only, linear history), branches are deleted after merge, and nothing merges without green CI by working agreement.
 
 **AC**

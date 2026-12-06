@@ -5,7 +5,7 @@ Status: complete · Tested 2026-12-06 · IDs LSH1–LSH14
 **Setup.**
 - Account: a Shopify login with no Partner organization.
 - Partner organization "oauth-path test"; dev store "oauth-path test store" (`oauth-path-test-store.myshopify.com`, Basic test plan).
-- App "oauth-path store test": not embedded, allowed redirection URL `http://localhost:8787/oauth/callback`, scope `read_products`, no distribution method chosen.
+- App "oauth-guide store test": not embedded, allowed redirection URL `http://localhost:8787/oauth/callback`, scope `read_products`, no distribution method chosen.
 - An agent (Claude in Chrome) drove the Dev Dashboard and the store admin. A person signed in, chose the account, entered the business address and phone number, accepted the Partner Program Agreement, copied the client secret into a local `.env` file the agent never opened, and clicked Install.
 - The code under test is what the timeline guide generates (`lib/lab/templates.ts`), run unchanged apart from the header added after [LSH10](#lsh10); the agent supplied the environment variables.
 

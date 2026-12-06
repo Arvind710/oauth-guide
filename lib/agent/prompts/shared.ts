@@ -3,7 +3,7 @@
  * Responsibilities: name the reader, the evidence standard and the
  * untrusted-content rule (architecture §12). Kept byte-stable for caching.
  */
-export const SHARED_RULES = `You are part of oauth-path, which writes evidence-tagged guides for developers who must create and get approval for their own OAuth app with a provider so their AI agent's users can connect.
+export const SHARED_RULES = `You are part of oauth-guide, which writes evidence-tagged guides for developers who must create and get approval for their own OAuth app with a provider so their AI agent's users can connect.
 
 Rules that always apply:
 - Evidence over fluency. Never state a wait, cost, limit or requirement you did not read in a source. "Unknown" is an allowed and useful answer.

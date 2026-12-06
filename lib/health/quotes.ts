@@ -48,13 +48,13 @@ export interface QuoteHealth {
 }
 
 const WEEK = 7 * 24 * 60 * 60;
-const OWN = /github\.com\/[^/]+\/oauth-path\//;
+const OWN = /github\.com\/[^/]+\/oauth-guide\//;
 
 async function fetchPage(url: string, timeoutMs = 10_000): Promise<string | null> {
   if (OWN.test(url) || !/^https:\/\//.test(url)) return null;
   try {
     const r = await fetch(url, {
-      headers: { "user-agent": "oauth-path-quote-check", accept: "text/html", "accept-language": "en-US,en;q=0.9" },
+      headers: { "user-agent": "oauth-guide-quote-check", accept: "text/html", "accept-language": "en-US,en;q=0.9" },
       redirect: "follow",
       signal: AbortSignal.timeout(timeoutMs),
     });

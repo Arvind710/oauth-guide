@@ -436,7 +436,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc7",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc7",
                   "title": "Hands-on test GC7: Google Cloud console (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: Without a Google Workspace organisation, 'Make internal' is disabled, so a personal account has no Internal path; test users count toward a 100-user cap over the app's lifetime. On screen: \"Make internal\""
@@ -504,7 +504,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc1",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc1",
                   "title": "Hands-on test GC1: Google Cloud console (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: Choosing the External audience in the Google Auth platform says only that you may need to verify the app; the console does not say which scopes or audiences trigger review. On screen: \"you may need to verify your app\""
@@ -642,7 +642,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc4",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc4",
                   "title": "Hands-on test GC4 (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: In the same Google Cloud project, drive.file, email, profile and openid showed as non-sensitive, gmail.send as sensitive, and gmail.readonly as restricted (listed under \"Gmail scopes\"). On screen: \"Gmail scopes\""
@@ -1055,7 +1055,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg1",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg1",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "It cannot be changed later"
@@ -1072,7 +1072,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg2",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Select Project"
@@ -1142,7 +1142,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg3",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Status"
@@ -1291,7 +1291,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg4",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg4",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Google Groups managed by you"
@@ -1308,7 +1308,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg5",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg5",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Internal"
@@ -1325,7 +1325,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg6",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg6",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "I agree to the Google API Services: User Data Policy"
@@ -1416,7 +1416,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc5",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc5",
                   "title": "Hands-on test GC5: Google Cloud console (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: While the app is in Testing, the Verification Center says verification is not required, even with a restricted scope configured. On screen: \"Verification is not required\""
@@ -1451,7 +1451,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg7",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg7",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Your restricted scopes"
@@ -1533,7 +1533,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc10",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc10",
                   "title": "Hands-on test GC10: Google Cloud console (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: In the Audience page, a test user's email must be turned into a chip (press Enter) before Save works; a repeat save can show 'Ineligible accounts not added' even though the account is listed. On screen: \"Ineligible accounts not added\""
@@ -1551,7 +1551,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc7",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc7",
                   "title": "Hands-on test GC7: Google Cloud console (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: Without a Google Workspace organisation, 'Make internal' is disabled, so a personal account has no Internal path; test users count toward a 100-user cap over the app's lifetime. On screen: \"Make internal\""
@@ -1586,7 +1586,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg8",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg8",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Ineligible accounts not added"
@@ -1707,7 +1707,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc2",
                   "title": "Hands-on log: Google",
                   "retrievedAt": "2026-12-06",
                   "quote": "Note: It may take 5 minutes to a few hours for settings to take effect"
@@ -1724,7 +1724,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc2",
                   "title": "Hands-on test GC2: Google Cloud console (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: The OAuth client form has a 'Use this client for an AI-powered agent' option, intended for clients that use Google's MCP tools; Google advises separate clients for agent and standard features. On screen: \"Use this client for an AI-powered agent\""
@@ -1741,7 +1741,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg9",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg9",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "OAuth client created"
@@ -1851,7 +1851,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg11",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg11",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "code_verifier"
@@ -1944,7 +1944,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc11",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc11",
                   "title": "Hands-on test GC11: Google Cloud console (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: Invited test users see a 'Google hasn't verified this app' interstitial whose default button is 'Back to safety', so pilot users should be briefed before they connect. On screen: \"Google hasn't verified this app\""
@@ -1978,7 +1978,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg10",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg10",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Learn why you're not seeing links to Inbox Pilot's Privacy Policy or Terms of Service"
@@ -1995,7 +1995,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg12",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg12",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Request details: redirect_uri=http://localhost:8787/callback"
@@ -2092,7 +2092,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg11",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg11",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Called `users.getProfile`, which returned HTTP 200"
@@ -2109,7 +2109,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google-lab.md#lg13",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google-lab.md#lg13",
                   "title": "Hands-on log: Gmail end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "This site can't be reached"
@@ -2153,7 +2153,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc11",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc11",
                   "title": "Hands-on test GC11: Google Cloud console (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: Invited test users see a 'Google hasn't verified this app' interstitial whose default button is 'Back to safety', so pilot users should be briefed before they connect. On screen: \"Google hasn't verified this app\""
@@ -2280,7 +2280,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/google.md#gc6",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/google.md#gc6",
                   "title": "Hands-on test GC6: Google Cloud console (2026-12-05)",
                   "retrievedAt": "2026-12-05",
                   "quote": "Observed first-hand: Publishing the app is disabled until Branding is complete (home page, privacy policy, authorized domains)."

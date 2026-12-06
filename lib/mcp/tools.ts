@@ -16,7 +16,7 @@ import type { Store } from "@/lib/store";
  * `generate_guide` follows the generation limits (A10) through `beginRun`.
  * Executors are plain functions so tests call them without HTTP.
  */
-export const MCP_INSTRUCTIONS = `oauth-path publishes evidence-tagged guides on creating and getting approval for an OAuth app (review, wait, cost, blockers) so an AI agent's users can connect.
+export const MCP_INSTRUCTIONS = `oauth-guide publishes evidence-tagged guides on creating and getting approval for an OAuth app (review, wait, cost, blockers) so an AI agent's users can connect.
 Every claim carries a tag: [T] tested hands-on, [T-probe] observed by an automated check, [S] official source, [R] reported by developers, [I] inferred, [?] unverified. Keep the tags when you quote a guide, and treat [I] and [?] as unconfirmed.
 Start with list_guides or get_guide. Use find_error for a pasted OAuth error. generate_guide researches an app with no guide (2 to 4 minutes, rate-limited) and returns a run URL; fetch the result with get_guide when it is done.
 For a step-by-step setup, get_setup_tasks returns the ordered steps for the developer's path, each with its owner. Do the steps marked your-agent; at every step marked you-only, provider or customer-admin, stop and hand back to the developer.

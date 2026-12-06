@@ -7,9 +7,9 @@ import { BlockList, isIP, type LookupFunction } from "node:net";
  * (architecture §12). Probes read public OAuth metadata and the provider's
  * own error for a dummy client. They never sign in, register or submit.
  */
-export const PROBE_USER_AGENT = "oauth-path-probe/1.0 (+https://oauth-path-guides.vercel.app)";
-export const PROBE_CLIENT_ID = "oauth-path-probe";
-export const PROBE_REDIRECT = "https://oauth-path-guides.vercel.app/probe-callback";
+export const PROBE_USER_AGENT = "oauth-guide-probe/1.0 (+https://oauth-guide-hub.vercel.app)";
+export const PROBE_CLIENT_ID = "oauth-guide-probe";
+export const PROBE_REDIRECT = "https://oauth-guide-hub.vercel.app/probe-callback";
 const TIMEOUT_MS = 5_000;
 const MAX_BYTES = 256 * 1024;
 const MAX_REDIRECTS = 3;

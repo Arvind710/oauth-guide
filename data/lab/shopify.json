@@ -467,7 +467,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh1",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh1",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "isn't linked to any Shopify stores or organizations with access to the Dev Dashboard"
@@ -484,7 +484,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh2",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh2",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "I have read and agree to the Partner Program Agreement"
@@ -543,7 +543,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh3",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh3",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Test plan features for free"
@@ -651,7 +651,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh4",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh4",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Embed app in Shopify admin"
@@ -668,7 +668,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh4",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh4",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "App name can't contain \"Shopify\""
@@ -685,7 +685,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh5",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh5",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Release version"
@@ -740,7 +740,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh6",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh6",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "The copy button copies the secret while it stays masked"
@@ -903,7 +903,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh7",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh7",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "View staff and contributor data · Store owner"
@@ -920,7 +920,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh8",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh8",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "this time Shopify skipped the Install screen"
@@ -937,7 +937,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh13",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh13",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Cancel never reaches the app"
@@ -954,7 +954,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh11",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh11",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "The redirect_uri is not whitelisted"
@@ -1058,7 +1058,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh8",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh8",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "New access token expires in 3599 s"
@@ -1075,7 +1075,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh8",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh8",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "which the docs' example omits"
@@ -1092,7 +1092,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh9",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh9",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Non-expiring access tokens are no longer accepted for the Admin API."
@@ -1109,7 +1109,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh10",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh10",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "Missing or invalid client secret"
@@ -1126,7 +1126,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh12",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh12",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "hmac mismatch: ignore this callback"
@@ -1846,7 +1846,7 @@
               "tag": "T",
               "sources": [
                 {
-                  "url": "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh14",
+                  "url": "https://github.com/Arvind710/oauth-guide/blob/main/docs/evidence/hands-on/shopify-lab.md#lsh14",
                   "title": "Hands-on log: Shopify end to end",
                   "retrievedAt": "2026-12-06",
                   "quote": "will be permanently deleted from Shopify"
