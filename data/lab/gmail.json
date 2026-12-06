@@ -5,7 +5,8 @@
   "provider": "Google",
   "lastReviewed": "2026-12-06",
   "headline": "Let your users connect their Gmail to your app",
-  "intro": "Getting Gmail access for your users means a lot of Google forms, a review that can take weeks, and a few traps that cost days when you hit them blind. This guide shows only the steps your app needs, in order, with how long each takes, who does it and how to fix it when something goes wrong, so nothing surprises you. Your agent can fill in the forms and write the code; you step in only where Google needs a person. Answer three questions below to get your steps.",
+  "tagline": "Set up your own Google OAuth app, make your first Gmail API call, and get the app approved if you launch publicly.",
+  "intro": "You need a Google account, and a domain you control if you launch publicly. Answer the three questions below and the page keeps only the steps you need, each with what to click, what you should see, and the fix if you don't.",
   "prerequisites": [
     {
       "id": "google-account",

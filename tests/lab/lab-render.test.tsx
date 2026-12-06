@@ -65,12 +65,29 @@ describe("Lab page, round 3", () => {
       </LabProvider>,
     );
 
-  it("leads with the developer's goal, when it was checked, and how to use the page", () => {
+  it("leads with what it is, when it was tested, and what you end up with", () => {
     const out = page();
+    expect(out).toContain("Gmail · Google OAuth");
+    expect(out).toContain("Tested in Google&#x27;s console, 6 Dec 2026");
     expect(out).toContain("Let your users connect their Gmail to your app");
-    expect(out).toContain("Checked step by step in Google&#x27;s console on 6 December 2026.");
-    expect(out).toContain("Answer three questions below to get your steps.");
-    expect(out).toContain("Skip to the steps");
+    expect(out).toContain("make your first Gmail API call");
+    expect(out).toContain("You need a Google account");
+    expect(out).toContain("Start at step 1");
+  });
+
+  it("puts the three ways to use the page next to each other", () => {
+    const out = page();
+    expect(out).toContain("Copy page");
+    expect(out).toContain("Hand the setup to your agent");
+    expect(out).toContain("Ask a question");
+  });
+
+  it("shows three figures for the default answers", () => {
+    const out = page();
+    expect(out).toContain("to your first working connection");
+    expect(out).toMatch(/\d+–\d+ weeks/);
+    expect(out).toContain("to launch publicly, mostly waiting on Google");
+    expect(out).toMatch(/\d+ of \d+ steps/);
   });
 
   it("drops our own words: no “prototype”, no “path” for the reader", () => {

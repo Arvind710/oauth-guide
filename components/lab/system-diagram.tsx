@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Clock, Hourglass, Info, ListChecks, User, X } from "lucide-react";
+import { AlertTriangle, Info, ListChecks, X } from "lucide-react";
 import { Popover } from "radix-ui";
 import { useRef, useState } from "react";
 import { cn } from "cn";
@@ -54,49 +54,6 @@ export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Path
         </p>
       </div>
 
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Tile
-          icon={Clock}
-          label="To a first working connection"
-          value={fmtMinutes(sum.firstConnection.activeMin)}
-          note="hands-on, no waiting: decide, set up, connect"
-        />
-        <Tile
-          icon={Hourglass}
-          label="To launch"
-          value={
-            choice.audience === "testing"
-              ? "—"
-              : sum.launch.waitDays[1]
-                ? fmtDays(sum.launch.waitDays)
-                : fmtMinutes(sum.launch.activeMin)
-          }
-          note={
-            choice.audience === "testing"
-              ? "testers only: nothing to launch"
-              : sum.launch.waitDays[1]
-                ? `waiting on others, plus ${fmtMinutes(sum.launch.activeMin)} of work`
-                : "of work; no Google review needed"
-          }
-        />
-        <Tile
-          icon={User}
-          label="Only you"
-          value={fmtMinutes(sum.youOnlyMin)}
-          note={`${sum.byOwner["you-only"]} of ${sum.steps} steps; agents and this guide do the rest`}
-        />
-        <Tile
-          icon={AlertTriangle}
-          label="Known blockers"
-          value={String(sum.blockers.length)}
-          note={
-            sum.blockers.length
-              ? `in ${new Set(sum.blockers.map((b) => b.stepId)).size} steps, each with a fix`
-              : "none known for your answers"
-          }
-          warn={sum.blockers.length > 0}
-        />
-      </dl>
       {sum.ongoing.activeMin[1] > 0 && (
         <p className="text-sm text-muted-foreground">
           After launch: {fmtMinutes(sum.ongoing.activeMin)} of upkeep
@@ -197,31 +154,6 @@ export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Path
         </table>
       </div>
     </section>
-  );
-}
-
-function Tile({
-  icon: Icon,
-  label,
-  value,
-  note,
-  warn,
-}: {
-  icon: typeof Clock;
-  label: string;
-  value: string;
-  note: string;
-  warn?: boolean;
-}) {
-  return (
-    <div className="rounded-lg border p-3">
-      <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Icon className={cn("size-3.5", warn && "text-rose-600")} aria-hidden="true" />
-        {label}
-      </dt>
-      <dd className="mt-1 text-lg font-semibold tabular-nums">{value}</dd>
-      <dd className="text-xs text-muted-foreground">{note}</dd>
-    </div>
   );
 }
 

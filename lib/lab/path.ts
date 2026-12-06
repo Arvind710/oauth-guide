@@ -132,3 +132,56 @@ export function fmtDays([lo, hi]: [number, number]): string {
 export function currentStep(steps: ReadonlyArray<{ id: string }>, done: ReadonlyArray<string>): string | undefined {
   return steps.find((s) => !done.includes(s.id))?.id;
 }
+
+/** "About 1 hour" / "About 25 min": a rounded headline figure for a hands-on range. */
+export function aboutMinutes([lo, hi]: [number, number]): string {
+  const mid = (lo + hi) / 2;
+  if (mid < 50) return `About ${Math.max(5, Math.round(mid / 5) * 5)} min`;
+  const h = Math.round(mid / 60);
+  return `About ${h} hour${h === 1 ? "" : "s"}`;
+}
+
+/** Waiting time spelled out for a headline: "5–14 weeks", "3–10 days". */
+export function fmtDaysLong(d: [number, number]): string {
+  return fmtDays(d)
+    .replace(/ wk$/, " weeks")
+    .replace(/ d$/, " days")
+    .replace(/ wk–/, " weeks–")
+    .replace(/ d–/, " days–");
+}
+
+export interface KeyFigure {
+  value: string;
+  note: string;
+  /** The exact range behind a rounded value. */
+  exact?: string;
+}
+
+/** The three figures at the top of a guide: time to a first connection, time to launch, and the share only you can do. */
+export function keyFigures(guide: LabGuide, c: PathChoice): KeyFigure[] {
+  const sum = summarize(guide, c);
+  const first: KeyFigure = {
+    value: aboutMinutes(sum.firstConnection.activeMin),
+    note: "to your first working connection",
+    exact: `${fmtMinutes(sum.firstConnection.activeMin)} hands-on, no waiting`,
+  };
+  const launch: KeyFigure =
+    c.audience === "testing"
+      ? { value: "No review", note: "testers only: Google doesn't review the app" }
+      : sum.launch.waitDays[1]
+        ? {
+            value: fmtDaysLong(sum.launch.waitDays),
+            note: `to launch ${c.audience === "public" ? "publicly" : "to your organisation"}, mostly waiting on ${guide.provider}`,
+            exact: `${fmtDays(sum.launch.waitDays)} waiting, plus ${fmtMinutes(sum.launch.activeMin)} of work`,
+          }
+        : {
+            value: fmtMinutes(sum.launch.activeMin),
+            note: `to launch ${c.audience === "public" ? "publicly" : "to your organisation"}; no ${guide.provider} review`,
+          };
+  const you: KeyFigure = {
+    value: `${sum.byOwner["you-only"]} of ${sum.steps} steps`,
+    note: "need you; your agent and this page do the rest",
+    exact: `${fmtMinutes(sum.youOnlyMin)} of your own time`,
+  };
+  return [first, launch, you];
+}

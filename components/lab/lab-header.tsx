@@ -1,45 +1,68 @@
 "use client";
 
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, BadgeCheck, MessageCircleQuestion } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { keyFigures } from "@/lib/lab/path";
+import { AgentSetupMenu } from "./agent-setup-menu";
 import { useLab } from "./lab-context";
 import { LabShare } from "./lab-share";
 
-const longDate = (iso: string) =>
-  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+const shortDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(
     new Date(`${iso}T00:00:00Z`),
   );
 
 /**
- * The top of the guide, in the developer's words: what they get, when it was
- * last checked against the provider's screens, how to use the page, and a
- * shortcut to where they left off. "Copy page" sits right of the title.
+ * The top of the guide, built to be taken in at a glance: what it is and when
+ * it was tested; the title and what you end up with; the three ways to use it
+ * (copy, hand to an agent, ask); three figures for your answers; what you
+ * need; and a link to where you are.
  */
 export function LabHeader() {
-  const { guide, current, number, steps, goTo } = useLab();
+  const { guide, choice, current, number, steps, goTo, setCopilotOpen } = useLab();
   const n = current ? number.get(current) : undefined;
   const started = current !== steps[0]?.id;
+  const figures = keyFigures(guide, choice);
   return (
     <header>
-      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-        <h1 className="min-w-0 flex-1 text-3xl font-bold tracking-tight text-balance">
-          {guide.headline ?? `${guide.product}: from zero to an approved OAuth app`}
-        </h1>
-        <div className="shrink-0 pt-1">
-          <LabShare />
-        </div>
-      </div>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Checked step by step in {guide.provider}&apos;s console on {longDate(guide.lastReviewed)}.
+      <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+        <span>
+          {guide.product} · {guide.provider} OAuth
+        </span>
+        <span aria-hidden="true">·</span>
+        <span className="inline-flex items-center gap-1">
+          <BadgeCheck className="size-4 text-emerald-600" aria-hidden="true" />
+          Tested in {guide.provider}&apos;s console, {shortDate(guide.lastReviewed)}
+        </span>
       </p>
-      <p className="mt-4 max-w-prose text-[0.95rem] leading-relaxed">{guide.intro}</p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-balance">
+        {guide.headline ?? `${guide.product}: from zero to an approved OAuth app`}
+      </h1>
+      {guide.tagline && <p className="mt-3 max-w-2xl text-lg leading-snug text-muted-foreground">{guide.tagline}</p>}
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <LabShare />
+        <AgentSetupMenu />
+        <Button type="button" size="sm" variant="outline" onClick={() => setCopilotOpen(true)}>
+          <MessageCircleQuestion aria-hidden="true" /> Ask a question
+        </Button>
+      </div>
+      <dl className="mt-6 grid gap-3 sm:grid-cols-3" aria-label="For your answers">
+        {figures.map((f) => (
+          <div key={f.note} className="rounded-lg border p-3" title={f.exact}>
+            <dt className="text-lg font-semibold tabular-nums">{f.value}</dt>
+            <dd className="text-sm text-muted-foreground">{f.note}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-5 max-w-prose leading-relaxed">{guide.intro}</p>
       {current && n && (
         <button
           type="button"
           onClick={() => goTo(current)}
-          className="mt-4 inline-flex items-center gap-1 text-sm font-medium underline underline-offset-2"
+          className="mt-3 inline-flex items-center gap-1 text-sm font-medium underline underline-offset-2"
         >
           <ArrowDown className="size-4" aria-hidden="true" />
-          {started ? `Go to your next step (step ${n})` : "Skip to the steps"}
+          {started ? `Continue at step ${n}` : "Start at step 1"}
         </button>
       )}
     </header>

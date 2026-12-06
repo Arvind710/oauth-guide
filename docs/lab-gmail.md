@@ -80,6 +80,20 @@ Checked in Chrome on a local production build:
 
 The copilot as a bottom sheet on a narrow screen was not re-checked visually; its code is unchanged apart from the open state.
 
+## 2c. Round 4: a header you take in at a glance (2026-12-06)
+
+The round 3 header asked the reader to read one five-sentence paragraph. It was replaced after a mock in Chrome, compared with Notion's and Stripe's doc headers.
+
+| Part | Now |
+|---|---|
+| Line above the title | "Gmail · Google OAuth · ✓ Tested in Google's console, 6 Dec 2026" |
+| Under the title | One line on what you end up with (`tagline` in the data) |
+| Actions | Copy page ▾ · **Hand the setup to your agent** ▾ (runbook and MCP, moved out of the Copy page menu) · **Ask a question** (opens the copilot) |
+| Three figures | Time to a first connection (rounded; the exact range on hover), time to launch, and steps that need you. Computed by `keyFigures()` from the answers: testers only shows "No review". They replace the map's totals tiles, so nothing is shown twice. |
+| Last | What you need, and how the page works (`intro`), then "Start at step 1" or "Continue at step N" |
+
+Checked in Chrome on a local production build: the header, the agent menu, "Ask a question" opening the copilot, and the figures changing for testers only and organisation only.
+
 ## 3. Evidence levels
 
 | Level | Steps |

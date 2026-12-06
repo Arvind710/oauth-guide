@@ -25,7 +25,9 @@ export function renderLabMarkdown(
   const f = (t: string) => fill(t, inputs);
   const sum = summarize(g, choice);
   const out: string[] = [];
-  out.push(`# ${g.product}: ${opts.runbook ? "setup runbook for your agent" : "from zero to an approved OAuth app"}`);
+  out.push(
+    `# ${opts.runbook ? `${g.product}: setup runbook for your agent` : (g.headline ?? `${g.product}: from zero to an approved OAuth app`)}`,
+  );
   out.push("");
   if (opts.url) out.push(`Source: ${opts.url} (reviewed ${g.lastReviewed})`, "");
   out.push(
@@ -41,7 +43,7 @@ export function renderLabMarkdown(
       "",
     );
   } else {
-    out.push(`${g.intro}`, "");
+    out.push(...(g.tagline ? [g.tagline, ""] : []), `${g.intro}`, "");
   }
   let n = 0;
   for (const p of stepsFor(g, choice)) {

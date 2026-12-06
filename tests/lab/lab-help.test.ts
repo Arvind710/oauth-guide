@@ -223,3 +223,17 @@ describe("MCP get_setup_tasks", () => {
     ).toBe(true);
   });
 });
+
+describe("key figures", () => {
+  it("round the first connection, spell out the wait, and follow the answers", async () => {
+    const { keyFigures, aboutMinutes, fmtDaysLong } = await import("@/lib/lab/path");
+    expect(aboutMinutes([30, 72])).toBe("About 1 hour");
+    expect(aboutMinutes([10, 20])).toBe("About 15 min");
+    expect(fmtDaysLong([35, 98])).toBe("5–14 weeks");
+    expect(fmtDaysLong([3, 10])).toBe("3–10 days");
+    const pub = keyFigures(g, { account: "personal", audience: "public", tier: "restricted" });
+    expect(pub[1].note).toContain("waiting on Google");
+    const testers = keyFigures(g, { account: "personal", audience: "testing", tier: "restricted" });
+    expect(testers[1].value).toBe("No review");
+  });
+});
