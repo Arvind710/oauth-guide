@@ -1,0 +1,441 @@
+import type { Claim, Guide, Step } from "@/lib/schema/guide";
+import { LabGuide, labGuideProblems, type LabOwner, type LabStep, type OAuthSpec } from "@/lib/schema/guide-v2";
+import { withStop } from "@/lib/lab/stop";
+import type { ComposeOutput, ComposeStep } from "./types";
+
+/**
+ * A checked v1 guide as a timeline guide (A37). Pure code: the compose pass,
+ * when present, adds instructions, times and OAuth details; without it the
+ * guide still converts, with thinner steps and every time marked as an
+ * estimate. Composio content is left out, as on library guides.
+ */
+
+const OWNER: Record<Step["owner"], LabOwner> = {
+  agent: "your-agent",
+  developer: "you-only",
+  provider: "provider",
+  customer_admin: "customer-admin",
+};
+
+/** Default hands-on minutes when nothing better is known, by owner. */
+const DEFAULT_MIN: Record<LabOwner, [number, number]> = {
+  "done-for-you": [0, 1],
+  "your-agent": [5, 15],
+  "you-only": [5, 20],
+  provider: [0, 0],
+  "customer-admin": [5, 30],
+};
+
+const AUDIENCE_LABEL = {
+  testing: { label: "Just me and a few testers", launch: "to your testers" },
+  private: { label: "People in my own organisation", launch: "to your organisation" },
+  public: { label: "Anyone (a public launch)", launch: "publicly" },
+} as const;
+
+const mentionsComposio = (x: unknown) => /composio/i.test(JSON.stringify(x));
+const stepId = (raw: string) =>
+  raw
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "step";
+const firstSentence = (t: string) => (t.match(/^[^.!?]*[.!?]/)?.[0] ?? t).trim();
+/** Up to three words for the map, not ending on a filler word ("Register a new" → "Register"). */
+const FILLER = /^(a|an|the|on|to|for|with|of|and|or|any|new|your|in|by|from|whether|if)$/i;
+function shortOf(title: string): string {
+  const words = title.split(/\s+/).slice(0, 3);
+  while (words.length > 1 && FILLER.test(words.at(-1)!.replace(/[^a-z]/gi, ""))) words.pop();
+  return words.join(" ").replace(/[,;:]$/, "");
+}
+
+function effortOf([, hi]: [number, number]): LabStep["effort"] {
+  if (hi === 0) return "none";
+  if (hi <= 15) return "low";
+  if (hi <= 60) return "medium";
+  return "high";
+}
+
+/** Every claim in the v1 guide, by ID (Composio claims excluded). */
+function claimIndex(g: Guide): Map<string, Claim> {
+  const out = new Map<string, Claim>();
+  (function walk(o: unknown) {
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (o && typeof o === "object") {
+      const c = o as Partial<Claim>;
+      if (c.id && c.text && c.tag && c.sources) {
+        if (!mentionsComposio(c)) out.set(c.id, c as Claim);
+        return;
+      }
+      Object.values(o).forEach(walk);
+    }
+  })({ ...g.sections, composio: undefined });
+  return out;
+}
+
+/** Text a URL must appear in to be used for generated code: claims, their quotes and sources, and the probes. */
+function evidenceText(g: Guide, claims: Map<string, Claim>): string {
+  const parts: string[] = [];
+  for (const c of claims.values()) {
+    parts.push(c.text);
+    for (const s of c.sources) parts.push(s.url, s.quote);
+  }
+  for (const p of g.probes) parts.push(p.url, p.summary);
+  return parts.join("\n");
+}
+
+const bareUrl = (u: string) => u.split("?")[0].replace(/\/$/, "");
+
+/** The OAuth block for generated code, only when both endpoints and the first call are backed by the evidence. */
+function oauthFrom(
+  g: Guide,
+  compose: ComposeOutput | undefined,
+  evidence: string,
+  scoped: boolean,
+): OAuthSpec | undefined {
+  const o = compose?.oauth;
+  if (!o?.authorize || !o.token) return undefined;
+  const seen = (u: string) => /^https:\/\/\S+$/.test(u) && evidence.includes(bareUrl(u));
+  if (![o.authorize, o.token].every(seen)) return undefined;
+  // The first call is optional: without a grounded URL the code stops after the token exchange.
+  const fc = o.firstCall && seen(o.firstCall.url) && o.firstCall.fields.length > 0 ? o.firstCall : undefined;
+  const stem = stepId(g.slug.split("~")[0]);
+  return {
+    authorize: bareUrl(o.authorize),
+    token: bareUrl(o.token),
+    envPrefix:
+      stem
+        .toUpperCase()
+        .replace(/-/g, "_")
+        .replace(/^[^A-Z]+/, "") || "APP",
+    filename: `${stem}-oauth`,
+    scopePrefix: "",
+    scopeSeparator: o.scopeSeparator ?? " ",
+    scopeParam: scoped,
+    scopeNote: "",
+    pkce: o.pkce ?? false,
+    clientAuth: o.clientAuth ?? "body",
+    tokenFormat: "form",
+    tokenAcceptJson: true,
+    // Not every provider returns scope or expires_in; the generated code mustn't depend on them.
+    grantedScope: false,
+    refresh: o.refresh ?? false,
+    expiresIn: false,
+    accessTokenLife: "the time the token response states",
+    redirectLabel: "the redirect URI registered with your app",
+    errorsWith200: false,
+    authParams: [],
+    tokenParams: {},
+    callbackHmac: false,
+    callbackShop: false,
+    firstCall: fc && {
+      method: fc.method,
+      url: fc.url,
+      label: fc.label,
+      authHeader: "Authorization",
+      headers: {},
+      fields: fc.fields,
+    },
+  };
+}
+
+interface Source {
+  id: string;
+  title: string;
+  owner: LabOwner;
+  claims: Claim[];
+  actions: string[];
+  link?: string;
+  estTime?: Claim;
+}
+
+export function toTimeline(g: Guide, compose?: ComposeOutput): LabGuide | null {
+  if (g.pattern === "NOT_OAUTH2") return null;
+  const claims = claimIndex(g);
+  const evidence = evidenceText(g, claims);
+  const s = g.sections;
+  const product = g.resolved.product;
+  const provider = g.resolved.provider;
+  const date = g.meta.generatedAt.slice(0, 10);
+  const byCompose = new Map((compose?.steps ?? []).map((c) => [c.id, c]));
+  const known = (ids: string[]) => ids.filter((id) => claims.has(id));
+  const used = new Set<string>();
+
+  // Audience question: the stages the guide covers; blocked ones become invalid answers.
+  const stages = s.verdict.byStage.filter((v) => v.stage in AUDIENCE_LABEL);
+  if (stages.length === 0) return null;
+  const blocked = stages.filter((v) => v.difficulty === "blocked");
+  const open = stages.filter((v) => v.difficulty !== "blocked").map((v) => v.stage);
+  const preferred = [g.inputs.audience, "public", "private", "testing"].find(
+    (x): x is (typeof open)[number] => !!x && open.includes(x as (typeof open)[number]),
+  );
+  const defaultAudience = preferred ?? stages[0].stage;
+
+  // Scopes question: the guide's scope list (one placeholder option when it names none).
+  const tiers = s.scopes.tiers.filter((t) => !mentionsComposio(t));
+  const scoped = tiers.some((t) => /^\S+$/.test(t.scope));
+  const scopeOptions = tiers.length
+    ? tiers.map((t) => ({
+        value: t.scope,
+        label: t.scope,
+        ...(t.tier !== "unknown" ? { detail: t.tier } : {}),
+        ...(claims.has(t.claim.id) ? { claimId: t.claim.id } : {}),
+      }))
+    : [{ value: "default", label: "The access this guide describes" }];
+
+  // Steps, phase by phase.
+  const fromStep = (st: Step): Source => ({
+    id: st.id,
+    title: st.title,
+    owner: OWNER[st.owner],
+    claims: [...st.claims, ...(st.checklist ?? []).map((c) => c.claim), ...(st.estTime ? [st.estTime] : [])],
+    actions: (st.checklist ?? []).map((c) => c.item),
+    link: st.officialLink,
+    estTime: st.estTime,
+  });
+  const v1Steps = s.steps.filter((st) => !mentionsComposio({ title: st.title, id: st.id }));
+  const setup = v1Steps.filter((st) => st.stage === "testing");
+  const launch = v1Steps.filter((st) => st.stage === "private" || st.stage === "public");
+
+  // Known problems attach to the first step with the same journey state, else the last setup step.
+  const pitfallsFor = new Map<string, LabStep["pitfalls"]>();
+  const pitfallClaims = new Map<string, Claim[]>();
+  for (const b of s.blockers) {
+    if (mentionsComposio(b)) continue;
+    const at = v1Steps.find((st) => st.journeyState === b.journeyState) ?? setup.at(-1) ?? v1Steps[0];
+    if (!at) continue;
+    const ids = known([b.cause.id, ...b.recovery.map((r) => r.id)]);
+    pitfallsFor.set(at.id, [
+      ...(pitfallsFor.get(at.id) ?? []),
+      {
+        what: b.title,
+        ...(b.cause.errorStrings?.[0] ? { error: b.cause.errorStrings[0] } : {}),
+        fix: b.recovery.map((r) => r.text).join(" ") || b.cause.text,
+        claimIds: ids,
+        blocker: false,
+      },
+    ]);
+    pitfallClaims.set(at.id, [...(pitfallClaims.get(at.id) ?? []), b.cause, ...b.recovery]);
+  }
+
+  const waitFor = (st: Step | undefined): [number, number] | undefined => {
+    if (!st || st.owner !== "provider") return undefined;
+    const v = s.verdict.byStage.find((x) => x.stage === st.stage);
+    if (!v || v.wait.unknown || v.wait.lowDays === undefined || v.wait.highDays === undefined) return undefined;
+    return [v.wait.lowDays, v.wait.highDays];
+  };
+
+  function build(src: Source, extra: { when?: LabStep["when"]; v1?: Step; artifacts?: string[] } = {}): LabStep {
+    const c: ComposeStep | undefined = byCompose.get(src.id);
+    const id = stepId(src.id);
+    // Time: a cited claim that states the numbers, else a labelled estimate.
+    let activeMin = DEFAULT_MIN[src.owner];
+    let basis = "Estimate, not measured: no source gives a time for this step.";
+    if (c && c.minutesLow !== null && c.minutesHigh !== null && c.minutesHigh >= c.minutesLow && c.minutesLow >= 0) {
+      activeMin = [c.minutesLow, c.minutesHigh];
+      const cited = c.minutesClaimId ? claims.get(c.minutesClaimId) : undefined;
+      const stated = cited && [c.minutesLow, c.minutesHigh].every((n) => n === 0 || cited.text.includes(String(n)));
+      basis = stated
+        ? `From the source: ${cited.text}`
+        : `Estimate, not measured${c.estimateNote ? `: ${c.estimateNote}` : "."}`;
+    }
+    const waitDays = waitFor(extra.v1);
+    if (waitDays) {
+      const v = s.verdict.byStage.find((x) => x.stage === extra.v1!.stage)!;
+      basis = `${basis} Waiting: ${v.wait.claim.text}`;
+    }
+    const stepClaims = [
+      ...src.claims,
+      ...(pitfallClaims.get(src.id) ?? []),
+      ...known(c?.claimIds ?? []).map((i) => claims.get(i)!),
+    ]
+      .filter((cl) => claims.has(cl.id) && !used.has(cl.id))
+      .filter((cl, i, all) => all.findIndex((x) => x.id === cl.id) === i);
+    for (const cl of stepClaims) used.add(cl.id);
+    const actions = c?.actions.length
+      ? c.actions.map((a) => ({
+          do: a.do,
+          ...(a.where ? { where: a.where } : {}),
+          ...(a.expect ? { expect: a.expect } : {}),
+        }))
+      : src.actions.map((a) => ({ do: a }));
+    const why = c?.why || (stepClaims[0] ? firstSentence(stepClaims[0].text) : src.title);
+    return {
+      id,
+      title: src.title,
+      why,
+      owner: src.owner,
+      ...(c?.ownerWhy ? { ownerWhy: c.ownerWhy } : {}),
+      time: { activeMin, ...(waitDays ? { waitDays } : {}), basis },
+      effort: effortOf(activeMin),
+      ...(extra.when ? { when: extra.when } : {}),
+      short: c?.short || shortOf(src.title),
+      actions,
+      media: [],
+      pitfalls: pitfallsFor.get(src.id) ?? [],
+      ...(src.owner === "your-agent"
+        ? {
+            agentTask: withStop(
+              `${src.title}.${actions.length ? `\n\n${actions.map((a, i) => `${i + 1}. ${a.do}`).join("\n")}` : ""}`,
+            ),
+          }
+        : {}),
+      artifacts: extra.artifacts ?? [],
+      links: src.link ? [{ label: `${provider} documentation`, url: src.link }] : [],
+      claims: stepClaims,
+    };
+  }
+
+  const oauth = oauthFrom(g, compose, evidence, scoped);
+  const adminNote = s.adminKit.note && !mentionsComposio(s.adminKit.note) ? s.adminKit.note : "";
+  const drafts = adminNote
+    ? [
+        {
+          key: "admin-note",
+          title: "Note for your customer's admin",
+          use: "Send it to the admin who has to approve or allow the app.",
+          lang: "text" as const,
+          body: adminNote,
+        },
+      ]
+    : [];
+
+  // The test step (first-account connection) carries the generated code.
+  const testStep = setup.find((st) => st.journeyState === "S6") ?? setup.at(-1);
+  const phases: LabGuide["phases"] = [];
+  const startNow = s.startNow.filter((x) => !mentionsComposio(x));
+  if (startNow.length)
+    phases.push({
+      id: "start-now",
+      kind: "parallel",
+      title: "Start these now",
+      summary: "They take calendar time, so start them alongside the setup.",
+      steps: startNow.map((x) =>
+        build({
+          id: x.id,
+          title: x.item,
+          owner: OWNER[x.owner],
+          claims: [...x.claims, ...(x.leadTime ? [x.leadTime] : [])],
+          actions: [],
+        }),
+      ),
+    });
+  if (setup.length)
+    phases.push({
+      id: "setup",
+      kind: "core",
+      title: "Set up the app and connect your first account",
+      summary: `Register the OAuth app with ${provider} and get a first working connection.`,
+      steps: setup.map((st) =>
+        build(fromStep(st), {
+          v1: st,
+          artifacts: st === testStep && oauth ? ["code"] : [],
+        }),
+      ),
+    });
+  if (launch.length)
+    phases.push({
+      id: "launch",
+      kind: "launch",
+      title: "Launch",
+      summary: "What it takes to let people beyond your testers connect.",
+      steps: launch.map((st) =>
+        build(fromStep(st), {
+          v1: st,
+          when: { audience: st.stage === "private" ? ["private", "public"] : ["public"] },
+          artifacts: st.owner === "customer_admin" && drafts.length ? ["admin-note"] : [],
+        }),
+      ),
+    });
+  const after = s.afterApproval.filter((x) => !mentionsComposio(x));
+  if (after.length)
+    phases.push({
+      id: "ongoing",
+      kind: "ongoing",
+      title: "Run it in production",
+      summary: "What keeps the app approved and working after launch.",
+      steps: after.map((x, i) =>
+        build(
+          {
+            id: `after-${i + 1}`,
+            title: x.obligation,
+            owner: "you-only",
+            claims: x.claims,
+            actions: x.recurrence ? [`Repeat: ${x.recurrence}`] : [],
+          },
+          { when: { audience: ["private", "public"] } },
+        ),
+      ),
+    });
+  if (phases.length === 0) return null;
+
+  const firstSetup = phases.find((p) => p.id === "setup")?.steps[0];
+  const candidate = {
+    schemaVersion: "lab-2" as const,
+    slug: g.slug,
+    product,
+    provider,
+    lastReviewed: date,
+    headline: compose?.headline || `Let your users connect their ${product} to your app`,
+    tagline:
+      compose?.tagline ||
+      `Set up your own ${provider} OAuth app, make your first connection, and see what launch takes.`,
+    intro:
+      compose?.intro ||
+      `Researched from ${provider}'s documentation and developer reports on ${date}, then checked claim by claim; not tested by hand. Answer the questions below and the page keeps only the steps you need.`,
+    prerequisites: [
+      {
+        id: "account",
+        need: `A ${provider} account that can register apps`,
+        why: "You register the OAuth app with it.",
+        ...(firstSetup ? { stepId: firstSetup.id } : {}),
+      },
+    ],
+    testedHandsOn: false,
+    questions: [
+      {
+        id: "audience",
+        label: "Who will connect?",
+        kind: "single" as const,
+        options: stages.map((v) => ({ value: v.stage, label: AUDIENCE_LABEL[v.stage].label })),
+        default: [defaultAudience],
+      },
+      {
+        id: "scopes",
+        label: "What access does your agent need?",
+        kind: "multi" as const,
+        options: scopeOptions,
+        default: [scopeOptions[0].value],
+      },
+    ],
+    scopeQuestion: "scopes",
+    invalid: blocked.map((v) => ({
+      when: { audience: [v.stage] },
+      reason: v.blockedWayOut?.text ?? v.difficultyReason,
+    })),
+    launch: {
+      noneWhen: { audience: ["testing"] },
+      none: { value: "Nothing to launch", note: "you and your testers can connect once the app works" },
+      as: {
+        question: "audience",
+        labels: Object.fromEntries(stages.map((v) => [v.stage, AUDIENCE_LABEL[v.stage].launch])),
+      },
+    },
+    fields: [
+      { id: "appName", label: "App name", default: "Acme Agent", wide: false },
+      { id: "redirectUri", label: "Redirect URI", default: "http://localhost:8787/oauth/callback", wide: true },
+    ],
+    ...(oauth ? { oauth } : {}),
+    drafts,
+    phases,
+  };
+  if (mentionsComposio(candidate)) return null;
+  const parsed = LabGuide.safeParse(candidate);
+  if (!parsed.success || labGuideProblems(parsed.data).length) return null;
+  return parsed.data;
+}
+
+/** Why a conversion failed, for logs and tests (null when it succeeds). */
+export function toTimelineProblems(g: Guide, compose?: ComposeOutput): string[] {
+  if (g.pattern === "NOT_OAUTH2") return ["not an OAuth 2.0 guide"];
+  const t = toTimeline(g, compose);
+  return t ? [] : ["conversion failed: run toTimeline in a test to see the schema errors"];
+}

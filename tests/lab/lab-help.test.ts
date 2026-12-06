@@ -1,3 +1,4 @@
+import { MemoryStore } from "@/lib/store/memory";
 import { describe, expect, it } from "vitest";
 import type { ModelCall, ModelClient, ModelResult } from "@/lib/agent/anthropic";
 import type { LoopEvent } from "@/lib/copilot/loop";
@@ -194,15 +195,17 @@ describe("hand-off helpers", () => {
 });
 
 describe("MCP get_setup_tasks", () => {
-  const call = (args: Record<string, unknown>) =>
+  const call = async (args: Record<string, unknown>) =>
     JSON.parse(
-      getSetupTasksTool({ slug: "gmail", ...args } as never, {
-        base: "https://x",
-      }).content[0].text,
+      (
+        await getSetupTasksTool({ slug: "gmail", ...args } as never, {
+          base: "https://x",
+        })
+      ).content[0].text,
     );
 
-  it("returns the path's steps in order, filled, with stop points", () => {
-    const out = call({ details: { appName: "Inbox Pilot" } });
+  it("returns the path's steps in order, filled, with stop points", async () => {
+    const out = await call({ details: { appName: "Inbox Pilot" } });
     expect(out.steps.map((s: { id: string }) => s.id)).toEqual(steps.map((s) => s.id));
     expect(out.steps.find((s: { owner: string }) => s.owner === "you-only").stop).toBe(true);
     expect(out.steps.find((s: { owner: string }) => s.owner === "your-agent").stop).toBe(false);
@@ -210,21 +213,28 @@ describe("MCP get_setup_tasks", () => {
     expect(JSON.stringify(out)).not.toContain("{{");
   });
 
-  it("filters to one step, and to a smaller path for testers", () => {
-    expect(call({ stepId: "client" }).steps).toHaveLength(1);
-    expect(call({ answers: { audience: ["testing"] } }).steps.length).toBeLessThan(steps.length);
-    const out = call({});
+  it("filters to one step, and to a smaller path for testers", async () => {
+    expect((await call({ stepId: "client" })).steps).toHaveLength(1);
+    expect((await call({ answers: { audience: ["testing"] } })).steps.length).toBeLessThan(steps.length);
+    const out = await call({});
     expect(out.questions.map((q: { id: string }) => q.id)).toEqual(["account", "audience", "scopes"]);
     expect(out.details.find((d: { id: string }) => d.id === "redirectUri")).toBeTruthy();
   });
 
-  it("refuses an impossible path and an unknown guide", () => {
+  it("refuses an impossible path and an unknown guide", async () => {
     expect(
-      getSetupTasksTool({ slug: "gmail", answers: { account: ["personal"], audience: ["internal"] } } as never, {
-        base: "",
-      }).isError,
+      (
+        await getSetupTasksTool(
+          { slug: "gmail", answers: { account: ["personal"], audience: ["internal"] } } as never,
+          {
+            base: "",
+          },
+        )
+      ).isError,
     ).toBe(true);
-    expect(getSetupTasksTool({ slug: "nope" } as never, { base: "" }).isError).toBe(true);
+    expect((await getSetupTasksTool({ slug: "nope" } as never, { base: "", store: new MemoryStore() })).isError).toBe(
+      true,
+    );
   });
 });
 

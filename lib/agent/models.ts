@@ -20,6 +20,7 @@ export const STAGE_MODEL = {
   selfcheck: { model: MODELS.opus, effort: "medium", maxTokens: 16_000 },
   repair: { model: MODELS.sonnet, effort: "low", maxTokens: 16_000 },
   copilot: { model: MODELS.sonnet, effort: "low", maxTokens: 4_000 },
+  compose: { model: MODELS.sonnet, effort: "low", maxTokens: 12_000 },
 } as const satisfies Record<string, { model: ModelId; effort: Effort; maxTokens: number }>;
 
 export type StageName = keyof typeof STAGE_MODEL;

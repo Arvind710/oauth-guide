@@ -21,6 +21,7 @@ vi.mock("next/server", async (original) => ({
 }));
 
 const route = await import("@/app/api/mcp/route");
+const { loadGuide } = await import("@/lib/guides");
 
 /** The official MCP client, talking to the route handler in-process (no network). */
 async function connect(ip: string) {
@@ -73,10 +74,18 @@ describe("/api/mcp (A30)", () => {
     expect(github?.markdown).toMatch(/\/guides\/github\.md$/);
   });
 
-  it("get_guide returns a v1 guide's Markdown with evidence tags (AC)", async () => {
+  it("get_guide returns a generated guide as a timeline, and a version in the earlier format with evidence tags (AC)", async () => {
     const md = textOf(await client.callTool({ name: "get_guide", arguments: { slug: V1_SLUG } }));
-    expect(md).toMatch(/^# GitHub/m);
-    expect(md).toMatch(/\[(T|S|R)\]/);
+    expect(md).toMatch(/^# Let your users connect/m);
+    const json = JSON.parse(
+      textOf(await client.callTool({ name: "get_guide", arguments: { slug: V1_SLUG, format: "json" } })),
+    );
+    expect(json.format).toBe("timeline");
+    const v1 = await loadGuide(V1_SLUG);
+    const old = textOf(
+      await client.callTool({ name: "get_guide", arguments: { slug: V1_SLUG, version: v1!.guide.version } }),
+    );
+    expect(old).toMatch(/\[(T|S|R)\]/);
     const missing = await client.callTool({ name: "get_guide", arguments: { slug: "no-such-app" } });
     expect(missing.isError).toBe(true);
   });

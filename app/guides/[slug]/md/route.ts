@@ -1,6 +1,5 @@
 import { connection } from "next/server";
-import { loadGuide, loadGuideVersion } from "@/lib/guides";
-import { loadLabGuide } from "@/lib/lab/load";
+import { loadGuide, loadGuideVersion, loadTimeline } from "@/lib/guides";
 import { renderLabMarkdown } from "@/lib/lab/markdown";
 import { defaultAnswers } from "@/lib/lab/path";
 import { defaultInputs } from "@/lib/lab/templates";
@@ -16,7 +15,7 @@ export async function GET(request: Request, ctx: RouteContext<"/guides/[slug]/md
   await connection();
   const { slug } = await ctx.params;
   const version = new URL(request.url).searchParams.get("v");
-  const timeline = version ? undefined : loadLabGuide(slug);
+  const timeline = version ? undefined : await loadTimeline(slug);
   if (timeline)
     return new Response(
       renderLabMarkdown(timeline, defaultAnswers(timeline), defaultInputs(timeline), {

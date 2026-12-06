@@ -40,7 +40,7 @@ export function fillValues(g: LabGuide, i: LabInputs, answers: Answers): Filled 
   const values: Record<string, string> = {
     ...i,
     origin: originOf(i.redirectUri ?? ""),
-    scopes: scopes.join(g.oauth.scopeSeparator),
+    scopes: scopes.join(g.oauth?.scopeSeparator ?? " "),
     scopeList: scopes.map((s) => short(g, s)).join(", "),
     scopeNames: chosenScopes(g, answers)
       .map((o) => o.label)
@@ -65,7 +65,7 @@ export function fill(text: string, f: Filled): string {
 }
 
 export const short = (g: LabGuide, scope: string) =>
-  g.oauth.scopePrefix ? scope.replace(g.oauth.scopePrefix, "") : scope;
+  g.oauth?.scopePrefix ? scope.replace(g.oauth.scopePrefix, "") : scope;
 
 function originOf(uri: string): string {
   try {
@@ -96,6 +96,7 @@ export interface Artifact {
 }
 
 export function codeArtifacts(g: LabGuide, f: Filled): Artifact[] {
+  if (!g.oauth) return [];
   const stem = g.oauth.filename;
   return [
     {
@@ -131,12 +132,13 @@ function urls(o: OAuthSpec, f: Filled) {
     authorize: fill(o.authorize, f),
     token: fill(o.token, f),
     revoke: o.revoke ? fill(o.revoke, f) : undefined,
-    api: fill(o.firstCall.url, f),
+    api: o.firstCall ? fill(o.firstCall.url, f) : "",
   };
 }
 
 function tsCode(g: LabGuide, f: Filled): string {
-  const o = g.oauth;
+  // Only called from codeArtifacts, after its check that the guide has an oauth block.
+  const o = g.oauth!;
   const u = urls(o, f);
   const i = f.values;
   const { port, path, local } = listenPort(i.redirectUri);
@@ -164,14 +166,25 @@ const state = randomBytes(16).toString("hex");`;
     o.clientAuth === "body" ? "client_id: CLIENT_ID, client_secret: CLIENT_SECRET, ...params" : "...params";
   const tokenBody =
     o.tokenFormat === "json" ? `JSON.stringify({ ${tokenFields} })` : `new URLSearchParams({ ${tokenFields} })`;
-  const apiHeaders = [
-    o.firstCall.authHeader === "Authorization"
-      ? "Authorization: `Bearer ${refreshed.access_token}`"
-      : `${JSON.stringify(o.firstCall.authHeader)}: refreshed.access_token`,
-    ...Object.entries(o.firstCall.headers).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`),
-  ].join(", ");
-  const apiInit = `${o.firstCall.method === "POST" ? `method: "POST", ` : ""}headers: { ${apiHeaders} }${o.firstCall.body ? `, body: ${JSON.stringify(o.firstCall.body)}` : ""}`;
-  const fields = o.firstCall.fields.map((x) => `${x.split(".").at(-1)}: profile.${x.split(".").join("?.")}`).join(", ");
+  const fc = o.firstCall;
+  const apiStep = fc
+    ? (() => {
+        const apiHeaders = [
+          fc.authHeader === "Authorization"
+            ? "Authorization: `Bearer ${refreshed.access_token}`"
+            : `${JSON.stringify(fc.authHeader)}: refreshed.access_token`,
+          ...Object.entries(fc.headers).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`),
+        ].join(", ");
+        const apiInit = `${fc.method === "POST" ? `method: "POST", ` : ""}headers: { ${apiHeaders} }${fc.body ? `, body: ${JSON.stringify(fc.body)}` : ""}`;
+        const fields = fc.fields.map((x) => `${x.split(".").at(-1)}: profile.${x.split(".").join("?.")}`).join(", ");
+        return `    // 3. First API call: ${fc.label}.
+    const api = await fetch(${JSON.stringify(u.api)}, { ${apiInit} });
+    const profile = await api.json();
+    console.log("3. ${fc.label}:", api.status, api.ok ? { ${fields} } : profile);
+`;
+      })()
+    : `    // 3. Your first API call goes here: send the access token as "Authorization: Bearer <token>".
+`;
   const tokenExtra = Object.entries(o.tokenParams)
     .map(([k, v]) => `, ${k}: ${JSON.stringify(v)}`)
     .join("");
@@ -251,11 +264,7 @@ ${callbackChecks}    // 1. Exchange the one-time code for tokens.
     const first = await token({ grant_type: "authorization_code", code: url.searchParams.get("code") ?? "", redirect_uri: REDIRECT_URI${o.pkce ? ", code_verifier: verifier" : ""}${tokenExtra} });
     console.log(${o.grantedScope ? `"1. Code exchanged. Scopes granted:", first.scope` : `"1. Code exchanged."`});
 ${refresh}
-    // 3. First API call: ${o.firstCall.label}.
-    const api = await fetch(${JSON.stringify(u.api)}, { ${apiInit} });
-    const profile = await api.json();
-    console.log("3. ${o.firstCall.label}:", api.status, api.ok ? { ${fields} } : profile);
-    res.writeHead(200, { "Content-Type": "text/plain" }).end("Connected. You can close this tab; see the terminal.");
+${apiStep}    res.writeHead(200, { "Content-Type": "text/plain" }).end("Connected. You can close this tab; see the terminal.");
   } catch (e) {
     console.error(String(e));
     res.writeHead(400, { "Content-Type": "text/plain" }).end(String(e));
@@ -271,7 +280,8 @@ ${local ? `server.listen(${port}, () => console.log("Open this URL to connect:\\
 }
 
 function pyCode(g: LabGuide, f: Filled): string {
-  const o = g.oauth;
+  // Only called from codeArtifacts, after its check that the guide has an oauth block.
+  const o = g.oauth!;
   const u = urls(o, f);
   const i = f.values;
   const { port, path } = listenPort(i.redirectUri);
@@ -299,13 +309,16 @@ challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest())
   const req = headers.length
     ? `urllib.request.Request(${JSON.stringify(u.token)}, data=data, headers={${headers.join(", ")}})`
     : `urllib.request.Request(${JSON.stringify(u.token)}, data=data)`;
-  const apiHeaders = [
-    o.firstCall.authHeader === "Authorization"
-      ? `"Authorization": f"Bearer {fresh['access_token']}"`
-      : `${JSON.stringify(o.firstCall.authHeader)}: fresh["access_token"]`,
-    ...Object.entries(o.firstCall.headers).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`),
-  ].join(", ");
-  const printFields = o.firstCall.fields
+  const fc = o.firstCall;
+  const apiHeaders = fc
+    ? [
+        fc.authHeader === "Authorization"
+          ? `"Authorization": f"Bearer {fresh['access_token']}"`
+          : `${JSON.stringify(fc.authHeader)}: fresh["access_token"]`,
+        ...Object.entries(fc.headers).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`),
+      ].join(", ")
+    : "";
+  const printFields = (fc?.fields ?? [])
     .map((x) => {
       const parts = x.split(".");
       const get = parts
@@ -406,11 +419,16 @@ class Callback(BaseHTTPRequestHandler):
 ${pyChecks}            first = token({"grant_type": "authorization_code", "code": q.get("code", ""), "redirect_uri": REDIRECT_URI${o.pkce ? `, "code_verifier": verifier` : ""}${pyTokenExtra}})
             print(${o.grantedScope ? `"1. Code exchanged. Scopes granted:", first["scope"]` : `"1. Code exchanged."`})
 ${refresh}
-            req = urllib.request.Request(${JSON.stringify(u.api)}, ${o.firstCall.method === "POST" ? `method="POST", ` : ""}${o.firstCall.body ? `data=${JSON.stringify(o.firstCall.body)}.encode(), ` : ""}headers={${apiHeaders}})
+${
+  fc
+    ? `            req = urllib.request.Request(${JSON.stringify(u.api)}, ${fc.method === "POST" ? `method="POST", ` : ""}${fc.body ? `data=${JSON.stringify(fc.body)}.encode(), ` : ""}headers={${apiHeaders}})
             with urllib.request.urlopen(req) as r:
                 p = json.load(r)
-            print("3. ${o.firstCall.label}:", r.status, {${printFields}})
-            self.send_response(200); self.end_headers(); self.wfile.write(b"Connected. See the terminal.")
+            print("3. ${fc.label}:", r.status, {${printFields}})
+`
+    : `            # 3. Your first API call goes here: send the access token as "Authorization: Bearer <token>".
+`
+}            self.send_response(200); self.end_headers(); self.wfile.write(b"Connected. See the terminal.")
         except Exception as e:  # noqa: BLE001
             print(e)
             self.send_response(400); self.end_headers(); self.wfile.write(str(e).encode())
@@ -422,7 +440,8 @@ HTTPServer(("localhost", ${port}), Callback).handle_request()
 }
 
 function curlCode(g: LabGuide, f: Filled): string {
-  const o = g.oauth;
+  // Only called from codeArtifacts, after its check that the guide has an oauth block.
+  const o = g.oauth!;
   const u = urls(o, f);
   const i = f.values;
   const ID = `$${o.envPrefix}_CLIENT_ID`;
@@ -449,15 +468,16 @@ function curlCode(g: LabGuide, f: Filled): string {
     return `${[...head, ...body].join(" \\\n  ")} | ${out}`;
   };
   const tokenVar = o.refresh ? ".refresh_token" : ".access_token";
+  const fc = o.firstCall;
   const authHeader =
-    o.firstCall.authHeader === "Authorization"
+    !fc || fc.authHeader === "Authorization"
       ? `-H "Authorization: Bearer $(jq -r .access_token tokens.json)"`
-      : `-H "${o.firstCall.authHeader}: $(jq -r .access_token tokens.json)"`;
+      : `-H "${fc.authHeader}: $(jq -r .access_token tokens.json)"`;
   const apiHeaders = [
-    ...(o.firstCall.method === "POST" ? ["-X POST"] : []),
+    ...(fc?.method === "POST" ? ["-X POST"] : []),
     authHeader,
-    ...Object.entries(o.firstCall.headers).map(([k, v]) => `-H "${k}: ${v}"`),
-    ...(o.firstCall.body ? [`-d ${shq(o.firstCall.body)}`] : []),
+    ...Object.entries(fc?.headers ?? {}).map(([k, v]) => `-H "${k}: ${v}"`),
+    ...(fc?.body ? [`-d ${shq(fc.body)}`] : []),
   ].join(" ");
   const n = o.refresh ? 4 : 3;
   return `# ${i.appName}: ${g.product} OAuth by hand. Set ${ID.slice(1)} and ${SECRET.slice(1)} first.
@@ -493,8 +513,12 @@ ${post(
 `
     : ""
 }
-# ${n}. First API call: ${o.firstCall.label}.
-curl -s ${apiHeaders} ${u.api} | jq '{${o.firstCall.fields.map((x) => (x.includes(".") ? `${x.split(".").at(-1)}: .${x}` : x)).join(", ")}}'
+${
+  fc
+    ? `# ${n}. First API call: ${fc.label}.
+curl -s ${apiHeaders} ${u.api} | jq '{${fc.fields.map((x) => (x.includes(".") ? `${x.split(".").at(-1)}: .${x}` : x)).join(", ")}}'`
+    : `# ${n}. Your first API call: send ${authHeader} with it.`
+}
 ${u.revoke ? `\n# Done testing? Revoke the grant (expect HTTP 200), then delete tokens.json.\ncurl -s -o /dev/null -w "revoke: HTTP %{http_code}\\n" --data-urlencode "token=$(jq -r ${tokenVar} tokens.json)" ${u.revoke} && rm tokens.json\n` : ""}`;
 }
 

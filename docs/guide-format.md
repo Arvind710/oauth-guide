@@ -186,6 +186,22 @@ A first try put a guide-style header (figures, why-lines, folds) on the home pag
 
 Checked in Chrome on a local production build: wide and narrow widths, light and dark themes, the agent menu (Claude Code command copied), and a guide page under the new header.
 
+## 2j. The research agent writes this format (2026-12-07)
+
+Guides the live agent writes now open as timeline guides, not the earlier page (architecture A37). One extra model call after the self-check writes the steps' instructions; code builds the guide from the checked claims and decides what counts as sourced.
+
+| Part | From |
+|---|---|
+| Questions | Who will connect (the audiences the guide covers) and which scopes; an audience marked Blocked becomes an invalid answer with its way out |
+| Phases | Start these now · Set up and connect your first account · Launch (shown for org or public audiences) · Run it in production |
+| Owners | Agent → Your agent, developer → You, provider → Provider, customer admin → Customer admin |
+| Times | "From the source" only when a cited claim states the numbers; otherwise "Estimate, not measured", with the reason |
+| Known problems | The guide's blockers, with their error strings, on the step where they happen |
+| Code | Only when the authorize and token URLs appear in the evidence; without a sourced API URL the code stops after the token exchange |
+| Labels | "Checked against {provider}'s docs", never "Tested"; no screenshots; Composio left out |
+
+The run page shows the stages with their times, pages read, claims checked x of y, and the steps as they are drafted, then opens the guide.
+
 ## 3. Evidence levels
 
 | Level | Steps |

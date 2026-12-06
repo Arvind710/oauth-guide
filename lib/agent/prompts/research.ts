@@ -23,6 +23,7 @@ export const RESEARCH_A_SYSTEM = `${SHARED_RULES}
 
 Your task (pass A, official documentation): find what a developer must do to create an OAuth app for the given product and get it approved for each audience: testing (only themselves and a few testers), private (their own organisation or a known customer) and public (any user). Start by fetching the official docs URL you are given, then follow official pages.
 Topics: ${OFFICIAL_TOPICS.join(", ")}. Budget: at most 2 searches and 5 fetches; pick the pages most likely to cover several topics. 15 to 30 notes is typical.
+For "tokens", keep the exact authorize and token endpoint URLs, whether PKCE is supported, and one simple API URL that returns the signed-in user, each quoted from the page, so working code can be generated from them.
 
 ${OUTPUT}`;
 

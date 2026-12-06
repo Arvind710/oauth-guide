@@ -3,7 +3,7 @@ import { metered, meter } from "@/lib/copilot/meter";
 import { copilotModel } from "@/lib/copilot/model";
 import { hasAnthropic } from "@/lib/env";
 import { runLabCopilot } from "@/lib/lab/copilot";
-import { loadLabGuide } from "@/lib/lab/load";
+import { loadTimeline } from "@/lib/guides";
 import { cleanAnswers, invalidReason } from "@/lib/lab/path";
 import { cleanInputs } from "@/lib/lab/templates";
 import { clientIp, hashIp, rateLimiter } from "@/lib/ratelimit";
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
   const parsed = Body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return json({ error: parsed.error.issues[0]?.message ?? "Invalid request." }, 400);
   const { slug, messages, stepId } = parsed.data;
-  const guide = loadLabGuide(slug);
+  const guide = await loadTimeline(slug);
   if (!guide) return json({ error: "Unknown guide." }, 404);
   const choice = cleanAnswers(guide, parsed.data.answers);
   const inputs = cleanInputs(guide, parsed.data.inputs);

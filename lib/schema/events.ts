@@ -3,8 +3,23 @@ import { Inputs } from "./guide";
 
 /** Server-sent events of a live run (architecture §7). */
 export const RunEvent = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("run.started"), runId: z.string(), query: z.string(), inputs: Inputs }),
-  z.object({ type: z.literal("activity"), stage: z.string(), message: z.string(), detail: z.string().optional() }),
+  z.object({
+    type: z.literal("run.started"),
+    runId: z.string(),
+    query: z.string(),
+    inputs: Inputs,
+    /** When it happened (ISO), so a reloaded page can show stage times. */
+    at: z.string().optional(),
+  }),
+  z.object({
+    type: z.literal("activity"),
+    stage: z.string(),
+    message: z.string(),
+    detail: z.string().optional(),
+    at: z.string().optional(),
+  }),
+  /** Counts for the run view (pages read, claims to check, steps written); no model text. */
+  z.object({ type: z.literal("progress"), stage: z.string(), counts: z.record(z.string(), z.number()) }),
   z.object({ type: z.literal("section.ready"), section: z.string(), data: z.unknown() }),
   z.object({
     type: z.literal("claim.checked"),
