@@ -168,3 +168,29 @@ describe("generated slugs", () => {
     expect(t?.slug).toBe("microsoft_teams");
   });
 });
+
+describe("MCP path (A40)", () => {
+  it("carries the MCP probe into the timeline and the Markdown, only with self-registration", async () => {
+    const { mcpPath } = await import("@/lib/lab/mcp");
+    const { renderLabMarkdown } = await import("@/lib/lab/markdown");
+    const g = structuredClone(sample("github"));
+    g.probes.push({
+      url: "https://mcp.example.com/.well-known/oauth-authorization-server",
+      at: "2026-12-07T10:00:00.000Z",
+      status: 200,
+      summary: "MCP server uses OAuth.",
+      mcp: {
+        server: "https://mcp.example.com/mcp",
+        registrationEndpoint: "https://mcp.example.com/register",
+        pkce: ["S256"],
+        scopes: [],
+      },
+    });
+    const t = toTimeline(g)!;
+    expect(t.mcp).toMatchObject({ server: "https://mcp.example.com/mcp", checkedOn: "2026-12-07" });
+    expect(mcpPath(t)?.title).toBe("Your agent may not need its own OAuth app");
+    expect(renderLabMarkdown(t, {}, {})).toContain("Your agent may not need its own OAuth app");
+    g.probes.at(-1)!.mcp!.registrationEndpoint = null;
+    expect(mcpPath(toTimeline(g)!)).toBeNull();
+  });
+});

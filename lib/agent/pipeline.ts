@@ -478,7 +478,13 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
         ]),
       },
     },
-    probes: probes.map((p) => ({ url: p.url, at: p.at, status: p.status, summary: p.summary })),
+    probes: probes.map((p) => ({
+      url: p.url,
+      at: p.at,
+      status: p.status,
+      summary: p.summary,
+      ...(p.mcp ? { mcp: p.mcp } : {}),
+    })),
     meta: meta(partial),
   };
 

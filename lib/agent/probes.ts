@@ -159,6 +159,23 @@ export async function getFollowing(
   throw new ProbeBlockedError(`More than ${MAX_REDIRECTS} redirects.`);
 }
 
+/**
+ * Candidate MCP hosts: mcp.{registrable domain} of each probed host, at most
+ * two. The registrable domain is the last two labels, or three for
+ * two-letter second-level suffixes such as co.uk.
+ */
+export function mcpHosts(hosts: string[]): string[] {
+  const roots = hosts
+    .map((h) => h.toLowerCase().replace(/\.$/, ""))
+    .filter((h) => h.includes(".") && !isIP(h))
+    .map((h) => {
+      const parts = h.split(".");
+      const n = parts.length >= 3 && /^(co|com|org|net|ac|gov)$/.test(parts.at(-2)!) ? 3 : 2;
+      return parts.slice(-n).join(".");
+    });
+  return [...new Set(roots)].slice(0, 2).map((r) => `mcp.${r}`);
+}
+
 export interface ProbeRecord {
   url: string;
   at: string;
@@ -167,6 +184,19 @@ export interface ProbeRecord {
   /** Short excerpt of the response used as the quote of a T-probe note. */
   excerpt: string;
   conclusive: boolean;
+  kind?: "discovery" | "authorize" | "mcp";
+  /** Set by the MCP probe: what the provider's MCP server says about OAuth. */
+  mcp?: McpFinding;
+}
+
+/** What a provider's MCP server publishes about OAuth, read without signing in. */
+export interface McpFinding {
+  /** The MCP endpoint (from protected-resource metadata) or the MCP host's origin. */
+  server: string;
+  /** Dynamic client registration endpoint, when the authorization server lists one. */
+  registrationEndpoint: string | null;
+  pkce: string[];
+  scopes: string[];
 }
 
 const excerptOf = (body: string) => body.replace(/\s+/g, " ").trim().slice(0, 280);
@@ -214,6 +244,75 @@ export async function runProbes(
     }
   };
 
+  /** One GET for a JSON document; records nothing, returns null on any failure. */
+  const attemptJson = async (url: string): Promise<Record<string, unknown> | null> => {
+    if (Date.now() > deadline) return null;
+    try {
+      const res = await getFollowing(url, get);
+      if (res.status !== 200 || !(res.contentType ?? "").includes("json")) return null;
+      const json: unknown = JSON.parse(res.body);
+      return json && typeof json === "object" && !Array.isArray(json) ? (json as Record<string, unknown>) : null;
+    } catch {
+      return null;
+    }
+  };
+
+  /**
+   * The provider's MCP server, when it runs one at mcp.{domain}: its
+   * protected-resource metadata names the authorization server, whose metadata
+   * says whether clients can register themselves (RFC 7591). GETs only.
+   */
+  const probeMcp = async (candidates: string[], getJson: typeof attemptJson) => {
+    for (const host of mcpHosts(candidates)) {
+      const at = now().toISOString();
+      let server = `https://${host}`;
+      let asBase = server;
+      for (const path of ["/.well-known/oauth-protected-resource/mcp", "/.well-known/oauth-protected-resource"]) {
+        const pr = await getJson(`https://${host}${path}`);
+        const servers = pr?.authorization_servers;
+        if (pr && Array.isArray(servers) && typeof servers[0] === "string") {
+          if (typeof pr.resource === "string" && pr.resource.startsWith("https://")) server = pr.resource;
+          asBase = servers[0].replace(/\/$/, "");
+          break;
+        }
+      }
+      const metaUrl = `${asBase}/.well-known/oauth-authorization-server`;
+      const meta = await getJson(metaUrl);
+      if (!meta || typeof meta.authorization_endpoint !== "string" || typeof meta.token_endpoint !== "string") continue;
+      const strings = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+      const registration =
+        typeof meta.registration_endpoint === "string" && meta.registration_endpoint.startsWith("https://")
+          ? meta.registration_endpoint
+          : null;
+      const finding: McpFinding = {
+        server,
+        registrationEndpoint: registration,
+        pkce: strings(meta.code_challenge_methods_supported),
+        scopes: strings(meta.scopes_supported).slice(0, 12),
+      };
+      const shown = {
+        issuer: meta.issuer,
+        authorization_endpoint: meta.authorization_endpoint,
+        token_endpoint: meta.token_endpoint,
+        registration_endpoint: meta.registration_endpoint ?? null,
+        code_challenge_methods_supported: meta.code_challenge_methods_supported ?? null,
+      };
+      records.push({
+        url: metaUrl,
+        at,
+        status: 200,
+        kind: "mcp",
+        summary: registration
+          ? `MCP server ${server} uses OAuth; its authorization server lists a client registration endpoint (${registration}), so an MCP client can register itself without a pre-created OAuth app.`
+          : `MCP server ${server} uses OAuth; its authorization server lists no client registration endpoint, so connecting through it needs a registered OAuth app.`,
+        excerpt: JSON.stringify(shown).slice(0, 600),
+        conclusive: true,
+        mcp: finding,
+      });
+      return;
+    }
+  };
+
   const hosts = [...new Set(input.hosts.filter(Boolean))].slice(0, 3);
   for (const host of hosts)
     for (const path of ["/.well-known/openid-configuration", "/.well-known/oauth-authorization-server"]) {
@@ -242,6 +341,8 @@ export async function runProbes(
       });
       if (records.at(-1)?.conclusive) break;
     }
+
+  await probeMcp(hosts, attemptJson);
 
   if (authorizeUrl) {
     try {
