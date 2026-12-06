@@ -12,9 +12,10 @@ import { store } from "@/lib/store";
 /**
  * POST /api/lab/copilot: one copilot turn on a timeline guide, streamed as
  * SSE (`activity`, `action`, `answer`, `error`). The paid fallback: the page
- * matches pasted errors against the guide's pitfalls for free first. Same
- * hourly limit and cost meter as /api/copilot; the browser sends the chat,
- * path, details and current step each turn, and none of it is stored.
+ * matches pasted errors against the guide's pitfalls for free first. Its own
+ * hourly limit (`labchat`) and the shared cost meter; the browser sends the
+ * last 12 messages, path, details, done steps and current step each turn,
+ * and none of it is stored.
  */
 export const maxDuration = 60;
 
@@ -24,13 +25,15 @@ const Body = z.object({
   messages: z
     .array(z.object({ role: z.enum(["user", "assistant"]), text: text(4000).min(1) }))
     .min(1)
-    .max(24)
+    .max(12)
     .refine((m) => m.at(-1)?.role === "user", "The last message must be the developer's."),
   /** Answers by question ID; checked against the guide's own questions below. */
   answers: z.record(z.string().max(40), z.array(text(300)).max(20)),
   /** Details by field ID; unknown fields are dropped. */
   inputs: z.record(z.string().max(40), text(300)).default({}),
   stepId: z.string().max(80).optional(),
+  /** Steps marked done in this browser; unknown IDs are ignored. */
+  done: z.array(z.string().max(80)).max(200).default([]),
 });
 
 const json = (body: unknown, status: number, headers: Record<string, string> = {}) =>
@@ -48,7 +51,7 @@ export async function POST(request: Request) {
   if (!hasAnthropic()) return json({ error: "The copilot is not configured on this deployment." }, 503);
 
   const s = store();
-  const limit = await rateLimiter("chat", s).limit(hashIp(clientIp(request.headers)));
+  const limit = await rateLimiter("labchat", s).limit(hashIp(clientIp(request.headers)));
   if (!limit.success)
     return json({ error: "You've reached the hourly copilot limit; the guide itself is still here." }, 429, {
       "Retry-After": String(Math.max(1, Math.ceil((limit.reset - Date.now()) / 1000))),
@@ -67,6 +70,7 @@ export async function POST(request: Request) {
           model: metered(copilotModel(), m.onUsage),
           choice,
           inputs,
+          done: parsed.data.done.filter((id) => guide.phases.some((p) => p.steps.some((x) => x.id === id))),
           ...(stepId ? { stepId } : {}),
         })) {
           if (e.type === "answer" && e.notCovered) outcome = "not_covered";

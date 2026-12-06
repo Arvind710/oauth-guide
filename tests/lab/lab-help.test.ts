@@ -2,7 +2,15 @@ import { MemoryStore } from "@/lib/store/memory";
 import { describe, expect, it } from "vitest";
 import type { ModelCall, ModelClient, ModelResult } from "@/lib/agent/anthropic";
 import type { LoopEvent } from "@/lib/copilot/loop";
-import { collectLabClaims, labContext, LAB_NOT_COVERED, runLabCopilot, type LabAction } from "@/lib/lab/copilot";
+import {
+  collectLabClaims,
+  labContext,
+  LAB_NOT_COVERED,
+  runLabCopilot,
+  runLabTool,
+  type LabAction,
+} from "@/lib/lab/copilot";
+import { chatHistory } from "@/lib/lab/chat";
 import { claudeCodeCommand, mcpAsk, shellQuote } from "@/lib/lab/handoff";
 import { matchPitfall } from "@/lib/lab/help";
 import { loadLabGuide } from "@/lib/lab/load";
@@ -142,6 +150,21 @@ describe("lab copilot", () => {
     expect(events.at(-1)).toMatchObject({ type: "answer", notCovered: false });
   });
 
+  it("after an action, uncited text is dropped; cited text stays", async () => {
+    const uncited = scripted(
+      [use("mark_done", { stepId: steps[0].id })],
+      [use("answer", { text: "Done. Verification takes 3 days.", notCovered: false, draft: null })],
+    );
+    expect((await collect(uncited.model, "I did step 1")).at(-1)).toMatchObject({ type: "answer", text: "" });
+    const cited = scripted(
+      [use("mark_done", { stepId: steps[0].id })],
+      [use("answer", { text: `Done. Next is consent [${claimId}].`, notCovered: false, draft: null })],
+    );
+    expect((await collect(cited.model, "I did step 1")).at(-1)).toMatchObject({
+      text: `Done. Next is consent [${claimId}].`,
+    });
+  });
+
   it("won't open a step that isn't on the developer's path", async () => {
     const testers: Answers = { ...choice, audience: ["testing"] };
     const offPath = stepsFor(g, choice)
@@ -164,6 +187,78 @@ describe("lab copilot", () => {
     }))
       events.push(e);
     expect(events.some((e) => e.type === "action")).toBe(false);
+  });
+});
+
+describe("lab copilot: acting on the page (checked before the page applies it)", () => {
+  const deps = { choice: { ...choice, account: ["personal"] }, inputs: DEFAULT_INPUTS, done: [steps[0].id] };
+  const run = (name: string, input: unknown) => runLabTool(name, input, g, deps);
+
+  it("marks a step on the path done, but not one already done or off the path", async () => {
+    expect((await run("mark_done", { stepId: steps[1].id })).action).toEqual({
+      kind: "mark_done",
+      stepId: steps[1].id,
+    });
+    expect((await run("mark_done", { stepId: steps[0].id })).action).toBeUndefined();
+    expect((await run("mark_done", { stepId: "no-such-step" })).action).toBeUndefined();
+  });
+
+  it("changes an answer only to a possible combination", async () => {
+    expect((await run("set_answer", { questionId: "audience", values: ["testing"] })).action).toMatchObject({
+      kind: "set_answer",
+      values: ["testing"],
+    });
+    const impossible = await run("set_answer", { questionId: "audience", values: ["internal"] });
+    expect(impossible.action).toBeUndefined();
+    expect(impossible.result).toMatch(/Workspace/);
+    expect((await run("set_answer", { questionId: "audience", values: ["testing", "public"] })).action).toBeUndefined();
+    expect((await run("set_answer", { questionId: "audience", values: ["everyone"] })).action).toBeUndefined();
+  });
+
+  it("fills in a known detail; a redirect URI must be a URL", async () => {
+    expect((await run("set_field", { fieldId: "appName", value: "Inbox Pilot" })).action).toEqual({
+      kind: "set_field",
+      fieldId: "appName",
+      value: "Inbox Pilot",
+    });
+    expect((await run("set_field", { fieldId: "redirectUri", value: "localhost callback" })).action).toBeUndefined();
+    expect((await run("set_field", { fieldId: "password", value: "x" })).action).toBeUndefined();
+  });
+
+  it("shows the code and an agent hand-off in the panel", async () => {
+    const code = await run("show_code", { lang: "python" });
+    expect(code.action).toMatchObject({ kind: "draft" });
+    expect((code.action as { text: string }).text).toContain("urllib");
+    const agentStep = steps.find((s) => s.agentTask)!;
+    expect((await run("hand_off", { stepId: agentStep.id })).action).toMatchObject({ kind: "draft" });
+    expect((await run("hand_off", { stepId: steps.find((s) => !s.agentTask)!.id })).action).toBeUndefined();
+  });
+
+  it("knows what's done and what's left", () => {
+    const ctx = labContext(g, choice, DEFAULT_INPUTS, [steps[0].id]);
+    expect(ctx).toContain(`{step:${steps[0].id}} ${steps[0].title} [DONE]`);
+    expect(ctx).toMatch(/Progress: 1 steps done, \d+ left/);
+  });
+});
+
+describe("chat history for the copilot", () => {
+  it("includes matched problems, starts and ends with the developer, and doesn't repeat the question", () => {
+    const h = chatHistory(
+      [
+        { kind: "note", text: "Opened step 2" },
+        { kind: "user", text: "I see redirect_uri_mismatch" },
+        { kind: "hits", hits: [{ n: 4, what: "Redirect URI mismatch", fix: "Add the URI" }] },
+      ],
+      "(Not it.)",
+    );
+    expect(h).toEqual([{ role: "user", text: "I see redirect_uri_mismatch\n(Not it.)" }]);
+    const longer = chatHistory([
+      { kind: "answer", text: "earlier" },
+      { kind: "user", text: "a" },
+      { kind: "did", text: "Marked step 1 done." },
+      { kind: "user", text: "b" },
+    ]);
+    expect(longer.map((m) => m.role)).toEqual(["user", "assistant", "user"]);
   });
 });
 

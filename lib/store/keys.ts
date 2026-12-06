@@ -17,7 +17,7 @@ export const keys = {
   runEvents: (runId: string) => `run:${runId}:events`,
   runMeta: (runId: string) => `run:${runId}:meta`,
   runLock: (slug: string, inputsHash: string) => `lock:${slug}:${inputsHash}`,
-  rateLimitPrefix: (kind: "gen" | "chat" | "fb") => `rl:${kind}`,
+  rateLimitPrefix: (kind: "gen" | "chat" | "labchat" | "fb") => `rl:${kind}`,
   /** `date` is a UTC calendar date, YYYY-MM-DD. */
   dailyCap: (date: string) => `cap:${date}`,
   feedback: (slug: string, version: string) => `fb:${slug}:${version}`,

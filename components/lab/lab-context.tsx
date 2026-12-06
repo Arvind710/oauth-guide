@@ -18,6 +18,7 @@ const NOTHING_STORED = null;
 const DEFAULT_UI = { toc: true, copilot: false };
 
 export interface CopilotRequest {
+  /** Empty: open the copilot on the step and wait for the developer ("Stuck?"). */
   text: string;
   stepId?: string;
   /** Already checked against the known problems: go straight to the model. */
@@ -46,9 +47,8 @@ interface LabState {
   setOpen: (id: string, open: boolean) => void;
   expandAll: () => void;
   collapseAll: () => void;
-  /** The step whose "Stuck?" help is open. */
-  helpFor: string | null;
-  setHelpFor: (id: string | null) => void;
+  /** "Stuck?" on a step: open the copilot on that step, with its known problems. */
+  helpWith: (stepId: string) => void;
   /** Open a step and scroll to it. */
   goTo: (id: string) => void;
   /** The copilot panel registers here; returns the unregister function. */
@@ -85,7 +85,6 @@ export function LabProvider({
   const [done, setDone] = usePersistent<string[]>(`lab:${guide.slug}:done`, NO_DONE);
   /** Explicit open/closed per step; otherwise only the current step is open. */
   const [override, setOverride] = useState<Record<string, boolean>>({});
-  const [helpFor, setHelpFor] = useState<string | null>(null);
   const [ui, setUi] = usePersistent("lab:ui", DEFAULT_UI);
   /** The mounted copilot panel, and a request waiting for one (the sheet mounts on open). */
   const copilot = useRef<((r: CopilotRequest) => void) | null>(null);
@@ -121,7 +120,6 @@ export function LabProvider({
   const confirm = (id: string) => {
     const next = currentStep(steps, [...done, id]);
     setDone(done.includes(id) ? done : [...done, id]);
-    setHelpFor(null);
     setOverride((o) => {
       const rest = { ...o };
       delete rest[id];
@@ -163,6 +161,12 @@ export function LabProvider({
     return () => window.removeEventListener("hashchange", open);
   }, []);
 
+  function request(r: CopilotRequest) {
+    if (copilot.current) copilot.current(r);
+    else pending.current = r;
+    if (!ui.copilot) setUi({ ...ui, copilot: true });
+  }
+
   const value: LabState = {
     guide,
     choice,
@@ -181,16 +185,10 @@ export function LabProvider({
     setOpen: (id, open) => setOverride((o) => ({ ...o, [id]: open })),
     expandAll: () => setOverride(Object.fromEntries(steps.map((s) => [s.id, true]))),
     collapseAll: () => setOverride(Object.fromEntries(steps.map((s) => [s.id, false]))),
-    helpFor,
-    setHelpFor,
     goTo,
     registerCopilot,
-    ask: (text, stepId, direct = false) => {
-      const r: CopilotRequest = { text, ...(stepId ? { stepId } : {}), direct };
-      if (copilot.current) copilot.current(r);
-      else pending.current = r;
-      if (!ui.copilot) setUi({ ...ui, copilot: true });
-    },
+    ask: (text, stepId, direct = false) => request({ text, ...(stepId ? { stepId } : {}), direct }),
+    helpWith: (stepId) => request({ text: "", stepId }),
     copilotOpen: ui.copilot,
     setCopilotOpen: (copilot) => setUi({ ...ui, copilot }),
     tocOpen: ui.toc,

@@ -202,6 +202,16 @@ Guides the live agent writes now open as timeline guides, not the earlier page (
 
 The run page shows the stages with their times, pages read, claims checked x of y, and the steps as they are drafted, then opens the guide.
 
+## 2k. The copilot does things (2026-12-07)
+
+| Change | Now |
+|---|---|
+| "Stuck?" and "No, something else" | Open the copilot on that step, listing the step's known problems; what you paste is matched against them first, for free. The separate help box is gone. |
+| Acting on the page | "I've done step 3", "only my team will use it", "my redirect URI is …", "show me the code", "give this to my agent": the copilot does it, checked first, with Undo. |
+| Starters | Change with the step: "Where am I?" (free), "Check my redirect URI" on steps about it, "Show me the code" where the code is, "Give this step to my agent" on agent steps. |
+| Memory | The chat survives a reload (kept in your browser), with Clear. |
+| Research it | When the guide doesn't cover a question: a short search of official docs and developer reports, self-checked, shown as "Researched, not tested" with sources; the guide itself doesn't change. |
+
 ## 3. Evidence levels
 
 | Level | Steps |

@@ -9,7 +9,8 @@ import { keys, TTL } from "@/lib/store/keys";
  * Abuse limits (A10). Viewing library or cached guides is never limited;
  * only actions that call the model are.
  */
-export type LimitKind = "gen" | "chat" | "fb";
+/** labchat: the timeline guide copilot, kept apart from the earlier copilot so one can't use up the other. */
+export type LimitKind = "gen" | "chat" | "labchat" | "fb";
 
 export interface LimitResult {
   success: boolean;
@@ -27,7 +28,7 @@ const HOUR_MS = 60 * 60 * 1000;
 
 export function limitFor(kind: LimitKind, e: Env = env()): number {
   if (kind === "gen") return e.GEN_PER_IP_PER_HOUR;
-  if (kind === "chat") return e.CHAT_PER_IP_PER_HOUR;
+  if (kind === "chat" || kind === "labchat") return e.CHAT_PER_IP_PER_HOUR;
   return 20;
 }
 

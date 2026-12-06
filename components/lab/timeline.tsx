@@ -13,7 +13,6 @@ import { AgentHandoff } from "./agent-handoff";
 import { Artifacts } from "./artifacts";
 import { useLab } from "./lab-context";
 import { OWNER, OwnerChip, ownerLabel } from "./owner";
-import { StepHelp } from "./step-help";
 
 /**
  * The end-to-end timeline (NewP idea 3): every step on the chosen path,
@@ -57,8 +56,7 @@ function Step({ step }: { step: LabStep }) {
     toggleDone,
     confirm,
     current,
-    helpFor,
-    setHelpFor,
+    helpWith,
   } = useLab();
   const n = number.get(step.id)!;
   const done = doneIds.includes(step.id);
@@ -263,7 +261,7 @@ function Step({ step }: { step: LabStep }) {
                 <Button type="button" size="sm" onClick={() => confirm(step.id)}>
                   Yes, I see that
                 </Button>
-                <Button type="button" size="sm" variant="outline" onClick={() => setHelpFor(step.id)}>
+                <Button type="button" size="sm" variant="outline" onClick={() => helpWith(step.id)}>
                   No, something else
                 </Button>
               </>
@@ -272,13 +270,12 @@ function Step({ step }: { step: LabStep }) {
                 <Button type="button" size="sm" onClick={() => confirm(step.id)}>
                   Mark done and go to the next step
                 </Button>
-                <Button type="button" size="sm" variant="outline" onClick={() => setHelpFor(step.id)}>
+                <Button type="button" size="sm" variant="outline" onClick={() => helpWith(step.id)}>
                   <LifeBuoy aria-hidden="true" /> Stuck?
                 </Button>
               </>
             )}
           </div>
-          {helpFor === step.id && <StepHelp stepId={step.id} />}
         </div>
       )}
     </li>
