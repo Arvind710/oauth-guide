@@ -526,6 +526,14 @@ const guide = {
   },
   drafts: DRAFTS,
   phases,
+  // A40: read with the agent's MCP probe (GETs of public OAuth metadata), 2026-12-07.
+  mcp: {
+    server: "https://mcp.notion.com/mcp",
+    registrationEndpoint: "https://mcp.notion.com/register",
+    scopes: ["default", "ema_issuer:manage"],
+    source: "https://mcp.notion.com/.well-known/oauth-authorization-server",
+    checkedOn: "2026-12-07",
+  },
 };
 
 // ---------------------------------------------------------------------------
