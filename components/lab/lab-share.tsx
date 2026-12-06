@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, Copy, ExternalLink, FileText, Link2 } from "lucide-react";
+import { Check, ChevronDown, Copy, ExternalLink, Link2, Share2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,12 +17,13 @@ import { openInLinks } from "@/lib/share";
 import { useLab } from "./lab-context";
 
 /**
- * The share menu for a timeline guide, like the v1 menu: "Copy page" copies
- * the guide as Markdown for your path and details; the menu adds links, Open
- * in an assistant. Handing the setup to an agent has its own button.
+ * The share menu for a timeline guide. "Copy link" is the common share; the
+ * menu copies the page as Markdown or a link that restores your progress, and
+ * opens the guide in an assistant. Agent-only items (the Markdown version, MCP)
+ * are under "Hand the setup to your agent".
  */
 export function LabShare() {
-  const { guide, choice, inputs } = useLab();
+  const { guide, choice, inputs, shareUrl } = useLab();
   const [status, setStatus] = useState<string | null>(null);
   const origin = () => window.location.origin;
   const pageUrl = () => `${origin()}/guides/${guide.slug}`;
@@ -41,9 +42,15 @@ export function LabShare() {
 
   return (
     <div className="inline-flex items-center">
-      <Button type="button" size="sm" variant="outline" className="rounded-r-none" onClick={() => copy("Page", page)}>
-        {status ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-        <span aria-live="polite">{status ?? "Copy page"}</span>
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        className="rounded-r-none"
+        onClick={() => copy("Link", pageUrl)}
+      >
+        {status ? <Check aria-hidden="true" /> : <Link2 aria-hidden="true" />}
+        <span aria-live="polite">{status ?? "Copy link"}</span>
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -59,9 +66,6 @@ export function LabShare() {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-80">
           <DropdownMenuGroup>
-            <DropdownMenuItem onSelect={() => copy("Link", pageUrl)}>
-              <Link2 aria-hidden="true" /> Copy link
-            </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => copy("Page", page)}>
               <Copy aria-hidden="true" />
               <span>
@@ -69,10 +73,14 @@ export function LabShare() {
                 <span className="block text-xs text-muted-foreground">With your answers and app details</span>
               </span>
             </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <a href={mdPath}>
-                <FileText aria-hidden="true" /> View as Markdown
-              </a>
+            <DropdownMenuItem onSelect={() => copy("Link", shareUrl)}>
+              <Share2 aria-hidden="true" />
+              <span>
+                Copy link with my progress
+                <span className="block text-xs text-muted-foreground">
+                  Opens with your answers and ticked steps, on another device or for a teammate
+                </span>
+              </span>
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />

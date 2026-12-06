@@ -185,7 +185,6 @@ oauth-path/
 │   ├── guides/[slug].md/route.ts     # text/markdown render
 │   ├── guides/[slug]/opengraph-image.tsx    # link-preview image
 │   ├── runs/[id]/page.tsx            # live run view (activity feed + sections)
-│   ├── how-it-was-built/page.tsx     # process, hypotheses, evidence, verification
 │   ├── llms.txt/route.ts             # index of all guides for LLMs
 │   └── api/
 │       ├── runs/route.ts             # POST: start a run, stream SSE

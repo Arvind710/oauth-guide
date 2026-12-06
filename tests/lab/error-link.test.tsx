@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 import { SiteHeader } from "@/components/site/site-header";
 
 describe("site header", () => {
-  it("has the agent menu and no Guides link (the logo goes home, where the guides are); errors are handled by each guide's copilot", () => {
+  it("is the logo and the theme switch: no Guides link, no agent menu, no How it was built (moved to docs/product-decisions.md)", () => {
     const html = renderToStaticMarkup(<SiteHeader />);
     expect(html).not.toContain(">Guides<");
-    expect(html).toContain("Use with your agent");
+    expect(html).not.toContain("Use with your agent");
+    expect(html).not.toContain("How it was built");
     expect(html).not.toContain("Error lookup");
-    expect(html.indexOf("How it was built")).toBeLessThan(html.indexOf("Use with your agent"));
   });
 });

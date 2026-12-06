@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, ChevronDown, ChevronRight, ChevronUp, Circle, Pencil, Share2 } from "lucide-react";
+import { CheckCircle2, ChevronDown, ChevronRight, ChevronUp, Circle, Pencil } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -168,8 +168,7 @@ function AppDetails() {
 
 /** Where you are: the current step, previous and next, progress, and controls. */
 function NowBar() {
-  const { steps, done, current, number, goTo, expandAll, collapseAll, shareUrl } = useLab();
-  const [copied, setCopied] = useState(false);
+  const { steps, done, current, number, goTo, expandAll, collapseAll } = useLab();
   const doneHere = steps.filter((s) => done.includes(s.id)).length;
   const i = current ? steps.findIndex((s) => s.id === current) : -1;
   const cur = i >= 0 ? steps[i] : undefined;
@@ -198,18 +197,6 @@ function NowBar() {
           </Button>
           <Button type="button" variant="ghost" size="sm" onClick={collapseAll}>
             <ChevronUp aria-hidden="true" /> Collapse all
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={async () => {
-              await navigator.clipboard.writeText(shareUrl()).catch(() => undefined);
-              setCopied(true);
-              setTimeout(() => setCopied(false), 2000);
-            }}
-          >
-            <Share2 aria-hidden="true" /> <span aria-live="polite">{copied ? "Link copied" : "Share progress"}</span>
           </Button>
         </span>
       </div>

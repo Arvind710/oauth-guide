@@ -2,7 +2,7 @@
 
 Know the path to an approved OAuth app before you build. For any app your AI agent connects to, oauth-path says whether review applies to testers, your own organisation and public launch, how long it takes, what it costs and what blocks it, with evidence for every claim.
 
-**Live:** [oauth-path-guides.vercel.app](https://oauth-path-guides.vercel.app) · **How it was built:** [/how-it-was-built](https://oauth-path-guides.vercel.app/how-it-was-built)
+**Live:** [oauth-path-guides.vercel.app](https://oauth-path-guides.vercel.app) · **Product decisions:** [docs/product-decisions.md](docs/product-decisions.md)
 
 ## 60-second tour
 

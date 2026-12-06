@@ -29,6 +29,12 @@ const nextConfig: NextConfig = {
     return [
       { source: "/lab/:slug.md", destination: "/guides/:slug.md", permanent: true },
       { source: "/lab/:slug", destination: "/guides/:slug", permanent: true },
+      // The process page moved into the repository docs (README → Product decisions).
+      {
+        source: "/how-it-was-built",
+        destination: "https://github.com/Arvind710/oauth-path/blob/main/docs/product-decisions.md",
+        permanent: false,
+      },
     ];
   },
   turbopack: {
