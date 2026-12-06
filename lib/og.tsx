@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { collectClaims } from "@/lib/rules/claims";
-import { DIFFICULTY_LABEL, STAGE_LABEL } from "@/lib/render/labels";
+import { DIFFICULTY_LABEL } from "@/lib/render/labels";
 import type { Difficulty, Guide } from "@/lib/schema/guide";
 import { PATTERN_LABEL } from "@/lib/share";
 
@@ -14,6 +14,13 @@ const PILL: Record<Difficulty, { bg: string; fg: string }> = {
   hard: { bg: "#fef3c7", fg: "#92400e" },
   very_hard: { bg: "#ffedd5", fg: "#9a3412" },
   blocked: { bg: "#fee2e2", fg: "#991b1b" },
+};
+
+const SHORT_STAGE: Record<string, string> = {
+  testing: "Testing",
+  private: "Private",
+  public: "Public",
+  after_approval: "After approval",
 };
 
 /** Share of claims backed by a first-hand test or an official or reported source. */
@@ -42,39 +49,45 @@ export function guideOgImage(g: Guide | null): ImageResponse {
       OG_SIZE,
     );
   const stages = g.sections.verdict.byStage.slice(0, 3);
+  // Centred, so services that crop the middle of the image (Notion's bookmark
+  // thumbnail) still show the product and the verdicts.
   return new ImageResponse(
     <div
       style={{
         display: "flex",
         flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
         width: "100%",
         height: "100%",
-        padding: "56px 64px",
+        padding: "48px 64px",
         background: "#ffffff",
         color: "#0a0a0a",
         fontFamily: "sans-serif",
+        textAlign: "center",
       }}
     >
-      <div style={{ display: "flex", fontSize: 26, color: "#525252" }}>
-        oauth-path · {g.resolved.provider} · {g.meta.reviewedBy === "human" ? "Reviewed library guide" : "Live guide"}
+      <div style={{ display: "flex", fontSize: 24, color: "#525252" }}>
+        oauth-path · {g.meta.reviewedBy === "human" ? "Reviewed guide" : "Live guide"}
       </div>
-      <div style={{ display: "flex", marginTop: 18, fontSize: 64, fontWeight: 700, lineHeight: 1.1 }}>
+      <div style={{ display: "flex", marginTop: 14, fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>
         {g.resolved.product}
       </div>
-      <div style={{ display: "flex", marginTop: 10, fontSize: 34, color: "#404040" }}>
+      <div style={{ display: "flex", marginTop: 10, fontSize: 32, color: "#404040" }}>
         {PATTERN_LABEL[g.pattern]} ({g.pattern})
       </div>
-      <div style={{ display: "flex", flexDirection: "column", marginTop: 40, gap: 16 }}>
+      <div style={{ display: "flex", marginTop: 40, gap: 28 }}>
         {stages.map((v) => (
-          <div key={v.stage} style={{ display: "flex", alignItems: "center", fontSize: 30 }}>
-            <div style={{ display: "flex", width: 660 }}>{STAGE_LABEL[v.stage]}</div>
+          <div key={v.stage} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+            <div style={{ display: "flex", fontSize: 24, color: "#525252" }}>{SHORT_STAGE[v.stage]}</div>
             <div
               style={{
                 display: "flex",
-                padding: "6px 18px",
+                padding: "8px 20px",
                 borderRadius: 999,
                 background: PILL[v.difficulty].bg,
                 color: PILL[v.difficulty].fg,
+                fontSize: 28,
                 fontWeight: 600,
               }}
             >
@@ -83,7 +96,7 @@ export function guideOgImage(g: Guide | null): ImageResponse {
           </div>
         ))}
       </div>
-      <div style={{ display: "flex", marginTop: "auto", fontSize: 24, color: "#525252" }}>
+      <div style={{ display: "flex", marginTop: 44, fontSize: 22, color: "#737373" }}>
         {evidenceLine(g)} · generated {g.meta.generatedAt.slice(0, 10)}
       </div>
     </div>,
