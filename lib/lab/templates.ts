@@ -220,7 +220,10 @@ ${refresh}
     console.error(String(e));
     res.writeHead(400, { "Content-Type": "text/plain" }).end(String(e));
   } finally {
+    // One callback only. closeAllConnections ends the browser's keep-alive
+    // connection too, so the process exits now instead of answering a later run.
     server.close();
+    server.closeAllConnections();
   }
 });
 ${local ? `server.listen(${port}, () => console.log("Open this URL to connect:\\n" + auth.toString()));` : `// Your redirect URI is not on localhost: mount the handler above at ${path} in your web server.\nserver.listen(${port});\nconsole.log("Open this URL to connect:\\n" + auth.toString());`}
@@ -308,6 +311,9 @@ def token(params):
 
 
 class Callback(BaseHTTPRequestHandler):
+    def log_message(self, *args):  # keep the one-time code out of the terminal log
+        pass
+
     def do_GET(self):
         url = urllib.parse.urlparse(self.path)
         q = dict(urllib.parse.parse_qsl(url.query))

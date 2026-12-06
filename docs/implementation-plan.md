@@ -464,7 +464,7 @@ Deviations:
 - The generated code runs unchanged in each hands-on session.
 - No model spend.
 
-**Outcome.** Stage A done ([guide-format.md §2d](guide-format.md#2d-gmail-becomes-the-main-guide-2026-12-06)). Stage B done: `lab-2` schema; Gmail identical to the golden file for 42 answer combinations, its code and its drafts ([§2e](guide-format.md#2e-the-format-is-no-longer-google-shaped-lab-2-2026-12-06)).
+**Outcome.** Stage A done ([guide-format.md §2d](guide-format.md#2d-gmail-becomes-the-main-guide-2026-12-06)). Stage B done: `lab-2` schema; Gmail identical to the golden file for 42 answer combinations, its code and its drafts ([§2e](guide-format.md#2e-the-format-is-no-longer-google-shaped-lab-2-2026-12-06)). Stage C, GitHub: hands-on LGH1–LGH11, 12 steps and 51 claims ([§2f](guide-format.md#2f-github-the-second-timeline-guide-2026-12-06)).
 
 ## 6. Budget and usage ledger
 

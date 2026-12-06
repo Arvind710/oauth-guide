@@ -1,11 +1,12 @@
 // Builds data/lab/github.json: the GitHub timeline guide.
-// Desk draft from the reviewed library guide (data/library/github.json, claims copied by ID,
-// Composio excluded); the hands-on session adds measured times, screenshots and tested claims.
+// Built from the reviewed library guide (data/library/github.json, claims copied by ID,
+// Composio excluded) and the hands-on run of 2026-12-06 (docs/evidence/hands-on/github-lab.md,
+// LGH1–LGH11): measured times, screenshots and tested claims ("lab-…").
 // Run: node scripts/lab/build-github.mjs
 import { builder, media, task } from "./lib.mjs";
 
 const D = "2026-12-06";
-const { copy, claim, stepIn, write } = builder("github", D, {
+const { copy, claim, measured, write } = builder("github", D, {
   LAB: [
     "https://github.com/Arvind710/oauth-path/blob/main/docs/evidence/hands-on/github-lab.md",
     "Hands-on log: GitHub end to end",
@@ -21,13 +22,13 @@ const DRAFTS = [
     title: "Values to paste into the registration form",
     use: "Each line is a form field and the exact value to enter. Everything here is public: users see it on the authorize screen.",
     body: [
-      "Register a new OAuth application",
+      "Register a new OAuth app",
       "  Application name: {{appName}}",
       "  Homepage URL: https://{{domain}}",
       "  Application description: {{appName}} {{purpose}}.",
-      "  Authorization callback URL: {{redirectUri}}",
+      "  Redirect URI: {{redirectUri}}",
+      "    Allow wildcard matching: leave unticked",
       "  Enable Device Flow: leave unticked (not needed for a web app)",
-      "After registering",
       "  Expire user access tokens: leave ticked (your code refreshes tokens)",
       "Scopes your code requests: {{scopeShortList}}",
     ].join("\n"),
@@ -147,49 +148,93 @@ const phases = [
         title: "Register a new OAuth app",
         why: "The registration gives you a client ID and the callback URL GitHub will send users back to.",
         ownerWhy: "Form filling in your signed-in browser; nothing to accept.",
-        time: { activeMin: [2, 3], basis: "Measured in an earlier hands-on test: about 2 minutes." },
+        time: measured(1, 1, "50 s from the empty Developer settings page to the app page (LGH1–LGH3)"),
         actions: [
           {
-            do: "Open Settings › Developer settings › OAuth apps › New OAuth app. For an organisation: the organisation's Settings › Developer settings › OAuth apps.",
+            do: "Open Settings › Developer settings › OAuth Apps and click New OAuth app. For an organisation: the organisation's Settings › Developer settings › OAuth Apps.",
             url: "https://github.com/settings/applications/new",
+            expect: "A form titled “Register a new OAuth app”.",
           },
           {
-            do: "Fill in the form with public information only.",
+            do: "Fill in the form with public information only: users see it on the authorize screen.",
             values: [
               { field: "Application name", value: "{{appName}}" },
               { field: "Homepage URL", value: "{{homepage}}" },
               { field: "Application description", value: "{{appName}} {{purpose}}." },
-              { field: "Authorization callback URL", value: "{{redirectUri}}" },
+              { field: "Redirect URI", value: "{{redirectUri}}" },
             ],
           },
           {
-            do: "Leave Enable Device Flow unticked, then click Register application.",
-            expect: "The app's page, with its Client ID.",
+            do: "Leave “Allow wildcard matching” and “Enable Device Flow” unticked. Leave “Expire user access tokens” ticked: tokens last 8 hours and your code refreshes them.",
           },
           {
-            do: "Leave “Expire user access tokens” ticked: tokens last 8 hours and your code refreshes them.",
+            do: "Click Register application.",
+            expect: "“Application created successfully”, and the app's page with its Client ID and 0 users.",
           },
+          {
+            do: "Add your production redirect URI later with Add redirect URI on the app's page (up to 10).",
+          },
+        ],
+        media: [
+          media(
+            "lgh-register.gif",
+            "LGH1",
+            "Recording: opening New OAuth app, filling in the form and registering",
+            "Registering took 50 seconds with an agent driving: no review, no terms.",
+          ),
+          media(
+            "lgh-form.png",
+            "LGH2",
+            "Registration form: Redirect URIs with Allow wildcard matching, Enable Device Flow, and Expire user access tokens ticked",
+            "Redirect URIs are a list (up to 10), each with an optional wildcard. Token expiry is ticked by default.",
+          ),
         ],
         artifacts: ["config"],
         pitfalls: [
           {
-            what: "The callback URL in the app doesn't match the redirect_uri your code sends.",
-            error: "redirect_uri_mismatch",
-            fix: "Register the exact callback URL in the app settings. You can add several callback URLs.",
-            claimIds: ["b-redirect-mismatch", "b-redirect-mismatch-fix"],
+            what: "The redirect URI your code sends isn't one of the app's redirect URIs. Users see a warning page instead of the authorize screen.",
+            error: "The redirect_uri is not associated with this application.",
+            fix: "Add the exact URI on the app's page with Add redirect URI, or fix the one in your code. They must match exactly unless you allowed wildcard matching.",
+            claimIds: ["lab-redirect-warning", "b-redirect-mismatch-fix"],
+          },
+          {
+            what: "Wildcard matching sends codes to every subdomain and path under the redirect URI.",
+            fix: "Leave “Allow wildcard matching” off unless you control every possible match.",
+            claimIds: ["lab-redirect-list"],
           },
         ],
         agentTask: task(
-          "On github.com, signed in as me, open Settings › Developer settings › OAuth apps › New OAuth app (https://github.com/settings/applications/new). Fill in: Application name “{{appName}}”, Homepage URL {{homepage}}, Application description “{{appName}} {{purpose}}.”, Authorization callback URL {{redirectUri}}. Leave Enable Device Flow unticked. Click Register application, then tell me the app page has opened. Do not click Generate a new client secret.",
+          "On github.com, signed in as me, open https://github.com/settings/applications/new (the “Register a new OAuth app” form). Fill in: Application name “{{appName}}”, Homepage URL {{homepage}}, Application description “{{appName}} {{purpose}}.”, Redirect URI {{redirectUri}}. Leave Allow wildcard matching and Enable Device Flow unticked, and leave Expire user access tokens ticked. Click Register application, then tell me the app page has opened. Do not click Generate a new client secret, and don't read the page after I do until I've reloaded it.",
         ),
         claims: [
-          copy("s-register-path"),
-          copy("s-register-fields"),
+          claim(
+            "lab-register-form",
+            "With no OAuth apps, Developer settings showed a New OAuth app button that opened a form titled Register a new OAuth app, and registering took 50 seconds with no review and no terms.",
+            "T",
+            "LAB",
+            "Register a new OAuth app",
+            "lgh1",
+          ),
+          claim(
+            "lab-redirect-list",
+            "The form has a Redirect URIs list of up to 10 URIs, each with an Allow wildcard matching option that is off by default and sends tokens to all subdomains and additional paths.",
+            "T",
+            "LAB",
+            "You may add up to 10 redirect URIs",
+            "lgh2",
+          ),
           copy("s-register-public"),
           copy("s-branding-visible"),
           copy("s-register-noreview"),
-          copy("s-callback-max"),
           copy("s-redirect-exact"),
+          claim(
+            "lab-redirect-warning",
+            "Authorizing with a redirect URI the app doesn't list showed a warning page: the redirect_uri is not associated with this application. The browser didn't show the redirect_uri_mismatch code.",
+            "T",
+            "LAB",
+            "is not associated with this application",
+            "lgh9",
+          ),
           copy("b-redirect-mismatch"),
           copy("b-redirect-mismatch-fix"),
           copy("s-token-expiry-default"),
@@ -203,13 +248,37 @@ const phases = [
         effort: "low",
         title: "Generate a client secret and store it",
         why: "Your server exchanges codes for tokens with the client ID and secret. Anyone with the secret can act as your app.",
-        ownerWhy: "A secret: keep it away from agents that read the page.",
-        time: { activeMin: [1, 3], basis: "Estimate." },
+        ownerWhy: "GitHub shows the whole secret on the page; keep it away from agents that read the page.",
+        time: {
+          activeMin: [2, 5],
+          basis: "Measured: about 5 minutes for a person, including saving it to a local .env file (LGH4).",
+        },
         actions: [
           { do: "On the app's page, click Generate a new client secret and confirm if GitHub asks." },
           {
-            do: "Copy it straight into your secret store or a local .env file as GITHUB_CLIENT_SECRET, with the Client ID as GITHUB_CLIENT_ID. Never commit it.",
+            do: "Copy it with GitHub's copy button straight into your secret store or a local .env file as GITHUB_CLIENT_SECRET, with the Client ID as GITHUB_CLIENT_ID. Never commit it.",
           },
+          {
+            do: "Reload the page before an agent uses the tab again.",
+            expect: "Only the last characters of the secret show.",
+          },
+        ],
+        pitfalls: [
+          {
+            what: "The full secret stays on the app's page until you reload it, so a browser agent reading the page sees it.",
+            fix: "Reload the page after copying the secret. If an agent did read it, generate a new secret and delete the old one.",
+            claimIds: ["lab-secret-once"],
+          },
+        ],
+        claims: [
+          claim(
+            "lab-secret-once",
+            "Generate a new client secret showed the full secret on the app's General page; after a reload only its last characters showed.",
+            "T",
+            "LAB",
+            "Generate a new client secret",
+            "lgh4",
+          ),
         ],
       },
     ],
@@ -243,22 +312,53 @@ const phases = [
         title: "Authorize the app on GitHub's screen",
         why: "This is the screen your users will see: your app's name, its owner and the scopes.",
         ownerWhy: "Consent is always the user's own click.",
-        time: { activeMin: [1, 2], basis: "Estimate." },
+        time: measured(1, 1, "under a minute from running the code to the terminal output (LGH5, LGH6)"),
         actions: [
           {
-            do: "Open the URL the code prints. Check the screen says Authorize {{appName}} with your owner name and the scopes you chose, then click Authorize.",
+            do: "Open the URL the code prints. Check the screen says Authorize {{appName}} with your owner name and the scopes you chose, then click Authorize. The button is briefly disabled after the page loads.",
             expect: "The browser shows “Connected” and the terminal prints your GitHub login.",
           },
+          {
+            do: "A new app shows “Not owned or operated by GitHub”, “Created less than a day ago” and “Fewer than 10 GitHub users”. These go away as the app gets older and gains users.",
+          },
+        ],
+        media: [
+          media(
+            "lgh-consent.png",
+            "LGH5",
+            "GitHub's authorize screen for a new app: Personal user data, Profile information (read-only), and the trust badges",
+            "Users see your app's name, its owner, the scopes and where they'll be sent. (Account blurred.)",
+          ),
         ],
         pitfalls: [
           {
             what: "The code was used twice or more than 10 minutes passed.",
             error: "bad_verification_code",
-            fix: "Restart the flow to get a new code.",
-            claimIds: ["b-bad-code", "b-bad-code-fix"],
+            fix: "Restart the flow to get a new code. GitHub sends this with HTTP 200, so check the response body for error, not the status.",
+            claimIds: ["b-bad-code", "b-bad-code-fix", "lab-errors-200"],
           },
         ],
-        claims: [copy("s-test-screen"), copy("b-bad-code"), copy("b-bad-code-fix")],
+        claims: [
+          copy("s-test-screen"),
+          claim(
+            "lab-consent",
+            "The authorize screen for a new app showed the app name and owner, Personal user data: Profile information (read-only), Authorizing will redirect to http://localhost:8787, and the badges Not owned or operated by GitHub, Created less than a day ago and Fewer than 10 GitHub users.",
+            "T",
+            "LAB",
+            "Fewer than 10 GitHub users",
+            "lgh5",
+          ),
+          copy("b-bad-code"),
+          copy("b-bad-code-fix"),
+          claim(
+            "lab-errors-200",
+            "A made-up code and a made-up refresh token both returned HTTP 200 with an error field (bad_verification_code, bad_refresh_token); without Accept: application/json the error came back form-encoded.",
+            "T",
+            "LAB",
+            "The code passed is incorrect or expired.",
+            "lgh10",
+          ),
+        ],
       },
       {
         id: "first-call",
@@ -268,11 +368,15 @@ const phases = [
         title: "Exchange the code, refresh, and make the first API call",
         why: "Proves the whole loop works before you build on it.",
         ownerWhy: "The generated code does it.",
-        time: { activeMin: [0, 1], basis: "Estimate: the code runs it in seconds." },
+        time: measured(0, 1, "seconds, in the same run as the authorize step (LGH6)"),
         actions: [
           {
             do: "The code exchanges the code for tokens, refreshes once and calls GET /user.",
-            expect: "1. Code exchanged. 2. Refreshed. 3. GitHub GET /user: 200, with your login.",
+            expect:
+              "1. Code exchanged. Scopes granted: {{scopes}}; refresh token received. 2. Refreshed: expires in 28800 s. 3. GitHub GET /user: 200, with your login and ID.",
+          },
+          {
+            do: "Run it again and GitHub skips the authorize screen: a user who already authorized these scopes goes straight back to your app.",
           },
           { do: "Store the refresh token encrypted; your agent refreshes the access token every 8 hours." },
         ],
@@ -290,6 +394,22 @@ const phases = [
           copy("b-bad-refresh"),
           copy("b-bad-refresh-fix"),
           copy("s-test-revalidate"),
+          claim(
+            "lab-first-call",
+            "The generated TypeScript and Python code, run unchanged, exchanged the code, received a refresh token, refreshed (new token valid for 28800 seconds) and got 200 from GET /user.",
+            "T",
+            "LAB",
+            "New access token expires in 28800 s",
+            "lgh6",
+          ),
+          claim(
+            "lab-consent-skipped",
+            "A second authorization for the same app and scope went straight back to the callback without showing the authorize screen.",
+            "T",
+            "LAB",
+            "A second authorization skips the consent screen",
+            "lgh7",
+          ),
         ],
       },
     ],
@@ -415,6 +535,17 @@ const phases = [
             do: "Refresh before the 8-hour expiry, and store the new refresh token each time (the old one stops working).",
           },
           { do: "Reuse a user's existing token instead of starting a new authorization on each sign-in." },
+          {
+            do: "To stop expiring tokens later (not recommended), open the app's Optional features › Token expiration › Opt-out. Existing tokens aren't affected.",
+          },
+        ],
+        media: [
+          media(
+            "lgh-token-expiry.png",
+            "LGH3",
+            "The app's Optional features page with Token expiration and an Opt-out button",
+            "After registering, token expiry lives under Optional features.",
+          ),
         ],
         pitfalls: [
           {
@@ -423,7 +554,19 @@ const phases = [
             claimIds: ["b-token-limit", "b-token-limit-fix"],
           },
         ],
-        claims: [copy("s-aa-idle"), copy("b-token-limit"), copy("b-token-limit-fix")],
+        claims: [
+          copy("s-aa-idle"),
+          copy("b-token-limit"),
+          copy("b-token-limit-fix"),
+          claim(
+            "lab-expiry-optout",
+            "After registering, token expiry appeared under the app's Optional features as Token expiration (access tokens expire after 8 hours) with an Opt-out button.",
+            "T",
+            "LAB",
+            "Access tokens will expire after 8 hours",
+            "lgh3",
+          ),
+        ],
       },
       {
         id: "revoke",
@@ -434,8 +577,27 @@ const phases = [
         why: "Users can revoke the app on GitHub at any time; your app should cope and say where.",
         ownerWhy: "Your product's wording.",
         time: { activeMin: [10, 20], basis: "Estimate." },
-        actions: [{ do: "Link users to GitHub's Settings › Applications › Authorized OAuth Apps to revoke access." }],
-        claims: [copy("s-aa-revoke"), copy("s-aa-keys")],
+        actions: [
+          {
+            do: "Link users to GitHub's Settings › Applications › Authorized OAuth Apps to revoke access.",
+            url: "https://github.com/settings/applications",
+          },
+          {
+            do: "If you ever delete the app, every user's token stops working; GitHub warns before deleting and finishes within minutes.",
+          },
+        ],
+        claims: [
+          copy("s-aa-revoke"),
+          copy("s-aa-keys"),
+          claim(
+            "lab-revoke",
+            "Users' authorized apps are under Settings › Applications › Authorized OAuth Apps; deleting an OAuth app warns that it will invalidate any access tokens authorized by users and is queued.",
+            "T",
+            "LAB",
+            "will invalidate any access tokens authorized by users",
+            "lgh11",
+          ),
+        ],
       },
     ],
   },
@@ -451,7 +613,7 @@ const guide = {
   tagline: "Register your own GitHub OAuth app, make your first API call, and get organisations to approve it.",
   intro:
     "You need a GitHub account, and to be an owner of your company's organisation if it should own the app. Answer the four questions below and the page keeps only the steps you need, each with what to click, what you should see, and the fix if you don't.",
-  testedHandsOn: false,
+  testedHandsOn: true,
   prerequisites: [
     { id: "account", need: "A GitHub account", why: "You register the app while signed in.", stepId: "owner" },
     {
@@ -569,11 +731,5 @@ const guide = {
   drafts: DRAFTS,
   phases,
 };
-
-// Hands-on findings are applied here after the session (see docs/evidence/hands-on/github-lab.md).
-const step = stepIn(phases);
-void step;
-void media;
-void claim;
 
 write(guide);
