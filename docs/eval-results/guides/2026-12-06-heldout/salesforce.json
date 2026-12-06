@@ -1,0 +1,2854 @@
+{
+ "schemaVersion": 1,
+ "slug": "salesforce",
+ "version": "01M954NHJ9QY39C0T0ZS7M38YA",
+ "origin": "live",
+ "resolved": {
+  "product": "Salesforce Platform (REST API)",
+  "provider": "Salesforce",
+  "devDomain": "help.salesforce.com",
+  "authType": "oauth2",
+  "assumption": "The input 'Salesforce' could mean several products. I assumed the core Salesforce platform (CRM) API, because that is what 'salesforce' usually means as an integration toolkit. I did not find the authorize endpoint in an official source, so authorizeUrl is null. A third-party blog shows https://login.salesforce.com/services/oauth2/authorize, but I did not confirm it in official docs.",
+  "alternatives": [
+   {
+    "label": "Salesforce Marketing Cloud",
+    "query": "Salesforce Marketing Cloud"
+   },
+   {
+    "label": "Salesforce Commerce Cloud",
+    "query": "Salesforce Commerce Cloud"
+   }
+  ]
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P5",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "easy",
+     "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": false,
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-testing-trigger",
+       "v-testing-review",
+       "v-testing-effort",
+       "v-testing-wait",
+       "v-testing-cost"
+      ]
+     },
+     "trigger": {
+      "id": "v-testing-trigger",
+      "text": "A Local external client app created in your own org, for example a Developer Edition org, serves as a test setup.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/mobile-sdk/guide/eca-create.html",
+        "title": "Create an External Client App",
+        "retrievedAt": "2026-12-06",
+        "quote": "To develop an external client app for your local org, select Local."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-testing-review",
+      "text": "The notes describe no review for an app used in the org where it was created.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/mobile-sdk/guide/eca-create.html",
+        "title": "Create an External Client App",
+        "retrievedAt": "2026-12-06",
+        "quote": "To develop an external client app for your local org, select Local."
+       },
+       {
+        "url": "https://tekunda.com/blog/Pass-the-AppExchange-Security-Review-on-the-First-Try",
+        "title": "Pass the AppExchange Security Review on the First Try",
+        "retrievedAt": "2026-12-06",
+        "quote": "The security review is a mandatory audit Salesforce runs on every managed package before it can be listed on AppExchange."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-testing-effort",
+      "text": "In Setup, open External Client App Manager and click New External Client App. Enter name, API name, contact email and set Distribution State to Local. Then select Enable OAuth, add the callback URL and scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.bi_integrate_connectors_salesforce_external_settings.htm&type=5",
+        "title": "Salesforce External Connections",
+        "retrievedAt": "2026-12-06",
+        "quote": "enter External in the Quick Find box, and then select External Client App Manager. 2. Click New External Client App."
+       },
+       {
+        "url": "https://developer.salesforce.com/docs/platform/mobile-sdk/guide/eca-create.html",
+        "title": "Create an External Client App",
+        "retrievedAt": "2026-12-06",
+        "quote": "Distribution State: To develop an external client app for your local org, select Local. To develop an external client app for packaging and distribution, set the Distribution State to Packaged."
+       },
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+        "title": "Configure the External Client App OAuth Settings",
+        "retrievedAt": "2026-12-06",
+        "quote": "In the OAuth Settings area of the page, select Enable OAuth. The OAuth Settings area expands and the OAuth settings fields are visible."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-testing-wait",
+       "text": "A new or edited app can fail with invalid_client_id for a few minutes. One vendor guide says to wait about 10 minutes.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://help.pipefy.com/en/articles/16005693-setting-up-oauth2-authentication-with-salesforce",
+         "title": "Setting Up OAuth2 Authentication with Salesforce",
+         "retrievedAt": "2026-12-06",
+         "quote": "Wait about 10 minutes after creating or editing the app before trying to connect again"
+        }
+       ],
+       "basis": "one vendor guide (Pipefy)",
+       "errorStrings": [
+        "invalid_client_id"
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-testing-cost",
+       "text": "The notes state no fee for creating an app in your own org.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": false,
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-permission"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-private-trigger",
+       "v-private-review",
+       "v-private-effort",
+       "v-private-wait",
+       "v-private-cost",
+       "v-prereq-permission"
+      ]
+     },
+     "trigger": {
+      "id": "v-private-trigger",
+      "text": "Using the app only in orgs you control keeps you in the private stage. An admin controls which users may use it through ECA policies such as Admin approved users are pre-authorized.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth-eca.html",
+        "title": "Create an External Client App in Your Org",
+        "retrievedAt": "2026-12-06",
+        "quote": "set Permitted Users to Admin approved users are pre-authorized."
+       },
+       {
+        "url": "https://tekunda.com/blog/Pass-the-AppExchange-Security-Review-on-the-First-Try",
+        "title": "Pass the AppExchange Security Review on the First Try",
+        "retrievedAt": "2026-12-06",
+        "quote": "The security review is a mandatory audit Salesforce runs on every managed package before it can be listed on AppExchange."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-private-review",
+      "text": "Security review is not needed to create your own connected app or external client app and connect users in orgs you control or that install it.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://tekunda.com/blog/Pass-the-AppExchange-Security-Review-on-the-First-Try",
+        "title": "Pass the AppExchange Security Review on the First Try",
+        "retrievedAt": "2026-12-06",
+        "quote": "The security review is a mandatory audit Salesforce runs on every managed package before it can be listed on AppExchange."
+       }
+      ],
+      "basis": "one agency blog, not official docs",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-private-effort",
+      "text": "An admin must approve users when Permitted Users is set to Admin approved users are pre-authorized. Otherwise users get invalid_app_access.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth-eca.html",
+        "title": "Create an External Client App in Your Org",
+        "retrievedAt": "2026-12-06",
+        "quote": "set Permitted Users to Admin approved users are pre-authorized."
+       },
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+        "title": "OAuth 2.0 Authorization Errors",
+        "retrievedAt": "2026-12-06",
+        "quote": "invalid\\_app\\_access | User isn’t approved by an admin to access this app."
+       }
+      ],
+      "errorStrings": [
+       "invalid_app_access"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-private-wait",
+       "text": "No source gives a review wait for private use. It is unknown. Ask the customer's Salesforce admin.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-private-cost",
+       "text": "No source states a fee for private use.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "very_hard",
+     "difficultyReason": "Very hard: review required and security assessment required, wait may exceed 8 weeks, legal-entity or partner-programme prerequisite.",
+     "facts": {
+      "reviewRequired": true,
+      "reviewKind": "review",
+      "securityAssessment": true,
+      "anyFee": true,
+      "oneOffCostUsd": 999,
+      "prerequisites": [
+       {
+        "kind": "partner_programme",
+        "claimId": "v-prereq-partner"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-public-trigger",
+       "v-public-review",
+       "v-public-effort",
+       "v-public-wait",
+       "v-public-cost",
+       "v-prereq-partner"
+      ]
+     },
+     "trigger": {
+      "id": "v-public-trigger",
+      "text": "Salesforce mandates PKCE, Refresh Token Rotation, Refresh Token Idle TTL and Refresh Token IP Allowlist for partner-provided apps in use by more than two customer production orgs.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+        "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+        "retrievedAt": "2026-12-06",
+        "quote": "in use by more than two customer production orgs."
+       }
+      ],
+      "basis": "Salesforce partner FAQ, mandate by May 11, 2026",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-public-review",
+      "text": "Security review applies to managed packages listed on AppExchange.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://tekunda.com/blog/Pass-the-AppExchange-Security-Review-on-the-First-Try",
+        "title": "Pass the AppExchange Security Review on the First Try",
+        "retrievedAt": "2026-12-06",
+        "quote": "The security review is a mandatory audit Salesforce runs on every managed package before it can be listed on AppExchange."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-public-effort",
+      "text": "When PKCE is turned on, existing tokens stay valid but all new authorization requests must send code_challenge and code_verifier.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+        "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+        "retrievedAt": "2026-12-06",
+        "quote": "All new authorization requests MUST use the PKCE related code\\_challenge and code\\_verifier"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-public-wait",
+       "text": "One agency reports AppExchange security review typically takes 4-5 weeks. A second blog says 2-4 months if fixes and resubmission are needed.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://tekunda.com/blog/Pass-the-AppExchange-Security-Review-on-the-First-Try",
+         "title": "Pass the AppExchange Security Review on the First Try",
+         "retrievedAt": "2026-12-06",
+         "quote": "A solution typically takes 4-5 weeks to move through review, longer if it comes back for remediation."
+        }
+       ],
+       "basis": "two third-party blogs",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The only cited quote says 4-5 weeks and 'longer if it comes back for remediation'; the 2-4 month figure has no cited quote or URL."
+       }
+      },
+      "lowDays": 28,
+      "highDays": 120,
+      "unknown": false
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-public-cost",
+       "text": "The partner FAQ says the security review may need a $999 submission fee. Third-party blogs say paid apps pay it per submission, free listings pay nothing, and resubmission with code changes is charged again.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+         "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+         "retrievedAt": "2026-12-06",
+         "quote": "each managed package has to go through a security review and may require a security review submission fee of $999."
+        },
+        {
+         "url": "https://noltic.com/stories/how-to-pass-salesforce-appexchange-security-review",
+         "title": "Salesforce AppExchange Security Review: 2026 Pass Guide",
+         "retrievedAt": "2026-12-06",
+         "quote": "Paid apps cost $999 per submission. Free apps have no review fee. If code changes are required for a resubmission, the $999 fee applies again."
+        }
+       ],
+       "basis": "Salesforce partner FAQ and a third-party blog",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Start now: Build PKCE and refresh token handling.",
+     "S1": "Start now: Build PKCE and refresh token handling.",
+     "S1a": "Start now: Build PKCE and refresh token handling.",
+     "S1b": "Start now: Build PKCE and refresh token handling.",
+     "S2": "Start now: Build PKCE and refresh token handling.",
+     "S3": "Start now: Build PKCE and refresh token handling.",
+     "S4": "Start now: Build PKCE and refresh token handling.",
+     "S5": "Start now: Build PKCE and refresh token handling.",
+     "S6": "Start now: Build PKCE and refresh token handling.",
+     "S7": "Start now: Build PKCE and refresh token handling.",
+     "S8": "Check whether AppExchange security review applies.",
+     "S9": "You've reached the end of the path. See After approval for ongoing obligations.",
+     "S10": "You've reached the end of the path. See After approval for ongoing obligations.",
+     "S11": "You've reached the end of the path. See After approval for ongoing obligations.",
+     "S12": "You've reached the end of the path. See After approval for ongoing obligations."
+    },
+    "default": "Start now: Build PKCE and refresh token handling."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": true,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio lists Salesforce under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-composio",
+     "text": "Composio lists Salesforce under managed OAuth, so you do not need your own app to connect users through Composio.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-reasons",
+     "text": "You would likely want your own app for your own branding, or to control the Salesforce policies such as refresh token rules. Register the Composio callback URL https://backend.composio.dev/api/v3/toolkits/auth/callback and set the same oauth_redirect_uri in Composio.",
+     "tag": "I",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.connected_app_manage_oauth.htm&type=5",
+       "title": "Manage OAuth Access Policies for a Connected App",
+       "retrievedAt": "2026-12-06",
+       "quote": "Refresh token is valid until revoked—Default. The refresh token is used indefinitely, unless revoked by the user or Salesforce admin."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-eca",
+     "text": "New connected apps are disabled by default in every org since Spring '26. Salesforce recommends external client apps for new integrations.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.permissions-uapa-create-a-connected-app.htm&release=242.5.0&type=5",
+       "title": "Create a Connected App for the Tooling API",
+       "retrievedAt": "2026-12-06",
+       "quote": "Connected apps creation is restricted as of Spring ‘26. You can continue to use existing connected apps during and after Spring ‘26."
+      },
+      {
+       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=release-notes.rn_security_identity_connected_app_creation_disabled.htm&amp=&amp=&release=260&type=5",
+       "title": "Creation of New Connected Apps Is Disabled by Default",
+       "retrievedAt": "2026-12-06",
+       "quote": "The ability to create new connected apps is disabled by default for all Salesforce orgs."
+      }
+     ],
+     "basis": "Salesforce release notes",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-support",
+     "text": "To create a connected app anyway, Salesforce Support must enable an org permission, and then you turn on Allow creation of connected apps in External Client Apps Settings.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth-connected-app.html",
+       "title": "Create a Connected App in Your Org",
+       "retrievedAt": "2026-12-06",
+       "quote": "Contact Salesforce Customer Support to enable the creation of connected apps in your org. Creating connected apps is now disabled by default"
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "api",
+     "tier": "sensitive",
+     "claim": {
+      "id": "v-scope-api",
+      "text": "For REST API access, add the scope Manage user data via APIs (api).",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/industries/loyalty/guide/authorization.html",
+        "title": "Create a Connected App",
+        "retrievedAt": "2026-12-06",
+        "quote": "Add the Manage user data via APIs (api) scope to the Selected OAuth Scopes list."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "refresh_token, offline_access",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-refresh",
+      "text": "For refresh tokens, add Perform requests at any time (refresh_token, offline_access).",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/mobile-sdk/guide/eca-create.html",
+        "title": "Create an External Client App",
+        "retrievedAt": "2026-12-06",
+        "quote": "Perform requests at any time (refresh\\_token, offline\\_access)"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "openid",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-openid",
+      "text": "Access unique user identifiers (openid) is also available.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.permissions-uapa-create-a-connected-app.htm&release=242.5.0&type=5",
+        "title": "Create a Connected App for the Tooling API",
+        "retrievedAt": "2026-12-06",
+        "quote": "add: Full access (full) and Perform requests at any time (refresh_token, offline_access)"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote names only the Full access (full) and refresh_token/offline_access scopes and does not mention openid."
+      }
+     }
+    },
+    {
+     "scope": "full",
+     "tier": "admin",
+     "claim": {
+      "id": "v-scope-full",
+      "text": "The Full access (full) scope exists. The notes do not tier it, so the tier is an inference.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.permissions-uapa-create-a-connected-app.htm&release=242.5.0&type=5",
+        "title": "Create a Connected App for the Tooling API",
+        "retrievedAt": "2026-12-06",
+        "quote": "add: Full access (full) and Perform requests at any time (refresh_token, offline_access)"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Use the narrowest scopes",
+     "tradeoff": "Choose api and refresh_token instead of full access. This limits what a token can do, but features beyond the REST API may need more scopes.",
+     "claims": [
+      {
+       "id": "v-opt-narrow",
+       "text": "Scopes are chosen in the ECA OAuth settings and define the permissions granted as tokens.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+         "title": "Configure the External Client App OAuth Settings",
+         "retrievedAt": "2026-12-06",
+         "quote": "OAuth scopes define permissions for the external client app, which are granted as tokens after the app is authorized."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Use Composio managed app",
+     "tradeoff": "You skip app registration, but you depend on Composio's app rather than your own.",
+     "claims": [
+      {
+       "id": "v-opt-managed",
+       "text": "Composio can provide the OAuth app your users authorize.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.composio.dev/toolkits/managed-auth",
+         "title": "Composio managed-auth directory",
+         "retrievedAt": "2026-12-06",
+         "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+        }
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Keep use inside orgs you control",
+     "tradeoff": "This avoids the partner mandate, but it does not serve many customer orgs.",
+     "claims": [
+      {
+       "id": "v-opt-private",
+       "text": "The partner mandate applies to apps in use by more than two customer production orgs.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+         "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+         "retrievedAt": "2026-12-06",
+         "quote": "in use by more than two customer production orgs."
+        }
+       ],
+       "basis": "Salesforce partner FAQ",
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-partner",
+    "item": "Ask your Salesforce partner contact whether security review and its fee apply",
+    "owner": "developer",
+    "leadTime": {
+     "id": "v-start-partner-lead",
+     "text": "Third-party blogs report security review takes 4-5 weeks, or 2-4 months with remediation.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://tekunda.com/blog/Pass-the-AppExchange-Security-Review-on-the-First-Try",
+       "title": "Pass the AppExchange Security Review on the First Try",
+       "retrievedAt": "2026-12-06",
+       "quote": "A solution typically takes 4-5 weeks to move through review, longer if it comes back for remediation."
+      }
+     ],
+     "basis": "two third-party blogs",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote gives 4-5 weeks and only 'longer' with remediation; the 2-4 month figure is not in any cited quote."
+     }
+    },
+    "claims": [
+     {
+      "id": "v-start-partner-claim",
+      "text": "Confirm with your PAM whether the submission fee applies.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+        "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+        "retrievedAt": "2026-12-06",
+        "quote": "each managed package has to go through a security review and may require a security review submission fee of $999."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-pkce",
+    "item": "Build PKCE and refresh token handling",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-pkce-claim",
+      "text": "Salesforce mandates PKCE, Refresh Token Rotation and idle TTL for partner apps in use by more than two customer production orgs, and refresh tokens idle for 30 days expire.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_refresh_token_ttl.htm&amp=&release=264&amp=&type=5",
+        "title": "Refresh Token Idle TTL Is Limited to 30 Days",
+        "retrievedAt": "2026-12-06",
+        "quote": "refresh tokens expire if they haven’t been used for 30 days."
+       },
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+        "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+        "retrievedAt": "2026-12-06",
+        "quote": "in use by more than two customer production orgs."
+       }
+      ],
+      "basis": "Salesforce partner FAQ and release notes",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-support",
+    "item": "Request Salesforce Support to enable connected app creation, if you need a classic connected app",
+    "owner": "provider",
+    "claims": [
+     {
+      "id": "v-start-support-claim",
+      "text": "Salesforce Customer Support must enable the creation of connected apps in the org.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth-connected-app.html",
+        "title": "Create a Connected App in Your Org",
+        "retrievedAt": "2026-12-06",
+        "quote": "Contact Salesforce Customer Support to enable the creation of connected apps in your org. Creating connected apps is now disabled by default"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-permission",
+    "item": "Get admin permission to create apps",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-permission",
+      "text": "Creating an external client app requires a specific user permission. Creating a classic connected app needs Customize Application plus either Modify All Data or Manage Connected Apps.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+        "title": "Configure the External Client App OAuth Settings",
+        "retrievedAt": "2026-12-06",
+        "quote": "To configure External Client Apps OAuth settings · Create, edit, and delete External Client Apps"
+       },
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.permissions-uapa-create-a-connected-app.htm&release=242.5.0&type=5",
+        "title": "Create a Connected App for the Tooling API",
+        "retrievedAt": "2026-12-06",
+        "quote": "To create connected apps: · Customize Application AND either Modify All Data OR Manage Connected Apps"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-partner",
+    "item": "Join the Salesforce partner programme",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-partner",
+      "text": "Salesforce's partner FAQ says each managed package must go through security review and may need a submission fee, and to confirm with your PAM whether the fee applies.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+        "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+        "retrievedAt": "2026-12-06",
+        "quote": "each managed package has to go through a security review and may require a security review submission fee of $999."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-check-managed",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Decide whether to use the Composio managed app or your own",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-managed-available",
+      "text": "Composio lists Salesforce under managed OAuth, so it can provide the OAuth app your users authorize and you do not need to register your own or supply a client ID and secret to connect users.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-06",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-managed-own-app",
+      "text": "The remaining steps apply if you want your own app, for example to white-label the consent screen.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-06",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       },
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.composio.dev/toolkits/managed-auth"
+   },
+   {
+    "id": "s-prereq-perms",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Confirm your user has permission to create apps",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-perm-eca",
+      "text": "Creating an external client app needs a specific user permission, and OAuth settings are available only in certain editions.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+        "title": "Configure the External Client App OAuth Settings",
+        "retrievedAt": "2026-12-06",
+        "quote": "To configure External Client Apps OAuth settings · Create, edit, and delete External Client Apps"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-perm-ca",
+      "text": "Creating a connected app needs Customize Application plus either Modify All Data or Manage Connected Apps.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.permissions-uapa-create-a-connected-app.htm&release=242.5.0&type=5",
+        "title": "Create a Connected App for the Tooling API",
+        "retrievedAt": "2026-12-06",
+        "quote": "To create connected apps: · Customize Application AND either Modify All Data OR Manage Connected Apps"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-org",
+      "text": "A Local external client app created in your own org, for example a Developer Edition org, serves as a test setup.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/mobile-sdk/guide/eca-create.html",
+        "title": "Create an External Client App",
+        "retrievedAt": "2026-12-06",
+        "quote": "To develop an external client app for your local org, select Local."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5"
+   },
+   {
+    "id": "s-create-eca",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Create an external client app",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-connected-restricted",
+      "text": "New connected apps are disabled by default in every org as of Spring '26, and Salesforce recommends external client apps for new integrations.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.permissions-uapa-create-a-connected-app.htm&release=242.5.0&type=5",
+        "title": "Create a Connected App for the Tooling API",
+        "retrievedAt": "2026-12-06",
+        "quote": "Connected apps creation is restricted as of Spring ‘26. You can continue to use existing connected apps during and after Spring ‘26."
+       },
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=release-notes.rn_security_identity_connected_app_creation_disabled.htm&amp=&amp=&release=260&type=5",
+        "title": "Creation of New Connected Apps Is Disabled by Default",
+        "retrievedAt": "2026-12-06",
+        "quote": "The ability to create new connected apps is disabled by default for all Salesforce orgs."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-eca-create-path",
+      "text": "In Setup, enter External in Quick Find, select External Client App Manager, then click New External Client App.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.bi_integrate_connectors_salesforce_external_settings.htm&type=5",
+        "title": "Salesforce External Connections",
+        "retrievedAt": "2026-12-06",
+        "quote": "enter External in the Quick Find box, and then select External Client App Manager. 2. Click New External Client App."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-eca-basic",
+      "text": "Basic information includes name, API name, contact email and a Distribution State: Local for your own org, Packaged for distribution.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/mobile-sdk/guide/eca-create.html",
+        "title": "Create an External Client App",
+        "retrievedAt": "2026-12-06",
+        "quote": "Distribution State: To develop an external client app for your local org, select Local. To develop an external client app for packaging and distribution, set the Distribution State to Packaged."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote covers only the Distribution State values, not name, API name or contact email."
+      }
+     },
+     {
+      "id": "s-classic-support",
+      "text": "To create a classic connected app anyway, Salesforce Support must enable an org permission, then turn on 'Allow creation of connected apps' in External Client Apps Settings.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth-connected-app.html",
+        "title": "Create a Connected App in Your Org",
+        "retrievedAt": "2026-12-06",
+        "quote": "Contact Salesforce Customer Support to enable the creation of connected apps in your org. Creating connected apps is now disabled by default"
+       },
+       {
+        "url": "https://www.gatechsolutionsllc.com/insights/salesforce-oauth-errors-invalid-grant",
+        "title": "What Salesforce invalid_grant and redirect_uri_mismatch Mean",
+        "retrievedAt": "2026-12-06",
+        "quote": "Contact Salesforce Customer Support to enable the creation of connected apps in your org"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes say to contact Support, but neither mentions an 'Allow creation of connected apps' toggle in External Client Apps Settings."
+      }
+     }
+    ],
+    "officialLink": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.bi_integrate_connectors_salesforce_external_settings.htm&type=5"
+   },
+   {
+    "id": "s-register-composio-redirect",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Register the Composio redirect URI in the Salesforce console",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-enable-oauth",
+      "text": "Select Enable OAuth in the OAuth Settings area of the external client app. The callback URL and scope fields only appear after that.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+        "title": "Configure the External Client App OAuth Settings",
+        "retrievedAt": "2026-12-06",
+        "quote": "In the OAuth Settings area of the page, select Enable OAuth. The OAuth Settings area expands and the OAuth settings fields are visible."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-redirect",
+      "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider console and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-legacy",
+      "text": "Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-06",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote does not mention the legacy v1 callback or toolkit defaults."
+      }
+     },
+     {
+      "id": "s-callback-rules",
+      "text": "The callback URL must use HTTPS or a custom URI scheme. Separate multiple URLs with line breaks. The field holds 2000 characters in total.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+        "title": "Configure the External Client App OAuth Settings",
+        "retrievedAt": "2026-12-06",
+        "quote": "the URL must use secure HTTPS or a custom URI scheme."
+       },
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+        "title": "Configure the External Client App OAuth Settings",
+        "retrievedAt": "2026-12-06",
+        "quote": "The Callback URL field has a limit of 2000 characters, cumulatively. Separate multiple callback URLs with line breaks."
+       }
+      ],
+      "basis": "Salesforce external client app OAuth settings help page",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5"
+   },
+   {
+    "id": "s-choose-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Choose OAuth scopes",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-scopes-where",
+      "text": "Scopes are chosen in the external client app OAuth settings and define the permissions granted as tokens.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+        "title": "Configure the External Client App OAuth Settings",
+        "retrievedAt": "2026-12-06",
+        "quote": "OAuth scopes define permissions for the external client app, which are granted as tokens after the app is authorized."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scope-api",
+      "text": "For REST API access, add 'Manage user data via APIs (api)'.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/industries/loyalty/guide/authorization.html",
+        "title": "Create a Connected App",
+        "retrievedAt": "2026-12-06",
+        "quote": "Add the Manage user data via APIs (api) scope to the Selected OAuth Scopes list."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scope-refresh",
+      "text": "For refresh tokens, add 'Perform requests at any time (refresh_token, offline_access)'.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/mobile-sdk/guide/eca-create.html",
+        "title": "Create an External Client App",
+        "retrievedAt": "2026-12-06",
+        "quote": "Perform requests at any time (refresh\\_token, offline\\_access)"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scope-other",
+      "text": "'Full access (full)' and 'Access unique user identifiers (openid)' also exist.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.permissions-uapa-create-a-connected-app.htm&release=242.5.0&type=5",
+        "title": "Create a Connected App for the Tooling API",
+        "retrievedAt": "2026-12-06",
+        "quote": "add: Full access (full) and Perform requests at any time (refresh_token, offline_access)"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote shows 'Full access (full)' but not 'Access unique user identifiers (openid)'."
+      }
+     }
+    ],
+    "officialLink": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5"
+   },
+   {
+    "id": "s-get-credentials",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Copy the consumer key and secret and test with your own account",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-key-secret",
+      "text": "Find the consumer key and secret in the OAuth Settings under 'Consumer Key and Secret'. You may be asked to verify your identity.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=remoteaccess_oauth_hybrid_app_refresh_token_flow.htm&type=5&language=en_US",
+        "title": "OAuth 2.0 Hybrid App Refresh Token Flow",
+        "retrievedAt": "2026-12-06",
+        "quote": "expand the OAuth Settings section and click Consumer Key and Secret. You're sometimes prompted to verify your id"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-propagation",
+      "text": "A new or edited app can fail with invalid_client_id for a few minutes. One vendor guide says to wait about 10 minutes.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.pipefy.com/en/articles/16005693-setting-up-oauth2-authentication-with-salesforce",
+        "title": "Setting Up OAuth2 Authentication with Salesforce",
+        "retrievedAt": "2026-12-06",
+        "quote": "Wait about 10 minutes after creating or editing the app before trying to connect again"
+       }
+      ],
+      "basis": "one vendor guide (Pipefy)",
+      "errorStrings": [
+       "invalid_client_id"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says to wait about 10 minutes but does not mention an invalid_client_id failure."
+      }
+     },
+     {
+      "id": "s-invalid-client-id-causes",
+      "text": "invalid_client_id can also come from the PKCE requirement setting or from a wrong Consumer Key, such as the app name or a copy with extra whitespace.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://www.3cx.com/community/threads/salesforce-authorize-token-fails-with-error-invalid_client_id-error_description-client-20identifier-20invalid.123507/",
+        "title": "Solved - Salesforce Authorize Token fails with error=invalid_client_id",
+        "retrievedAt": "2026-12-06",
+        "quote": "You need to turn off \"Require Proof Key for Code Exchange (PKCE) Extension for Supported Authorization Flows\" checkbox in your Connected App's settings"
+       },
+       {
+        "url": "https://blog.cloudanalogy.com/how-to-use-oauth-2-0-connected-apps-for-secure-salesforce-integration/",
+        "title": "OAuth 2.0 Connected Apps for Secure Salesforce Integration",
+        "retrievedAt": "2026-12-06",
+        "quote": "Double check you’re using the Consumer Key (not the Connected App name) and that you copied it without extra whitespace"
+       }
+      ],
+      "errorStrings": [
+       "invalid_client_id"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-probe-unregistered",
+      "text": "The authorize endpoint rejects an unregistered client with HTTP 400 and invalid_client_id.",
+      "tag": "T-probe",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/services/oauth2/authorize?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
+        "title": "Probe of help.salesforce.com",
+        "retrievedAt": "2026-12-06",
+        "quote": "error=invalid_client_id&error_description=client%20identifier%20invalid"
+       }
+      ],
+      "basis": "probe response of HTTP 400",
+      "errorStrings": [
+       "invalid_client_id"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-discovery",
+      "text": "The login.salesforce.com discovery document lists the S256 PKCE method and the authorization_code and refresh_token grant types.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://login.salesforce.com/.well-known/openid-configuration",
+        "title": "Probe of login.salesforce.com",
+        "retrievedAt": "2026-12-06",
+        "quote": "{ \"issuer\": \"https://login.salesforce.com\", \"authorization_endpoint\": \"https://login.salesforce.com/services/oauth2/authorize\", \"token_endpoint\": \"https://login.salesforce.com/services/oauth2/token\", \"revocation_endpoint\": \"https://login.salesforce.com/services/oauth2/revoke\", \"u"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The truncated quote does not show the S256 PKCE method or the grant types."
+      }
+     },
+     {
+      "id": "s-code-timing",
+      "text": "If more than 3 minutes pass between generating the auth code and requesting the token, a CLI auth error can occur.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-troubleshoot-auth-errors.html",
+        "title": "Resolve Common Authorization Errors",
+        "retrievedAt": "2026-12-06",
+        "quote": "If too much time (over 3 minutes) passes between the auth code generation and the request for an access token, an error like this can occur."
+       }
+      ],
+      "basis": "Salesforce CLI troubleshooting docs",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://help.salesforce.com/s/articleView?id=remoteaccess_oauth_hybrid_app_refresh_token_flow.htm&type=5&language=en_US"
+   },
+   {
+    "id": "s-set-admin-policy",
+    "stage": "private",
+    "journeyState": "S7",
+    "title": "Set who may use the app in your own org",
+    "owner": "customer_admin",
+    "claims": [
+     {
+      "id": "s-policy-permitted",
+      "text": "An admin controls which users may use the app through ECA policies, for example 'Admin approved users are pre-authorized'. This applies to a private, own-org app.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth-eca.html",
+        "title": "Create an External Client App in Your Org",
+        "retrievedAt": "2026-12-06",
+        "quote": "set Permitted Users to Admin approved users are pre-authorized."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only shows setting Permitted Users and does not say this applies to a private, own-org app."
+      }
+     },
+     {
+      "id": "s-policy-fix",
+      "text": "If users hit the admin-approval error, add their profile or permission set to the app, or set Permitted Users to 'All users may self-authorize'.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.mulesoft.com/s/article/Salesforce-Connector-OAuth-dance-for-the-Mule-application-fails-with-the-error-OAUTH-APP-ACCESS-DENIED-error-description-user-is-not-admin-approved-to-access-this-app",
+        "title": "Salesforce Connector | OAuth dance fails with OAUTH_APP_ACCESS_DENIED",
+        "retrievedAt": "2026-12-06",
+        "quote": "You have Permitted Users as \"Admin approved users are pre-authorized\" and if you are not admin approved to access this app it will throw the error."
+       },
+       {
+        "url": "https://support.ptc.com/help/servicemaxcore/en/articles/core/login-related-errors.html",
+        "title": "Login-related Errors",
+        "retrievedAt": "2026-12-06",
+        "quote": "This can be resolved by adding the profile, or by changing the Permitted Users option to ‘All users may self-authorize’."
+       }
+      ],
+      "errorStrings": [
+       "OAUTH_APP_ACCESS_DENIED"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes mention adding the profile, but not a permission set."
+      }
+     }
+    ],
+    "officialLink": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth-eca.html"
+   },
+   {
+    "id": "s-public-gate",
+    "stage": "public",
+    "journeyState": "S8",
+    "title": "Check whether AppExchange security review applies",
+    "owner": "developer",
+    "estTime": {
+     "id": "s-est-review",
+     "text": "One agency reports AppExchange security review typically takes 4-5 weeks. A second blog says 2-4 months if fixes and resubmission are needed.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://tekunda.com/blog/Pass-the-AppExchange-Security-Review-on-the-First-Try",
+       "title": "Pass the AppExchange Security Review on the First Try",
+       "retrievedAt": "2026-12-06",
+       "quote": "A solution typically takes 4-5 weeks to move through review, longer if it comes back for remediation."
+      }
+     ],
+     "basis": "agency and blog reports",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The 2-4 month figure from a second blog is not in any cited quote."
+     }
+    },
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-review-scope",
+      "text": "Security review applies to managed packages listed on AppExchange. It is not needed to create your own app and connect users in orgs you control or that install it.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://tekunda.com/blog/Pass-the-AppExchange-Security-Review-on-the-First-Try",
+        "title": "Pass the AppExchange Security Review on the First Try",
+        "retrievedAt": "2026-12-06",
+        "quote": "The security review is a mandatory audit Salesforce runs on every managed package before it can be listed on AppExchange."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not say review is unnecessary for your own app in orgs you control or that install it."
+      }
+     },
+     {
+      "id": "s-partner-mandate",
+      "text": "Salesforce is mandating PKCE, Refresh Token Rotation, Refresh Token Idle TTL and Refresh Token IP Allowlist by May 11, 2026 for partner-provided apps in use by more than two customer production orgs.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+        "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+        "retrievedAt": "2026-12-06",
+        "quote": "in use by more than two customer production orgs."
+       }
+      ],
+      "basis": "Salesforce partner FAQ",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote fragment does not name the four mandated controls or the May 11, 2026 date."
+      }
+     },
+     {
+      "id": "s-review-fee",
+      "text": "Salesforce's partner FAQ says each managed package must go through security review and may need a $999 submission fee. Confirm with your PAM whether it applies.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+        "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+        "retrievedAt": "2026-12-06",
+        "quote": "each managed package has to go through a security review and may require a security review submission fee of $999."
+       }
+      ],
+      "basis": "Salesforce partner FAQ",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-review-fee-reported",
+      "text": "Blogs report that free listings pay nothing and that a resubmission with code changes is charged $999 again.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://noltic.com/stories/how-to-pass-salesforce-appexchange-security-review",
+        "title": "Salesforce AppExchange Security Review: 2026 Pass Guide",
+        "retrievedAt": "2026-12-06",
+        "quote": "Paid apps cost $999 per submission. Free apps have no review fee. If code changes are required for a resubmission, the $999 fee applies again."
+       }
+      ],
+      "basis": "third-party blogs",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-review-package",
+      "text": "The sources do not list a submission package such as homepage, privacy policy or demo video.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ],
+    "officialLink": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1"
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Keep refresh tokens active",
+    "recurrence": "Before the idle limit",
+    "claims": [
+     {
+      "id": "s-ttl-30",
+      "text": "Refresh tokens expire if unused for 30 days. Enforcement is planned in sandboxes from Oct 21, 2026, and in production, scratch and Developer Edition orgs from Nov 4, 2026.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_refresh_token_ttl.htm&amp=&release=264&amp=&type=5",
+        "title": "Refresh Token Idle TTL Is Limited to 30 Days",
+        "retrievedAt": "2026-12-06",
+        "quote": "refresh tokens expire if they haven’t been used for 30 days."
+       }
+      ],
+      "basis": "Salesforce release notes",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote states the 30-day idle expiry but not the Oct 21 or Nov 4, 2026 enforcement dates."
+      }
+     },
+     {
+      "id": "s-ttl-renew",
+      "text": "Using the refresh token flow before day 30 gives the refresh token a new 30-day TTL.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+        "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+        "retrievedAt": "2026-12-06",
+        "quote": "developers can invoke the refresh token flow before the 30 day Idle mark."
+       }
+      ],
+      "basis": "Salesforce knowledge article",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not say the refresh token gets a new 30-day TTL."
+      }
+     },
+     {
+      "id": "s-policy-default",
+      "text": "The refresh token policy default is 'valid until revoked'. Admins can instead choose 'Immediately expire refresh token' or 'Expire refresh token if not used for n'.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.connected_app_manage_oauth.htm&type=5",
+        "title": "Manage OAuth Access Policies for a Connected App",
+        "retrievedAt": "2026-12-06",
+        "quote": "Refresh token is valid until revoked—Default. The refresh token is used indefinitely, unless revoked by the user or Salesforce admin."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote confirms the default but not the alternative policy options."
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Handle refresh token rotation and concurrent refreshes",
+    "recurrence": "Every refresh",
+    "claims": [
+     {
+      "id": "s-rotation",
+      "text": "With Refresh Token Rotation on, reusing a rotated refresh token revokes the current refresh token and its access tokens, so the client must re-authenticate.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005316711&language=en_US&type=1",
+        "title": "Enforce One-Time-Use Refresh Tokens with Refresh Token Rotation (RTR) in Salesforce",
+        "retrievedAt": "2026-12-06",
+        "quote": "any attempted reuse of an invalidated refresh token results in the immediate revocation of the current refresh token and all associated access tokens"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-concurrent",
+      "text": "Simultaneous refresh requests with the same refresh token are blocked and return invalid_grant with 'token request is already being processed'.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_refresh_token_error.htm&language=en_US&release=252&type=5",
+        "title": "API Error Response for Refresh Token Flow Was Changed",
+        "retrievedAt": "2026-12-06",
+        "quote": "\"error_description\":\"token request is already being processed\""
+       }
+      ],
+      "errorStrings": [
+       "invalid_grant",
+       "token request is already being processed"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote shows only the error description, not that simultaneous requests are blocked or that the error is invalid_grant."
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Send PKCE parameters on new authorization requests",
+    "recurrence": "When PKCE is turned on",
+    "claims": [
+     {
+      "id": "s-pkce",
+      "text": "When PKCE is turned on, existing tokens stay valid. All new authorization requests must send code_challenge and code_verifier.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+        "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+        "retrievedAt": "2026-12-06",
+        "quote": "All new authorization requests MUST use the PKCE related code\\_challenge and code\\_verifier"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not say existing tokens stay valid."
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Watch for expired or revoked tokens",
+    "claims": [
+     {
+      "id": "s-expired",
+      "text": "An expired token returns a 400 error invalid_grant with the description 'expired access/refresh token'.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+        "title": "OAuth 2.0 Authorization Errors",
+        "retrievedAt": "2026-12-06",
+        "quote": "{\"error\":\"invalid_grant\",\"error_description\":\"expired access/refresh token\"}"
+       }
+      ],
+      "basis": "Salesforce OAuth error docs",
+      "errorStrings": [
+       "invalid_grant",
+       "expired access/refresh token"
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote shows the error body but not the HTTP 400 status."
+      }
+     },
+     {
+      "id": "s-jwt-issue",
+      "text": "One Salesforce known issue reports a session timeout after refresh with JWT-based access tokens. The workaround is to use opaque tokens.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/issue?id=a028c000010FxThAAK&language=en_US&title=jwt-based-access-tokens-may-get-expired-causing-a-session-timeout-even-if-they-are-renewed-in-refresh-flow",
+        "title": "JWT-based access tokens may get expired causing a session timeout even if they are renewed in refresh flow",
+        "retrievedAt": "2026-12-06",
+        "quote": "Use normal access token(opaque access token) instead of \"JWT-based access tokens\""
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "s-see-test",
+       "text": "The sources do not describe the consent screen text that users see.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      {
+       "id": "s-see-denied",
+       "text": "If a user denies access, the error is access_denied.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+         "title": "OAuth 2.0 Authorization Errors",
+         "retrievedAt": "2026-12-06",
+         "quote": "access\\_denied | User denied access to the client app."
+        }
+       ],
+       "errorStrings": [
+        "access_denied"
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "s-see-notapproved",
+       "text": "A user not approved by an admin for the app gets invalid_app_access.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+         "title": "OAuth 2.0 Authorization Errors",
+         "retrievedAt": "2026-12-06",
+         "quote": "invalid\\_app\\_access | User isn’t approved by an admin to access this app."
+        }
+       ],
+       "errorStrings": [
+        "invalid_app_access"
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-see-notapproved-msg",
+       "text": "The message 'user is not admin approved to access this app' appears when Permitted Users is 'Admin approved users are pre-authorized' and the user has no access through a profile or permission set.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://help.mulesoft.com/s/article/Salesforce-Connector-OAuth-dance-for-the-Mule-application-fails-with-the-error-OAUTH-APP-ACCESS-DENIED-error-description-user-is-not-admin-approved-to-access-this-app",
+         "title": "Salesforce Connector | OAuth dance fails with OAUTH_APP_ACCESS_DENIED",
+         "retrievedAt": "2026-12-06",
+         "quote": "You have Permitted Users as \"Admin approved users are pre-authorized\" and if you are not admin approved to access this app it will throw the error."
+        }
+       ],
+       "errorStrings": [
+        "user is not admin approved to access this app",
+        "OAUTH_APP_ACCESS_DENIED"
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote does not include the exact message text or the profile/permission set condition."
+       }
+      },
+      {
+       "id": "s-see-inactive",
+       "text": "The errors inactive_user and inactive_org mean the user is deactivated or the org is locked, closed or suspended.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+         "title": "OAuth 2.0 Authorization Errors",
+         "retrievedAt": "2026-12-06",
+         "quote": "inactive\\_org | Org is locked, closed, or suspended. |"
+        }
+       ],
+       "errorStrings": [
+        "inactive_user",
+        "inactive_org"
+       ],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote covers only inactive_org; nothing cited defines inactive_user."
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "s-see-public",
+       "text": "The sources do not say what users see for a publicly distributed app.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-06",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "You will be asked to sign in to Salesforce and allow the app to access your data. If your Salesforce admin has limited who may use the app, you may see an error saying you are not approved. In that case, ask your admin to add you. If you choose Deny, the connection will not be made."
+  },
+  "blockers": [
+   {
+    "title": "Cannot create a new connected app",
+    "journeyState": "S2",
+    "cause": {
+     "id": "b-connected-app-disabled",
+     "text": "New connected app creation is disabled by default in every Salesforce org since Spring '26. Existing connected apps keep working.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.permissions-uapa-create-a-connected-app.htm&release=242.5.0&type=5",
+       "title": "Create a Connected App for the Tooling API",
+       "retrievedAt": "2026-12-06",
+       "quote": "Connected apps creation is restricted as of Spring ‘26. You can continue to use existing connected apps during and after Spring ‘26."
+      },
+      {
+       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=release-notes.rn_security_identity_connected_app_creation_disabled.htm&amp=&amp=&release=260&type=5",
+       "title": "Creation of New Connected Apps Is Disabled by Default",
+       "retrievedAt": "2026-12-06",
+       "quote": "The ability to create new connected apps is disabled by default for all Salesforce orgs."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-use-eca",
+      "text": "Salesforce recommends external client apps for new integrations. In Setup, enter External in Quick Find, open External Client App Manager and click New External Client App.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.permissions-uapa-create-a-connected-app.htm&release=242.5.0&type=5",
+        "title": "Create a Connected App for the Tooling API",
+        "retrievedAt": "2026-12-06",
+        "quote": "Connected apps creation is restricted as of Spring ‘26. You can continue to use existing connected apps during and after Spring ‘26."
+       },
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=analytics.bi_integrate_connectors_salesforce_external_settings.htm&type=5",
+        "title": "Salesforce External Connections",
+        "retrievedAt": "2026-12-06",
+        "quote": "enter External in the Quick Find box, and then select External Client App Manager. 2. Click New External Client App."
+       },
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=release-notes.rn_security_identity_connected_app_creation_disabled.htm&amp=&amp=&release=260&type=5",
+        "title": "Creation of New Connected Apps Is Disabled by Default",
+        "retrievedAt": "2026-12-06",
+        "quote": "The ability to create new connected apps is disabled by default for all Salesforce orgs."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "None of the cited quotes says Salesforce recommends external client apps for new integrations; they only cover the restriction and the creation steps."
+      }
+     },
+     {
+      "id": "b-support-enable-ca",
+      "text": "To create a classic connected app anyway, contact Salesforce Customer Support to enable an org permission, then turn on 'Allow creation of connected apps' in External Client Apps Settings.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth-connected-app.html",
+        "title": "Create a Connected App in Your Org",
+        "retrievedAt": "2026-12-06",
+        "quote": "Contact Salesforce Customer Support to enable the creation of connected apps in your org. Creating connected apps is now disabled by default"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says to contact Support but does not mention turning on 'Allow creation of connected apps' in External Client Apps Settings."
+      }
+     },
+     {
+      "id": "b-support-once-reported",
+      "text": "A third-party blog reports that Support enables this permission once per org.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://www.gatechsolutionsllc.com/insights/salesforce-oauth-errors-invalid-grant",
+        "title": "What Salesforce invalid_grant and redirect_uri_mismatch Mean",
+        "retrievedAt": "2026-12-06",
+        "quote": "Contact Salesforce Customer Support to enable the creation of connected apps in your org"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote does not say the permission is enabled once per org."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Callback URL or scopes not visible in the ECA",
+    "journeyState": "S3",
+    "cause": {
+     "id": "b-oauth-not-enabled",
+     "text": "The callback URL and scope fields appear only after you select Enable OAuth in the OAuth Settings area of the external client app.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+       "title": "Configure the External Client App OAuth Settings",
+       "retrievedAt": "2026-12-06",
+       "quote": "In the OAuth Settings area of the page, select Enable OAuth. The OAuth Settings area expands and the OAuth settings fields are visible."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-enable-oauth",
+      "text": "Select Enable OAuth in the OAuth Settings area. Then enter the callback URL (HTTPS or a custom URI scheme; several allowed, separated by line breaks; 2000 characters in total) and choose scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+        "title": "Configure the External Client App OAuth Settings",
+        "retrievedAt": "2026-12-06",
+        "quote": "In the OAuth Settings area of the page, select Enable OAuth. The OAuth Settings area expands and the OAuth settings fields are visible."
+       },
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+        "title": "Configure the External Client App OAuth Settings",
+        "retrievedAt": "2026-12-06",
+        "quote": "the URL must use secure HTTPS or a custom URI scheme."
+       },
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+        "title": "Configure the External Client App OAuth Settings",
+        "retrievedAt": "2026-12-06",
+        "quote": "The Callback URL field has a limit of 2000 characters, cumulatively. Separate multiple callback URLs with line breaks."
+       }
+      ],
+      "basis": "Salesforce OAuth settings help page (2000 character limit)",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-perm-needed",
+      "text": "Creating an ECA needs a specific user permission, and OAuth settings are available only in certain editions. The notes do not name the editions.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+        "title": "Configure the External Client App OAuth Settings",
+        "retrievedAt": "2026-12-06",
+        "quote": "To configure External Client Apps OAuth settings · Create, edit, and delete External Client Apps"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote names a user permission but says nothing about OAuth settings being limited to certain editions."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Authorize endpoint rejects the client",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-invalid-client-id",
+     "text": "The authorize endpoint returns invalid_client_id (client identifier invalid) for an unregistered client. Reports say the same error comes from a wrong Consumer Key (for example the app name, or extra whitespace), from a new or edited app not yet propagated, or from the PKCE requirement setting.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/services/oauth2/authorize?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
+       "title": "Probe of help.salesforce.com",
+       "retrievedAt": "2026-12-06",
+       "quote": "error=invalid_client_id&error_description=client%20identifier%20invalid"
+      },
+      {
+       "url": "https://help.pipefy.com/en/articles/16005693-setting-up-oauth2-authentication-with-salesforce",
+       "title": "Setting Up OAuth2 Authentication with Salesforce",
+       "retrievedAt": "2026-12-06",
+       "quote": "Wait about 10 minutes after creating or editing the app before trying to connect again"
+      },
+      {
+       "url": "https://www.3cx.com/community/threads/salesforce-authorize-token-fails-with-error-invalid_client_id-error_description-client-20identifier-20invalid.123507/",
+       "title": "Solved - Salesforce Authorize Token fails with error=invalid_client_id",
+       "retrievedAt": "2026-12-06",
+       "quote": "You need to turn off \"Require Proof Key for Code Exchange (PKCE) Extension for Supported Authorization Flows\" checkbox in your Connected App's settings"
+      },
+      {
+       "url": "https://blog.cloudanalogy.com/how-to-use-oauth-2-0-connected-apps-for-secure-salesforce-integration/",
+       "title": "OAuth 2.0 Connected Apps for Secure Salesforce Integration",
+       "retrievedAt": "2026-12-06",
+       "quote": "Double check you’re using the Consumer Key (not the Connected App name) and that you copied it without extra whitespace"
+      }
+     ],
+     "errorStrings": [
+      "invalid_client_id",
+      "client identifier invalid"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The propagation-wait and Consumer Key quotes do not name the invalid_client_id error, so they do not tie these causes to it."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-check-key",
+      "text": "Use the Consumer Key from the ECA's OAuth Settings under Consumer Key and Secret, copied without whitespace. You may be asked to verify your identity first.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=remoteaccess_oauth_hybrid_app_refresh_token_flow.htm&type=5&language=en_US",
+        "title": "OAuth 2.0 Hybrid App Refresh Token Flow",
+        "retrievedAt": "2026-12-06",
+        "quote": "expand the OAuth Settings section and click Consumer Key and Secret. You're sometimes prompted to verify your id"
+       },
+       {
+        "url": "https://blog.cloudanalogy.com/how-to-use-oauth-2-0-connected-apps-for-secure-salesforce-integration/",
+        "title": "OAuth 2.0 Connected Apps for Secure Salesforce Integration",
+        "retrievedAt": "2026-12-06",
+        "quote": "Double check you’re using the Consumer Key (not the Connected App name) and that you copied it without extra whitespace"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-wait-propagation",
+      "text": "One vendor guide says to wait about 10 minutes after creating or editing the app before connecting again.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://help.pipefy.com/en/articles/16005693-setting-up-oauth2-authentication-with-salesforce",
+        "title": "Setting Up OAuth2 Authentication with Salesforce",
+        "retrievedAt": "2026-12-06",
+        "quote": "Wait about 10 minutes after creating or editing the app before trying to connect again"
+       }
+      ],
+      "basis": "one vendor setup guide (Pipefy)",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-pkce-mismatch",
+      "text": "One forum thread says to turn off the 'Require Proof Key for Code Exchange (PKCE) Extension for Supported Authorization Flows' checkbox if your client does not send PKCE. Since Salesforce is mandating PKCE for some partner apps, sending PKCE is likely the better fix.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://www.3cx.com/community/threads/salesforce-authorize-token-fails-with-error-invalid_client_id-error_description-client-20identifier-20invalid.123507/",
+        "title": "Solved - Salesforce Authorize Token fails with error=invalid_client_id",
+        "retrievedAt": "2026-12-06",
+        "quote": "You need to turn off \"Require Proof Key for Code Exchange (PKCE) Extension for Supported Authorization Flows\" checkbox in your Connected App's settings"
+       },
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+        "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+        "retrievedAt": "2026-12-06",
+        "quote": "in use by more than two customer production orgs."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited partner FAQ quote only states the two-org threshold and does not establish a PKCE mandate, which the inference depends on."
+      }
+     }
+    ]
+   },
+   {
+    "title": "User not approved by an admin for the app",
+    "journeyState": "S7",
+    "cause": {
+     "id": "b-invalid-app-access",
+     "text": "The error invalid_app_access means the user isn't approved by an admin to access this app. A reported variant is OAUTH_APP_ACCESS_DENIED ('user is not admin approved to access this app'), seen when Permitted Users is 'Admin approved users are pre-authorized' and the user has no profile or permission set access.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+       "title": "OAuth 2.0 Authorization Errors",
+       "retrievedAt": "2026-12-06",
+       "quote": "invalid\\_app\\_access | User isn’t approved by an admin to access this app."
+      },
+      {
+       "url": "https://help.mulesoft.com/s/article/Salesforce-Connector-OAuth-dance-for-the-Mule-application-fails-with-the-error-OAUTH-APP-ACCESS-DENIED-error-description-user-is-not-admin-approved-to-access-this-app",
+       "title": "Salesforce Connector | OAuth dance fails with OAUTH_APP_ACCESS_DENIED",
+       "retrievedAt": "2026-12-06",
+       "quote": "You have Permitted Users as \"Admin approved users are pre-authorized\" and if you are not admin approved to access this app it will throw the error."
+      }
+     ],
+     "errorStrings": [
+      "invalid_app_access",
+      "OAUTH_APP_ACCESS_DENIED",
+      "user is not admin approved to access this app"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-add-profile",
+      "text": "Add the user's profile or permission set to the app, or set Permitted Users to 'All users may self-authorize'.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://support.ptc.com/help/servicemaxcore/en/articles/core/login-related-errors.html",
+        "title": "Login-related Errors",
+        "retrievedAt": "2026-12-06",
+        "quote": "This can be resolved by adding the profile, or by changing the Permitted Users option to ‘All users may self-authorize’."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote mentions adding the profile but not a permission set."
+      }
+     }
+    ]
+   },
+   {
+    "title": "User denies access",
+    "journeyState": "S7",
+    "cause": {
+     "id": "b-access-denied",
+     "text": "The error access_denied is returned when the user denies access to the client app.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+       "title": "OAuth 2.0 Authorization Errors",
+       "retrievedAt": "2026-12-06",
+       "quote": "access\\_denied | User denied access to the client app."
+      }
+     ],
+     "errorStrings": [
+      "access_denied"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-retry-consent",
+      "text": "Restart the authorization and have the user allow access. The notes give no other fix.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+        "title": "OAuth 2.0 Authorization Errors",
+        "retrievedAt": "2026-12-06",
+        "quote": "access\\_denied | User denied access to the client app."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Inactive user or org",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-inactive",
+     "text": "The errors inactive_user and inactive_org mean the user is deactivated or the org is locked, closed or suspended.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+       "title": "OAuth 2.0 Authorization Errors",
+       "retrievedAt": "2026-12-06",
+       "quote": "inactive\\_org | Org is locked, closed, or suspended. |"
+      }
+     ],
+     "errorStrings": [
+      "inactive_user",
+      "inactive_org"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote covers only inactive_org; nothing cited defines inactive_user."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-inactive-fix",
+      "text": "The user's Salesforce admin must reactivate the user or resolve the org status. This is likely the only route.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+        "title": "OAuth 2.0 Authorization Errors",
+        "retrievedAt": "2026-12-06",
+        "quote": "inactive\\_org | Org is locked, closed, or suspended. |"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Client secret rejected",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-invalid-client",
+     "text": "The error invalid_client means the client secret is invalid.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+       "title": "OAuth 2.0 Authorization Errors",
+       "retrievedAt": "2026-12-06",
+       "quote": "invalid\\_client | Client secret is invalid."
+      }
+     ],
+     "errorStrings": [
+      "invalid_client"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-recopy-secret",
+      "text": "Copy the secret again from the ECA's OAuth Settings under Consumer Key and Secret.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=remoteaccess_oauth_hybrid_app_refresh_token_flow.htm&type=5&language=en_US",
+        "title": "OAuth 2.0 Hybrid App Refresh Token Flow",
+        "retrievedAt": "2026-12-06",
+        "quote": "expand the OAuth Settings section and click Consumer Key and Secret. You're sometimes prompted to verify your id"
+       },
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+        "title": "OAuth 2.0 Authorization Errors",
+        "retrievedAt": "2026-12-06",
+        "quote": "invalid\\_client | Client secret is invalid."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Authorization code exchange fails after delay",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-code-delay",
+     "text": "If more than 3 minutes pass between generating the auth code and requesting the access token, an auth error can occur. The docs describe this for the CLI.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-troubleshoot-auth-errors.html",
+       "title": "Resolve Common Authorization Errors",
+       "retrievedAt": "2026-12-06",
+       "quote": "If too much time (over 3 minutes) passes between the auth code generation and the request for an access token, an error like this can occur."
+      }
+     ],
+     "basis": "Salesforce CLI auth troubleshooting page",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-code-quick",
+      "text": "Exchange the code for tokens promptly, then restart the flow if it was late.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-troubleshoot-auth-errors.html",
+        "title": "Resolve Common Authorization Errors",
+        "retrievedAt": "2026-12-06",
+        "quote": "If too much time (over 3 minutes) passes between the auth code generation and the request for an access token, an error like this can occur."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Refresh token expired or revoked",
+    "journeyState": "S10",
+    "cause": {
+     "id": "b-invalid-grant-expired",
+     "text": "An expired token returns a 400 error invalid_grant with the description 'expired access/refresh token'. Refresh tokens idle for 30 days will expire, with enforcement planned from Oct 21, 2026 in sandboxes and Nov 4, 2026 in production, scratch and Developer Edition orgs.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+       "title": "OAuth 2.0 Authorization Errors",
+       "retrievedAt": "2026-12-06",
+       "quote": "{\"error\":\"invalid_grant\",\"error_description\":\"expired access/refresh token\"}"
+      },
+      {
+       "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_refresh_token_ttl.htm&amp=&release=264&amp=&type=5",
+       "title": "Refresh Token Idle TTL Is Limited to 30 Days",
+       "retrievedAt": "2026-12-06",
+       "quote": "refresh tokens expire if they haven’t been used for 30 days."
+      }
+     ],
+     "basis": "Salesforce release notes on refresh token idle TTL",
+     "errorStrings": [
+      "invalid_grant",
+      "expired access/refresh token"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quotes do not contain the 400 status or the Oct 21, 2026 and Nov 4, 2026 enforcement dates."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-refresh-early",
+      "text": "Using the refresh token flow before day 30 gives the refresh token a new 30-day TTL.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+        "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+        "retrievedAt": "2026-12-06",
+        "quote": "developers can invoke the refresh token flow before the 30 day Idle mark."
+       }
+      ],
+      "basis": "Salesforce partner FAQ",
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says refresh can be invoked before day 30 but does not say this resets a new 30-day TTL."
+      }
+     },
+     {
+      "id": "b-reauth",
+      "text": "If the refresh token has expired, the user must authorize again. The default policy is 'valid until revoked', but admins can choose 'Immediately expire refresh token' or 'Expire refresh token if not used for n'.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.connected_app_manage_oauth.htm&type=5",
+        "title": "Manage OAuth Access Policies for a Connected App",
+        "retrievedAt": "2026-12-06",
+        "quote": "Refresh token is valid until revoked—Default. The refresh token is used indefinitely, unless revoked by the user or Salesforce admin."
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote states only the 'valid until revoked' default; it does not mention the other policy options or re-authorization after expiry."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Parallel refresh requests blocked",
+    "journeyState": "S10",
+    "cause": {
+     "id": "b-parallel-refresh",
+     "text": "Simultaneous refresh requests with the same refresh token are blocked and return invalid_grant with 'token request is already being processed'.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_refresh_token_error.htm&language=en_US&release=252&type=5",
+       "title": "API Error Response for Refresh Token Flow Was Changed",
+       "retrievedAt": "2026-12-06",
+       "quote": "\"error_description\":\"token request is already being processed\""
+      }
+     ],
+     "errorStrings": [
+      "invalid_grant",
+      "token request is already being processed"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-serialize-refresh",
+      "text": "Send only one refresh request at a time per refresh token. The note does not say this, so it is an inference.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_refresh_token_error.htm&language=en_US&release=252&type=5",
+        "title": "API Error Response for Refresh Token Flow Was Changed",
+        "retrievedAt": "2026-12-06",
+        "quote": "\"error_description\":\"token request is already being processed\""
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Rotated refresh token reused",
+    "journeyState": "S10",
+    "cause": {
+     "id": "b-rotation-reuse",
+     "text": "With Refresh Token Rotation on, reusing a rotated refresh token revokes the current refresh token and all its access tokens, so the client must re-authenticate.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?id=005316711&language=en_US&type=1",
+       "title": "Enforce One-Time-Use Refresh Tokens with Refresh Token Rotation (RTR) in Salesforce",
+       "retrievedAt": "2026-12-06",
+       "quote": "any attempted reuse of an invalidated refresh token results in the immediate revocation of the current refresh token and all associated access tokens"
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-store-new-rt",
+      "text": "Store the new refresh token returned on each refresh and re-authenticate the user if reuse has occurred.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005316711&language=en_US&type=1",
+        "title": "Enforce One-Time-Use Refresh Tokens with Refresh Token Rotation (RTR) in Salesforce",
+        "retrievedAt": "2026-12-06",
+        "quote": "any attempted reuse of an invalidated refresh token results in the immediate revocation of the current refresh token and all associated access tokens"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Session timeout with JWT-based access tokens",
+    "journeyState": "S10",
+    "cause": {
+     "id": "b-jwt-timeout",
+     "text": "One Salesforce known issue reports that JWT-based access tokens can hit a session timeout even after refresh.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/issue?id=a028c000010FxThAAK&language=en_US&title=jwt-based-access-tokens-may-get-expired-causing-a-session-timeout-even-if-they-are-renewed-in-refresh-flow",
+       "title": "JWT-based access tokens may get expired causing a session timeout even if they are renewed in refresh flow",
+       "retrievedAt": "2026-12-06",
+       "quote": "Use normal access token(opaque access token) instead of \"JWT-based access tokens\""
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-opaque",
+      "text": "The known-issue workaround is to use opaque access tokens instead of JWT-based ones.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/issue?id=a028c000010FxThAAK&language=en_US&title=jwt-based-access-tokens-may-get-expired-causing-a-session-timeout-even-if-they-are-renewed-in-refresh-flow",
+        "title": "JWT-based access tokens may get expired causing a session timeout even if they are renewed in refresh flow",
+        "retrievedAt": "2026-12-06",
+        "quote": "Use normal access token(opaque access token) instead of \"JWT-based access tokens\""
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "PKCE required for new authorization requests",
+    "journeyState": "S12",
+    "cause": {
+     "id": "b-pkce-mandate",
+     "text": "Salesforce is mandating PKCE, Refresh Token Rotation, Refresh Token Idle TTL and Refresh Token IP Allowlist by May 11, 2026 for partner-provided apps in use by more than two customer production orgs. Once PKCE is on, all new authorization requests must send code_challenge and code_verifier.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+       "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+       "retrievedAt": "2026-12-06",
+       "quote": "in use by more than two customer production orgs."
+      },
+      {
+       "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+       "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+       "retrievedAt": "2026-12-06",
+       "quote": "All new authorization requests MUST use the PKCE related code\\_challenge and code\\_verifier"
+      }
+     ],
+     "basis": "Salesforce partner FAQ (date and two-org threshold)",
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quotes do not contain the May 11, 2026 date or the list of mandated features; they give only the two-org threshold and the PKCE parameter rule."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-send-pkce",
+      "text": "Send code_challenge and code_verifier. The discovery documents list S256 as the PKCE method. Existing tokens stay valid.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://help.salesforce.com/s/articleView?id=005387798&language=en_US&type=1",
+        "title": "Salesforce Connected Apps & ECA Security Controls - Partner App FAQs",
+        "retrievedAt": "2026-12-06",
+        "quote": "All new authorization requests MUST use the PKCE related code\\_challenge and code\\_verifier"
+       },
+       {
+        "url": "https://login.salesforce.com/.well-known/openid-configuration",
+        "title": "Probe of login.salesforce.com",
+        "retrievedAt": "2026-12-06",
+        "quote": "{ \"issuer\": \"https://login.salesforce.com\", \"authorization_endpoint\": \"https://login.salesforce.com/services/oauth2/authorize\", \"token_endpoint\": \"https://login.salesforce.com/services/oauth2/token\", \"revocation_endpoint\": \"https://login.salesforce.com/services/oauth2/revoke\", \"u"
+       }
+      ],
+      "lastChecked": "2026-12-06",
+      "check": {
+       "status": "downgraded",
+       "note": "The truncated discovery quote does not show S256, and no cited quote says existing tokens stay valid."
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-policy",
+     "text": "An admin controls which users may use the app through ECA policies, for example setting Permitted Users to 'Admin approved users are pre-authorized'. The source describes this for a private, own-org app.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth-eca.html",
+       "title": "Create an External Client App in Your Org",
+       "retrievedAt": "2026-12-06",
+       "quote": "set Permitted Users to Admin approved users are pre-authorized."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-admin-error",
+     "text": "If the admin has not approved the user, the user gets the error invalid_app_access.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5",
+       "title": "OAuth 2.0 Authorization Errors",
+       "retrievedAt": "2026-12-06",
+       "quote": "invalid\\_app\\_access | User isn’t approved by an admin to access this app."
+      }
+     ],
+     "errorStrings": [
+      "invalid_app_access"
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-admin-refresh-policy",
+     "text": "Admins can also set the refresh token policy for the app.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.connected_app_manage_oauth.htm&type=5",
+       "title": "Manage OAuth Access Policies for a Connected App",
+       "retrievedAt": "2026-12-06",
+       "quote": "Refresh token is valid until revoked—Default. The refresh token is used indefinitely, unless revoked by the user or Salesforce admin."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "note": "Our app connects to Salesforce through OAuth. If your org sets Permitted Users to 'Admin approved users are pre-authorized', please add the profiles or permission sets of the people who will connect, or set Permitted Users to 'All users may self-authorize'. Without this, users see the error invalid_app_access. You can also set the refresh token policy for the app."
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "Composio lists Salesforce as a managed OAuth app (snapshot 2026-12-05), so you do not need to register your own app or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-06",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "If you use your own OAuth app, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI (callback URL in the ECA) and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+       "title": "Configure the External Client App OAuth Settings",
+       "retrievedAt": "2026-12-06",
+       "quote": "the URL must use secure HTTPS or a custom URI scheme."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-legacy",
+     "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote only names the v3 callback and never mentions the legacy v1 auth-apps/add URL or toolkit defaults."
+     }
+    },
+    {
+     "id": "b-composio-keys",
+     "text": "For a custom app, the consumer key and secret come from the ECA's OAuth Settings under Consumer Key and Secret. The notes do not show the exact Composio field names where they go.",
+     "tag": "I",
+     "sources": [
+      {
+       "url": "https://help.salesforce.com/s/articleView?id=remoteaccess_oauth_hybrid_app_refresh_token_flow.htm&type=5&language=en_US",
+       "title": "OAuth 2.0 Hybrid App Refresh Token Flow",
+       "retrievedAt": "2026-12-06",
+       "quote": "expand the OAuth Settings section and click Consumer Key and Secret. You're sometimes prompted to verify your id"
+      },
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-06",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-06",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [],
+   "corrections": [],
+   "unknowns": [
+    {
+     "topic": "Which Salesforce editions allow ECA OAuth settings",
+     "howToFindOut": "Check the Salesforce external client app OAuth settings help page for the edition list, or try creating an ECA in a Developer Edition org."
+    },
+    {
+     "topic": "Whether the $999 security review fee applies to your case",
+     "howToFindOut": "Ask your Salesforce Partner Account Manager and read the AppExchange security review documentation."
+    },
+    {
+     "topic": "Exact security review wait time",
+     "howToFindOut": "Ask Salesforce through the partner portal or your PAM; only agency blog estimates exist in the notes."
+    },
+    {
+     "topic": "Where to enter the client ID and secret in the Composio dashboard",
+     "howToFindOut": "Open the Composio auth config for Salesforce and read Composio's custom-auth docs."
+    },
+    {
+     "topic": "Whether users in other customer orgs need an admin to install or approve an ECA",
+     "howToFindOut": "Read the Salesforce docs on Packaged distribution of external client apps, or test in a second org."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "consent_screen",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "admin_gate",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "tokens",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "prerequisites",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "probes": [
+  {
+   "url": "https://help.salesforce.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:39:04.138Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://help.salesforce.com/services/oauth2/authorize; 39 scopes listed; PKCE methods: S256; grant types: authorization_code, refresh_token."
+  },
+  {
+   "url": "https://developer.salesforce.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:39:04.509Z",
+   "status": 403,
+   "summary": "No discovery document (HTTP 403)."
+  },
+  {
+   "url": "https://developer.salesforce.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-06T07:39:04.601Z",
+   "status": 403,
+   "summary": "No discovery document (HTTP 403)."
+  },
+  {
+   "url": "https://login.salesforce.com/.well-known/openid-configuration",
+   "at": "2026-12-06T07:39:04.657Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://login.salesforce.com/services/oauth2/authorize; 39 scopes listed; PKCE methods: S256; grant types: authorization_code, refresh_token."
+  },
+  {
+   "url": "https://help.salesforce.com/services/oauth2/authorize?client_id=oauth-path-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-path-guides.vercel.app%2Fprobe-callback",
+   "at": "2026-12-06T07:39:04.812Z",
+   "status": 400,
+   "summary": "The authorize endpoint rejects an unregistered client with HTTP 400."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-06T07:40:55.733Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 9370,
+   "probes": 1008,
+   "research": 39592,
+   "draft": 31761,
+   "selfcheck": 40226
+  },
+  "tokens": {
+   "input": 201331,
+   "output": 36511
+  },
+  "sourcesRead": 78,
+  "partial": false
+ }
+}

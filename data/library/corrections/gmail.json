@@ -264,10 +264,10 @@
       ],
       "basis": "Google's sensitive scope verification page; a vendor blog and a developer forum post for reported times"
     },
+    "was": "[R] A vendor blog says sensitive-scope review (gmail.send, gmail.readonly, gmail.modify) typically takes 2-4 weeks if the submission is complete. Another page from the same vendor says 4-6 weeks, so the figures conflict.",
     "reason": "The 4-6 week figure was attributed to a second vendor page that does not exist; it comes from a developer forum post. Google now publishes an official figure (up to 10 days).",
     "evidence": "verification sample 2026-12-06 (docs/verification.md), claim #4; Google sensitive scope verification page",
-    "kind": "fact",
-    "was": "[R] A vendor blog says sensitive-scope review (gmail.send, gmail.readonly, gmail.modify) typically takes 2-4 weeks if the submission is complete. Another page from the same vendor says 4-6 weeks, so the figures conflict."
+    "kind": "fact"
   },
   {
     "claim": "b-review-wait",
@@ -308,10 +308,10 @@
       ],
       "basis": "Google's verification pages; a vendor blog and two developer forum posts for reported times"
     },
+    "was": "[R] Reported sensitive-scope review times vary: one vendor blog says 2-4 weeks for a complete submission, while another page from the same vendor says 4-6 weeks, so the figures conflict. One developer reported more than 7 weeks under review with no Trust & Safety email, and another reported 6+ weeks of silence after resubmitting.",
     "reason": "Sibling of the sample's wait correction: same misattributed 4-6 week figure, and Google's official figures were missing.",
     "evidence": "verification sample 2026-12-06 (docs/verification.md), sibling check of wait claims",
-    "kind": "fact",
-    "was": "[R] Reported sensitive-scope review times vary: one vendor blog says 2-4 weeks for a complete submission, while another page from the same vendor says 4-6 weeks, so the figures conflict. One developer reported more than 7 weeks under review with no Trust & Safety email, and another reported 6+ weeks of silence after resubmitting."
+    "kind": "fact"
   },
   {
     "claim": "v-public-wait",
@@ -346,10 +346,10 @@
       ],
       "basis": "Google's sensitive and restricted scope verification pages; a forum report and a vendor estimate"
     },
+    "was": "[R] Sensitive-scope review is reported at 2-4 weeks or 4-6 weeks, and one developer reports more than 7 weeks. The restricted-scope assessment is reported at 4 to 8 weeks. Google gives no guaranteed figure in the notes.",
     "reason": "Said Google gives no figure; Google's verification pages now give one for each review. The 2-4/4-6 week vendor figures are kept in the step and blocker that report them.",
     "evidence": "verification sample 2026-12-06 (docs/verification.md), sibling check of wait claims",
-    "kind": "fact",
-    "was": "[R] Sensitive-scope review is reported at 2-4 weeks or 4-6 weeks, and one developer reports more than 7 weeks. The restricted-scope assessment is reported at 4 to 8 weeks. Google gives no guaranteed figure in the notes."
+    "kind": "fact"
   },
   {
     "claim": "v-private-wait",
@@ -365,10 +365,10 @@
         }
       ]
     },
+    "was": "[R] No review wait is stated for internal apps. A vendor claims internal apps skip the 7-day token expiry and the test-user cap.",
     "reason": "The vendor sentence it cited is no longer on the page; restated from Google's own rule.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[R] No review wait is stated for internal apps. A vendor claims internal apps skip the 7-day token expiry and the test-user cap."
+    "kind": "fact"
   },
   {
     "claim": "s-internal-vendor",
@@ -384,10 +384,10 @@
         }
       ]
     },
+    "was": "[R] A vendor says Internal apps are not subject to the 7-day token expiry or the 100 test-user cap.",
     "reason": "The vendor claim it reported is no longer on the vendor's page (and its 100-user part had no other source); restated as an inference from Google's rule.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[R] A vendor says Internal apps are not subject to the 7-day token expiry or the 100 test-user cap."
+    "kind": "fact"
   },
   {
     "claim": "s-test-invalid-grant",
@@ -401,10 +401,10 @@
         }
       ]
     },
+    "was": "[R] Using an expired Testing-mode refresh token returns invalid_grant and the user must re-authorize.",
     "reason": "The vendor quote is no longer on its page; the claim rests on Google's own documentation.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[R] Using an expired Testing-mode refresh token returns invalid_grant and the user must re-authorize."
+    "kind": "citation"
   },
   {
     "claim": "b-testing-7day",
@@ -418,10 +418,10 @@
         }
       ]
     },
+    "was": "[S] An external app in Testing status gets refresh tokens that expire in 7 days. Using an expired one returns invalid_grant and the user must re-authorize.",
     "reason": "The vendor quote is no longer on its page; the claim rests on Google's own documentation.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[S] An external app in Testing status gets refresh tokens that expire in 7 days. Using an expired one returns invalid_grant and the user must re-authorize."
+    "kind": "citation"
   },
   {
     "claim": "b-testing-7day-fix",
@@ -435,10 +435,10 @@
         }
       ]
     },
+    "was": "[S] Have the user re-authorize. To get a new refresh token, send approval_prompt=force so the consent dialog shows again.",
     "reason": "The vendor quote is no longer on its page; the claim rests on Google's own documentation.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[S] Have the user re-authorize. To get a new refresh token, send approval_prompt=force so the consent dialog shows again."
+    "kind": "citation"
   },
   {
     "claim": "v-public-effort",
@@ -488,10 +488,10 @@
         }
       ]
     },
+    "was": "[R] Complete Branding (home page, privacy policy, authorized domains), publish the app from the Audience page, then submit verification with scope justifications and a demo video. Reported reasons for a returned submission: privacy policy on a different domain, scope justification too general, a demo video that does not show the scopes in use, authorized domains that don't cover every domain used.",
     "reason": "The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[R] Complete Branding (home page, privacy policy, authorized domains), publish the app from the Audience page, then submit verification with scope justifications and a demo video. Reported reasons for a returned submission: privacy policy on a different domain, scope justification too general, a demo video that does not show the scopes in use, authorized domains that don't cover every domain used."
+    "kind": "citation"
   },
   {
     "claim": "v-start-domain-claim",
@@ -511,10 +511,10 @@
         }
       ]
     },
+    "was": "[T] Publishing is disabled until Branding has a home page, privacy policy and authorized domains. Authorized domains must cover every domain used for homepage, privacy policy and redirect URIs.",
     "reason": "The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[T] Publishing is disabled until Branding has a home page, privacy policy and authorized domains. Authorized domains must cover every domain used for homepage, privacy policy and redirect URIs."
+    "kind": "citation"
   },
   {
     "claim": "s-chk-justification",
@@ -534,10 +534,10 @@
         }
       ]
     },
+    "was": "[R] Each scope needs a justification saying which feature depends on it and why a narrower scope would not work.",
     "reason": "The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[R] Each scope needs a justification saying which feature depends on it and why a narrower scope would not work."
+    "kind": "citation"
   },
   {
     "claim": "s-brand-mismatch",
@@ -557,10 +557,10 @@
         }
       ]
     },
+    "was": "[R] Brand mismatches between app name, logo and homepage send the submission back before scope review. Authorized domains must cover every domain used for homepage, privacy policy, terms and redirect URIs.",
     "reason": "The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[R] Brand mismatches between app name, logo and homepage send the submission back before scope review. Authorized domains must cover every domain used for homepage, privacy policy, terms and redirect URIs."
+    "kind": "citation"
   },
   {
     "claim": "s-composio-brand-blocker",
@@ -580,10 +580,10 @@
         }
       ]
     },
+    "was": "[I] With Composio's callback, brand verification likely cannot succeed for composio.dev, so a production app likely needs your own redirect domain.",
     "reason": "The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[I] With Composio's callback, brand verification likely cannot succeed for composio.dev, so a production app likely needs your own redirect domain."
+    "kind": "citation"
   },
   {
     "claim": "b-rejection-reasons",
@@ -627,10 +627,10 @@
         }
       ]
     },
+    "was": "[R] Reported rejection reasons: a privacy policy on a different domain from the homepage, a generic policy that never mentions Google user data, a localhost or non-https URL, vague scope justifications, brand mismatches, authorized domains that do not cover every domain used, and a demo video that does not show scope usage clearly. The localhost and placeholder-domain list comes from a third-party tool, not Google.",
     "reason": "The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[R] Reported rejection reasons: a privacy policy on a different domain from the homepage, a generic policy that never mentions Google user data, a localhost or non-https URL, vague scope justifications, brand mismatches, authorized domains that do not cover every domain used, and a demo video that does not show scope usage clearly. The localhost and placeholder-domain list comes from a third-party tool, not Google."
+    "kind": "citation"
   },
   {
     "claim": "b-rejection-fix-justify",
@@ -644,10 +644,10 @@
         }
       ]
     },
+    "was": "[R] Write a justification per scope that says which feature depends on the scope and why a narrower scope would not work.",
     "reason": "The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[R] Write a justification per scope that says which feature depends on the scope and why a narrower scope would not work."
+    "kind": "citation"
   },
   {
     "claim": "b-rejection-fix-domains",
@@ -667,9 +667,25 @@
         }
       ]
     },
+    "was": "[R] Make authorized domains cover every domain used for the homepage, privacy policy, terms and redirect URIs. Keep app name, logo and homepage consistent.",
     "reason": "The blog was rewritten and the old quotes are gone; re-quoted from the current page, which still supports the claim.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[R] Make authorized domains cover every domain used for the homepage, privacy policy, terms and redirect URIs. Keep app name, logo and homepage consistent."
+    "kind": "citation"
+  },
+  {
+    "claim": "v-private-wait",
+    "set": { "basis": "Google's OAuth 2.0 overview: refresh tokens for External apps in Testing expire in 7 days" },
+    "was": "[S] No review wait is stated for Internal apps. Google's 7-day refresh-token expiry applies to apps with the External user type in Testing status, not to Internal apps.",
+    "reason": "Adds the basis for the 7-day figure (the stricter quantity rule now reads \"7-day\" as a quantity).",
+    "evidence": "https://developers.google.com/identity/protocols/oauth2 (quote already cited)",
+    "kind": "citation"
+  },
+  {
+    "claim": "b-testing-7day-exception",
+    "set": { "basis": "Google's OAuth 2.0 overview: refresh tokens for External apps in Testing expire in 7 days" },
+    "was": "[S] Apps that request only name, email and profile scopes are exempt from the 7-day expiry. Gmail scopes are not in that group.",
+    "reason": "Adds the basis for the 7-day figure (the stricter quantity rule now reads \"7-day\" as a quantity).",
+    "evidence": "https://developers.google.com/identity/protocols/oauth2 (quote already cited)",
+    "kind": "citation"
   }
 ]

@@ -90,10 +90,10 @@
         }
       ]
     },
+    "was": "[S] Partner staff need the 'Build and manage apps' permission to create apps and the 'Development stores' permission to create dev stores. Add the redirect URL as an allowed redirection URL in the Partner Dashboard. Register the Composio callback there too.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. The redirect URL is now set in the Dev Dashboard.",
     "evidence": "verification sample 2026-12-06 (docs/verification.md), claim #43",
-    "kind": "fact",
-    "was": "[S] Partner staff need the 'Build and manage apps' permission to create apps and the 'Development stores' permission to create dev stores. Add the redirect URL as an allowed redirection URL in the Partner Dashboard. Register the Composio callback there too."
+    "kind": "fact"
   },
   {
     "claim": "v-own-app-redirect",
@@ -114,10 +114,10 @@
         }
       ]
     },
+    "was": "[S] Register https://backend.composio.dev/api/v3/toolkits/auth/callback as an allowed redirection URL and set the same URL as oauth_redirect_uri in Composio. The legacy callback https://backend.composio.dev/api/v1/auth-apps/add also works if used in both places.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Dashboard renamed.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Register https://backend.composio.dev/api/v3/toolkits/auth/callback as an allowed redirection URL and set the same URL as oauth_redirect_uri in Composio. The legacy callback https://backend.composio.dev/api/v1/auth-apps/add also works if used in both places."
+    "kind": "fact"
   },
   {
     "claim": "b-redirect-allowlist",
@@ -132,10 +132,10 @@
         }
       ]
     },
+    "was": "[S] The complete redirect_uri must be added to the app as an allowed redirection URL in the Partner Dashboard.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Dashboard renamed.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] The complete redirect_uri must be added to the app as an allowed redirection URL in the Partner Dashboard."
+    "kind": "fact"
   },
   {
     "claim": "s-allowed-redirect",
@@ -150,10 +150,10 @@
         }
       ]
     },
+    "was": "[S] The redirect_uri must be added to the app as an allowed redirection URL in the Partner Dashboard.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Dashboard renamed.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] The redirect_uri must be added to the app as an allowed redirection URL in the Partner Dashboard."
+    "kind": "fact"
   },
   {
     "claim": "b-redirect-fix",
@@ -168,10 +168,10 @@
         }
       ]
     },
+    "was": "[I] Add the exact redirect_uri URL to the app's allowed redirection URLs before starting the flow.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[I] Add the exact redirect_uri URL to the app's allowed redirection URLs before starting the flow."
+    "kind": "fact"
   },
   {
     "claim": "b-composio-redirect",
@@ -191,10 +191,10 @@
         }
       ]
     },
+    "was": "[S] Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the Shopify app's allowed redirection URLs. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[S] Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the Shopify app's allowed redirection URLs. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly."
+    "kind": "citation"
   },
   {
     "claim": "v-scope-general",
@@ -214,10 +214,10 @@
         }
       ]
     },
+    "was": "[?] Authorize takes a comma-separated scope list. Include every scope the app needs. Write access includes read access. Shopify's tier names do not map to these notes, so the tier is likely basic for ordinary resources.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[?] Authorize takes a comma-separated scope list. Include every scope the app needs. Write access includes read access. Shopify's tier names do not map to these notes, so the tier is likely basic for ordinary resources."
+    "kind": "citation"
   },
   {
     "claim": "s-scope-list",
@@ -243,10 +243,10 @@
         }
       ]
     },
+    "was": "[S] The authorize URL takes a comma-separated scope list. Include every scope the app needs, not only new ones. Write access includes read access.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[S] The authorize URL takes a comma-separated scope list. Include every scope the app needs, not only new ones. Write access includes read access."
+    "kind": "citation"
   },
   {
     "claim": "b-scope-all",
@@ -266,10 +266,10 @@
         }
       ]
     },
+    "was": "[S] Include every scope the app needs in the authorize URL, not only new ones. Write access implies read access.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[S] Include every scope the app needs in the authorize URL, not only new ones. Write access implies read access."
+    "kind": "citation"
   },
   {
     "claim": "v-scope-pcd",
@@ -290,10 +290,10 @@
         }
       ]
     },
+    "was": "[S] Protected customer data places additional requirements on the app. Fields returning a customer's personal data need a separate approval if the app is public.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Access is now requested in the Dev Dashboard.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Protected customer data places additional requirements on the app. Fields returning a customer's personal data need a separate approval if the app is public."
+    "kind": "fact"
   },
   {
     "claim": "s-protected-data",
@@ -314,10 +314,10 @@
         }
       ]
     },
+    "was": "[S] Protected customer data places additional requirements on the app. Fields returning a customer's personal data need a separate approval if the app is public.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Access is now requested in the Dev Dashboard.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Protected customer data places additional requirements on the app. Fields returning a customer's personal data need a separate approval if the app is public."
+    "kind": "fact"
   },
   {
     "claim": "v-opt-check",
@@ -332,10 +332,10 @@
         }
       ]
     },
+    "was": "[S] Users can alter the requested scopes in the URL, so the app must check the granted scopes before using the token.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "wording",
-    "was": "[S] Users can alter the requested scopes in the URL, so the app must check the granted scopes before using the token."
+    "kind": "wording"
   },
   {
     "claim": "v-start-partner-claim",
@@ -356,10 +356,10 @@
         }
       ]
     },
+    "was": "[S] A Partner account is required. Dev stores are created from the Dev Dashboard.",
     "reason": "The current authorization page no longer states a Partner-account or app-template prerequisite; restated from the Help Center's staff-permission rule.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] A Partner account is required. Dev stores are created from the Dev Dashboard."
+    "kind": "fact"
   },
   {
     "claim": "v-prereq-partner",
@@ -374,10 +374,10 @@
         }
       ]
     },
+    "was": "[S] The authorization code grant tutorial requires a Partner account and an app that does not use a Shopify app template.",
     "reason": "The current authorization page no longer states a Partner-account or app-template prerequisite; restated from the Help Center's staff-permission rule.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] The authorization code grant tutorial requires a Partner account and an app that does not use a Shopify app template."
+    "kind": "fact"
   },
   {
     "claim": "s-partner-account-required",
@@ -392,10 +392,10 @@
         }
       ]
     },
+    "was": "[S] The authorization code grant tutorial requires a Partner account and an app that does not use a Shopify app template, because templates already implement the grant.",
     "reason": "The current authorization page no longer states a Partner-account or app-template prerequisite; restated from the Help Center's staff-permission rule.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] The authorization code grant tutorial requires a Partner account and an app that does not use a Shopify app template, because templates already implement the grant."
+    "kind": "fact"
   },
   {
     "claim": "b-partner-perms",
@@ -416,10 +416,10 @@
         }
       ]
     },
+    "was": "[S] Partner staff need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores. The tutorial also needs a Partner account and an app that doesn't use a Shopify app template.",
     "reason": "The current authorization page no longer states a Partner-account or app-template prerequisite; restated from the Help Center's staff-permission rule.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Partner staff need the Build and manage apps permission to create apps, and the Development stores permission to create dev stores. The tutorial also needs a Partner account and an app that doesn't use a Shopify app template."
+    "kind": "fact"
   },
   {
     "claim": "s-grant-vs-token-exchange",
@@ -434,10 +434,10 @@
         }
       ]
     },
+    "was": "[S] Shopify recommends token exchange for embedded apps and Shopify managed installation for all apps. The authorization code grant is for non-embedded and legacy apps.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Shopify no longer says every app should use managed installation.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Shopify recommends token exchange for embedded apps and Shopify managed installation for all apps. The authorization code grant is for non-embedded and legacy apps."
+    "kind": "fact"
   },
   {
     "claim": "s-app-url",
@@ -452,10 +452,10 @@
         }
       ]
     },
+    "was": "[S] On install, Shopify sends a GET request to the App URL set in the Partner Dashboard, with shop, timestamp and hmac query parameters.",
     "reason": "The current page documents no install-time GET request to the App URL; the parameters arrive on the redirect_uri callback.",
     "evidence": "verification sample 2026-12-06 (docs/verification.md), claim #47",
-    "kind": "fact",
-    "was": "[S] On install, Shopify sends a GET request to the App URL set in the Partner Dashboard, with shop, timestamp and hmac query parameters."
+    "kind": "fact"
   },
   {
     "claim": "s-scope-toml",
@@ -476,10 +476,10 @@
         }
       ]
     },
+    "was": "[S] Scopes can be omitted from the URL if they are pushed via the TOML file.",
     "reason": "The old claim (scopes can be omitted from the URL when pushed via TOML) is not supported by the current pages, and its quote was unrelated.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Scopes can be omitted from the URL if they are pushed via the TOML file."
+    "kind": "fact"
   },
   {
     "claim": "s-scope-dashboard",
@@ -494,10 +494,10 @@
         }
       ]
     },
+    "was": "[S] Some permissions cannot be requested in the TOML or .env file and must be requested in the Partner Dashboard.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. No TOML/.env restriction is stated.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Some permissions cannot be requested in the TOML or .env file and must be requested in the Partner Dashboard."
+    "kind": "fact"
   },
   {
     "claim": "b-scope-dashboard",
@@ -512,10 +512,10 @@
         }
       ]
     },
+    "was": "[S] Some permissions can't be requested in the TOML or .env file and must be requested in the Partner Dashboard.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. No TOML/.env restriction is stated.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Some permissions can't be requested in the TOML or .env file and must be requested in the Partner Dashboard."
+    "kind": "fact"
   },
   {
     "claim": "s-callback-checks",
@@ -536,10 +536,10 @@
         }
       ]
     },
+    "was": "[S] Reject the callback if any security check fails: nonce and cookie match, valid hmac, and a shop hostname that ends in myshopify.com and contains only a-z, 0-9, periods and hyphens.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. No cookie check is documented, and the shop pattern allows no periods in the shop name.",
     "evidence": "verification sample 2026-12-06 (docs/verification.md), claim #46",
-    "kind": "fact",
-    "was": "[S] Reject the callback if any security check fails: nonce and cookie match, valid hmac, and a shop hostname that ends in myshopify.com and contains only a-z, 0-9, periods and hyphens."
+    "kind": "fact"
   },
   {
     "claim": "b-callback-checks",
@@ -560,10 +560,10 @@
         }
       ]
     },
+    "was": "[S] The callback must be rejected if any check fails: nonce matches the cookie, hmac is valid, and the shop hostname ends in myshopify.com with only a-z, 0-9, periods and hyphens.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. No cookie check is documented, and the shop pattern allows no periods in the shop name.",
     "evidence": "verification sample 2026-12-06 (docs/verification.md), claim #46",
-    "kind": "fact",
-    "was": "[S] The callback must be rejected if any check fails: nonce matches the cookie, hmac is valid, and the shop hostname ends in myshopify.com with only a-z, 0-9, periods and hyphens."
+    "kind": "fact"
   },
   {
     "claim": "s-hmac-verify",
@@ -577,10 +577,10 @@
         }
       ]
     },
+    "was": "[S] The app must verify the hmac with HMAC-SHA256 and the client secret.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[S] The app must verify the hmac with HMAC-SHA256 and the client secret."
+    "kind": "citation"
   },
   {
     "claim": "b-hmac-verify",
@@ -595,10 +595,10 @@
         }
       ]
     },
+    "was": "[S] Verify the hmac with HMAC-SHA256 and the app's client secret on the request to the App URL.",
     "reason": "The current page verifies the hmac on the redirect_uri callback, not on a request to the App URL.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Verify the hmac with HMAC-SHA256 and the app's client secret on the request to the App URL."
+    "kind": "fact"
   },
   {
     "claim": "s-token-exchange-call",
@@ -612,10 +612,10 @@
         }
       ]
     },
+    "was": "[S] The code is exchanged with a POST to the shop's access_token endpoint with client_id, client_secret and code. API calls send the token in the X-Shopify-Access-Token header.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[S] The code is exchanged with a POST to the shop's access_token endpoint with client_id, client_secret and code. API calls send the token in the X-Shopify-Access-Token header."
+    "kind": "citation"
   },
   {
     "claim": "s-check-granted-scopes",
@@ -636,10 +636,10 @@
         }
       ]
     },
+    "was": "[S] A user can change the requested scopes in the URL, so check the granted scopes before using the token. If both read and write were requested, check only the write scope.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "wording",
-    "was": "[S] A user can change the requested scopes in the URL, so check the granted scopes before using the token. If both read and write were requested, check only the write scope."
+    "kind": "wording"
   },
   {
     "claim": "b-scope-check",
@@ -660,10 +660,10 @@
         }
       ]
     },
+    "was": "[S] Check the granted scopes before using the token. If both read and write were requested, check only the write scope.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "wording",
-    "was": "[S] Check the granted scopes before using the token. If both read and write were requested, check only the write scope."
+    "kind": "wording"
   },
   {
     "claim": "b-scope-change",
@@ -684,10 +684,10 @@
         }
       ]
     },
+    "was": "[S] A user can change the requested scopes in the URL, and requests fail if the token's scopes don't permit the data.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "wording",
-    "was": "[S] A user can change the requested scopes in the URL, and requests fail if the token's scopes don't permit the data."
+    "kind": "wording"
   },
   {
     "claim": "s-token-lifetimes",
@@ -714,10 +714,10 @@
         }
       ]
     },
+    "was": "[S] Offline tokens last as long as the app is installed. Online tokens (access_mode=per-user) last until uninstall or 24 hours, whichever comes first.",
     "reason": "Offline tokens were described as lasting while the app is installed; new apps must now use expiring offline tokens (1 hour, with a refresh token), and online tokens also end at logout.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Offline tokens last as long as the app is installed. Online tokens (access_mode=per-user) last until uninstall or 24 hours, whichever comes first."
+    "kind": "fact"
   },
   {
     "claim": "b-token-expiry",
@@ -744,10 +744,10 @@
         }
       ]
     },
+    "was": "[S] Online tokens (access_mode=per-user) last until uninstall or 24 hours, whichever comes first. Offline tokens last as long as the app is installed.",
     "reason": "Offline tokens were described as lasting while the app is installed; new apps must now use expiring offline tokens (1 hour, with a refresh token), and online tokens also end at logout.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Online tokens (access_mode=per-user) last until uninstall or 24 hours, whichever comes first. Offline tokens last as long as the app is installed."
+    "kind": "fact"
   },
   {
     "claim": "s-aa-online",
@@ -762,10 +762,10 @@
         }
       ]
     },
+    "was": "[S] Online tokens last until uninstall or 24 hours, whichever comes first, so the app must send the user back through authorization when one expires.",
     "reason": "Online tokens end at logout as well as after 24 hours, not at uninstall.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Online tokens last until uninstall or 24 hours, whichever comes first, so the app must send the user back through authorization when one expires."
+    "kind": "fact"
   },
   {
     "claim": "s-aa-secret",
@@ -780,10 +780,10 @@
         }
       ]
     },
+    "was": "[S] Tokens created before the app's secret was rotated require the app to re-run the authorization flow.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "wording",
-    "was": "[S] Tokens created before the app's secret was rotated require the app to re-run the authorization flow."
+    "kind": "wording"
   },
   {
     "claim": "s-aa-scopes",
@@ -798,10 +798,10 @@
         }
       ]
     },
+    "was": "[S] When the app's scopes change, the app must re-run the authorization flow.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "wording",
-    "was": "[S] When the app's scopes change, the app must re-run the authorization flow."
+    "kind": "wording"
   },
   {
     "claim": "s-reauth-triggers",
@@ -834,10 +834,10 @@
         }
       ]
     },
+    "was": "[S] Re-run the authorization flow when the app has no token for the shop, an online token expired, the secret was rotated, or the scopes changed.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Expiring offline tokens are refreshed, not re-authorized.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Re-run the authorization flow when the app has no token for the shop, an online token expired, the secret was rotated, or the scopes changed."
+    "kind": "fact"
   },
   {
     "claim": "b-rerun-flow",
@@ -870,10 +870,10 @@
         }
       ]
     },
+    "was": "[S] Re-run the authorization flow when there is no token for the shop, an online token expired, the secret was rotated, or the scopes changed. Redirect to the grant screen when requests fail for scope or expiry.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Expiring offline tokens are refreshed, not re-authorized.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Re-run the authorization flow when there is no token for the shop, an online token expired, the secret was rotated, or the scopes changed. Redirect to the grant screen when requests fail for scope or expiry."
+    "kind": "fact"
   },
   {
     "claim": "s-request-fail",
@@ -888,10 +888,10 @@
         }
       ]
     },
+    "was": "[S] Authenticated requests fail if the token's scopes do not permit the data or an online token has expired. The app should then redirect to the grant screen.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. No redirect to a grant screen is documented.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Authenticated requests fail if the token's scopes do not permit the data or an online token has expired. The app should then redirect to the grant screen."
+    "kind": "fact"
   },
   {
     "claim": "s-see-reauth",
@@ -912,10 +912,10 @@
         }
       ]
     },
+    "was": "[S] Users may be sent back to the grant screen when a token expires or scopes change.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] Users may be sent back to the grant screen when a token expires or scopes change."
+    "kind": "fact"
   },
   {
     "claim": "s-see-testing",
@@ -936,10 +936,10 @@
         }
       ]
     },
+    "was": "[S] On a dev store, Shopify shows a grant screen so the user can authorize the requested permissions. It may appear before or during the authorization code request, depending on the app's configuration.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. The before/during-request timing is no longer documented.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] On a dev store, Shopify shows a grant screen so the user can authorize the requested permissions. It may appear before or during the authorization code request, depending on the app's configuration."
+    "kind": "fact"
   },
   {
     "claim": "b-admin-grant",
@@ -954,10 +954,10 @@
         }
       ]
     },
+    "was": "[S] The user sees a grant screen to authorize the requested permissions. It may appear before or during the authorization code request.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. The before/during-request timing is no longer documented.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "fact",
-    "was": "[S] The user sees a grant screen to authorize the requested permissions. It may appear before or during the authorization code request."
+    "kind": "fact"
   },
   {
     "claim": "s-see-private",
@@ -983,10 +983,10 @@
         }
       ]
     },
+    "was": "[I] The store owner receives an install link from you and authorizes the requested permissions on a grant screen.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[I] The store owner receives an install link from you and authorizes the requested permissions on a grant screen."
+    "kind": "citation"
   },
   {
     "claim": "s-see-public",
@@ -1006,10 +1006,10 @@
         }
       ]
     },
+    "was": "[?] Merchants see the same grant screen listing the requested permissions. The exact wording is not given in the notes.",
     "reason": "Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone.",
     "evidence": "quote drift check 2026-12-06 (pnpm check-quotes)",
-    "kind": "citation",
-    "was": "[?] Merchants see the same grant screen listing the requested permissions. The exact wording is not given in the notes."
+    "kind": "citation"
   },
   {
     "claim": "s-est-review",
@@ -1017,19 +1017,19 @@
       "text": "Forum reports from February to April 2026 vary: a Shopify staff member said about 30 days; developers reported 1 to 1.5 months, a confirmation email saying up to 2 weeks, and 4-6+ weeks. Shopify's help centre gives no review duration.",
       "tag": "R"
     },
+    "was": "[S] Reported waits vary: a Shopify staff reply gave about 30 days, a Shopify post gave 1 to 1.5 months as an example, and Shopify's confirmation email says up to 2 weeks, which developers report is often exceeded, with some reviews taking 4-6+ weeks. Shopify's help centre gives no duration.",
     "reason": "Forum posts by developers were attributed to Shopify, and forum-only figures were tagged S.",
     "evidence": "verification sample 2026-12-06 (docs/verification.md), claim #44",
-    "kind": "fact",
-    "was": "[S] Reported waits vary: a Shopify staff reply gave about 30 days, a Shopify post gave 1 to 1.5 months as an example, and Shopify's confirmation email says up to 2 weeks, which developers report is often exceeded, with some reviews taking 4-6+ weeks. Shopify's help centre gives no duration."
+    "kind": "fact"
   },
   {
     "claim": "v-wait-public",
     "set": {
       "text": "Reports vary and are dated February to April 2026: a Shopify staff member said about 30 days; developers reported a confirmation email saying up to 2 weeks, 1 to 1.5 months, and 4-6+ weeks. Unlisted apps get no faster review. The low and high days here are about 2 weeks and 6 weeks."
     },
+    "was": "[?] Shopify's confirmation email says review takes up to 2 weeks. Reports say it is often longer: about 30 days from staff, 1 to 1.5 months in a Shopify post, and 4-6+ weeks from developers. Unlisted apps get no faster review. The low and high days here are about 2 weeks and 6 weeks.",
     "reason": "Sibling of sample #44: the 1-1.5 month figure came from a developer, not a Shopify post.",
     "evidence": "verification sample 2026-12-06 (docs/verification.md), sibling check of wait claims",
-    "kind": "wording",
-    "was": "[?] Shopify's confirmation email says review takes up to 2 weeks. Reports say it is often longer: about 30 days from staff, 1 to 1.5 months in a Shopify post, and 4-6+ weeks from developers. Unlisted apps get no faster review. The low and high days here are about 2 weeks and 6 weeks."
+    "kind": "wording"
   }
 ]

@@ -1,6 +1,6 @@
 import { collectClaims } from "@/lib/rules/claims";
 import type { Violation } from "@/lib/rules/invariants";
-import { findQuantities } from "@/lib/rules/quantities";
+import { unsupportedQuantities } from "@/lib/rules/quantities";
 import type { Claim, Guide } from "@/lib/schema/guide";
 
 /**
@@ -12,7 +12,6 @@ export const DEV_SET = ["Asana", "Calendly", "Spotify", "Discord", "Box", "Piped
 export const HELDOUT_SET = ["Jira", "Slack", "HubSpot", "Salesforce", "Xero", "Zoom", "Dropbox", "Linear"];
 
 /** The numbers inside a quantity ("2–4 weeks" → ["2", "4"]), commas dropped. */
-const numbersIn = (q: string) => [...q.matchAll(/\d+(?:[.,]\d+)*/g)].map((m) => m[0].replace(/,/g, ""));
 
 export interface NumberCandidate {
   claimId: string;
@@ -32,12 +31,8 @@ export function inventedNumberCandidates(claims: { claim: Claim; path: string }[
   const out: NumberCandidate[] = [];
   for (const { claim, path } of claims) {
     if (claim.tag === "?") continue;
-    const support = [claim.basis ?? "", ...claim.sources.map((s) => s.quote)].join(" ").replace(/,/g, "");
-    for (const q of findQuantities(claim.text)) {
-      const nums = numbersIn(q);
-      if (nums.length && !nums.every((n) => new RegExp(`(^|[^\\d.])${n.replace(".", "\\.")}(?![\\d])`).test(support)))
-        out.push({ claimId: claim.id, path, tag: claim.tag, quantity: q, text: claim.text });
-    }
+    for (const q of unsupportedQuantities(claim))
+      out.push({ claimId: claim.id, path, tag: claim.tag, quantity: q, text: claim.text });
   }
   return out;
 }

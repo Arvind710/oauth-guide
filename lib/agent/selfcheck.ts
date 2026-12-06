@@ -1,7 +1,7 @@
 import { CONFIDENT_TAGS, type Claim, type Guide } from "@/lib/schema/guide";
 import { collectClaims } from "@/lib/rules/claims";
 import { normaliseUrl } from "@/lib/rules/invariants";
-import { findQuantities } from "@/lib/rules/quantities";
+import { findQuantities, unsupportedQuantities } from "@/lib/rules/quantities";
 import { parseStructured, type ModelClient } from "./anthropic";
 import { clampQuote, tagFor } from "./draft";
 import { notesBlock } from "./prompts/draft";
@@ -18,6 +18,8 @@ export type Correction = Guide["sections"]["evidence"]["corrections"][number];
 export interface SelfCheckReport {
   corrections: Correction[];
   ruleDowngrades: number;
+  /** Claims given a supporting quote for their number by the number pass. */
+  requoted?: number;
   verdicts: number;
   failed?: string;
 }
@@ -51,6 +53,39 @@ export function applyRules(guide: Guide, allowedUrls: ReadonlySet<string>): numb
     }
   }
   return n;
+}
+
+/**
+ * Number pass, run after the judge's verdicts (LE-2). A confident claim whose
+ * number is in neither its basis nor its quotes gets a supporting quote from a
+ * research note on a page it already cites, if one contains the number;
+ * otherwise it is hedged, whatever the judge said. Returns the counts.
+ */
+export function hedgeUnsupportedNumbers(
+  claims: Claim[],
+  notes: EvidenceNote[] = [],
+  today = new Date().toISOString().slice(0, 10),
+): { requoted: number; hedged: number } {
+  const out = { requoted: 0, hedged: 0 };
+  for (const c of claims) {
+    if (!confident(c) || unsupportedQuantities(c).length === 0) continue;
+    const cited = new Set(c.sources.map((s) => normaliseUrl(s.url)));
+    for (const n of notes) {
+      if (!cited.has(normaliseUrl(n.url))) continue;
+      const quote = clampQuote(n.quote);
+      const before = unsupportedQuantities(c).length;
+      const after = unsupportedQuantities({ ...c, sources: [...c.sources, { quote }] }).length;
+      if (after < before) c.sources.push({ url: n.url, title: n.title, quote, retrievedAt: today });
+      if (after === 0) break;
+    }
+    const missing = unsupportedQuantities(c);
+    if (missing.length === 0) out.requoted++;
+    else {
+      downgrade(c, `Its quoted sources don't contain ${missing.join(", ")}.`);
+      out.hedged++;
+    }
+  }
+  return out;
 }
 
 export const CHUNK = 35;
@@ -130,6 +165,9 @@ export async function selfCheck(
       } else downgrade(c, reason);
     }
   }
+  const numbers = hedgeUnsupportedNumbers(all, notes, options.today);
+  report.ruleDowngrades += numbers.hedged;
+  report.requoted = numbers.requoted;
   if (failures.length > 0) report.failed = failures.join("; ");
   for (const c of all) options.onChecked?.(c);
   return report;

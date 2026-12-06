@@ -290,10 +290,11 @@
                   "quote": "A Google Cloud Platform project with an OAuth consent screen configured for an external user type and a publishing status of \"Testing\" is issued a refresh token expiring in 7 days"
                 }
               ],
+              "basis": "Google's OAuth 2.0 overview: refresh tokens for External apps in Testing expire in 7 days",
               "lastChecked": "2026-12-06",
               "check": {
                 "status": "corrected",
-                "note": "Reviewed 2026-12-06: The vendor sentence it cited is no longer on the page; restated from Google's own rule."
+                "note": "Reviewed 2026-12-06: The vendor sentence it cited is no longer on the page; restated from Google's own rule. Reviewed 2026-12-06: Adds the basis for the 7-day figure (the stricter quantity rule now reads \"7-day\" as a quantity)."
               }
             },
             "unknown": true
@@ -2659,8 +2660,12 @@
                 "quote": "a publishing status of \"Testing\" is issued a refresh token expiring in 7 days"
               }
             ],
-            "lastChecked": "2026-12-05",
-            "check": { "status": "confirmed" }
+            "basis": "Google's OAuth 2.0 overview: refresh tokens for External apps in Testing expire in 7 days",
+            "lastChecked": "2026-12-06",
+            "check": {
+              "status": "confirmed",
+              "note": "Reviewed 2026-12-06: Adds the basis for the 7-day figure (the stricter quantity rule now reads \"7-day\" as a quantity)."
+            }
           }
         ]
       },
