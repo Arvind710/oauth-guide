@@ -4,6 +4,7 @@ import { ownerRules, pathFromAction, pathGrounded, toTimeline, urlGrounded } fro
 import { codeArtifacts } from "@/lib/lab/templates";
 import { ComposeOutputRecorded, type ComposeOutput } from "@/lib/agent/types";
 import { STOP } from "@/lib/lab/stop";
+import { draftOwner } from "@/lib/agent/owner-rule";
 import { Guide } from "@/lib/schema/guide";
 import { labGuideProblems } from "@/lib/schema/guide-v2";
 import { STOP as BUILDER_STOP } from "../../scripts/lab/lib.mjs";
@@ -465,5 +466,18 @@ describe("adding the redirect URL", () => {
       "Add redirect URLs under OAuth settings.",
     );
     expect(all.some((x) => x.id === "add-redirect")).toBe(false);
+  });
+});
+
+describe("the run view's cards show the finished guide's owner", () => {
+  it("agrees with the converter on every step of the GitHub sample", () => {
+    const g = sample("github");
+    const t = toTimeline(g)!;
+    const BACK = { "your-agent": "agent", "you-only": "developer", "done-for-you": "page" } as Record<string, string>;
+    for (const v1 of g.sections.steps) {
+      const s = steps(t).find((x) => x.id === v1.id);
+      if (s && BACK[s.owner]) expect(draftOwner(v1.title, v1.owner), v1.title).toBe(BACK[s.owner]);
+    }
+    expect(draftOwner("Register a new OAuth app", "developer")).toBe("agent");
   });
 });

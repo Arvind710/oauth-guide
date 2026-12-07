@@ -1,6 +1,7 @@
 import type { Claim, Guide, Step } from "@/lib/schema/guide";
 import { LabGuide, labGuideProblems, type LabOwner, type LabStep, type OAuthSpec } from "@/lib/schema/guide-v2";
 import { withStop } from "@/lib/lab/stop";
+import { CONSOLE_FORM, NOT_AGENT, PICK_SCOPES, YOURS_ONLY } from "./owner-rule";
 import { priorFor } from "./priors";
 import type { ComposeOutput, ComposeStep } from "./types";
 
@@ -165,31 +166,8 @@ export function expectGrounded(expect: string, sourceText: string): boolean {
   return own.length >= 2 && own.filter((w) => text.has(w)).length / own.length >= 0.7;
 }
 
-/**
- * Signing in, approving a consent screen or testing with your own account is yours: an agent
- * never clicks Allow on your behalf (as in every tested guide), whatever the draft said.
- */
-const YOURS_ONLY =
-  /\b(sign(ing)? in|log(ging)? in|consent|authori[sz]e|approve|allow)\b|\byour own (account|user)\b|\btest\b.*\b(account|sign-in|flow)\b/i;
-
 /** A step that creates the app or OAuth client in the provider's console. */
 const CREATES_APP = /\b(create|register|new|add)\b.*\b(app|application|client|integration|connection)\b/i;
-
-/**
- * Console form work a browser agent in the developer's signed-in console can do (the tested
- * guides' rule): create or register the app or client, add a redirect URL, set app settings, fill
- * in details or a listing form, enable an API, add test users. Drafts often call these "yours"
- * when the sources lack the form's labels; read-time rules move them to "your agent".
- */
-const CONSOLE_FORM =
-  /\b(create|register|set up|add|configure|fill( in| out)?|enable|turn on|activate|update|edit)\b.*\b(app|application|client|integration|connection|redirect|callback|urls?|uris?|settings|details|form|listing|branding|consent screen|test users?|apis?|distribution|webhooks?|event subscriptions?|bot|features?)\b/i;
-
-/** What stays yours however it is worded: terms, secrets, money, identity, review, signing in. */
-const NOT_AGENT =
-  /\b(terms|agree|accept|secret|credentials?|password|keys?|tokens?|pay|payment|billing|price|verify|verification|domain|polic(y|ies)|privacy|submit\w*|review|wait|sign(ing)? (in|up)|log(ging)? in|install\w*|consent|approve|allow|authori[sz]e|legal|contract|identity|tax|bank|test(ing)? (with|on)|own (account|workspace|user)|accounts?|fund\w*|credits?|purchase|buy|subscri\w*|plans?|profiles?|marketplace|app store|organi[sz]ations?|partner|register for|workspaces?|directory listing)\b/i;
-
-/** A step that decides which scopes to request (not one that adds them in a console). */
-const PICK_SCOPES = /\b(choose|pick|select|decide( on)?)\b.*\b(scopes?|permissions?|capabilities)\b/i;
 
 /** The OAuth block for generated code, only when both endpoints and the first call are backed by the evidence. */
 function oauthFrom(

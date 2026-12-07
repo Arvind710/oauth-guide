@@ -1,5 +1,6 @@
 "use client";
 
+import { draftOwner } from "@/lib/agent/owner-rule";
 import { Check, ChevronDown, Clock, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -51,6 +52,7 @@ const OWNER: Record<string, string> = {
   developer: "You",
   provider: "Provider",
   customer_admin: "Customer admin",
+  page: "Done for you",
 };
 
 const secs = (ms: number) => {
@@ -450,16 +452,21 @@ export function RunView({ runId }: { runId: string }) {
         <section aria-label="The guide taking shape">
           <h2 className="text-sm font-medium text-muted-foreground">The guide taking shape</h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {view.steps.map((st, i) => (
-              <li
-                key={st.id}
-                className={`rounded-lg border p-3 text-sm ${view.done ? "" : "motion-safe:animate-pulse"}`}
-                style={view.done ? undefined : { animationDelay: `${(i % 6) * 150}ms` }}
-              >
-                <span className="block text-xs text-muted-foreground">{OWNER[st.owner] ?? st.owner}</span>
-                <span className="font-medium">{st.title}</span>
-              </li>
-            ))}
+            {/* As in the finished guide: generated guides leave out Composio steps. */}
+            {view.steps
+              .filter((st) => !/composio/i.test(st.title))
+              .map((st, i) => (
+                <li
+                  key={st.id}
+                  className={`rounded-lg border p-3 text-sm ${view.done ? "" : "motion-safe:animate-pulse"}`}
+                  style={view.done ? undefined : { animationDelay: `${(i % 6) * 150}ms` }}
+                >
+                  <span className="block text-xs text-muted-foreground">
+                    {OWNER[draftOwner(st.title, st.owner)] ?? st.owner}
+                  </span>
+                  <span className="font-medium">{st.title}</span>
+                </li>
+              ))}
           </ul>
         </section>
       )}
