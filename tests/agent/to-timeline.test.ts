@@ -350,3 +350,23 @@ describe("owners a draft can't override", () => {
     expect(out.find((x) => x.title === "Create an OAuth client ID")!.owner).toBe("your-agent");
   });
 });
+
+describe("stored guides get today's owner rules when read", () => {
+  it("a timeline saved with the agent signing in, and the agent picking scopes, reads with both fixed", async () => {
+    const { timelineOf } = await import("@/lib/guides");
+    const g = sample("gmail");
+    const t = toTimeline(g)!;
+    const all = steps(t);
+    const test = all.find((x) => x.title === "Test with your own account as a test user")!;
+    const pick = all.find((x) => x.title === "Choose Gmail scopes")!;
+    // As an older run stored it.
+    test.owner = "your-agent";
+    test.agentTask = "Test it.";
+    pick.owner = "your-agent";
+    pick.agentTask = "Pick them.";
+    const read = steps(timelineOf({ ...g, timeline: t } as typeof g)!);
+    expect(read.find((x) => x.id === test.id)).toMatchObject({ owner: "you-only" });
+    expect(read.find((x) => x.id === test.id)!.agentTask).toBeUndefined();
+    expect(read.find((x) => x.id === pick.id)).toMatchObject({ owner: "done-for-you", time: { activeMin: [1, 2] } });
+  });
+});

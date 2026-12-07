@@ -302,14 +302,7 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
   const fromStep = (st: Step): Source => ({
     id: st.id,
     title: st.title,
-    // Deciding which scopes to ask for is done on this page (the scopes question), as in the
-    // tested guides; adding them in the provider's console stays a console step.
-    owner:
-      scoped && (st.owner === "developer" || st.owner === "agent") && PICK_SCOPES.test(st.title)
-        ? "done-for-you"
-        : st.owner === "agent" && YOURS_ONLY.test(st.title)
-          ? "you-only"
-          : OWNER[st.owner],
+    owner: OWNER[st.owner],
     claims: [...st.claims, ...(st.checklist ?? []).map((c) => c.claim), ...(st.estTime ? [st.estTime] : [])],
     actions: (st.checklist ?? []).map((c) => c.item),
     link: st.officialLink,
@@ -373,9 +366,6 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
     } else if (src.id === "first-call") {
       activeMin = [0, 1];
       basis = "Estimate, as in our tested guides: the generated code runs in seconds.";
-    } else if (src.owner === "done-for-you" && PICK_SCOPES.test(src.title)) {
-      activeMin = [1, 2];
-      basis = "Estimate, as in our tested guides: ticking options in this guide; the scope list is written for you.";
     } else if (prior) {
       activeMin = prior.activeMin;
       basis = prior.basis;
@@ -639,7 +629,57 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
   }
   const problems = labGuideProblems(parsed.data);
   if (problems.length) return (void why.push(...problems), null);
-  return parsed.data;
+  return ownerRules(parsed.data);
+}
+
+/**
+ * Owners a draft can't override, applied to every generated timeline: new ones here, stored ones
+ * when read (lib/guides.ts), so a rule fixed later reaches guides written before it.
+ * - Deciding which scopes to request is done on the page when it offers scope options to tick.
+ * - Signing in, approving consent or testing with your own account is yours: an agent never
+ *   clicks Allow on your behalf.
+ * Tested guides are left as written.
+ */
+const withoutAgentTask = (st: LabStep): LabStep => {
+  const out = { ...st };
+  delete out.agentTask;
+  return out;
+};
+
+export function ownerRules(t: LabGuide): LabGuide {
+  if (t.testedHandsOn) return t;
+  const sq = t.questions.find((q) => q.id === t.scopeQuestion);
+  const scoped = !!sq?.options.some((o) => /^\S+$/.test(o.value) && o.value !== "default");
+  return {
+    ...t,
+    phases: t.phases.map((p) => ({
+      ...p,
+      steps: p.steps.map((st): LabStep => {
+        if (scoped && (st.owner === "you-only" || st.owner === "your-agent") && PICK_SCOPES.test(st.title)) {
+          return {
+            ...withoutAgentTask(st),
+            owner: "done-for-you",
+            ownerWhy: "You tick the scopes in this guide's question; the list is written for you.",
+            time: {
+              ...st.time,
+              activeMin: [1, 2],
+              basis:
+                "Estimate, as in our tested guides: ticking options in this guide; the scope list is written for you.",
+            },
+            effort: effortOf([1, 2]),
+          };
+        }
+        if (st.owner === "your-agent" && YOURS_ONLY.test(st.title)) {
+          return {
+            ...withoutAgentTask(st),
+            owner: "you-only",
+            ownerWhy: "Signing in and approving consent are yours; an agent never clicks Allow for you.",
+          };
+        }
+        return st;
+      }),
+    })),
+  };
 }
 
 /** Why a conversion failed, for logs and tests (null when it succeeds). */
