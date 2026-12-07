@@ -1,6 +1,7 @@
 import type { Claim, Guide, Step } from "@/lib/schema/guide";
 import { LabGuide, labGuideProblems, type LabOwner, type LabStep, type OAuthSpec } from "@/lib/schema/guide-v2";
 import { withStop } from "@/lib/lab/stop";
+import { priorFor } from "./priors";
 import type { ComposeOutput, ComposeStep } from "./types";
 
 /**
@@ -163,6 +164,19 @@ export function expectGrounded(expect: string, sourceText: string): boolean {
     .filter((w) => w.length > 2 && !STOPWORDS.has(w));
   return own.length >= 2 && own.filter((w) => text.has(w)).length / own.length >= 0.7;
 }
+
+/**
+ * Signing in, approving a consent screen or testing with your own account is yours: an agent
+ * never clicks Allow on your behalf (as in every tested guide), whatever the draft said.
+ */
+const YOURS_ONLY =
+  /\b(sign(ing)? in|log(ging)? in|consent|authori[sz]e|approve|allow)\b|\byour own (account|user)\b|\btest\b.*\b(account|sign-in|flow)\b/i;
+
+/** A step that creates the app or OAuth client in the provider's console. */
+const CREATES_APP = /\b(create|register|new|add)\b.*\b(app|application|client|integration|connection)\b/i;
+
+/** A step that decides which scopes to request (not one that adds them in a console). */
+const PICK_SCOPES = /\b(choose|pick|select|decide( on)?)\b.*\b(scopes?|permissions?|capabilities)\b/i;
 
 /** The OAuth block for generated code, only when both endpoints and the first call are backed by the evidence. */
 function oauthFrom(
@@ -335,18 +349,36 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
     const c: ComposeStep | undefined = byCompose.get(src.id);
     const id = stepId(src.id);
     // Time: a cited claim that states the numbers, else a labelled estimate.
+    // Time, best first: a cited claim that states it; our measured range for the same kind of step
+    // in another console (plan 1b); compose's labelled estimate; the default for the owner.
     let activeMin = DEFAULT_MIN[src.owner];
     let basis = `Estimate, not measured: no source gives a time, so this is our usual range for a step ${DEFAULT_WHY[src.owner]}.`;
-    if (c && c.minutesLow !== null && c.minutesHigh !== null && c.minutesHigh >= c.minutesLow && c.minutesLow >= 0) {
-      activeMin = [c.minutesLow, c.minutesHigh];
-      const cited = c.minutesClaimId ? claims.get(c.minutesClaimId) : undefined;
-      const stated = cited && [c.minutesLow, c.minutesHigh].every((n) => n === 0 || cited.text.includes(String(n)));
-      basis = stated
-        ? `From the source: ${cited.text}`
-        : `Estimate, not measured: ${c.estimateNote ?? `no source gives a time; judged from the kind of work`}.`.replace(
-            /\.\.$/,
-            ".",
-          );
+    const prior = priorFor(src.title, src.owner);
+    const composed =
+      c && c.minutesLow !== null && c.minutesHigh !== null && c.minutesHigh >= c.minutesLow && c.minutesLow >= 0
+        ? ([c.minutesLow, c.minutesHigh] as [number, number])
+        : undefined;
+    const cited = composed && c?.minutesClaimId ? claims.get(c.minutesClaimId) : undefined;
+    const stated = composed && cited && composed.every((n) => n === 0 || cited.text.includes(String(n)));
+    if (stated) {
+      activeMin = composed;
+      basis = `From the source: ${cited.text}`;
+    } else if (src.id === "get-code") {
+      activeMin = [5, 10];
+      basis = "Estimate, as in our tested guides: copy the code and set two environment variables.";
+    } else if (src.id === "first-call") {
+      activeMin = [0, 1];
+      basis = "Estimate, as in our tested guides: the generated code runs in seconds.";
+    } else if (prior) {
+      activeMin = prior.activeMin;
+      basis = prior.basis;
+    } else if (composed) {
+      activeMin = composed;
+      basis =
+        `Estimate, not measured: ${c?.estimateNote ?? `no source gives a time; judged from the kind of work`}.`.replace(
+          /\.\.$/,
+          ".",
+        );
     }
     const waitDays = waitFor(extra.v1);
     if (waitDays) {
@@ -421,6 +453,38 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
 
   // The test step (first-account connection) carries the generated code.
   const testStep = setup.find((st) => st.journeyState === "S6") ?? setup.at(-1);
+
+  // Every tested guide has a step for copying the client ID and secret. When the draft has none
+  // but its claims say where they appear, add it after the step that creates the app or client,
+  // citing those claims (never without a source).
+  const hasCopy = v1Steps.some((st) => /\b(secret|client id|credentials?)\b/i.test(st.title));
+  // Only claims that say where the ID or secret appears or how to get it, not ones that merely name them.
+  const secretClaims = [...claims.values()].filter(
+    (c) =>
+      /\bclient[ _]secret\b|\bclient[ _]id\b/i.test(c.text) &&
+      /\b(copy|copied|shown|show|appears?|displayed|generate[sd]?|reveal|view)\b/i.test(c.text) &&
+      // Not production keys (a launch step) and not error reports (known problems).
+      !/\bproduction\b|\berror\b|invalid_|\bfail/i.test(c.text) &&
+      // Nor a claim that the sources are silent on it.
+      !/\b(do(es)? not|don't|doesn't) (describe|say|show|mention)|not (described|stated|documented)|\bunknown\b/i.test(
+        c.text,
+      ),
+  );
+  const creates = [...setup].reverse().find((st) => CREATES_APP.test(st.title));
+  const copyStep: Source | undefined =
+    !hasCopy && creates && secretClaims.length
+      ? {
+          id: "copy-credentials",
+          title: secretClaims.some((c) => /secret/i.test(c.text))
+            ? "Copy the client ID and secret"
+            : "Copy the client ID",
+          owner: "you-only",
+          claims: secretClaims.slice(0, 3),
+          actions: [
+            "Copy the client ID, and the secret if there is one, into your app's environment (never into code or chat). Some consoles show the secret only once.",
+          ],
+        }
+      : undefined;
   const phases: LabGuide["phases"] = [];
   const startNow = s.startNow.filter((x) => !mentionsComposio(x));
   if (startNow.length)
@@ -445,11 +509,48 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
       kind: "core",
       title: "Set up the app and connect your first account",
       summary: `Register the OAuth app with ${provider} and get a first working connection.`,
-      steps: setup.map((st) =>
-        build(fromStep(st), {
-          v1: st,
-          artifacts: st === testStep && oauth ? ["code"] : [],
-        }),
+      // As in the tested guides, the page writes the OAuth code (done for you) just before the
+      // developer connects a first account with it.
+      steps: setup.flatMap((st) =>
+        st === creates && copyStep
+          ? (() => {
+              // Built first so it takes the claims on where the credentials appear (a claim sits on one step).
+              const copy = build(copyStep);
+              const created = build(fromStep(st), { v1: st });
+              return copy.claims.length ? [created, copy] : [created];
+            })()
+          : st === testStep && oauth
+            ? [
+                build(
+                  {
+                    id: "get-code",
+                    title: "Get the OAuth code for your stack",
+                    owner: "done-for-you",
+                    claims: known(compose?.oauth?.claimIds ?? []).map((i) => claims.get(i)!),
+                    actions: [
+                      "Pick your stack below and copy the code. It reads the client ID and secret from your environment, sends the user to the consent screen, exchanges the code for tokens and makes a first API call.",
+                    ],
+                  },
+                  { artifacts: ["code"] },
+                ),
+                build(fromStep(st), { v1: st }),
+                // The code exchanges the code for tokens and makes the first call once the developer has
+                // signed in: only when that call is grounded in the evidence.
+                ...(oauth.firstCall
+                  ? [
+                      build({
+                        id: "first-call",
+                        title: `Exchange the code${oauth.refresh ? ", refresh" : ""} and make the first API call`,
+                        owner: "done-for-you",
+                        claims: [],
+                        actions: [
+                          `The code from the step before swaps the authorization code for tokens${oauth.refresh ? ", refreshes them when they expire" : ""} and calls ${oauth.firstCall.label || oauth.firstCall.url}. Check that it prints a result, not an error.`,
+                        ],
+                      }),
+                    ]
+                  : []),
+              ]
+            : [build(fromStep(st), { v1: st })],
       ),
     });
   if (launch.length)
@@ -570,7 +671,57 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
   }
   const problems = labGuideProblems(parsed.data);
   if (problems.length) return (void why.push(...problems), null);
-  return parsed.data;
+  return ownerRules(parsed.data);
+}
+
+/**
+ * Owners a draft can't override, applied to every generated timeline: new ones here, stored ones
+ * when read (lib/guides.ts), so a rule fixed later reaches guides written before it.
+ * - Deciding which scopes to request is done on the page when it offers scope options to tick.
+ * - Signing in, approving consent or testing with your own account is yours: an agent never
+ *   clicks Allow on your behalf.
+ * Tested guides are left as written.
+ */
+const withoutAgentTask = (st: LabStep): LabStep => {
+  const out = { ...st };
+  delete out.agentTask;
+  return out;
+};
+
+export function ownerRules(t: LabGuide): LabGuide {
+  if (t.testedHandsOn) return t;
+  const sq = t.questions.find((q) => q.id === t.scopeQuestion);
+  const scoped = !!sq?.options.some((o) => /^\S+$/.test(o.value) && o.value !== "default");
+  return {
+    ...t,
+    phases: t.phases.map((p) => ({
+      ...p,
+      steps: p.steps.map((st): LabStep => {
+        if (scoped && (st.owner === "you-only" || st.owner === "your-agent") && PICK_SCOPES.test(st.title)) {
+          return {
+            ...withoutAgentTask(st),
+            owner: "done-for-you",
+            ownerWhy: "You tick the scopes in this guide's question; the list is written for you.",
+            time: {
+              ...st.time,
+              activeMin: [1, 2],
+              basis:
+                "Estimate, as in our tested guides: ticking options in this guide; the scope list is written for you.",
+            },
+            effort: effortOf([1, 2]),
+          };
+        }
+        if (st.owner === "your-agent" && YOURS_ONLY.test(st.title)) {
+          return {
+            ...withoutAgentTask(st),
+            owner: "you-only",
+            ownerWhy: "Signing in and approving consent are yours; an agent never clicks Allow for you.",
+          };
+        }
+        return st;
+      }),
+    })),
+  };
 }
 
 /** Why a conversion failed, for logs and tests (null when it succeeds). */

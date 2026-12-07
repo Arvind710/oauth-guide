@@ -13,3 +13,6 @@ b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:github-
 b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:github-refresh-token:1705
 b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:github-refresh-token:2119
 b0cd3e599cf52ff941818de1e46c81d4c80e4ba4:tests/fixtures/runs/github.json:github-refresh-token:2163
+
+# Atlassian's documented curl example ("Authorization: Bearer ACCESS_TOKEN", a placeholder) quoted in an eval guide.
+e2f8999da584cec3c3515c6f39b5bbda6b6a94a6:docs/eval-results/guides/2026-12-07-heldout2/confluence.json:curl-auth-header:539

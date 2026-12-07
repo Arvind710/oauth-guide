@@ -1,0 +1,467 @@
+{
+ "meta": {
+  "commit": "8fd7cc27437008f81e6276e15dda0fd6b56e3ed0",
+  "keyCommit": "769024408d428afb3d9cc195a2b58205d8f91c34",
+  "set": "heldout2",
+  "label": null,
+  "rerun": null,
+  "date": "2026-12-07",
+  "complete": true
+ },
+ "aggregate": {
+  "n": 8,
+  "LE3": {
+   "median": 162.4,
+   "max": 188.6,
+   "gate": false
+  },
+  "LE4": {
+   "met": 8,
+   "of": 8
+  },
+  "LE5": {
+   "met": 8,
+   "of": 8
+  },
+  "LE6": {
+   "inventedUrls": 0
+  },
+  "LE2candidates": 0,
+  "LE10": {
+   "median": 95.4
+  },
+  "LE11": {
+   "median": 0.8,
+   "total": 6.581
+  },
+  "LE12": {
+   "partial": 0
+  }
+ },
+ "apps": [
+  {
+   "app": "Google Drive",
+   "runId": "01M987G1C82RYR7CKP6JDW6NTQ",
+   "outcome": "done",
+   "slug": "googledrive",
+   "version": "01M987GJQAVP8WMF4QYP20Y7G5",
+   "pattern": "P3",
+   "resolvedProduct": "Google Drive",
+   "fullGuideS": 188.6,
+   "firstSectionS": 123.9,
+   "costUsd": 0.9575,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 1,
+    "candidatesAfter": 0,
+    "claimsJudged": 101,
+    "downgraded": 14,
+    "corrected": 0,
+    "hedgedAfter": 40
+   },
+   "violations": [
+    "INV-1 sections.afterApproval[0].recurrence: Free text states a quantity (6 months); move it into a claim."
+   ]
+  },
+  {
+   "app": "Microsoft OneDrive",
+   "runId": "01M987NSH999H65R4EVGX3QMRT",
+   "outcome": "done",
+   "slug": "one_drive",
+   "version": "01M987PAV0BXKBSA4MM38RN3RF",
+   "pattern": "P4",
+   "resolvedProduct": "OneDrive",
+   "fullGuideS": 170.7,
+   "firstSectionS": 108.8,
+   "costUsd": 0.8763,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 1,
+    "candidatesAfter": 0,
+    "claimsJudged": 105,
+    "downgraded": 3,
+    "corrected": 0,
+    "hedgedAfter": 24
+   },
+   "violations": []
+  },
+  {
+   "app": "Confluence",
+   "runId": "01M987V09EQ22RYJXRP8XV4DSP",
+   "outcome": "done",
+   "slug": "confluence",
+   "version": "01M987VCDRFPGGG4VD94J21FG7",
+   "pattern": "P2",
+   "resolvedProduct": "Confluence",
+   "fullGuideS": 138.2,
+   "firstSectionS": 72,
+   "costUsd": 0.8101,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 1,
+    "candidatesAfter": 0,
+    "claimsJudged": 109,
+    "downgraded": 25,
+    "corrected": 0,
+    "hedgedAfter": 33
+   },
+   "violations": []
+  },
+  {
+   "app": "Zendesk",
+   "runId": "01M987Z79PXZ61S54GP3FAP12X",
+   "outcome": "done",
+   "slug": "zendesk",
+   "version": "01M987ZG3SGMKKDBKKKVP4CG5W",
+   "pattern": "P5",
+   "resolvedProduct": "Zendesk",
+   "fullGuideS": 162.5,
+   "firstSectionS": 95.3,
+   "costUsd": 0.906,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 108,
+    "downgraded": 14,
+    "corrected": 0,
+    "hedgedAfter": 28
+   },
+   "violations": []
+  },
+  {
+   "app": "Stripe Connect",
+   "runId": "01M988461GY9PT8NXKEADQJPKT",
+   "outcome": "done",
+   "slug": "stripe",
+   "version": "01M9884FN2RR6G4VPA8QMNVZW6",
+   "pattern": "P1",
+   "resolvedProduct": "Stripe Connect",
+   "fullGuideS": 146.9,
+   "firstSectionS": 95.5,
+   "costUsd": 0.6731,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 94,
+    "downgraded": 1,
+    "corrected": 1,
+    "hedgedAfter": 11
+   },
+   "violations": []
+  },
+  {
+   "app": "Airtable",
+   "runId": "01M9888NJ06T870ZV5FX5G1Q6R",
+   "outcome": "done",
+   "slug": "airtable",
+   "version": "01M98891VE1Y7FDFHJEMS7S2S9",
+   "pattern": "P1",
+   "resolvedProduct": "Airtable",
+   "fullGuideS": 162.4,
+   "firstSectionS": 89.3,
+   "costUsd": 0.7691,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 86,
+    "downgraded": 8,
+    "corrected": 0,
+    "hedgedAfter": 17
+   },
+   "violations": []
+  },
+  {
+   "app": "X (Twitter) API",
+   "runId": "01M988DM52QSWCDQSM34KEFF2F",
+   "outcome": "done",
+   "slug": "twitter",
+   "version": "01M988DYXNSBVE2BBS36FBEVGB",
+   "pattern": "P1",
+   "resolvedProduct": "X API",
+   "fullGuideS": 142.9,
+   "firstSectionS": 89.7,
+   "costUsd": 0.6793,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 6,
+    "candidatesAfter": 0,
+    "claimsJudged": 72,
+    "downgraded": 11,
+    "corrected": 0,
+    "hedgedAfter": 27
+   },
+   "violations": []
+  },
+  {
+   "app": "QuickBooks Online",
+   "runId": "01M988HZPB7R8QY34N5ATEJEPM",
+   "outcome": "done",
+   "slug": "quickbooks",
+   "version": "01M988J98EK87T15J27GC9H2F1",
+   "pattern": "P5",
+   "resolvedProduct": "QuickBooks Online",
+   "fullGuideS": 176.1,
+   "firstSectionS": 109.9,
+   "costUsd": 0.9095,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 2,
+    "candidatesAfter": 0,
+    "claimsJudged": 103,
+    "downgraded": 10,
+    "corrected": 0,
+    "hedgedAfter": 17
+   },
+   "violations": []
+  }
+ ],
+ "timelines": [
+  {
+   "app": "Google Drive",
+   "metrics": {
+    "steps": 18,
+    "owners": {
+     "you-only": 14,
+     "your-agent": 3,
+     "done-for-you": 1
+    },
+    "agentShare": 17,
+    "doneForYouShare": 6,
+    "detailShare": 47,
+    "timeBasis": {
+     "source": 0,
+     "measured": 7,
+     "estimate": 11
+    },
+    "blockers": 3,
+    "pitfalls": 7,
+    "code": true
+   },
+   "gold": null
+  },
+  {
+   "app": "Microsoft OneDrive",
+   "metrics": {
+    "steps": 15,
+    "owners": {
+     "you-only": 11,
+     "your-agent": 2,
+     "done-for-you": 1,
+     "customer-admin": 1
+    },
+    "agentShare": 13,
+    "doneForYouShare": 7,
+    "detailShare": 46,
+    "timeBasis": {
+     "source": 0,
+     "measured": 3,
+     "estimate": 12
+    },
+    "blockers": 4,
+    "pitfalls": 10,
+    "code": false
+   },
+   "gold": null
+  },
+  {
+   "app": "Confluence",
+   "metrics": {
+    "steps": 17,
+    "owners": {
+     "you-only": 12,
+     "your-agent": 1,
+     "done-for-you": 3,
+     "provider": 1
+    },
+    "agentShare": 6,
+    "doneForYouShare": 18,
+    "detailShare": 38,
+    "timeBasis": {
+     "source": 0,
+     "measured": 1,
+     "estimate": 16
+    },
+    "blockers": 2,
+    "pitfalls": 4,
+    "code": true
+   },
+   "gold": null
+  },
+  {
+   "app": "Zendesk",
+   "metrics": {
+    "steps": 22,
+    "owners": {
+     "you-only": 18,
+     "your-agent": 2,
+     "done-for-you": 1,
+     "provider": 1
+    },
+    "agentShare": 9,
+    "doneForYouShare": 5,
+    "detailShare": 55,
+    "timeBasis": {
+     "source": 0,
+     "measured": 6,
+     "estimate": 16
+    },
+    "blockers": 2,
+    "pitfalls": 8,
+    "code": false
+   },
+   "gold": null
+  },
+  {
+   "app": "Stripe Connect",
+   "metrics": {
+    "steps": 11,
+    "owners": {
+     "you-only": 9,
+     "done-for-you": 2
+    },
+    "agentShare": 0,
+    "doneForYouShare": 18,
+    "detailShare": 44,
+    "timeBasis": {
+     "source": 0,
+     "measured": 1,
+     "estimate": 10
+    },
+    "blockers": 2,
+    "pitfalls": 8,
+    "code": true
+   },
+   "gold": null
+  },
+  {
+   "app": "Airtable",
+   "metrics": {
+    "steps": 18,
+    "owners": {
+     "you-only": 13,
+     "customer-admin": 2,
+     "your-agent": 1,
+     "done-for-you": 2
+    },
+    "agentShare": 6,
+    "doneForYouShare": 11,
+    "detailShare": 50,
+    "timeBasis": {
+     "source": 0,
+     "measured": 4,
+     "estimate": 14
+    },
+    "blockers": 3,
+    "pitfalls": 7,
+    "code": true
+   },
+   "gold": null
+  },
+  {
+   "app": "X (Twitter) API",
+   "metrics": {
+    "steps": 12,
+    "owners": {
+     "you-only": 8,
+     "your-agent": 2,
+     "done-for-you": 2
+    },
+    "agentShare": 17,
+    "doneForYouShare": 17,
+    "detailShare": 40,
+    "timeBasis": {
+     "source": 0,
+     "measured": 3,
+     "estimate": 9
+    },
+    "blockers": 2,
+    "pitfalls": 8,
+    "code": true
+   },
+   "gold": null
+  },
+  {
+   "app": "QuickBooks Online",
+   "metrics": {
+    "steps": 20,
+    "owners": {
+     "you-only": 15,
+     "your-agent": 2,
+     "done-for-you": 2,
+     "provider": 1
+    },
+    "agentShare": 10,
+    "doneForYouShare": 10,
+    "detailShare": 53,
+    "timeBasis": {
+     "source": 2,
+     "measured": 3,
+     "estimate": 15
+    },
+    "blockers": 2,
+    "pitfalls": 5,
+    "code": true
+   },
+   "gold": null
+  }
+ ]
+}

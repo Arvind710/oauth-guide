@@ -1,0 +1,3743 @@
+{
+ "schemaVersion": 1,
+ "slug": "twitter",
+ "version": "01M988DYXNSBVE2BBS36FBEVGB",
+ "origin": "live",
+ "resolved": {
+  "product": "X API",
+  "provider": "X (formerly Twitter)",
+  "devDomain": "docs.x.com",
+  "authType": "oauth2",
+  "assumption": "I read 'X (Twitter) API' as the X API v2, which lets an app act for users. X Ads API and X Login are separate products and I did not cover them.",
+  "alternatives": [
+   {
+    "label": "X Ads API (advertising)",
+    "query": "X Ads API"
+   },
+   {
+    "label": "Sign in with X",
+    "query": "Log in with X"
+   }
+  ]
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P1",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but a fee applies.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": true,
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-testing",
+       "v-review-testing",
+       "v-effort-testing",
+       "v-wait-testing",
+       "v-cost-oneoff-testing"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-testing",
+      "text": "You start here by signing in at console.x.com with your X account and clicking Create App.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/x-api/getting-started/getting-access",
+        "title": "Getting Access - X",
+        "retrievedAt": "2026-12-07",
+        "quote": "Visit console.x.com and sign in with your X account."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/developer-apps",
+        "title": "Apps - X",
+        "retrievedAt": "2026-12-07",
+        "quote": "Open the Developer Console  Go to console.x.com and sign in.  Click Create App"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-testing",
+      "text": "The notes do not describe an app review for the current Developer Console signup.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     },
+     "effort": {
+      "id": "v-effort-testing",
+      "text": "Create an app, enable OAuth 2.0 in the app's authentication settings (App settings section), then read the Client ID from Keys and Tokens. Confidential app types also get a Client Secret.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "To enable OAuth 2.0 in your App, you must enable it in your App’s authentication settings found in the App settings section of the Developer Console."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Once OAuth 2.0 is configured, you will see a Client ID in your App’s Keys and Tokens section."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your options are Native App, Single page App, Web App, Automated App, or bot. Native App and Single page Apps are public clients and Web App and Automated App or bots are confidential clients."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you select a type of App that is a confidential client, you will be provided with a client secret."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-testing",
+       "text": "No source gives a wait for the current pay-per-use signup. Unknown: check by creating an app in the console. Older legacy approvals were reported at about two weeks.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://devcommunity.x.com/t/approval-for-dev-account/159901",
+         "title": "Approval for dev account",
+         "retrievedAt": "2026-12-07",
+         "quote": "This process typically takes about two weeks or so"
+        },
+        {
+         "url": "https://devcommunity.x.com/t/waiting-longer-than-a-week-for-approval-developer-account/186319",
+         "title": "Waiting longer than a week for approval Developer account",
+         "retrievedAt": "2026-12-07",
+         "quote": "I’ve also been waiting for two weeks with no response."
+        }
+       ],
+       "basis": "older staff reply and forum report on the legacy approval process",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-testing",
+       "text": "A third-party guide says there is no free tier and credits are bought upfront in the Developer Console. It says legacy free users got a one-time $10 voucher. Verify on X's pricing page.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://bundle.social/blog/x-api-pricing-2026-costs-limits",
+         "title": "X API Pricing 2026: Costs, Limits, Hidden Charges",
+         "retrievedAt": "2026-12-07",
+         "quote": "There is no free tier and no monthly plan - you buy credits upfront and are billed per operation. Reading a post costs $0.005"
+        },
+        {
+         "url": "https://social-sdk.dev/guides/x-api-pricing",
+         "title": "X API pricing, explained",
+         "retrievedAt": "2026-12-07",
+         "quote": "you buy credits in the Developer Console and each request deducts from them."
+        }
+       ],
+       "basis": "two third-party pricing guides",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "downgraded",
+        "note": "Neither cited quote mentions a one-time $10 voucher for legacy free users."
+       }
+      },
+      "recurring": {
+       "id": "v-cost-recurring-testing",
+       "text": "A third-party guide says billing is pay-per-use: a post read costs $0.005, a post create costs $0.015, and a post containing a URL costs $0.200. It says there is no monthly plan.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://bundle.social/blog/x-api-pricing-2026-costs-limits",
+         "title": "X API Pricing 2026: Costs, Limits, Hidden Charges",
+         "retrievedAt": "2026-12-07",
+         "quote": "There is no free tier and no monthly plan - you buy credits upfront and are billed per operation. Reading a post costs $0.005"
+        }
+       ],
+       "basis": "third-party guide on February 2026 pricing",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "downgraded",
+        "note": "The cited quote gives only the $0.005 post-read price, not the $0.015 post-create or $0.200 URL-post prices."
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but a fee applies.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": true,
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-private",
+       "v-review-private",
+       "v-effort-private",
+       "v-wait-private",
+       "v-cost-oneoff-private"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-private",
+      "text": "Likely no extra trigger: the notes describe no organisation boundary or test-user limit, so the same app is likely used for your own users.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "To enable OAuth 2.0 in your App, you must enable it in your App’s authentication settings found in the App settings section of the Developer Console."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Once OAuth 2.0 is configured, you will see a Client ID in your App’s Keys and Tokens section."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-private",
+      "text": "The notes show no review step for private use. Unknown beyond that.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     },
+     "effort": {
+      "id": "v-effort-private",
+      "text": "Register the Composio callback https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. They must match exactly. Request offline.access if you need refresh tokens.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "If this scope is not passed, we will not generate a refresh token."
+       },
+       {
+        "url": "https://devcommunity.x.com/t/oauth-2-0-error-invalid-request-redirect-is-requested-when-using-freshworks-app-integration/247737",
+        "title": "OAuth 2.0 error invalid_request – Redirect is requested",
+        "retrievedAt": "2026-12-07",
+        "quote": "“error”: “invalid_request”,“error_description”: “Redirect is requested.”"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-private",
+       "text": "No source gives a wait for this stage. Unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-private",
+       "text": "Credits are bought upfront per a third-party guide. No official one-off fee is stated in the notes.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://bundle.social/blog/x-api-pricing-2026-costs-limits",
+         "title": "X API Pricing 2026: Costs, Limits, Hidden Charges",
+         "retrievedAt": "2026-12-07",
+         "quote": "There is no free tier and no monthly plan - you buy credits upfront and are billed per operation. Reading a post costs $0.005"
+        },
+        {
+         "url": "https://social-sdk.dev/guides/x-api-pricing",
+         "title": "X API pricing, explained",
+         "retrievedAt": "2026-12-07",
+         "quote": "you buy credits in the Developer Console and each request deducts from them."
+        }
+       ],
+       "basis": "third-party pricing guides",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "recurring": {
+       "id": "v-cost-recurring-private",
+       "text": "Usage is billed per operation from purchased credits, per a third-party guide.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://bundle.social/blog/x-api-pricing-2026-costs-limits",
+         "title": "X API Pricing 2026: Costs, Limits, Hidden Charges",
+         "retrievedAt": "2026-12-07",
+         "quote": "There is no free tier and no monthly plan - you buy credits upfront and are billed per operation. Reading a post costs $0.005"
+        },
+        {
+         "url": "https://social-sdk.dev/guides/x-api-pricing",
+         "title": "X API pricing, explained",
+         "retrievedAt": "2026-12-07",
+         "quote": "you buy credits in the Developer Console and each request deducts from them."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "hard",
+     "difficultyReason": "Hard: review required (review assumed: not confirmed) and wait not published, a fee applies.",
+     "facts": {
+      "reviewRequired": "unknown",
+      "securityAssessment": "unknown",
+      "anyFee": true,
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-public",
+       "v-review-public",
+       "v-effort-public",
+       "v-wait-public",
+       "v-cost-oneoff-public"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-public",
+      "text": "The notes name no trigger that moves a public app into extra requirements. Unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-public",
+      "text": "The notes do not mention any review or unverified-app warning for public use. Unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     },
+     "effort": {
+      "id": "v-effort-public",
+      "text": "Reported pay-per-use apps have returned 403 Forbidden on GET /2/users/me and POST /2/tweets even though token exchange and refresh succeed. The thread suspects client-not-enrolled and shows no confirmed fix. Write calls also need the app's permissions updated in authentication settings.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/pay-per-use-apps-returning-403-on-all-v2-endpoints-client-not-enrolled/262449",
+        "title": "Pay-per-use apps returning 403 on all v2 endpoints — client-not-enrolled",
+        "retrievedAt": "2026-12-07",
+        "quote": "OAuth 2.0 token exchange succeeds, but all v2 API calls return 403 Forbidden."
+       },
+       {
+        "url": "https://devcommunity.x.com/t/appropriate-level-of-api-access-error/260881",
+        "title": "Appropriate Level of API Access error",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you are performing a write action (POST, DELETE, PUT requests), you will need to update your app’s permissions under authentication settings."
+       }
+      ],
+      "errorStrings": [
+       "403 Forbidden",
+       "client-not-enrolled"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-public",
+       "text": "No current wait is sourced. Legacy reports ranged from one to two weeks up to about five weeks. Those reports may be out of date.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://devcommunity.x.com/t/approval-for-dev-account/159901",
+         "title": "Approval for dev account",
+         "retrievedAt": "2026-12-07",
+         "quote": "This process typically takes about two weeks or so"
+        },
+        {
+         "url": "https://devcommunity.x.com/t/waiting-longer-than-a-week-for-approval-developer-account/186319",
+         "title": "Waiting longer than a week for approval Developer account",
+         "retrievedAt": "2026-12-07",
+         "quote": "I’ve also been waiting for two weeks with no response."
+        },
+        {
+         "url": "https://devcommunity.x.com/t/over-5-weeks-waiting-for-approval-asked-to-respond-to-email-i-never-received/187616",
+         "title": "Over 5 weeks waiting for approval; asked to respond to email I never received",
+         "retrievedAt": "2026-12-07",
+         "quote": "it said that if I did not respond within 7 days, my application would be permanently closed."
+        }
+       ],
+       "basis": "older X community threads from 2023",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "downgraded",
+        "note": "No cited quote states a wait of about five weeks; the third quote only mentions a 7-day response deadline."
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-public",
+       "text": "No one-off USD fee is stated in the notes.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "recurring": {
+       "id": "v-cost-recurring-public",
+       "text": "A third-party guide says Basic ($200/month) and Pro ($5,000/month) are legacy-only and closed to new signups. It quotes Enterprise at $42,000+/month.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://www.xpoz.ai/blog/guides/understanding-twitter-api-pricing-tiers-and-alternatives/",
+         "title": "Understanding Twitter API Pricing Tiers and Alternatives",
+         "retrievedAt": "2026-12-07",
+         "quote": "X discontinued its free API tier in February 2026 when it switched to pay-per-use pricing."
+        }
+       ],
+       "basis": "one third-party guide",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "downgraded",
+        "note": "The cited quote only says the free tier ended in February 2026 and gives none of the $200, $5,000 or $42,000+ figures."
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Start now: Create the developer account and fund API credits.",
+     "S1": "Start now: Create the developer account and fund API credits.",
+     "S1a": "Start now: Create the developer account and fund API credits.",
+     "S1b": "Start now: Create the developer account and fund API credits.",
+     "S2": "Start now: Create the developer account and fund API credits.",
+     "S3": "Start now: Create the developer account and fund API credits.",
+     "S4": "Start now: Create the developer account and fund API credits.",
+     "S5": "Start now: Create the developer account and fund API credits.",
+     "S6": "Start now: Create the developer account and fund API credits.",
+     "S7": "Start now: Create the developer account and fund API credits.",
+     "S8": "Connect pilot users.",
+     "S9": "Connect pilot users.",
+     "S10": "Connect pilot users.",
+     "S11": "Connect pilot users.",
+     "S12": "You've reached the end of the path. See After approval for ongoing obligations."
+    },
+    "default": "Start now: Create the developer account and fund API credits."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": false,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio has no managed OAuth app for Twitter: you must create your own OAuth app and add its credentials to a Composio auth config.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-app",
+     "text": "Yes. Composio has no managed OAuth app for Twitter, so you must create your own app and add its credentials to a Composio auth config.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote describes Composio providing managed OAuth apps in general and does not say that Twitter lacks one."
+     }
+    },
+    {
+     "id": "v-need-own-app-oauth2",
+     "text": "New apps use OAuth 2.0 only. OAuth 1.0a is disabled for them and is scheduled to retire on January 31, 2027.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+       "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+       "retrievedAt": "2026-12-07",
+       "quote": "Newly created apps use **OAuth 2.0** only — OAuth 1.0a is disabled for newly created apps and is scheduled to be retired on **January 31, 2027**."
+      },
+      {
+       "url": "https://docs.x.com/fundamentals/developer-apps",
+       "title": "Apps - X",
+       "retrievedAt": "2026-12-07",
+       "quote": "apps with OAuth 1.0a enabled can continue using it until January 31, 2027"
+      }
+     ],
+     "basis": "X docs retirement date",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "tweet.read",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-tweet-read",
+      "text": "tweet.read is a user-identity scope that the docs list. The notes give no sensitivity tier for it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "| users.read | Any account you can view, including protected accounts. | | users.email | Email from an authenticated user. |"
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Scopes allow you to set granular access for your App so that your App only has the permissions that it needs."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "users.read",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-users-read",
+      "text": "users.read covers any account you can view, including protected accounts. The notes give no tier.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "| users.read | Any account you can view, including protected accounts. | | users.email | Email from an authenticated user. |"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "offline.access",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-offline",
+      "text": "offline.access is needed to get a refresh token. Without it the access token lasts two hours.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "By default, the access token you create through the Authorization Code Flow with PKCE will only stay valid for two hours unless you’ve used the `offline.access` scope."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "If this scope is not passed, we will not generate a refresh token."
+       }
+      ],
+      "basis": "X docs token lifetime",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "users.email",
+     "tier": "sensitive",
+     "claim": {
+      "id": "v-scope-users-email",
+      "text": "users.email returns the user's email. Reported: the app also needs the 'Request email from users' permission in the dashboard. Tier is likely sensitive, an inference.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "| users.read | Any account you can view, including protected accounts. | | users.email | Email from an authenticated user. |"
+       },
+       {
+        "url": "https://github.com/goauthentik/authentik/issues/18466",
+        "title": "Improve Twitter/X OAuth provider to support fetching user email in the X API v2",
+        "retrievedAt": "2026-12-07",
+        "quote": "the app must have the “Request email from users” permission enabled in the X Developer dashboard."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "Nothing in the cited quotes mentions scope sensitivity tiers, so the 'likely sensitive' inference does not follow from them."
+      }
+     }
+    },
+    {
+     "scope": "tweet.write",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-tweet-write",
+      "text": "tweet.write is in the full scope list. The notes give no tier. Write actions need the app permissions updated in authentication settings.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Scopes allow you to set granular access for your App so that your App only has the permissions that it needs."
+       },
+       {
+        "url": "https://devcommunity.x.com/t/appropriate-level-of-api-access-error/260881",
+        "title": "Appropriate Level of API Access error",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you are performing a write action (POST, DELETE, PUT requests), you will need to update your app’s permissions under authentication settings."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "dm.read",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-dm",
+      "text": "dm.read and dm.write are in the full scope list. The notes give no tier.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Scopes allow you to set granular access for your App so that your App only has the permissions that it needs."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Request only the scopes you need",
+     "tradeoff": "X docs say scopes give granular access so the app has only needed permissions. Fewer scopes limit features such as refresh tokens or email.",
+     "claims": [
+      {
+       "id": "v-opt-narrow",
+       "text": "Scopes allow granular access so your app only has the permissions it needs.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+         "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+         "retrievedAt": "2026-12-07",
+         "quote": "Scopes allow you to set granular access for your App so that your App only has the permissions that it needs."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-credits",
+    "item": "Create the developer account and fund API credits",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-credits-claim",
+      "text": "Sign in at console.x.com. A third-party guide says credits are bought upfront in the Developer Console and there is no free tier.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/x-api/getting-started/getting-access",
+        "title": "Getting Access - X",
+        "retrievedAt": "2026-12-07",
+        "quote": "Visit console.x.com and sign in with your X account."
+       },
+       {
+        "url": "https://bundle.social/blog/x-api-pricing-2026-costs-limits",
+        "title": "X API Pricing 2026: Costs, Limits, Hidden Charges",
+        "retrievedAt": "2026-12-07",
+        "quote": "There is no free tier and no monthly plan - you buy credits upfront and are billed per operation. Reading a post costs $0.005"
+       },
+       {
+        "url": "https://social-sdk.dev/guides/x-api-pricing",
+        "title": "X API pricing, explained",
+        "retrievedAt": "2026-12-07",
+        "quote": "you buy credits in the Developer Console and each request deducts from them."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-403",
+    "item": "Test a write and a user lookup call early",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-403-claim",
+      "text": "Reports show pay-per-use apps getting 403 on v2 calls after a successful token exchange. Test early.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/pay-per-use-apps-returning-403-on-all-v2-endpoints-client-not-enrolled/262449",
+        "title": "Pay-per-use apps returning 403 on all v2 endpoints — client-not-enrolled",
+        "retrievedAt": "2026-12-07",
+        "quote": "OAuth 2.0 token exchange succeeds, but all v2 API calls return 403 Forbidden."
+       }
+      ],
+      "errorStrings": [
+       "403 Forbidden"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-create-dev-account",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Sign in to the Developer Console and create a developer account",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-console-signin",
+      "text": "Go to console.x.com and sign in with your X account to create a developer account.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/x-api/getting-started/getting-access",
+        "title": "Getting Access - X",
+        "retrievedAt": "2026-12-07",
+        "quote": "Visit console.x.com and sign in with your X account."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-cost-unknown-official",
+      "text": "The official notes do not state the current signup cost or wait. A third-party guide says X moved to pay-per-use in February 2026 with no free tier, and credits are bought in the Developer Console. Verify this on X's pricing page.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://bundle.social/blog/x-api-pricing-2026-costs-limits",
+        "title": "X API Pricing 2026: Costs, Limits, Hidden Charges",
+        "retrievedAt": "2026-12-07",
+        "quote": "There is no free tier and no monthly plan - you buy credits upfront and are billed per operation. Reading a post costs $0.005"
+       },
+       {
+        "url": "https://social-sdk.dev/guides/x-api-pricing",
+        "title": "X API pricing, explained",
+        "retrievedAt": "2026-12-07",
+        "quote": "you buy credits in the Developer Console and each request deducts from them."
+       }
+      ],
+      "basis": "two third-party guides, not official",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "Neither cited quote gives the February 2026 date for the move to pay-per-use."
+      }
+     },
+     {
+      "id": "s-legacy-wait",
+      "text": "Older X community threads about the legacy application review report waits of about two weeks or more. This may not apply to the current signup.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/approval-for-dev-account/159901",
+        "title": "Approval for dev account",
+        "retrievedAt": "2026-12-07",
+        "quote": "This process typically takes about two weeks or so"
+       },
+       {
+        "url": "https://devcommunity.x.com/t/waiting-longer-than-a-week-for-approval-developer-account/186319",
+        "title": "Waiting longer than a week for approval Developer account",
+        "retrievedAt": "2026-12-07",
+        "quote": "I’ve also been waiting for two weeks with no response."
+       },
+       {
+        "url": "https://devcommunity.x.com/t/over-5-weeks-waiting-for-approval-asked-to-respond-to-email-i-never-received/187616",
+        "title": "Over 5 weeks waiting for approval; asked to respond to email I never received",
+        "retrievedAt": "2026-12-07",
+        "quote": "it said that if I did not respond within 7 days, my application would be permanently closed."
+       }
+      ],
+      "basis": "X staff reply and applicant reports from 2023 on the X developer forum",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.x.com/x-api/getting-started/getting-access"
+   },
+   {
+    "id": "s-create-app",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Create an app in the Developer Console",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-create-app-click",
+      "text": "Open the Developer Console at console.x.com, sign in, and click Create App.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/developer-apps",
+        "title": "Apps - X",
+        "retrievedAt": "2026-12-07",
+        "quote": "Open the Developer Console  Go to console.x.com and sign in.  Click Create App"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-new-app-oauth2",
+      "text": "New apps use OAuth 2.0 only. OAuth 1.0a is disabled for them.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Newly created apps use **OAuth 2.0** only — OAuth 1.0a is disabled for newly created apps and is scheduled to be retired on **January 31, 2027**."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/developer-apps",
+        "title": "Apps - X",
+        "retrievedAt": "2026-12-07",
+        "quote": "apps with OAuth 1.0a enabled can continue using it until January 31, 2027"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-no-managed",
+      "text": "Composio has no managed OAuth app for this toolkit, so you must create your own app and add its credentials to a Composio auth config.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-07",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote describes Composio providing managed OAuth apps in general and does not say this toolkit lacks one."
+      }
+     }
+    ],
+    "officialLink": "https://docs.x.com/fundamentals/developer-apps"
+   },
+   {
+    "id": "s-enable-oauth2-type",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Enable OAuth 2.0 and choose the app type",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-enable-oauth2",
+      "text": "Enable OAuth 2.0 in the app's authentication settings, found in the App settings section of the Developer Console.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "To enable OAuth 2.0 in your App, you must enable it in your App’s authentication settings found in the App settings section of the Developer Console."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-app-types",
+      "text": "The app types are Native App, Single page App, Web App, and Automated App or bot. Native and Single page apps are public clients. Web App and Automated App or bot are confidential clients.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your options are Native App, Single page App, Web App, Automated App, or bot. Native App and Single page Apps are public clients and Web App and Automated App or bots are confidential clients."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-client-secret",
+      "text": "A confidential client type is given a client secret. Public client types do not get one.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you select a type of App that is a confidential client, you will be provided with a client secret."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-client-id-location",
+      "text": "Once OAuth 2.0 is configured, the Client ID appears in the app's Keys and Tokens section.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Once OAuth 2.0 is configured, you will see a Client ID in your App’s Keys and Tokens section."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code"
+   },
+   {
+    "id": "s-register-composio-redirect",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Register the Composio redirect URI in the provider console",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-composio-redirect",
+      "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the X Developer Console. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-legacy-callback",
+      "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-mismatch",
+      "text": "X community reports show the authorize endpoint returning HTTP 400 invalid_request with 'Redirect is requested.' The cause is often an invalid scope or state, or a callback mismatch. The redirect URI must match the registered callback exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/oauth-2-0-error-invalid-request-redirect-is-requested-when-using-freshworks-app-integration/247737",
+        "title": "OAuth 2.0 error invalid_request – Redirect is requested",
+        "retrievedAt": "2026-12-07",
+        "quote": "“error”: “invalid_request”,“error_description”: “Redirect is requested.”"
+       }
+      ],
+      "errorStrings": [
+       "invalid_request",
+       "Redirect is requested."
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-no-params",
+      "text": "An older report says adding query parameters to redirect_uri fails with 'Value passed for the redirect uri did not match the uri of the authorization code.' The fix was to put request-specific data in the state parameter.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/error-when-adding-parameters-to-redirect-uri-oauth2-authorize/172351",
+        "title": "Error when adding parameters to redirect_uri (oauth2/authorize)",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you wish to include request-specific data in the callback URL, you can use the state parameter"
+       }
+      ],
+      "errorStrings": [
+       "Value passed for the redirect uri did not match the uri of the authorization code."
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code"
+   },
+   {
+    "id": "s-choose-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Choose the scopes your agent needs",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-scope-list",
+      "text": "X lists these scopes: tweet.read, tweet.write, tweet.moderate.write, users.email, users.read, follows.read, follows.write, offline.access, space.read, mute.read, mute.write, like.read, like.write, list.read, list.write, block.read, block.write, bookmark.read, bookmark.write, dm.read, dm.write, media.write, broadcast.read, broadcast.write.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Scopes allow you to set granular access for your App so that your App only has the permissions that it needs."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-offline-access",
+      "text": "A refresh token is issued only if you request the offline.access scope. Access tokens last two hours by default.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "By default, the access token you create through the Authorization Code Flow with PKCE will only stay valid for two hours unless you’ve used the `offline.access` scope."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "If this scope is not passed, we will not generate a refresh token."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE - X",
+        "retrievedAt": "2026-12-07",
+        "quote": "If the scope `offline.access` is applied an OAuth 2.0 refresh token will be issued."
+       }
+      ],
+      "basis": "X authorization code docs",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-email-scope",
+      "text": "users.email returns the user's email. A July 2026 report says the app also needs the 'Request email from users' permission enabled in the X Developer dashboard.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "| users.read | Any account you can view, including protected accounts. | | users.email | Email from an authenticated user. |"
+       },
+       {
+        "url": "https://github.com/goauthentik/authentik/issues/18466",
+        "title": "Improve Twitter/X OAuth provider to support fetching user email in the X API v2",
+        "retrievedAt": "2026-12-07",
+        "quote": "the app must have the “Request email from users” permission enabled in the X Developer dashboard."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-write-permissions",
+      "text": "A March 2026 report says write actions (POST, DELETE, PUT) need the app's permissions updated under authentication settings. Otherwise the call fails with 'Your client app is not configured with the appropriate oauth1 app permissions for this endpoint.' After a permission change, regenerate the keys and tokens.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/appropriate-level-of-api-access-error/260881",
+        "title": "Appropriate Level of API Access error",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you are performing a write action (POST, DELETE, PUT requests), you will need to update your app’s permissions under authentication settings."
+       }
+      ],
+      "errorStrings": [
+       "Your client app is not configured with the appropriate oauth1 app permissions for this endpoint."
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code"
+   },
+   {
+    "id": "s-test-own-account",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Test the connection with your own account",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-flow-pkce",
+      "text": "The flow is authorization code with PKCE. The authorize endpoint is https://x.com/i/oauth2/authorize and the token endpoint is https://api.x.com/2/oauth2/token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "We support authorization code with PKCE and refresh token as grant types for user authorization."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE - X",
+        "retrievedAt": "2026-12-07",
+        "quote": "https://x.com/i/oauth2/authorize?response_type=code&client_id=M1M5R3BMVy13QmpScXkzTUt5OE46MTpjaQ&redirect_uri=https://www.example.com&scope=tweet.read%20users.read"
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE - X",
+        "retrievedAt": "2026-12-07",
+        "quote": "POST 'https://api.x.com/2/oauth2/token' \\ --header 'Content-Type: application/x-www-form-urlencoded'"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-client-auth",
+      "text": "Confidential clients can authenticate with an Authorization header and then do not need client_id in the body. Public clients must always send client_id in the body.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "You still are required to include Client Id in the body for the requests with a public client."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-403-not-enrolled",
+      "text": "Reports show 403 errors with client-not-enrolled. A 2025 staff fix was to attach a Standalone app to a Project with the Basic plan, which is legacy advice. A 2026 pay-per-use report says token exchange and refresh work but GET /2/users/me and POST /2/tweets return 403, with no confirmed fix.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/client-forbidden-when-authenticating-requests-to-the-twitter-api-v2-endpoints-you-must-use-keys-and-tokens-from-a-twitter-developer-app-that-is-attached-to-a-project-you-can-create-a-project-via-the-developer-portal/242883",
+        "title": "Client Forbidden - When authenticating requests to the Twitter API v2 endpoints",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app is a Standalone app and not associated with any Project."
+       },
+       {
+        "url": "https://devcommunity.x.com/t/pay-per-use-apps-returning-403-on-all-v2-endpoints-client-not-enrolled/262449",
+        "title": "Pay-per-use apps returning 403 on all v2 endpoints — client-not-enrolled",
+        "retrievedAt": "2026-12-07",
+        "quote": "OAuth 2.0 token exchange succeeds, but all v2 API calls return 403 Forbidden."
+       }
+      ],
+      "errorStrings": [
+       "403 Forbidden",
+       "Client Forbidden",
+       "client-not-enrolled"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-logged-out-error",
+      "text": "An older report says users not logged in to X saw an invalid_request error on the authorize link, while logged-in users could continue.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/oauth2-fails-for-unauthenticated-users/165731",
+        "title": "OAuth2 fails for unauthenticated users",
+        "retrievedAt": "2026-12-07",
+        "quote": "I simply see that error."
+       }
+      ],
+      "errorStrings": [
+       "invalid_request"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code"
+   },
+   {
+    "id": "s-private-review",
+    "stage": "private",
+    "journeyState": "S11",
+    "title": "Connect pilot users",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-no-app-review-known",
+      "text": "The notes describe no separate app review, submission package or approval step for the X API OAuth app. Whether one is required is unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ]
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Plan for OAuth 1.0a retirement",
+    "recurrence": "one-time deadline",
+    "claims": [
+     {
+      "id": "s-oauth1-retire",
+      "text": "OAuth 1.0a is scheduled to be retired on January 31, 2027. Apps still using it must move to OAuth 2.0.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Newly created apps use **OAuth 2.0** only — OAuth 1.0a is disabled for newly created apps and is scheduled to be retired on **January 31, 2027**."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/developer-apps",
+        "title": "Apps - X",
+        "retrievedAt": "2026-12-07",
+        "quote": "apps with OAuth 1.0a enabled can continue using it until January 31, 2027"
+       }
+      ],
+      "basis": "X developer docs",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Refresh access tokens",
+    "recurrence": "every access token lifetime",
+    "claims": [
+     {
+      "id": "s-token-refresh",
+      "text": "Access tokens last two hours by default. Without offline.access there is no refresh token, so users must reauthorize.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "By default, the access token you create through the Authorization Code Flow with PKCE will only stay valid for two hours unless you’ve used the `offline.access` scope."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "If this scope is not passed, we will not generate a refresh token."
+       }
+      ],
+      "basis": "X authorization code docs",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The docs say no refresh token is generated without offline.access, but they do not say that users must reauthorize."
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Watch for review or re-verification requirements",
+    "recurrence": "unknown",
+    "claims": [
+     {
+      "id": "s-recurring-unknown",
+      "text": "The notes do not state any annual assessment, re-verification or re-review trigger. This is unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "s-users-testing",
+       "text": "The notes do not describe the X consent screen, warnings or admin approval prompts. What users see is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      {
+       "id": "s-users-login",
+       "text": "An older report says users who are not logged in to X may hit an invalid_request error on the authorize link.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://devcommunity.x.com/t/oauth2-fails-for-unauthenticated-users/165731",
+         "title": "OAuth2 fails for unauthenticated users",
+         "retrievedAt": "2026-12-07",
+         "quote": "I simply see that error."
+        }
+       ],
+       "errorStrings": [
+        "invalid_request"
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "s-users-private",
+       "text": "The notes do not say whether pilot users see an unverified app warning. This is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "s-users-public",
+       "text": "The notes do not say what public users see. This is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "You will be sent to X to sign in if needed and approve access for this app. The permissions you see depend on the scopes the app requests. If you see an error, tell the developer."
+  },
+  "blockers": [
+   {
+    "title": "Authorize call fails with invalid_request 'Redirect is requested.'",
+    "journeyState": "S6",
+    "cause": {
+     "id": "b-redirect-requested",
+     "text": "Reported since February 2025: the authorize endpoint returns HTTP 400 with invalid_request and the description 'Redirect is requested.' The cause is often an invalid scope or state, or a callback mismatch.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://devcommunity.x.com/t/oauth-2-0-error-invalid-request-redirect-is-requested-when-using-freshworks-app-integration/247737",
+       "title": "OAuth 2.0 error invalid_request – Redirect is requested",
+       "retrievedAt": "2026-12-07",
+       "quote": "“error”: “invalid_request”,“error_description”: “Redirect is requested.”"
+      }
+     ],
+     "errorStrings": [
+      "invalid_request",
+      "Redirect is requested."
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-redirect-exact",
+      "text": "The redirect URI must match the registered callback exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/oauth-2-0-error-invalid-request-redirect-is-requested-when-using-freshworks-app-integration/247737",
+        "title": "OAuth 2.0 error invalid_request – Redirect is requested",
+        "retrievedAt": "2026-12-07",
+        "quote": "“error”: “invalid_request”,“error_description”: “Redirect is requested.”"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-redirect-scopes",
+      "text": "Check that the scope values you request are in the official scope list and that state is valid.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/oauth-2-0-error-invalid-request-redirect-is-requested-when-using-freshworks-app-integration/247737",
+        "title": "OAuth 2.0 error invalid_request – Redirect is requested",
+        "retrievedAt": "2026-12-07",
+        "quote": "“error”: “invalid_request”,“error_description”: “Redirect is requested.”"
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Scopes allow you to set granular access for your App so that your App only has the permissions that it needs."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Redirect URI mismatch after adding query parameters",
+    "journeyState": "S6",
+    "cause": {
+     "id": "b-redirect-params",
+     "text": "Reported in an older thread (about 2022): adding query parameters to redirect_uri gives 'Value passed for the redirect uri did not match the uri of the authorization code.'",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://devcommunity.x.com/t/error-when-adding-parameters-to-redirect-uri-oauth2-authorize/172351",
+       "title": "Error when adding parameters to redirect_uri (oauth2/authorize)",
+       "retrievedAt": "2026-12-07",
+       "quote": "If you wish to include request-specific data in the callback URL, you can use the state parameter"
+      }
+     ],
+     "basis": "older developer forum thread, about 2022",
+     "errorStrings": [
+      "Value passed for the redirect uri did not match the uri of the authorization code."
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-redirect-state",
+      "text": "Keep redirect_uri free of extra query parameters and put request-specific data in the state parameter.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/error-when-adding-parameters-to-redirect-uri-oauth2-authorize/172351",
+        "title": "Error when adding parameters to redirect_uri (oauth2/authorize)",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you wish to include request-specific data in the callback URL, you can use the state parameter"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Authorize link errors for users not logged in to X",
+    "journeyState": "S7",
+    "cause": {
+     "id": "b-logged-out",
+     "text": "Reported in an older thread (about 2021): users not logged in to X saw an invalid_request error on the authorize link, while logged-in users could continue. The thread points to a callback mismatch as a possible cause. It may be out of date.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://devcommunity.x.com/t/oauth2-fails-for-unauthenticated-users/165731",
+       "title": "OAuth2 fails for unauthenticated users",
+       "retrievedAt": "2026-12-07",
+       "quote": "I simply see that error."
+      }
+     ],
+     "basis": "older developer forum thread, about 2021",
+     "errorStrings": [
+      "invalid_request"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-logged-out-check",
+      "text": "Likely first check that the registered callback matches the redirect_uri exactly, as the thread suggests.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/oauth2-fails-for-unauthenticated-users/165731",
+        "title": "OAuth2 fails for unauthenticated users",
+        "retrievedAt": "2026-12-07",
+        "quote": "I simply see that error."
+       },
+       {
+        "url": "https://devcommunity.x.com/t/oauth-2-0-error-invalid-request-redirect-is-requested-when-using-freshworks-app-integration/247737",
+        "title": "OAuth 2.0 error invalid_request – Redirect is requested",
+        "retrievedAt": "2026-12-07",
+        "quote": "“error”: “invalid_request”,“error_description”: “Redirect is requested.”"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "403 Forbidden on v2 calls after a successful token exchange",
+    "journeyState": "S9",
+    "cause": {
+     "id": "b-403-not-enrolled",
+     "text": "Reported in 2025: a 403 'Client Forbidden' with reason client-not-enrolled. Staff said the app was Standalone and not attached to a Project. Separately, a 2026 pay-per-use thread reports token exchange and refresh succeed but GET /2/users/me and POST /2/tweets return 403 Forbidden. That thread suspects client-not-enrolled, and no confirmed fix appears.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://devcommunity.x.com/t/client-forbidden-when-authenticating-requests-to-the-twitter-api-v2-endpoints-you-must-use-keys-and-tokens-from-a-twitter-developer-app-that-is-attached-to-a-project-you-can-create-a-project-via-the-developer-portal/242883",
+       "title": "Client Forbidden - When authenticating requests to the Twitter API v2 endpoints",
+       "retrievedAt": "2026-12-07",
+       "quote": "Your app is a Standalone app and not associated with any Project."
+      },
+      {
+       "url": "https://devcommunity.x.com/t/pay-per-use-apps-returning-403-on-all-v2-endpoints-client-not-enrolled/262449",
+       "title": "Pay-per-use apps returning 403 on all v2 endpoints — client-not-enrolled",
+       "retrievedAt": "2026-12-07",
+       "quote": "OAuth 2.0 token exchange succeeds, but all v2 API calls return 403 Forbidden."
+      }
+     ],
+     "errorStrings": [
+      "Client Forbidden",
+      "client-not-enrolled",
+      "403 Forbidden"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-403-project",
+      "text": "The staff fix was to attach the app to a Project that has the Basic plan in the Developer Portal. This is legacy-plan advice and may not apply to pay-per-use.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/client-forbidden-when-authenticating-requests-to-the-twitter-api-v2-endpoints-you-must-use-keys-and-tokens-from-a-twitter-developer-app-that-is-attached-to-a-project-you-can-create-a-project-via-the-developer-portal/242883",
+        "title": "Client Forbidden - When authenticating requests to the Twitter API v2 endpoints",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app is a Standalone app and not associated with any Project."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-403-credits",
+      "text": "On pay-per-use, no confirmed fix is known. Credits are bought in the Developer Console per a third-party guide, so likely check that the account has credits.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/pay-per-use-apps-returning-403-on-all-v2-endpoints-client-not-enrolled/262449",
+        "title": "Pay-per-use apps returning 403 on all v2 endpoints — client-not-enrolled",
+        "retrievedAt": "2026-12-07",
+        "quote": "OAuth 2.0 token exchange succeeds, but all v2 API calls return 403 Forbidden."
+       },
+       {
+        "url": "https://social-sdk.dev/guides/x-api-pricing",
+        "title": "X API pricing, explained",
+        "retrievedAt": "2026-12-07",
+        "quote": "you buy credits in the Developer Console and each request deducts from them."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "Neither source links the pay-per-use 403 errors to missing credits, so the advice to check credits does not follow from the quotes."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Write calls rejected for missing app permissions",
+    "journeyState": "S9",
+    "cause": {
+     "id": "b-write-perms",
+     "text": "Reported March 2026: write actions (POST, DELETE, PUT) fail with 'Your client app is not configured with the appropriate oauth1 app permissions for this endpoint.' unless the app's permissions are updated under authentication settings.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://devcommunity.x.com/t/appropriate-level-of-api-access-error/260881",
+       "title": "Appropriate Level of API Access error",
+       "retrievedAt": "2026-12-07",
+       "quote": "If you are performing a write action (POST, DELETE, PUT requests), you will need to update your app’s permissions under authentication settings."
+      }
+     ],
+     "errorStrings": [
+      "Your client app is not configured with the appropriate oauth1 app permissions for this endpoint."
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-write-perms-fix",
+      "text": "Update the app's permissions under authentication settings. After a permission change, regenerate the keys and tokens.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/appropriate-level-of-api-access-error/260881",
+        "title": "Appropriate Level of API Access error",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you are performing a write action (POST, DELETE, PUT requests), you will need to update your app’s permissions under authentication settings."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "No refresh token issued",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-no-refresh",
+     "text": "A refresh token is issued only when the offline.access scope is requested. Without it, the access token stays valid for two hours.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+       "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+       "retrievedAt": "2026-12-07",
+       "quote": "By default, the access token you create through the Authorization Code Flow with PKCE will only stay valid for two hours unless you’ve used the `offline.access` scope."
+      },
+      {
+       "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+       "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+       "retrievedAt": "2026-12-07",
+       "quote": "If this scope is not passed, we will not generate a refresh token."
+      },
+      {
+       "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+       "title": "OAuth 2.0 Authorization Code Flow with PKCE - X",
+       "retrievedAt": "2026-12-07",
+       "quote": "If the scope `offline.access` is applied an OAuth 2.0 refresh token will be issued."
+      }
+     ],
+     "basis": "X docs: access tokens last two hours by default",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-add-offline",
+      "text": "Include the offline.access scope in the authorize request.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "If this scope is not passed, we will not generate a refresh token."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE - X",
+        "retrievedAt": "2026-12-07",
+        "quote": "If the scope `offline.access` is applied an OAuth 2.0 refresh token will be issued."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "User email not returned",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-email-perm",
+     "text": "Reported July 2026: to get the user's email, the app needs the 'Request email from users' permission enabled in the X Developer dashboard.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://github.com/goauthentik/authentik/issues/18466",
+       "title": "Improve Twitter/X OAuth provider to support fetching user email in the X API v2",
+       "retrievedAt": "2026-12-07",
+       "quote": "the app must have the “Request email from users” permission enabled in the X Developer dashboard."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-email-scopes",
+      "text": "Request the scopes tweet.read users.read users.email and call users/me with user.fields=confirmed_email.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://github.com/goauthentik/authentik/issues/18466",
+        "title": "Improve Twitter/X OAuth provider to support fetching user email in the X API v2",
+        "retrievedAt": "2026-12-07",
+        "quote": "the app must have the “Request email from users” permission enabled in the X Developer dashboard."
+       },
+       {
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+        "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "| users.read | Any account you can view, including protected accounts. | | users.email | Email from an authenticated user. |"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Developer account approval waits (legacy process)",
+    "journeyState": "S3",
+    "cause": {
+     "id": "b-legacy-wait",
+     "text": "In the legacy application review, a staff reply said approval typically takes about two weeks. Reports from 2023 describe waits of one to two weeks or more, and one applicant waited about five weeks. This is not the current pay-per-use signup and may be out of date.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://devcommunity.x.com/t/approval-for-dev-account/159901",
+       "title": "Approval for dev account",
+       "retrievedAt": "2026-12-07",
+       "quote": "This process typically takes about two weeks or so"
+      },
+      {
+       "url": "https://devcommunity.x.com/t/waiting-longer-than-a-week-for-approval-developer-account/186319",
+       "title": "Waiting longer than a week for approval Developer account",
+       "retrievedAt": "2026-12-07",
+       "quote": "I’ve also been waiting for two weeks with no response."
+      },
+      {
+       "url": "https://devcommunity.x.com/t/over-5-weeks-waiting-for-approval-asked-to-respond-to-email-i-never-received/187616",
+       "title": "Over 5 weeks waiting for approval; asked to respond to email I never received",
+       "retrievedAt": "2026-12-07",
+       "quote": "it said that if I did not respond within 7 days, my application would be permanently closed."
+      }
+     ],
+     "basis": "X community forum threads, staff reply and 2023 applicant reports",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-legacy-reply",
+      "text": "One 2023 applicant was told to answer an earlier email, or the application would be permanently closed in 7 days. Check the inbox and spam for X emails.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://devcommunity.x.com/t/over-5-weeks-waiting-for-approval-asked-to-respond-to-email-i-never-received/187616",
+        "title": "Over 5 weeks waiting for approval; asked to respond to email I never received",
+        "retrievedAt": "2026-12-07",
+        "quote": "it said that if I did not respond within 7 days, my application would be permanently closed."
+       }
+      ],
+      "basis": "one 2023 forum report",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-none",
+     "text": "The notes describe no tenant consent, workspace install or organisation approval step for X.",
+     "tag": "?",
+     "sources": [],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "unknown"
+     }
+    }
+   ],
+   "note": ""
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "Composio has no managed OAuth app for Twitter. You must create your own OAuth app and add its credentials to a Composio auth config.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote only says Composio can provide managed OAuth apps in general; it does not say Twitter lacks one."
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the X app and set the same URL as oauth_redirect_uri in the Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-legacy",
+     "text": "Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-creds",
+     "text": "The Client ID appears in the app's Keys and Tokens section once OAuth 2.0 is configured. A Client Secret is provided only for confidential client app types (Web App, Automated App or bot).",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+       "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+       "retrievedAt": "2026-12-07",
+       "quote": "Once OAuth 2.0 is configured, you will see a Client ID in your App’s Keys and Tokens section."
+      },
+      {
+       "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+       "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+       "retrievedAt": "2026-12-07",
+       "quote": "Your options are Native App, Single page App, Web App, Automated App, or bot. Native App and Single page Apps are public clients and Web App and Automated App or bots are confidential clients."
+      },
+      {
+       "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+       "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+       "retrievedAt": "2026-12-07",
+       "quote": "If you select a type of App that is a confidential client, you will be provided with a client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-where",
+     "text": "The notes do not say which Composio auth config field names hold the client ID and secret.",
+     "tag": "?",
+     "sources": [],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "unknown"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [],
+   "corrections": [],
+   "unknowns": [
+    {
+     "topic": "Current approval wait under pay-per-use signup",
+     "howToFindOut": "Create an app at console.x.com and note whether access is immediate, or ask on the X developer community forum."
+    },
+    {
+     "topic": "Official current pricing",
+     "howToFindOut": "Check X's official pricing page. The cost figures here come from third-party guides."
+    },
+    {
+     "topic": "Fix for 403 on v2 calls with pay-per-use apps",
+     "howToFindOut": "Follow the 2026 developer community thread on pay-per-use 403 errors, or contact X developer support."
+    },
+    {
+     "topic": "Whether an app review is needed before other users can authorize",
+     "howToFindOut": "Ask X developer support or test with an account other than the owner."
+    },
+    {
+     "topic": "Composio auth config field names for client ID and secret",
+     "howToFindOut": "Open the Twitter auth config form in the Composio dashboard."
+    },
+    {
+     "topic": "registration",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "tokens",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "consent_screen",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "admin_gate",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "prerequisites",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "errors",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "after_approval",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "timeline": {
+  "schemaVersion": "lab-2",
+  "slug": "twitter",
+  "product": "X API",
+  "provider": "X (formerly Twitter)",
+  "lastReviewed": "2026-12-07",
+  "headline": "Let your users connect their X account to your app",
+  "tagline": "A working X API OAuth 2.0 app that signs users in with PKCE and lets your agent call the API on their behalf.",
+  "intro": "This guide was researched from X's docs and developer reports and checked claim by claim, but not tested by hand. Answer the questions and it keeps only the steps you need.",
+  "prerequisites": [
+   {
+    "id": "account",
+    "need": "A X (formerly Twitter) account that can register apps",
+    "why": "You register the OAuth app with it.",
+    "stepId": "s-create-dev-account"
+   }
+  ],
+  "testedHandsOn": false,
+  "problemsSorted": true,
+  "questions": [
+   {
+    "id": "audience",
+    "label": "Who will connect?",
+    "kind": "single",
+    "options": [
+     {
+      "value": "testing",
+      "label": "Just me and a few testers"
+     },
+     {
+      "value": "private",
+      "label": "People in my own organisation"
+     },
+     {
+      "value": "public",
+      "label": "Anyone (a public launch)"
+     }
+    ],
+    "default": [
+     "public"
+    ]
+   },
+   {
+    "id": "scopes",
+    "label": "What does your agent need to do with X API?",
+    "hint": "Each choice is an OAuth scope your app asks for. Pick the fewest you need: broader scopes can mean a stricter review.",
+    "link": {
+     "label": "All X (formerly Twitter) scopes",
+     "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code"
+    },
+    "kind": "multi",
+    "options": [
+     {
+      "value": "tweet.read",
+      "label": "Read posts",
+      "detail": "tweet.read · basic",
+      "claimId": "v-scope-tweet-read"
+     },
+     {
+      "value": "users.read",
+      "label": "Read account profiles",
+      "detail": "users.read · basic",
+      "claimId": "v-scope-users-read"
+     },
+     {
+      "value": "offline.access",
+      "label": "Keep access offline",
+      "detail": "offline.access · basic",
+      "claimId": "v-scope-offline"
+     },
+     {
+      "value": "users.email",
+      "label": "Read the user's email",
+      "detail": "users.email · sensitive",
+      "claimId": "v-scope-users-email"
+     },
+     {
+      "value": "tweet.write",
+      "label": "Write posts as the user",
+      "detail": "tweet.write",
+      "claimId": "v-scope-tweet-write"
+     },
+     {
+      "value": "dm.read",
+      "label": "Read direct messages",
+      "detail": "dm.read",
+      "claimId": "v-scope-dm"
+     }
+    ],
+    "default": [
+     "tweet.read"
+    ]
+   }
+  ],
+  "scopeQuestion": "scopes",
+  "invalid": [],
+  "launch": {
+   "noneWhen": {
+    "audience": [
+     "testing"
+    ]
+   },
+   "none": {
+    "value": "Nothing to launch",
+    "note": "you and your testers can connect once the app works"
+   },
+   "as": {
+    "question": "audience",
+    "labels": {
+     "testing": "to your testers",
+     "private": "to your organisation",
+     "public": "publicly"
+    }
+   }
+  },
+  "fields": [
+   {
+    "id": "appName",
+    "label": "App name",
+    "default": "Acme Agent",
+    "wide": false
+   },
+   {
+    "id": "redirectUri",
+    "label": "Redirect URI",
+    "default": "http://localhost:8787/oauth/callback",
+    "wide": true
+   }
+  ],
+  "oauth": {
+   "authorize": "https://x.com/i/oauth2/authorize",
+   "token": "https://api.x.com/2/oauth2/token",
+   "envPrefix": "TWITTER",
+   "filename": "twitter-oauth",
+   "scopePrefix": "",
+   "scopeSeparator": " ",
+   "scopeParam": true,
+   "scopeNote": "",
+   "pkce": true,
+   "clientAuth": "basic",
+   "tokenFormat": "form",
+   "tokenAcceptJson": true,
+   "grantedScope": false,
+   "refresh": true,
+   "expiresIn": false,
+   "accessTokenLife": "the time the token response states",
+   "redirectLabel": "the redirect URI registered with your app",
+   "errorsWith200": false,
+   "authParams": [],
+   "tokenParams": {},
+   "callbackHmac": false,
+   "callbackShop": false
+  },
+  "drafts": [],
+  "phases": [
+   {
+    "id": "start-now",
+    "kind": "parallel",
+    "title": "Start these now",
+    "summary": "They take calendar time, so start them alongside the setup.",
+    "steps": [
+     {
+      "id": "v-start-credits",
+      "title": "Create the developer account and fund API credits",
+      "why": "A third-party guide says API use is paid from credits bought upfront, with no free tier.",
+      "owner": "you-only",
+      "ownerWhy": "The account and payment are yours.",
+      "time": {
+       "activeMin": [
+        3,
+        6
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (Shopify 3–6 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Fund credits",
+      "actions": [
+       {
+        "do": "Sign in at console.x.com."
+       },
+       {
+        "do": "Buy API credits in the Developer Console, and check X's pricing page first."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-credits-claim",
+        "text": "Sign in at console.x.com. A third-party guide says credits are bought upfront in the Developer Console and there is no free tier.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/x-api/getting-started/getting-access",
+          "title": "Getting Access - X",
+          "retrievedAt": "2026-12-07",
+          "quote": "Visit console.x.com and sign in with your X account."
+         },
+         {
+          "url": "https://bundle.social/blog/x-api-pricing-2026-costs-limits",
+          "title": "X API Pricing 2026: Costs, Limits, Hidden Charges",
+          "retrievedAt": "2026-12-07",
+          "quote": "There is no free tier and no monthly plan - you buy credits upfront and are billed per operation. Reading a post costs $0.005"
+         },
+         {
+          "url": "https://social-sdk.dev/guides/x-api-pricing",
+          "title": "X API pricing, explained",
+          "retrievedAt": "2026-12-07",
+          "quote": "you buy credits in the Developer Console and each request deducts from them."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "v-start-403",
+      "title": "Test a write and a user lookup call early",
+      "why": "Some pay-per-use apps get 403 on v2 calls even after a successful token exchange, so find out early.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Test early",
+      "actions": [
+       {
+        "do": "Make a write call and a user lookup call as soon as you have a token."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-403-claim",
+        "text": "Reports show pay-per-use apps getting 403 on v2 calls after a successful token exchange. Test early.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/pay-per-use-apps-returning-403-on-all-v2-endpoints-client-not-enrolled/262449",
+          "title": "Pay-per-use apps returning 403 on all v2 endpoints — client-not-enrolled",
+          "retrievedAt": "2026-12-07",
+          "quote": "OAuth 2.0 token exchange succeeds, but all v2 API calls return 403 Forbidden."
+         }
+        ],
+        "errorStrings": [
+         "403 Forbidden"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "setup",
+    "kind": "core",
+    "title": "Set up the app and connect your first account",
+    "summary": "Register the OAuth app with X (formerly Twitter) and get a first working connection.",
+    "steps": [
+     {
+      "id": "s-create-dev-account",
+      "title": "Sign in to the Developer Console and create a developer account",
+      "why": "You need a developer account before you can create an app.",
+      "owner": "you-only",
+      "ownerWhy": "It is tied to your own X account.",
+      "time": {
+       "activeMin": [
+        3,
+        6
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (Shopify 3–6 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Developer account",
+      "actions": [
+       {
+        "do": "Go to console.x.com and sign in with your X account."
+       },
+       {
+        "do": "Create a developer account. The official notes do not state the signup cost or wait, so verify on X's pricing page."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "X (formerly Twitter) documentation",
+        "url": "https://docs.x.com/x-api/getting-started/getting-access"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-console-signin",
+        "text": "Go to console.x.com and sign in with your X account to create a developer account.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/x-api/getting-started/getting-access",
+          "title": "Getting Access - X",
+          "retrievedAt": "2026-12-07",
+          "quote": "Visit console.x.com and sign in with your X account."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-cost-unknown-official",
+        "text": "The official notes do not state the current signup cost or wait. A third-party guide says X moved to pay-per-use in February 2026 with no free tier, and credits are bought in the Developer Console. Verify this on X's pricing page.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://bundle.social/blog/x-api-pricing-2026-costs-limits",
+          "title": "X API Pricing 2026: Costs, Limits, Hidden Charges",
+          "retrievedAt": "2026-12-07",
+          "quote": "There is no free tier and no monthly plan - you buy credits upfront and are billed per operation. Reading a post costs $0.005"
+         },
+         {
+          "url": "https://social-sdk.dev/guides/x-api-pricing",
+          "title": "X API pricing, explained",
+          "retrievedAt": "2026-12-07",
+          "quote": "you buy credits in the Developer Console and each request deducts from them."
+         }
+        ],
+        "basis": "two third-party guides, not official",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "Neither cited quote gives the February 2026 date for the move to pay-per-use."
+        }
+       },
+       {
+        "id": "s-legacy-wait",
+        "text": "Older X community threads about the legacy application review report waits of about two weeks or more. This may not apply to the current signup.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/approval-for-dev-account/159901",
+          "title": "Approval for dev account",
+          "retrievedAt": "2026-12-07",
+          "quote": "This process typically takes about two weeks or so"
+         },
+         {
+          "url": "https://devcommunity.x.com/t/waiting-longer-than-a-week-for-approval-developer-account/186319",
+          "title": "Waiting longer than a week for approval Developer account",
+          "retrievedAt": "2026-12-07",
+          "quote": "I’ve also been waiting for two weeks with no response."
+         },
+         {
+          "url": "https://devcommunity.x.com/t/over-5-weeks-waiting-for-approval-asked-to-respond-to-email-i-never-received/187616",
+          "title": "Over 5 weeks waiting for approval; asked to respond to email I never received",
+          "retrievedAt": "2026-12-07",
+          "quote": "it said that if I did not respond within 7 days, my application would be permanently closed."
+         }
+        ],
+        "basis": "X staff reply and applicant reports from 2023 on the X developer forum",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-create-app",
+      "title": "Create an app in the Developer Console",
+      "why": "The app holds your OAuth credentials.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–2 min, Notion under a minute, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Create app",
+      "actions": [
+       {
+        "do": "Open the Developer Console at console.x.com and sign in."
+       },
+       {
+        "do": "Click \"Create App\"."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Developer account approval waits (legacy process)",
+        "fix": "One 2023 applicant was told to answer an earlier email, or the application would be permanently closed in 7 days. Check the inbox and spam for X emails.",
+        "claimIds": [
+         "b-legacy-wait",
+         "b-legacy-reply"
+        ],
+        "blocker": true
+       }
+      ],
+      "agentTask": "Create an app in the Developer Console.\n\n1. Open the Developer Console at console.x.com and sign in.\n2. Click \"Create App\".\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "X (formerly Twitter) documentation",
+        "url": "https://docs.x.com/fundamentals/developer-apps"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-create-app-click",
+        "text": "Open the Developer Console at console.x.com, sign in, and click Create App.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/developer-apps",
+          "title": "Apps - X",
+          "retrievedAt": "2026-12-07",
+          "quote": "Open the Developer Console  Go to console.x.com and sign in.  Click Create App"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-new-app-oauth2",
+        "text": "New apps use OAuth 2.0 only. OAuth 1.0a is disabled for them.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "Newly created apps use **OAuth 2.0** only — OAuth 1.0a is disabled for newly created apps and is scheduled to be retired on **January 31, 2027**."
+         },
+         {
+          "url": "https://docs.x.com/fundamentals/developer-apps",
+          "title": "Apps - X",
+          "retrievedAt": "2026-12-07",
+          "quote": "apps with OAuth 1.0a enabled can continue using it until January 31, 2027"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-legacy-wait",
+        "text": "In the legacy application review, a staff reply said approval typically takes about two weeks. Reports from 2023 describe waits of one to two weeks or more, and one applicant waited about five weeks. This is not the current pay-per-use signup and may be out of date.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/approval-for-dev-account/159901",
+          "title": "Approval for dev account",
+          "retrievedAt": "2026-12-07",
+          "quote": "This process typically takes about two weeks or so"
+         },
+         {
+          "url": "https://devcommunity.x.com/t/waiting-longer-than-a-week-for-approval-developer-account/186319",
+          "title": "Waiting longer than a week for approval Developer account",
+          "retrievedAt": "2026-12-07",
+          "quote": "I’ve also been waiting for two weeks with no response."
+         },
+         {
+          "url": "https://devcommunity.x.com/t/over-5-weeks-waiting-for-approval-asked-to-respond-to-email-i-never-received/187616",
+          "title": "Over 5 weeks waiting for approval; asked to respond to email I never received",
+          "retrievedAt": "2026-12-07",
+          "quote": "it said that if I did not respond within 7 days, my application would be permanently closed."
+         }
+        ],
+        "basis": "X community forum threads, staff reply and 2023 applicant reports",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-legacy-reply",
+        "text": "One 2023 applicant was told to answer an earlier email, or the application would be permanently closed in 7 days. Check the inbox and spam for X emails.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/over-5-weeks-waiting-for-approval-asked-to-respond-to-email-i-never-received/187616",
+          "title": "Over 5 weeks waiting for approval; asked to respond to email I never received",
+          "retrievedAt": "2026-12-07",
+          "quote": "it said that if I did not respond within 7 days, my application would be permanently closed."
+         }
+        ],
+        "basis": "one 2023 forum report",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-enable-oauth2-type",
+      "title": "Enable OAuth 2.0 and choose the app type",
+      "why": "The app type decides whether you get a client secret.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        5,
+        15
+       ],
+       "basis": "Estimate, not measured: Settings changes in the console."
+      },
+      "effort": "low",
+      "short": "Enable OAuth 2.0",
+      "actions": [
+       {
+        "do": "Enable OAuth 2.0 in the app's authentication settings.",
+        "where": "App settings"
+       },
+       {
+        "do": "Choose an app type: Native App, Single page App, Web App, or Automated App or bot. Web App and Automated App or bot are confidential clients and get a client secret."
+       },
+       {
+        "do": "Read the Client ID.",
+        "where": "Keys and Tokens",
+        "expect": "The Client ID appears in the app's Keys and Tokens section."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "agentTask": "Enable OAuth 2.0 and choose the app type.\n\n1. Enable OAuth 2.0 in the app's authentication settings.\n2. Choose an app type: Native App, Single page App, Web App, or Automated App or bot. Web App and Automated App or bot are confidential clients and get a client secret.\n3. Read the Client ID.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "X (formerly Twitter) documentation",
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-enable-oauth2",
+        "text": "Enable OAuth 2.0 in the app's authentication settings, found in the App settings section of the Developer Console.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "To enable OAuth 2.0 in your App, you must enable it in your App’s authentication settings found in the App settings section of the Developer Console."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-app-types",
+        "text": "The app types are Native App, Single page App, Web App, and Automated App or bot. Native and Single page apps are public clients. Web App and Automated App or bot are confidential clients.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your options are Native App, Single page App, Web App, Automated App, or bot. Native App and Single page Apps are public clients and Web App and Automated App or bots are confidential clients."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-client-secret",
+        "text": "A confidential client type is given a client secret. Public client types do not get one.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "If you select a type of App that is a confidential client, you will be provided with a client secret."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-client-id-location",
+        "text": "Once OAuth 2.0 is configured, the Client ID appears in the app's Keys and Tokens section.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "Once OAuth 2.0 is configured, you will see a Client ID in your App’s Keys and Tokens section."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-choose-scopes",
+      "title": "Choose the scopes your agent needs",
+      "why": "Your agent only gets what it requests; some scopes need extra settings.",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate, as in our tested guides: ticking options in this guide; the scope list is written for you."
+      },
+      "effort": "low",
+      "short": "Choose scopes",
+      "actions": [
+       {
+        "do": "Pick only the scopes from X's list that your agent needs."
+       },
+       {
+        "do": "Add offline.access if you want a refresh token."
+       },
+       {
+        "do": "For users.email, enable the 'Request email from users' permission in the X Developer dashboard."
+       },
+       {
+        "do": "For write actions, update the app's permissions under authentication settings, then regenerate the keys and tokens."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "X (formerly Twitter) documentation",
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-scope-list",
+        "text": "X lists these scopes: tweet.read, tweet.write, tweet.moderate.write, users.email, users.read, follows.read, follows.write, offline.access, space.read, mute.read, mute.write, like.read, like.write, list.read, list.write, block.read, block.write, bookmark.read, bookmark.write, dm.read, dm.write, media.write, broadcast.read, broadcast.write.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "Scopes allow you to set granular access for your App so that your App only has the permissions that it needs."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-offline-access",
+        "text": "A refresh token is issued only if you request the offline.access scope. Access tokens last two hours by default.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "By default, the access token you create through the Authorization Code Flow with PKCE will only stay valid for two hours unless you’ve used the `offline.access` scope."
+         },
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "If this scope is not passed, we will not generate a refresh token."
+         },
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE - X",
+          "retrievedAt": "2026-12-07",
+          "quote": "If the scope `offline.access` is applied an OAuth 2.0 refresh token will be issued."
+         }
+        ],
+        "basis": "X authorization code docs",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-email-scope",
+        "text": "users.email returns the user's email. A July 2026 report says the app also needs the 'Request email from users' permission enabled in the X Developer dashboard.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "| users.read | Any account you can view, including protected accounts. | | users.email | Email from an authenticated user. |"
+         },
+         {
+          "url": "https://github.com/goauthentik/authentik/issues/18466",
+          "title": "Improve Twitter/X OAuth provider to support fetching user email in the X API v2",
+          "retrievedAt": "2026-12-07",
+          "quote": "the app must have the “Request email from users” permission enabled in the X Developer dashboard."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-write-permissions",
+        "text": "A March 2026 report says write actions (POST, DELETE, PUT) need the app's permissions updated under authentication settings. Otherwise the call fails with 'Your client app is not configured with the appropriate oauth1 app permissions for this endpoint.' After a permission change, regenerate the keys and tokens.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/appropriate-level-of-api-access-error/260881",
+          "title": "Appropriate Level of API Access error",
+          "retrievedAt": "2026-12-07",
+          "quote": "If you are performing a write action (POST, DELETE, PUT requests), you will need to update your app’s permissions under authentication settings."
+         }
+        ],
+        "errorStrings": [
+         "Your client app is not configured with the appropriate oauth1 app permissions for this endpoint."
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ],
+      "ownerWhy": "You tick the scopes in this guide's question; the list is written for you."
+     },
+     {
+      "id": "get-code",
+      "title": "Get the OAuth code for your stack",
+      "why": "The flow is authorization code with PKCE.",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        5,
+        10
+       ],
+       "basis": "Estimate, as in our tested guides: copy the code and set two environment variables."
+      },
+      "effort": "low",
+      "short": "Get the OAuth code for your stack",
+      "actions": [
+       {
+        "do": "Pick your stack below and copy the code. It reads the client ID and secret from your environment, sends the user to the consent screen, exchanges the code for tokens and makes a first API call."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [
+       "code"
+      ],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-flow-pkce",
+        "text": "The flow is authorization code with PKCE. The authorize endpoint is https://x.com/i/oauth2/authorize and the token endpoint is https://api.x.com/2/oauth2/token.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "We support authorization code with PKCE and refresh token as grant types for user authorization."
+         },
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE - X",
+          "retrievedAt": "2026-12-07",
+          "quote": "https://x.com/i/oauth2/authorize?response_type=code&client_id=M1M5R3BMVy13QmpScXkzTUt5OE46MTpjaQ&redirect_uri=https://www.example.com&scope=tweet.read%20users.read"
+         },
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE - X",
+          "retrievedAt": "2026-12-07",
+          "quote": "POST 'https://api.x.com/2/oauth2/token' \\ --header 'Content-Type: application/x-www-form-urlencoded'"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-client-auth",
+        "text": "Confidential clients can authenticate with an Authorization header and then do not need client_id in the body. Public clients must always send client_id in the body.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "You still are required to include Client Id in the body for the requests with a public client."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-test-own-account",
+      "title": "Test the connection with your own account",
+      "why": "Confirms the flow works before anyone else uses it.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        20,
+        60
+       ],
+       "basis": "Estimate, not measured: Writing and running a small OAuth test."
+      },
+      "effort": "medium",
+      "short": "Test yourself",
+      "actions": [
+       {
+        "do": "Send the authorization code with PKCE request to https://x.com/i/oauth2/authorize."
+       },
+       {
+        "do": "Exchange the code at https://api.x.com/2/oauth2/token. Confidential clients can use an Authorization header; public clients must send client_id in the body."
+       },
+       {
+        "do": "Make a user lookup call. If you get a 403 with client-not-enrolled, see the known problems."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Authorize call fails with invalid_request 'Redirect is requested.'",
+        "error": "invalid_request",
+        "fix": "The redirect URI must match the registered callback exactly. Check that the scope values you request are in the official scope list and that state is valid.",
+        "claimIds": [
+         "b-redirect-requested",
+         "b-redirect-exact",
+         "b-redirect-scopes"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "Redirect URI mismatch after adding query parameters",
+        "error": "Value passed for the redirect uri did not match the uri of the authorization code.",
+        "fix": "Keep redirect_uri free of extra query parameters and put request-specific data in the state parameter.",
+        "claimIds": [
+         "b-redirect-params",
+         "b-redirect-state"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "Authorize link errors for users not logged in to X",
+        "error": "invalid_request",
+        "fix": "Likely first check that the registered callback matches the redirect_uri exactly, as the thread suggests.",
+        "claimIds": [
+         "b-logged-out",
+         "b-logged-out-check"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "403 Forbidden on v2 calls after a successful token exchange",
+        "error": "Client Forbidden",
+        "fix": "The staff fix was to attach the app to a Project that has the Basic plan in the Developer Portal. This is legacy-plan advice and may not apply to pay-per-use. On pay-per-use, no confirmed fix is known. Credits are bought in the Developer Console per a third-party guide, so likely check that the account has credits.",
+        "claimIds": [
+         "b-403-not-enrolled",
+         "b-403-project",
+         "b-403-credits"
+        ],
+        "blocker": true
+       },
+       {
+        "what": "Write calls rejected for missing app permissions",
+        "error": "Your client app is not configured with the appropriate oauth1 app permissions for this endpoint.",
+        "fix": "Update the app's permissions under authentication settings. After a permission change, regenerate the keys and tokens.",
+        "claimIds": [
+         "b-write-perms",
+         "b-write-perms-fix"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "No refresh token issued",
+        "fix": "Include the offline.access scope in the authorize request.",
+        "claimIds": [
+         "b-no-refresh",
+         "b-add-offline"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "User email not returned",
+        "fix": "Request the scopes tweet.read users.read users.email and call users/me with user.fields=confirmed_email.",
+        "claimIds": [
+         "b-email-perm",
+         "b-email-scopes"
+        ],
+        "blocker": false
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "X (formerly Twitter) documentation",
+        "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-403-not-enrolled",
+        "text": "Reports show 403 errors with client-not-enrolled. A 2025 staff fix was to attach a Standalone app to a Project with the Basic plan, which is legacy advice. A 2026 pay-per-use report says token exchange and refresh work but GET /2/users/me and POST /2/tweets return 403, with no confirmed fix.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/client-forbidden-when-authenticating-requests-to-the-twitter-api-v2-endpoints-you-must-use-keys-and-tokens-from-a-twitter-developer-app-that-is-attached-to-a-project-you-can-create-a-project-via-the-developer-portal/242883",
+          "title": "Client Forbidden - When authenticating requests to the Twitter API v2 endpoints",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app is a Standalone app and not associated with any Project."
+         },
+         {
+          "url": "https://devcommunity.x.com/t/pay-per-use-apps-returning-403-on-all-v2-endpoints-client-not-enrolled/262449",
+          "title": "Pay-per-use apps returning 403 on all v2 endpoints — client-not-enrolled",
+          "retrievedAt": "2026-12-07",
+          "quote": "OAuth 2.0 token exchange succeeds, but all v2 API calls return 403 Forbidden."
+         }
+        ],
+        "errorStrings": [
+         "403 Forbidden",
+         "Client Forbidden",
+         "client-not-enrolled"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-logged-out-error",
+        "text": "An older report says users not logged in to X saw an invalid_request error on the authorize link, while logged-in users could continue.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/oauth2-fails-for-unauthenticated-users/165731",
+          "title": "OAuth2 fails for unauthenticated users",
+          "retrievedAt": "2026-12-07",
+          "quote": "I simply see that error."
+         }
+        ],
+        "errorStrings": [
+         "invalid_request"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-redirect-requested",
+        "text": "Reported since February 2025: the authorize endpoint returns HTTP 400 with invalid_request and the description 'Redirect is requested.' The cause is often an invalid scope or state, or a callback mismatch.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/oauth-2-0-error-invalid-request-redirect-is-requested-when-using-freshworks-app-integration/247737",
+          "title": "OAuth 2.0 error invalid_request – Redirect is requested",
+          "retrievedAt": "2026-12-07",
+          "quote": "“error”: “invalid_request”,“error_description”: “Redirect is requested.”"
+         }
+        ],
+        "errorStrings": [
+         "invalid_request",
+         "Redirect is requested."
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-redirect-exact",
+        "text": "The redirect URI must match the registered callback exactly.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/oauth-2-0-error-invalid-request-redirect-is-requested-when-using-freshworks-app-integration/247737",
+          "title": "OAuth 2.0 error invalid_request – Redirect is requested",
+          "retrievedAt": "2026-12-07",
+          "quote": "“error”: “invalid_request”,“error_description”: “Redirect is requested.”"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-redirect-scopes",
+        "text": "Check that the scope values you request are in the official scope list and that state is valid.",
+        "tag": "I",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/oauth-2-0-error-invalid-request-redirect-is-requested-when-using-freshworks-app-integration/247737",
+          "title": "OAuth 2.0 error invalid_request – Redirect is requested",
+          "retrievedAt": "2026-12-07",
+          "quote": "“error”: “invalid_request”,“error_description”: “Redirect is requested.”"
+         },
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "Scopes allow you to set granular access for your App so that your App only has the permissions that it needs."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-redirect-params",
+        "text": "Reported in an older thread (about 2022): adding query parameters to redirect_uri gives 'Value passed for the redirect uri did not match the uri of the authorization code.'",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/error-when-adding-parameters-to-redirect-uri-oauth2-authorize/172351",
+          "title": "Error when adding parameters to redirect_uri (oauth2/authorize)",
+          "retrievedAt": "2026-12-07",
+          "quote": "If you wish to include request-specific data in the callback URL, you can use the state parameter"
+         }
+        ],
+        "basis": "older developer forum thread, about 2022",
+        "errorStrings": [
+         "Value passed for the redirect uri did not match the uri of the authorization code."
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-redirect-state",
+        "text": "Keep redirect_uri free of extra query parameters and put request-specific data in the state parameter.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/error-when-adding-parameters-to-redirect-uri-oauth2-authorize/172351",
+          "title": "Error when adding parameters to redirect_uri (oauth2/authorize)",
+          "retrievedAt": "2026-12-07",
+          "quote": "If you wish to include request-specific data in the callback URL, you can use the state parameter"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-logged-out",
+        "text": "Reported in an older thread (about 2021): users not logged in to X saw an invalid_request error on the authorize link, while logged-in users could continue. The thread points to a callback mismatch as a possible cause. It may be out of date.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/oauth2-fails-for-unauthenticated-users/165731",
+          "title": "OAuth2 fails for unauthenticated users",
+          "retrievedAt": "2026-12-07",
+          "quote": "I simply see that error."
+         }
+        ],
+        "basis": "older developer forum thread, about 2021",
+        "errorStrings": [
+         "invalid_request"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-logged-out-check",
+        "text": "Likely first check that the registered callback matches the redirect_uri exactly, as the thread suggests.",
+        "tag": "I",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/oauth2-fails-for-unauthenticated-users/165731",
+          "title": "OAuth2 fails for unauthenticated users",
+          "retrievedAt": "2026-12-07",
+          "quote": "I simply see that error."
+         },
+         {
+          "url": "https://devcommunity.x.com/t/oauth-2-0-error-invalid-request-redirect-is-requested-when-using-freshworks-app-integration/247737",
+          "title": "OAuth 2.0 error invalid_request – Redirect is requested",
+          "retrievedAt": "2026-12-07",
+          "quote": "“error”: “invalid_request”,“error_description”: “Redirect is requested.”"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-403-not-enrolled",
+        "text": "Reported in 2025: a 403 'Client Forbidden' with reason client-not-enrolled. Staff said the app was Standalone and not attached to a Project. Separately, a 2026 pay-per-use thread reports token exchange and refresh succeed but GET /2/users/me and POST /2/tweets return 403 Forbidden. That thread suspects client-not-enrolled, and no confirmed fix appears.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/client-forbidden-when-authenticating-requests-to-the-twitter-api-v2-endpoints-you-must-use-keys-and-tokens-from-a-twitter-developer-app-that-is-attached-to-a-project-you-can-create-a-project-via-the-developer-portal/242883",
+          "title": "Client Forbidden - When authenticating requests to the Twitter API v2 endpoints",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app is a Standalone app and not associated with any Project."
+         },
+         {
+          "url": "https://devcommunity.x.com/t/pay-per-use-apps-returning-403-on-all-v2-endpoints-client-not-enrolled/262449",
+          "title": "Pay-per-use apps returning 403 on all v2 endpoints — client-not-enrolled",
+          "retrievedAt": "2026-12-07",
+          "quote": "OAuth 2.0 token exchange succeeds, but all v2 API calls return 403 Forbidden."
+         }
+        ],
+        "errorStrings": [
+         "Client Forbidden",
+         "client-not-enrolled",
+         "403 Forbidden"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-403-project",
+        "text": "The staff fix was to attach the app to a Project that has the Basic plan in the Developer Portal. This is legacy-plan advice and may not apply to pay-per-use.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/client-forbidden-when-authenticating-requests-to-the-twitter-api-v2-endpoints-you-must-use-keys-and-tokens-from-a-twitter-developer-app-that-is-attached-to-a-project-you-can-create-a-project-via-the-developer-portal/242883",
+          "title": "Client Forbidden - When authenticating requests to the Twitter API v2 endpoints",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app is a Standalone app and not associated with any Project."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-403-credits",
+        "text": "On pay-per-use, no confirmed fix is known. Credits are bought in the Developer Console per a third-party guide, so likely check that the account has credits.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/pay-per-use-apps-returning-403-on-all-v2-endpoints-client-not-enrolled/262449",
+          "title": "Pay-per-use apps returning 403 on all v2 endpoints — client-not-enrolled",
+          "retrievedAt": "2026-12-07",
+          "quote": "OAuth 2.0 token exchange succeeds, but all v2 API calls return 403 Forbidden."
+         },
+         {
+          "url": "https://social-sdk.dev/guides/x-api-pricing",
+          "title": "X API pricing, explained",
+          "retrievedAt": "2026-12-07",
+          "quote": "you buy credits in the Developer Console and each request deducts from them."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "Neither source links the pay-per-use 403 errors to missing credits, so the advice to check credits does not follow from the quotes."
+        }
+       },
+       {
+        "id": "b-write-perms",
+        "text": "Reported March 2026: write actions (POST, DELETE, PUT) fail with 'Your client app is not configured with the appropriate oauth1 app permissions for this endpoint.' unless the app's permissions are updated under authentication settings.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/appropriate-level-of-api-access-error/260881",
+          "title": "Appropriate Level of API Access error",
+          "retrievedAt": "2026-12-07",
+          "quote": "If you are performing a write action (POST, DELETE, PUT requests), you will need to update your app’s permissions under authentication settings."
+         }
+        ],
+        "errorStrings": [
+         "Your client app is not configured with the appropriate oauth1 app permissions for this endpoint."
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-write-perms-fix",
+        "text": "Update the app's permissions under authentication settings. After a permission change, regenerate the keys and tokens.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://devcommunity.x.com/t/appropriate-level-of-api-access-error/260881",
+          "title": "Appropriate Level of API Access error",
+          "retrievedAt": "2026-12-07",
+          "quote": "If you are performing a write action (POST, DELETE, PUT requests), you will need to update your app’s permissions under authentication settings."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-no-refresh",
+        "text": "A refresh token is issued only when the offline.access scope is requested. Without it, the access token stays valid for two hours.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "By default, the access token you create through the Authorization Code Flow with PKCE will only stay valid for two hours unless you’ve used the `offline.access` scope."
+         },
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "If this scope is not passed, we will not generate a refresh token."
+         },
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE - X",
+          "retrievedAt": "2026-12-07",
+          "quote": "If the scope `offline.access` is applied an OAuth 2.0 refresh token will be issued."
+         }
+        ],
+        "basis": "X docs: access tokens last two hours by default",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-add-offline",
+        "text": "Include the offline.access scope in the authorize request.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "If this scope is not passed, we will not generate a refresh token."
+         },
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE - X",
+          "retrievedAt": "2026-12-07",
+          "quote": "If the scope `offline.access` is applied an OAuth 2.0 refresh token will be issued."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-email-perm",
+        "text": "Reported July 2026: to get the user's email, the app needs the 'Request email from users' permission enabled in the X Developer dashboard.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://github.com/goauthentik/authentik/issues/18466",
+          "title": "Improve Twitter/X OAuth provider to support fetching user email in the X API v2",
+          "retrievedAt": "2026-12-07",
+          "quote": "the app must have the “Request email from users” permission enabled in the X Developer dashboard."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-email-scopes",
+        "text": "Request the scopes tweet.read users.read users.email and call users/me with user.fields=confirmed_email.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://github.com/goauthentik/authentik/issues/18466",
+          "title": "Improve Twitter/X OAuth provider to support fetching user email in the X API v2",
+          "retrievedAt": "2026-12-07",
+          "quote": "the app must have the “Request email from users” permission enabled in the X Developer dashboard."
+         },
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "| users.read | Any account you can view, including protected accounts. | | users.email | Email from an authenticated user. |"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "launch",
+    "kind": "launch",
+    "title": "Launch",
+    "summary": "What it takes to let people beyond your testers connect.",
+    "steps": [
+     {
+      "id": "s-private-review",
+      "title": "Connect pilot users",
+      "why": "Lets a few trusted users connect.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Pilot users",
+      "actions": [
+       {
+        "do": "Connect your pilot users. The notes describe no separate app review for the X API OAuth app, but whether one is required is unknown."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-no-app-review-known",
+        "text": "The notes describe no separate app review, submission package or approval step for the X API OAuth app. Whether one is required is unknown.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "unknown"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ongoing",
+    "kind": "ongoing",
+    "title": "Run it in production",
+    "summary": "What keeps the app approved and working after launch.",
+    "steps": [
+     {
+      "id": "after-1",
+      "title": "Plan for OAuth 1.0a retirement",
+      "why": "OAuth 1.0a is scheduled to be retired.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "OAuth 1.0a retirement",
+      "actions": [
+       {
+        "do": "Move any app still using OAuth 1.0a to OAuth 2.0 before January 31, 2027."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-oauth1-retire",
+        "text": "OAuth 1.0a is scheduled to be retired on January 31, 2027. Apps still using it must move to OAuth 2.0.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "Newly created apps use **OAuth 2.0** only — OAuth 1.0a is disabled for newly created apps and is scheduled to be retired on **January 31, 2027**."
+         },
+         {
+          "url": "https://docs.x.com/fundamentals/developer-apps",
+          "title": "Apps - X",
+          "retrievedAt": "2026-12-07",
+          "quote": "apps with OAuth 1.0a enabled can continue using it until January 31, 2027"
+         }
+        ],
+        "basis": "X developer docs",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-2",
+      "title": "Refresh access tokens",
+      "why": "Access tokens last two hours by default.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Refresh tokens",
+      "actions": [
+       {
+        "do": "Request offline.access so you get a refresh token. Without it, users must reauthorize."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-token-refresh",
+        "text": "Access tokens last two hours by default. Without offline.access there is no refresh token, so users must reauthorize.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "By default, the access token you create through the Authorization Code Flow with PKCE will only stay valid for two hours unless you’ve used the `offline.access` scope."
+         },
+         {
+          "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code",
+          "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "If this scope is not passed, we will not generate a refresh token."
+         }
+        ],
+        "basis": "X authorization code docs",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The docs say no refresh token is generated without offline.access, but they do not say that users must reauthorize."
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-3",
+      "title": "Watch for review or re-verification requirements",
+      "why": "To know if X may ask you to re-verify later.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Re-review check",
+      "actions": [
+       {
+        "do": "The notes state no annual assessment or re-verification trigger. This is unknown, so keep an eye on X's developer announcements."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-recurring-unknown",
+        "text": "The notes do not state any annual assessment, re-verification or re-review trigger. This is unknown.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "unknown"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "probes": [
+  {
+   "url": "https://x.com/.well-known/openid-configuration",
+   "at": "2026-12-07T12:42:35.447Z",
+   "status": 200,
+   "summary": "No discovery document (HTTP 200)."
+  },
+  {
+   "url": "https://x.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T12:42:36.398Z",
+   "status": 200,
+   "summary": "No discovery document (HTTP 200)."
+  },
+  {
+   "url": "https://docs.x.com/.well-known/openid-configuration",
+   "at": "2026-12-07T12:42:37.004Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://docs.x.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T12:42:37.653Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://developer.x.com/.well-known/openid-configuration",
+   "at": "2026-12-07T12:42:38.166Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://developer.x.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T12:42:39.069Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://x.com/i/oauth2/authorize?client_id=oauth-guide-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-guide-hub.vercel.app%2Fprobe-callback",
+   "at": "2026-12-07T12:42:40.079Z",
+   "status": 200,
+   "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-07T12:44:27.405Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5",
+   "compose": "claude-sonnet-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 11020,
+   "probes": 5534,
+   "research": 31409,
+   "research.gap": 23405,
+   "draft": 23500,
+   "selfcheck": 33632,
+   "compose": 17692
+  },
+  "tokens": {
+   "input": 292517,
+   "output": 31633
+  },
+  "sourcesRead": 71,
+  "partial": false
+ }
+}

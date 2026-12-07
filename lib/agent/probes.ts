@@ -1,6 +1,7 @@
 import { lookup as dnsLookup } from "node:dns";
 import { request } from "node:https";
 import { BlockList, isIP, type LookupFunction } from "node:net";
+import { gunzipSync } from "node:zlib";
 
 /**
  * P2b credential-free probes (A21) and the SSRF-safe fetcher they use
@@ -122,14 +123,26 @@ export const safeGet: ProbeFetch = (raw) =>
           }
           chunks.push(c);
         });
-        const done = () =>
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          // Some APIs (Stack Exchange) always compress; the output is capped like the input.
+          let raw = Buffer.concat(chunks);
+          if (res.headers["content-encoding"] === "gzip")
+            try {
+              raw = gunzipSync(raw, { maxOutputLength: MAX_BYTES * 4 });
+            } catch {
+              raw = Buffer.alloc(0);
+            }
           resolve({
             url: u.toString(),
             status: res.statusCode ?? 0,
             location: res.headers.location,
             contentType: res.headers["content-type"],
-            body: Buffer.concat(chunks).toString("utf8"),
+            body: raw.toString("utf8"),
           });
+        };
         res.on("end", done);
         res.on("close", done);
       },

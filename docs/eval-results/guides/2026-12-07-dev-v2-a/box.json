@@ -1,0 +1,4320 @@
+{
+ "schemaVersion": 1,
+ "slug": "box",
+ "version": "01M981QH2DJH6C1ZSBMW1A7R3D",
+ "origin": "live",
+ "resolved": {
+  "product": "Box",
+  "provider": "Box",
+  "devDomain": "developer.box.com",
+  "authType": "oauth2",
+  "alternatives": []
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P4",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "easy",
+     "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": false,
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-testing-trigger",
+       "v-testing-review",
+       "v-testing-effort",
+       "v-testing-wait",
+       "v-testing-cost-oneoff"
+      ]
+     },
+     "trigger": {
+      "id": "v-testing-trigger",
+      "text": "Creating an app in the Developer Console with a free developer account starts testing. A developer token is created automatically with the app for testing as yourself.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authentication/oauth2",
+        "title": "OAuth 2.0 authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "A free developer account gives you access to the Developer Console, where you can create an OAuth 2.0 application and start authenticating users in minutes."
+       },
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "Navigate to the Developer Console. Click **New App**."
+       },
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "a developer token is created automatically when you create a Platform App."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-testing-review",
+      "text": "Apps created by free developer (Individual) accounts are authorized automatically, so no review is stated for testing with such an account.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Apps created by free developer (Individual) accounts are authorized automatically."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-testing-effort",
+      "text": "Open the Developer Console, click New App, choose the User app type, click Create. Then copy the Client ID and client secret from the Configuration tab and set at least one redirect URI.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "Navigate to the Developer Console. Click **New App**."
+       },
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select an app type: **User** for apps where users link their Box accounts, or **Server** for backend services infrastructure."
+       },
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "Click **Create**."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Scroll down to the **OAuth 2.0 Credentials** section and copy the **Client ID** value to provide to a Box Admin or Co-Admin."
+       },
+       {
+        "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+        "title": "OAuth 2.0 without SDKs",
+        "retrievedAt": "2026-12-07",
+        "quote": "Ensure at least one redirect URI is configured in the configuration tab for the application."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-testing-wait",
+       "text": "No wait is stated for testing. Apps from free developer accounts are authorized automatically.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+         "title": "Platform app approval",
+         "retrievedAt": "2026-12-07",
+         "quote": "Apps created by free developer (Individual) accounts are authorized automatically."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-testing-cost-oneoff",
+       "text": "A developer account is free. No one-off cost is stated.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.box.com/guides/authentication/oauth2",
+         "title": "OAuth 2.0 authentication",
+         "retrievedAt": "2026-12-07",
+         "quote": "A free developer account gives you access to the Developer Console, where you can create an OAuth 2.0 application and start authenticating users in minutes."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "hard",
+     "difficultyReason": "Hard: review required and wait not published.",
+     "facts": {
+      "reviewRequired": true,
+      "reviewKind": "review",
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-private-trigger",
+       "v-private-review",
+       "v-private-effort",
+       "v-private-wait",
+       "v-private-cost-oneoff"
+      ]
+     },
+     "trigger": {
+      "id": "v-private-trigger",
+      "text": "Using the app inside an enterprise account moves you into admin approval. A Box Admin must approve the app. Admins or co-admins who create an app can authorize it directly. Other developers submit a request. Unpublished apps may only need enabling if the admin changed the app settings.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Apps created by free developer (Individual) accounts are authorized automatically."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "A Box Admin or Co-Admin needs an application’s Client ID to authorize or enable it in the Admin Console."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval - Box Dev Docs",
+        "retrievedAt": "2026-12-07",
+        "quote": "For enterprise accounts, a Box Admin must approve the application."
+       },
+       {
+        "url": "https://medium.com/box-developer-blog/oauth-2-0-custom-application-enablement-fd17b7a30ea3",
+        "title": "OAuth 2.0 Custom Application Enablement",
+        "retrievedAt": "2026-12-07",
+        "quote": "By default, unpublished apps do not require enablement; however, if your Box Admin changes the enterprise settings for apps, you will have to request approval"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-private-review",
+      "text": "The developer submits for approval from the Enablement tab. The Primary Admin is emailed and the developer gets an email with the decision. The Enablement tab shows only if an admin turned on 'Disable unpublished apps by default'.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Navigate to the **Enablement** tab for your application in the Developer Console."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Submitting the application for approval sends an email to your enterprise’s Primary Admin to approve the application."
+       },
+       {
+        "url": "https://community.box.com/support-forum-47/authorization-in-personal-account-free-account-22307",
+        "title": "Authorization in Personal Account (free account)",
+        "retrievedAt": "2026-12-07",
+        "quote": "The Enablement tab is visible only if a Box Admin enabled the Disable unpublished apps by default setting."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The 'shows only if' condition comes from a forum reply, and official n17 says apps can be submitted for approval when 'Disable unpublished apps by default' is off, so the strict condition is not established."
+      }
+     },
+     "effort": {
+      "id": "v-private-effort",
+      "text": "An admin can add the app manually: Admin Console, Platform tab, Platform Apps tab, Add, then enter the Client ID. Add is in the top right corner. If scopes or access level change, the app must be re-authorized.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Navigate to the Admin Console and select the **Platform** tab from the left navigation panel."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "select **Add** in the top right corner to add a new app."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "When an application’s scopes or access level change, the application must be re-authorized for the changes to take effect."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-private-wait",
+       "text": "Box gives no time for admin approval, so the wait depends on your admin. Forum reports range from about a week to more than a month. Ask your Box Admin directly.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://box.dev/guides/applications/custom-apps/app-approval/",
+         "title": "App Approval - Box Developer Documentation",
+         "retrievedAt": "2026-12-07",
+         "quote": "Submitting the application for approval will send an email to your enterprise's Admin to approve the application."
+        },
+        {
+         "url": "https://support.box.com/hc/en-us/community/posts/360052983273-status-of-box-app",
+         "title": "status of box app",
+         "retrievedAt": "2026-12-07",
+         "quote": "its been a week since the authorization is pending"
+        },
+        {
+         "url": "https://support.box.com/hc/en-us/community/posts/13513292896147-My-Application-is-still-pending-and-it-has-been-more-than-a-month-that-it-is-in-Review",
+         "title": "My Application is still pending and it has been more than a month that it is in Review",
+         "retrievedAt": "2026-12-07",
+         "quote": "My Application is pending for approval for more than a month."
+        },
+        {
+         "url": "https://community.box.com/support-forum-47/my-app-is-under-review-for-more-than-a-week-29900",
+         "title": "My app is under review for more than a week.",
+         "retrievedAt": "2026-12-07",
+         "quote": "it has been more than 2 weeks now"
+        }
+       ],
+       "basis": "forum reports from 2021 to 2025",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-private-cost-oneoff",
+       "text": "No one-off cost is stated in the sources.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "hard",
+     "difficultyReason": "Hard: review required (review assumed: not confirmed) and wait may exceed 1 week.",
+     "facts": {
+      "reviewRequired": "unknown",
+      "reviewKind": "listing",
+      "securityAssessment": "unknown",
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-public-trigger",
+       "v-public-review",
+       "v-public-effort",
+       "v-public-wait",
+       "v-public-cost-oneoff"
+      ]
+     },
+     "trigger": {
+      "id": "v-public-trigger",
+      "text": "Wanting a listing under Box Integrations moves you to review by the Box Partner team. The listing requires OAuth 2.0 auth. Customer enterprises still approve the app with their own admin.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/applications/integrations",
+        "title": "Integrations - Box Dev Docs",
+        "retrievedAt": "2026-12-07",
+        "quote": "the Box Partner team will be notified and review your request as soon as possible. For any questions, email integrate@box.com."
+       },
+       {
+        "url": "https://support.box.com/hc/en-us/community/posts/8333535118355-App-Approval",
+        "title": "App Approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "I've been waiting since July 26, 2022"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-public-review",
+      "text": "The Box Partner team reviews a listing request as soon as possible. Questions go to integrate@box.com. Whether the listing is required for multi-customer use is not stated in the notes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/applications/integrations",
+        "title": "Integrations - Box Dev Docs",
+        "retrievedAt": "2026-12-07",
+        "quote": "the Box Partner team will be notified and review your request as soon as possible. For any questions, email integrate@box.com."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-public-effort",
+      "text": "Each customer enterprise's admin must still authorize the app, for example by Client ID.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "A Box Admin or Co-Admin needs an application’s Client ID to authorize or enable it in the Admin Console."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval - Box Dev Docs",
+        "retrievedAt": "2026-12-07",
+        "quote": "For enterprise accounts, a Box Admin must approve the application."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-public-wait",
+       "text": "Box gives no official review time for listing. A Box employee said App Center review typically takes 1-2 weeks, but the report is undated and old. Email integrate@box.com for a current estimate.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.box.com/guides/applications/integrations",
+         "title": "Integrations - Box Dev Docs",
+         "retrievedAt": "2026-12-07",
+         "quote": "the Box Partner team will be notified and review your request as soon as possible. For any questions, email integrate@box.com."
+        },
+        {
+         "url": "https://community.box.com/admin-forum-25/box-app-onespan-sign-ca-hasn-t-been-listed-in-box-app-market-2945",
+         "title": "Box App \"OneSpan Sign CA\" hasn't been listed in Box App Market",
+         "retrievedAt": "2026-12-07",
+         "quote": "the app review typically takes 1-2 weeks. Your app is now in the App Center"
+        }
+       ],
+       "basis": "one undated community reply from a Box employee",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "lowDays": 7,
+      "highDays": 14,
+      "unknown": false
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-public-cost-oneoff",
+       "text": "No listing fee is stated in the sources.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Create a free Box developer account.",
+     "S1": "Create a free Box developer account.",
+     "S1a": "Create a free Box developer account.",
+     "S1b": "Create a free Box developer account.",
+     "S2": "Create a free Box developer account.",
+     "S3": "Hand to your coding agent: Create a User Authentication app (guide as Markdown: /guides/box.md).",
+     "S4": "Copy client ID and handle the client secret.",
+     "S5": "Hand to your coding agent: Choose application scopes (guide as Markdown: /guides/box.md).",
+     "S6": "Test the connection with your own account.",
+     "S7": "Check how your account type authorizes the app.",
+     "S8": "Submit the app for admin approval.",
+     "S9": "Confirm approval and test with enterprise users.",
+     "S10": "Confirm approval and test with enterprise users.",
+     "S11": "You've reached the end of the path. See After approval for ongoing obligations.",
+     "S12": "You've reached the end of the path. See After approval for ongoing obligations."
+    },
+    "default": "Create a free Box developer account."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": true,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio lists Box under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-composio",
+     "text": "Composio lists Box under managed OAuth, so you don't need to register your own OAuth app to connect users through Composio.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-reasons",
+     "text": "You need your own Box OAuth app to use your own branding or client, or to use Box's MCP server, because its authorization server lists no client registration endpoint.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://api.box.com/.well-known/oauth-authorization-server",
+       "title": "Probe of api.box.com",
+       "retrievedAt": "2026-12-07",
+       "quote": "{\"issuer\":\"https://api.box.com\",\"authorization_endpoint\":\"https://account.box.com/api/oauth2/authorize\",\"token_endpoint\":\"https://api.box.com/oauth2/token\",\"registration_endpoint\":null,\"code_challenge_methods_supported\":[\"S256\"]}"
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The probe supports only the MCP server reason; no cited quote says your own app is needed for branding or your own client."
+     }
+    },
+    {
+     "id": "v-need-own-redirect",
+     "text": "If you use your own app with Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "Application Scopes (chosen in the Configuration tab)",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-tier-unknown",
+      "text": "Scopes are chosen in the Configuration tab under Application Scopes. The notes do not give a tier for each scope, so the tiers are unknown. Changing scopes requires re-authorization.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "**Application Scopes** - choose the scopes you want to grant to your app."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "When an application’s scopes or access level change, the application must be re-authorized for the changes to take effect."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Use Composio's managed app",
+     "tradeoff": "You skip registering and approval of your own app, but you rely on Composio's app and branding.",
+     "claims": [
+      {
+       "id": "v-opt-managed",
+       "text": "Composio can provide the OAuth app so you don't need to register one or supply a client ID and secret.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.composio.dev/toolkits/managed-auth",
+         "title": "Composio managed-auth directory",
+         "retrievedAt": "2026-12-07",
+         "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Choose only the scopes you need",
+     "tradeoff": "Fewer scopes mean less to approve, but scope changes later force re-authorization.",
+     "claims": [
+      {
+       "id": "v-opt-scopes",
+       "text": "Scopes are set under Application Scopes, and a change in scopes needs re-authorization.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.box.com/guides/applications/platform-apps/create",
+         "title": "Create a Platform App",
+         "retrievedAt": "2026-12-07",
+         "quote": "**Application Scopes** - choose the scopes you want to grant to your app."
+        },
+        {
+         "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+         "title": "Platform app approval",
+         "retrievedAt": "2026-12-07",
+         "quote": "When an application’s scopes or access level change, the application must be re-authorized for the changes to take effect."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-admin",
+    "item": "Identify the customer's Box Admin and ask for approval",
+    "owner": "customer_admin",
+    "leadTime": {
+     "id": "v-start-admin-lead",
+     "text": "Box gives no time for admin approval. Forum reports range from about a week to more than a month.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://box.dev/guides/applications/custom-apps/app-approval/",
+       "title": "App Approval - Box Developer Documentation",
+       "retrievedAt": "2026-12-07",
+       "quote": "Submitting the application for approval will send an email to your enterprise's Admin to approve the application."
+      },
+      {
+       "url": "https://support.box.com/hc/en-us/community/posts/360052983273-status-of-box-app",
+       "title": "status of box app",
+       "retrievedAt": "2026-12-07",
+       "quote": "its been a week since the authorization is pending"
+      },
+      {
+       "url": "https://support.box.com/hc/en-us/community/posts/13513292896147-My-Application-is-still-pending-and-it-has-been-more-than-a-month-that-it-is-in-Review",
+       "title": "My Application is still pending and it has been more than a month that it is in Review",
+       "retrievedAt": "2026-12-07",
+       "quote": "My Application is pending for approval for more than a month."
+      }
+     ],
+     "basis": "forum reports from 2021 to 2023",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "v-start-admin-claim",
+      "text": "An admin needs the app's Client ID to authorize or enable it in the Admin Console.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "A Box Admin or Co-Admin needs an application’s Client ID to authorize or enable it in the Admin Console."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-listing",
+    "item": "Contact Box Partner team about a listing",
+    "owner": "provider",
+    "leadTime": {
+     "id": "v-start-listing-lead",
+     "text": "Box gives no listing review time. Email integrate@box.com for an estimate.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.box.com/guides/applications/integrations",
+       "title": "Integrations - Box Dev Docs",
+       "retrievedAt": "2026-12-07",
+       "quote": "the Box Partner team will be notified and review your request as soon as possible. For any questions, email integrate@box.com."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": []
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-create-account",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Create a free Box developer account",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-account-free",
+      "text": "A free developer account gives access to the Developer Console, where an OAuth 2.0 app can be created.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authentication/oauth2",
+        "title": "OAuth 2.0 authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "A free developer account gives you access to the Developer Console, where you can create an OAuth 2.0 application and start authenticating users in minutes."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "States a number without saying where it comes from."
+      }
+     },
+     {
+      "id": "s-composio-managed",
+      "text": "Composio lists Box under managed OAuth, so you may not need to register your own app to connect users. Register your own only if you want your own client ID and secret.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-07",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.box.com/guides/authentication/oauth2"
+   },
+   {
+    "id": "s-register-app",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Create a User Authentication app",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-new-app",
+      "text": "In the Developer Console, click New App, select the app type User (for apps where users link their Box accounts), then click Create.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "Navigate to the Developer Console. Click **New App**."
+       },
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select an app type: **User** for apps where users link their Box accounts, or **Server** for backend services infrastructure."
+       },
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "Click **Create**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-oauth-type",
+      "text": "User Authentication apps use OAuth 2.0. A JWT or Client Credentials app is a different type and fails with this flow.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "| User Authentication | OAuth 2.0 | Specify the client ID and client secret. |"
+       },
+       {
+        "url": "https://community.box.com/support-forum-47/the-client-credentials-are-invalid-8512",
+        "title": "The client credentials are invalid",
+        "retrievedAt": "2026-12-07",
+        "quote": "This client ID is set to standard oauth2 for authentication. If you could like to use client credentials grant you need to create a new application with type jwt"
+       }
+      ],
+      "errorStrings": [
+       "invalid_client"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited report is about a standard OAuth 2.0 app failing with the client credentials grant, not about a JWT or Client Credentials app failing with the OAuth code flow."
+      }
+     },
+     {
+      "id": "s-dev-token",
+      "text": "A developer token is created automatically with the app. The pages read do not state its lifetime.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "**Developer Token** - a developer token is created automatically when you create a Platform App."
+       },
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "a developer token is created automatically when you create a Platform App."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.box.com/guides/applications/platform-apps/create"
+   },
+   {
+    "id": "s-redirect-uri",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Register the Composio redirect URI in the Box console",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-composio-redirect",
+      "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the Configuration tab and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       },
+       {
+        "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+        "title": "OAuth 2.0 without SDKs",
+        "retrievedAt": "2026-12-07",
+        "quote": "Ensure at least one redirect URI is configured in the configuration tab for the application."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-required",
+      "text": "At least one redirect URI must be configured in the Configuration tab.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+        "title": "OAuth 2.0 without SDKs",
+        "retrievedAt": "2026-12-07",
+        "quote": "Ensure at least one redirect URI is configured in the configuration tab for the application."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-missing",
+      "text": "If several redirect URIs are configured and the request omits redirect_uri, the user sees a redirect_uri_missing error and is not sent back to the app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+        "title": "OAuth 2.0 without SDKs",
+        "retrievedAt": "2026-12-07",
+        "quote": "the user will see a redirect_uri_missing error and will not be redirected back to the app."
+       }
+      ],
+      "errorStrings": [
+       "redirect_uri_missing"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-mismatch",
+      "text": "An older report (2021) of redirect_uri_mismatch gave two causes: the app is not set to Standard OAuth 2.0, or the URL in the auth request differs from the console value.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://support.box.com/hc/en-us/community/posts/4404823874195-Error-redirect-uri-mismatch",
+        "title": "Error: redirect_uri_mismatch",
+        "retrievedAt": "2026-12-07",
+        "quote": "the URL received in the authentication URL does not exactly match what is configured in the developer console."
+       }
+      ],
+      "basis": "a community report from August 2021",
+      "errorStrings": [
+       "redirect_uri_mismatch"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.box.com/guides/authentication/oauth2/without-sdk"
+   },
+   {
+    "id": "s-credentials",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Copy client ID and handle the client secret",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-cred-location",
+      "text": "The Configuration tab has an OAuth 2.0 Credentials section with the Client ID. The client secret is exchanged with the code for an access token and a refresh token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Scroll down to the **OAuth 2.0 Credentials** section and copy the **Client ID** value to provide to a Box Admin or Co-Admin."
+       },
+       {
+        "url": "https://developer.box.com/guides/authentication/oauth2",
+        "title": "OAuth 2.0 authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your application exchanges that code, along with its client secret, for an access token and a refresh token."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-cred-mismatch",
+      "text": "invalid_client means the Client ID or Client Secret in the token request differs from the Developer Console values.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/box/developer.box.com/blob/main/content/guides/api-calls/permissions-and-errors/common-errors.md",
+        "title": "developer.box.com common-errors.md",
+        "retrievedAt": "2026-12-07",
+        "quote": "Verify the Client ID and Client Secret in the token request match the values in the Developer Console."
+       }
+      ],
+      "errorStrings": [
+       "invalid_client"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.box.com/guides/authorization/platform-app-approval"
+   },
+   {
+    "id": "s-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Choose application scopes",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-scopes-where",
+      "text": "Choose scopes in the Configuration tab under Application Scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "**Application Scopes** - choose the scopes you want to grant to your app."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.box.com/guides/applications/platform-apps/create"
+   },
+   {
+    "id": "s-test-own",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Test the connection with your own account",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-test-flow",
+      "text": "The authorize URL is https://account.box.com/api/oauth2/authorize with client_id and response_type=code. The token endpoint is https://api.box.com/oauth2/token. A state parameter is recommended.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+        "title": "OAuth 2.0 without SDKs",
+        "retrievedAt": "2026-12-07",
+        "quote": "https://account.box.com/api/oauth2/authorize?client_id=CLIENTIDHERE&response_type=code"
+       },
+       {
+        "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+        "title": "OAuth 2.0 without SDKs",
+        "retrievedAt": "2026-12-07",
+        "quote": "String authenticationUrl = \"https://api.box.com/oauth2/token\";"
+       },
+       {
+        "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+        "title": "OAuth 2.0 without SDKs",
+        "retrievedAt": "2026-12-07",
+        "quote": "Protects against cross-site request forgery"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-pkce",
+      "text": "A discovery document lists S256 as the PKCE method and authorization_code and refresh_token as grant types.",
+      "tag": "T-probe",
+      "sources": [
+       {
+        "url": "https://account.box.com/.well-known/oauth-authorization-server",
+        "title": "Probe of account.box.com",
+        "retrievedAt": "2026-12-07",
+        "quote": "{ \"issuer\": \"https://api.box.com\", \"authorization_endpoint\": \"https://account.box.com/api/oauth2/authorize\", \"token_endpoint\": \"https://api.box.com/oauth2/token\", \"response_types_supported\": [\"code\"], \"grant_types_supported\": [\"authorization_code\", \"refresh_token\"], \"token_endpoi"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-grant-err",
+      "text": "A reported token exchange error unauthorized_client 'The grant type is unauthorized for this client_id' was caused by a second active app with the wrong OAuth type. Check the app type and Client ID.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.box.com/support-forum-47/oauth-setup-unauthorized-client-8487",
+        "title": "OAUTH setup - unauthorized_client ??",
+        "retrievedAt": "2026-12-07",
+        "quote": "I had a second application active ... This one was of the wrong OAUTH type (customer with grant)"
+       }
+      ],
+      "errorStrings": [
+       "unauthorized_client",
+       "The grant type is unauthorized for this client_id"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.box.com/guides/authentication/oauth2/without-sdk"
+   },
+   {
+    "id": "s-free-auto",
+    "stage": "private",
+    "journeyState": "S7",
+    "title": "Check how your account type authorizes the app",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-auto-free",
+      "text": "Apps created by free developer (Individual) accounts are authorized automatically. In enterprise accounts a Box Admin must approve the app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Apps created by free developer (Individual) accounts are authorized automatically."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval - Box Dev Docs",
+        "retrievedAt": "2026-12-07",
+        "quote": "For enterprise accounts, a Box Admin must approve the application."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-admin-direct",
+      "text": "Admins or co-admins who create an app can authorize it directly. Other developers submit a request.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval - Box Dev Docs",
+        "retrievedAt": "2026-12-07",
+        "quote": "For enterprise accounts, a Box Admin must approve the application."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote only says a Box Admin must approve; it says nothing about admins authorizing directly or other developers submitting requests."
+      }
+     },
+     {
+      "id": "s-enablement-visible",
+      "text": "The Enablement tab may show only if a Box Admin turned on 'Disable unpublished apps by default'. A forum answer from May 2025 and an older blog say unpublished apps normally need no enablement.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.box.com/support-forum-47/authorization-in-personal-account-free-account-22307",
+        "title": "Authorization in Personal Account (free account)",
+        "retrievedAt": "2026-12-07",
+        "quote": "The Enablement tab is visible only if a Box Admin enabled the Disable unpublished apps by default setting."
+       },
+       {
+        "url": "https://medium.com/box-developer-blog/oauth-2-0-custom-application-enablement-fd17b7a30ea3",
+        "title": "OAuth 2.0 Custom Application Enablement",
+        "retrievedAt": "2026-12-07",
+        "quote": "By default, unpublished apps do not require enablement; however, if your Box Admin changes the enterprise settings for apps, you will have to request approval"
+       }
+      ],
+      "basis": "a May 2025 forum answer and an older Box blog",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.box.com/guides/authorization/platform-app-approval"
+   },
+   {
+    "id": "s-submit-admin",
+    "stage": "private",
+    "journeyState": "S8",
+    "title": "Submit the app for admin approval",
+    "owner": "developer",
+    "checklist": [
+     {
+      "item": "Client ID of the app, to give to the Box Admin",
+      "claim": {
+       "id": "s-chk-clientid",
+       "text": "A Box Admin or Co-Admin needs the app's Client ID to authorize or enable it in the Admin Console.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+         "title": "Platform app approval",
+         "retrievedAt": "2026-12-07",
+         "quote": "A Box Admin or Co-Admin needs an application’s Client ID to authorize or enable it in the Admin Console."
+        },
+        {
+         "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+         "title": "Platform app approval",
+         "retrievedAt": "2026-12-07",
+         "quote": "Scroll down to the **OAuth 2.0 Credentials** section and copy the **Client ID** value to provide to a Box Admin or Co-Admin."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Scopes chosen in Application Scopes",
+      "claim": {
+       "id": "s-chk-scopes",
+       "text": "Scope or access level changes require re-authorization.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+         "title": "Platform app approval",
+         "retrievedAt": "2026-12-07",
+         "quote": "When an application’s scopes or access level change, the application must be re-authorized for the changes to take effect."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-submit-where",
+      "text": "For user authentication apps, open the Enablement tab in the Developer Console and submit for approval. The Primary Admin is emailed, and the developer gets an email with the decision.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Navigate to the **Enablement** tab for your application in the Developer Console."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Submitting the application for approval sends an email to your enterprise’s Primary Admin to approve the application."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes cover the Enablement tab and the Primary Admin email, but not that the developer gets an email with the decision."
+      }
+     },
+     {
+      "id": "s-admin-manual",
+      "text": "An admin can instead go to Admin Console, Platform tab, Platform Apps, select Add in the top right and enter the Client ID. Or hover over the app row and use the ellipsis to authorize and enable.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Navigate to the Admin Console and select the **Platform** tab from the left navigation panel."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "select **Add** in the top right corner to add a new app."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes cover the Platform tab and Add in the top right, but not the Platform Apps tab, entering the Client ID, or the ellipsis hover option."
+      }
+     },
+     {
+      "id": "s-not-listed",
+      "text": "An OAuth 2.0 app may not appear under Platform Apps until it is submitted for approval or an admin adds it by Client ID.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "If the enterprise has **Disable unpublished apps by default** turned off, the app appears only after it is submitted for approval or an admin adds it by Client ID."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval - Box Dev Docs",
+        "retrievedAt": "2026-12-07",
+        "quote": "An OAuth 2.0 app might not appear under **Platform Apps** in the Admin Console."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "States a number without saying where it comes from."
+      }
+     },
+     {
+      "id": "s-limited",
+      "text": "Limited Access apps are authorized automatically unless the enterprise requires manual authorization. Then the admin uses Integrations > Platform Apps Manager > Add Platform App.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/limited-access-approval",
+        "title": "Limited Access App Approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Limited Access Integrations are automatically authorized for use in an enterprise upon creation."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only says Limited Access apps are authorized automatically on creation; the manual-authorization exception and the console path are not in it."
+      }
+     }
+    ],
+    "officialLink": "https://developer.box.com/guides/authorization/platform-app-approval"
+   },
+   {
+    "id": "s-wait-admin",
+    "stage": "private",
+    "journeyState": "S8",
+    "title": "Wait for the enterprise admin decision",
+    "owner": "provider",
+    "estTime": {
+     "id": "s-wait-time",
+     "text": "Box gives no wait time for admin approval. It depends on your enterprise admin. Forum reports range from about a week to more than a month, and one JWT app was pending almost 2 months.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+       "title": "Platform app approval",
+       "retrievedAt": "2026-12-07",
+       "quote": "Submitting the application for approval sends an email to your enterprise’s Primary Admin to approve the application."
+      },
+      {
+       "url": "https://box.dev/guides/applications/custom-apps/app-approval/",
+       "title": "App Approval - Box Developer Documentation",
+       "retrievedAt": "2026-12-07",
+       "quote": "Submitting the application for approval will send an email to your enterprise's Admin to approve the application."
+      },
+      {
+       "url": "https://support.box.com/hc/en-us/community/posts/360052983273-status-of-box-app",
+       "title": "status of box app",
+       "retrievedAt": "2026-12-07",
+       "quote": "its been a week since the authorization is pending"
+      },
+      {
+       "url": "https://support.box.com/hc/en-us/community/posts/13513292896147-My-Application-is-still-pending-and-it-has-been-more-than-a-month-that-it-is-in-Review",
+       "title": "My Application is still pending and it has been more than a month that it is in Review",
+       "retrievedAt": "2026-12-07",
+       "quote": "My Application is pending for approval for more than a month."
+      },
+      {
+       "url": "https://community.box.com/support-forum-47/developer-app-authorization-30375",
+       "title": "Developer App Authorization",
+       "retrievedAt": "2026-12-07",
+       "quote": "authorization almost 2 months ago on on October 18, however, I still see the authorization in pending state"
+      },
+      {
+       "url": "https://community.box.com/support-forum-47/my-app-is-under-review-for-more-than-a-week-29900",
+       "title": "My app is under review for more than a week.",
+       "retrievedAt": "2026-12-07",
+       "quote": "it has been more than 2 weeks now"
+      }
+     ],
+     "basis": "Box community forum reports from 2021 to 2025",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "s-wait-stuck",
+      "text": "One undated forum post shows an app stuck as 'Pending authorisation' with no email, even though the poster was the admin. No fix is given.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.box.com/box-platform-5",
+        "title": "Box Platform API Integration & Developer Tools",
+        "retrievedAt": "2026-12-07",
+        "quote": "it is showing as ‘Pending authorisation’, waiting for our admin to approve. But I am the admin and I’ve not received any emails"
+       }
+      ],
+      "errorStrings": [
+       "Pending authorisation"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.box.com/guides/authorization/platform-app-approval"
+   },
+   {
+    "id": "s-approved-private",
+    "stage": "private",
+    "journeyState": "S10",
+    "title": "Confirm approval and test with enterprise users",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-approval-email",
+      "text": "The developer gets an email with the decision.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Navigate to the **Enablement** tab for your application in the Developer Console."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote only says to navigate to the Enablement tab and says nothing about a decision email."
+      }
+     },
+     {
+      "id": "s-app-limit",
+      "text": "A new enterprise can authorize up to 10,000 custom apps. More requires contacting Box Support.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "When a new enterprise is created, it can authorize up to 10,000 custom apps."
+       }
+      ],
+      "basis": "Box platform app approval page",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote gives the 10,000 limit but not that more requires contacting Box Support."
+      }
+     }
+    ],
+    "officialLink": "https://developer.box.com/guides/authorization/platform-app-approval"
+   },
+   {
+    "id": "s-public-listing",
+    "stage": "public",
+    "journeyState": "S7",
+    "title": "Request a Box Integrations listing for wider reach",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-listing-req",
+      "text": "The listing requires OAuth 2.0 auth. The Box Partner team reviews as soon as possible. Questions go to integrate@box.com.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/applications/integrations",
+        "title": "Integrations - Box Dev Docs",
+        "retrievedAt": "2026-12-07",
+        "quote": "the Box Partner team will be notified and review your request as soon as possible. For any questions, email integrate@box.com."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote covers the 'as soon as possible' review and the integrate@box.com contact, but not the OAuth 2.0 requirement."
+      }
+     },
+     {
+      "id": "s-listing-two",
+      "text": "Box says there are two approvals: the Box admin in your enterprise, and Box for App Center listing.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://support.box.com/hc/en-us/community/posts/8333535118355-App-Approval",
+        "title": "App Approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "I've been waiting since July 26, 2022"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote only gives the poster's wait start date and does not mention two approvals."
+      }
+     }
+    ],
+    "officialLink": "https://developer.box.com/guides/applications/integrations"
+   },
+   {
+    "id": "s-wait-public",
+    "stage": "public",
+    "journeyState": "S8",
+    "title": "Wait for the listing review",
+    "owner": "provider",
+    "estTime": {
+     "id": "s-listing-wait",
+     "text": "Box states no review time for listing. A Box employee said App Center review typically takes 1-2 weeks, but the report is undated and old.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.box.com/guides/applications/integrations",
+       "title": "Integrations - Box Dev Docs",
+       "retrievedAt": "2026-12-07",
+       "quote": "the Box Partner team will be notified and review your request as soon as possible. For any questions, email integrate@box.com."
+      },
+      {
+       "url": "https://community.box.com/admin-forum-25/box-app-onespan-sign-ca-hasn-t-been-listed-in-box-app-market-2945",
+       "title": "Box App \"OneSpan Sign CA\" hasn't been listed in Box App Market",
+       "retrievedAt": "2026-12-07",
+       "quote": "the app review typically takes 1-2 weeks. Your app is now in the App Center"
+      }
+     ],
+     "basis": "one undated community reply from a Box employee",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "s-listing-unknown",
+      "text": "One forum developer who submitted in mid-July had not heard back and asked for an ETA. Review times can be long.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.box.com/box-platform-5",
+        "title": "Box Platform API Integration & Developer Tools",
+        "retrievedAt": "2026-12-07",
+        "quote": "we submitted our app mid July for review and haven't heard back from you."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.box.com/guides/applications/integrations"
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Re-authorize the app after scope or access level changes",
+    "recurrence": "Each time scopes or access level change",
+    "claims": [
+     {
+      "id": "s-reauth",
+      "text": "When scopes or access level change, the app must be re-authorized. Enterprise developers resubmit to their admin. Admins use the ellipsis menu and Reauthorize.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "When an application’s scopes or access level change, the application must be re-authorized for the changes to take effect."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote supports the re-authorization requirement, but not the resubmit step or the admin ellipsis and Reauthorize step."
+      }
+     },
+     {
+      "id": "s-reauth-wait",
+      "text": "Changing platform app settings needs enterprise admin approval with no stated ETA, and one developer reported about two weeks of Pending Reauthorization.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://pulse.box.com/forums/909778-help-shape-the-future-of-box/suggestions/50882390-remove-platform-app-change-approval-requirement",
+        "title": "Remove Platform App Change Approval Requirement & Improve SDK/API support",
+        "retrievedAt": "2026-12-07",
+        "quote": "There is no ETA on how long this will take: days, weeks, months?"
+       },
+       {
+        "url": "https://support.box.com/hc/en-us/community/posts/13513292896147-My-Application-is-still-pending-and-it-has-been-more-than-a-month-that-it-is-in-Review",
+        "title": "My Application is still pending and it has been more than a month that it is in Review",
+        "retrievedAt": "2026-12-07",
+        "quote": "My Application is pending for approval for more than a month."
+       }
+      ],
+      "basis": "a Box ideas forum post and a 2023 community thread",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quotes do not mention about two weeks of Pending Reauthorization; the second quote describes a wait of more than a month for approval."
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Refresh tokens and keep the client secret safe",
+    "claims": [
+     {
+      "id": "s-refresh",
+      "text": "The flow returns an access token and a refresh token. Token lifetimes and secret rotation rules were not in the notes, so they are unknown.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authentication/oauth2",
+        "title": "OAuth 2.0 authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your application exchanges that code, along with its client secret, for an access token and a refresh token."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "u-testing",
+       "text": "Users sign in at account.box.com and approve access. The exact consent screen text was not captured, so it is unknown.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+         "title": "OAuth 2.0 without SDKs",
+         "retrievedAt": "2026-12-07",
+         "quote": "https://account.box.com/api/oauth2/authorize?client_id=CLIENTIDHERE&response_type=code"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "u-private",
+       "text": "In an enterprise, the app must be approved by a Box Admin before users can connect. Until then, connecting is likely to fail or show the app as unauthorized.",
+       "tag": "I",
+       "sources": [
+        {
+         "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+         "title": "Platform app approval - Box Dev Docs",
+         "retrievedAt": "2026-12-07",
+         "quote": "For enterprise accounts, a Box Admin must approve the application."
+        },
+        {
+         "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+         "title": "Platform app approval",
+         "retrievedAt": "2026-12-07",
+         "quote": "If the enterprise has **Disable unpublished apps by default** turned off, the app appears only after it is submitted for approval or an admin adds it by Client ID."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "u-public",
+       "text": "Warnings or admin approval prompts for listed apps were not in the notes, so they are unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "after_approval",
+     "claims": [
+      {
+       "id": "u-after",
+       "text": "After a scope or access level change, users likely cannot use the new access until an admin re-authorizes the app.",
+       "tag": "I",
+       "sources": [
+        {
+         "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+         "title": "Platform app approval",
+         "retrievedAt": "2026-12-07",
+         "quote": "When an application’s scopes or access level change, the application must be re-authorized for the changes to take effect."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "You will be sent to Box to sign in and allow this app to access your account. If your company uses Box Enterprise, your Box Admin may need to approve the app first. If you cannot connect, ask your admin to check that the app is approved."
+  },
+  "blockers": [
+   {
+    "title": "App waiting on enterprise admin approval",
+    "journeyState": "S7",
+    "cause": {
+     "id": "b-admin-approval-required",
+     "text": "For enterprise accounts, a Box Admin must approve the app. Admins or co-admins who create an app can authorize it directly; other developers submit a request. Apps from free developer (Individual) accounts are authorized automatically.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+       "title": "Platform app approval - Box Dev Docs",
+       "retrievedAt": "2026-12-07",
+       "quote": "For enterprise accounts, a Box Admin must approve the application."
+      },
+      {
+       "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+       "title": "Platform app approval",
+       "retrievedAt": "2026-12-07",
+       "quote": "Apps created by free developer (Individual) accounts are authorized automatically."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "No cited quote says admins or co-admins who create an app can authorize it directly or that other developers submit a request."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-submit-enablement",
+      "text": "For user authentication apps, open the Enablement tab in the Developer Console and submit for approval. This emails the enterprise's Primary Admin, and you get an email with the decision.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Navigate to the **Enablement** tab for your application in the Developer Console."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Submitting the application for approval sends an email to your enterprise’s Primary Admin to approve the application."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes do not say the developer gets an email with the decision."
+      }
+     },
+     {
+      "id": "b-admin-add-by-client-id",
+      "text": "An admin can add the app manually: Admin Console, Platform tab, Platform Apps tab, then Add (top right), and enter the Client ID. Alternatively, hover over the app row and use the ellipsis to authorize and enable.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Navigate to the Admin Console and select the **Platform** tab from the left navigation panel."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "select **Add** in the top right corner to add a new app."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "A Box Admin or Co-Admin needs an application’s Client ID to authorize or enable it in the Admin Console."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes do not mention the Platform Apps tab or the ellipsis hover option."
+      }
+     },
+     {
+      "id": "b-wait-unknown",
+      "text": "Box gives no wait time for admin approval; the wait depends on your admin. Forum reports range from about a week to more than a month.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://box.dev/guides/applications/custom-apps/app-approval/",
+        "title": "App Approval - Box Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "Submitting the application for approval will send an email to your enterprise's Admin to approve the application."
+       },
+       {
+        "url": "https://support.box.com/hc/en-us/community/posts/360052983273-status-of-box-app",
+        "title": "status of box app",
+        "retrievedAt": "2026-12-07",
+        "quote": "its been a week since the authorization is pending"
+       },
+       {
+        "url": "https://support.box.com/hc/en-us/community/posts/13513292896147-My-Application-is-still-pending-and-it-has-been-more-than-a-month-that-it-is-in-Review",
+        "title": "My Application is still pending and it has been more than a month that it is in Review",
+        "retrievedAt": "2026-12-07",
+        "quote": "My Application is pending for approval for more than a month."
+       },
+       {
+        "url": "https://community.box.com/support-forum-47/my-app-is-under-review-for-more-than-a-week-29900",
+        "title": "My app is under review for more than a week.",
+        "retrievedAt": "2026-12-07",
+        "quote": "it has been more than 2 weeks now"
+       }
+      ],
+      "basis": "forum reports from 2021 to 2025",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-pending-no-email",
+      "text": "One undated forum post describes an app stuck as 'Pending authorisation' with the poster being the admin and getting no email. The snippet gives no fix.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.box.com/box-platform-5",
+        "title": "Box Platform API Integration & Developer Tools",
+        "retrievedAt": "2026-12-07",
+        "quote": "it is showing as ‘Pending authorisation’, waiting for our admin to approve. But I am the admin and I’ve not received any emails"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Enablement tab or app not visible",
+    "journeyState": "S7",
+    "cause": {
+     "id": "b-enablement-visibility",
+     "text": "An OAuth 2.0 app may not appear under Platform Apps in the Admin Console unless it is submitted for approval or an admin adds it by Client ID. This depends on the 'Disable unpublished apps by default' setting. A forum reply says the Enablement tab shows only if a Box Admin turned that setting on.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+       "title": "Platform app approval",
+       "retrievedAt": "2026-12-07",
+       "quote": "If the enterprise has **Disable unpublished apps by default** turned off, the app appears only after it is submitted for approval or an admin adds it by Client ID."
+      },
+      {
+       "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+       "title": "Platform app approval - Box Dev Docs",
+       "retrievedAt": "2026-12-07",
+       "quote": "An OAuth 2.0 app might not appear under **Platform Apps** in the Admin Console."
+      },
+      {
+       "url": "https://community.box.com/support-forum-47/authorization-in-personal-account-free-account-22307",
+       "title": "Authorization in Personal Account (free account)",
+       "retrievedAt": "2026-12-07",
+       "quote": "The Enablement tab is visible only if a Box Admin enabled the Disable unpublished apps by default setting."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "States a number without saying where it comes from."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-give-client-id",
+      "text": "Copy the Client ID from the OAuth 2.0 Credentials section of the Configuration tab and give it to a Box Admin or Co-Admin to authorize or enable the app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "Scroll down to the **OAuth 2.0 Credentials** section and copy the **Client ID** value to provide to a Box Admin or Co-Admin."
+       },
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "A Box Admin or Co-Admin needs an application’s Client ID to authorize or enable it in the Admin Console."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Missing redirect URI",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-redirect-uri-missing",
+     "text": "With multiple redirect URIs configured, omitting redirect_uri from the authorize request causes a redirect_uri_missing error. The user is not sent back to the app.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+       "title": "OAuth 2.0 without SDKs",
+       "retrievedAt": "2026-12-07",
+       "quote": "the user will see a redirect_uri_missing error and will not be redirected back to the app."
+      }
+     ],
+     "errorStrings": [
+      "redirect_uri_missing"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-redirect-match",
+      "text": "Configure at least one redirect URI in the Configuration tab. Make the URL in the auth request match the Developer Console value exactly. An older report also says the app must be set to Standard OAuth 2.0 (redirect_uri_mismatch).",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+        "title": "OAuth 2.0 without SDKs",
+        "retrievedAt": "2026-12-07",
+        "quote": "Ensure at least one redirect URI is configured in the configuration tab for the application."
+       },
+       {
+        "url": "https://support.box.com/hc/en-us/community/posts/4404823874195-Error-redirect-uri-mismatch",
+        "title": "Error: redirect_uri_mismatch",
+        "retrievedAt": "2026-12-07",
+        "quote": "the URL received in the authentication URL does not exactly match what is configured in the developer console."
+       }
+      ],
+      "errorStrings": [
+       "redirect_uri_mismatch"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited mismatch quote covers only the exact URL match, not the Standard OAuth 2.0 setting."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Token exchange rejected: wrong client or app type",
+    "journeyState": "S6",
+    "cause": {
+     "id": "b-token-invalid-client",
+     "text": "invalid_client means the Client ID or Client Secret in the token request differs from the Developer Console values. Reports also tie invalid_client and unauthorized_client ('The grant type is unauthorized for this client_id') to using a standard OAuth 2.0 app with the wrong grant, or to a second active app of the wrong OAuth type.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://github.com/box/developer.box.com/blob/main/content/guides/api-calls/permissions-and-errors/common-errors.md",
+       "title": "developer.box.com common-errors.md",
+       "retrievedAt": "2026-12-07",
+       "quote": "Verify the Client ID and Client Secret in the token request match the values in the Developer Console."
+      },
+      {
+       "url": "https://community.box.com/support-forum-47/oauth-setup-unauthorized-client-8487",
+       "title": "OAUTH setup - unauthorized_client ??",
+       "retrievedAt": "2026-12-07",
+       "quote": "I had a second application active ... This one was of the wrong OAUTH type (customer with grant)"
+      },
+      {
+       "url": "https://community.box.com/support-forum-47/the-client-credentials-are-invalid-8512",
+       "title": "The client credentials are invalid",
+       "retrievedAt": "2026-12-07",
+       "quote": "This client ID is set to standard oauth2 for authentication. If you could like to use client credentials grant you need to create a new application with type jwt"
+      }
+     ],
+     "errorStrings": [
+      "invalid_client",
+      "The client credentials are invalid",
+      "unauthorized_client",
+      "The grant type is unauthorized for this client_id"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "States a number without saying where it comes from."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-check-app-type",
+      "text": "Check that you use the Client ID and secret of a User Authentication (OAuth 2.0) app and the authorization_code grant. If you want the client credentials grant, create a new app of the JWT / Client Credentials type.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://community.box.com/support-forum-47/oauth-setup-unauthorized-client-8487",
+        "title": "OAUTH setup - unauthorized_client ??",
+        "retrievedAt": "2026-12-07",
+        "quote": "I had a second application active ... This one was of the wrong OAUTH type (customer with grant)"
+       },
+       {
+        "url": "https://community.box.com/support-forum-47/the-client-credentials-are-invalid-8512",
+        "title": "The client credentials are invalid",
+        "retrievedAt": "2026-12-07",
+        "quote": "This client ID is set to standard oauth2 for authentication. If you could like to use client credentials grant you need to create a new application with type jwt"
+       },
+       {
+        "url": "https://github.com/box/developer.box.com/blob/main/content/guides/api-calls/permissions-and-errors/common-errors.md",
+        "title": "developer.box.com common-errors.md",
+        "retrievedAt": "2026-12-07",
+        "quote": "Verify the Client ID and Client Secret in the token request match the values in the Developer Console."
+       },
+       {
+        "url": "https://developer.box.com/guides/applications/platform-apps/create",
+        "title": "Create a Platform App",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select an app type: **User** for apps where users link their Box accounts, or **Server** for backend services infrastructure."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Re-authorization after scope change",
+    "journeyState": "S9",
+    "cause": {
+     "id": "b-reauthorize",
+     "text": "When an app's scopes or access level change, the app must be re-authorized for the change to take effect.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+       "title": "Platform app approval",
+       "retrievedAt": "2026-12-07",
+       "quote": "When an application’s scopes or access level change, the application must be re-authorized for the changes to take effect."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-reauthorize-steps",
+      "text": "Enterprise developers resubmit to their admin. Admins use the ellipsis menu and Reauthorize.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+        "title": "Platform app approval",
+        "retrievedAt": "2026-12-07",
+        "quote": "When an application’s scopes or access level change, the application must be re-authorized for the changes to take effect."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote only states that re-authorization is required, not the resubmit or ellipsis and Reauthorize steps."
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-when-enterprise",
+     "text": "In enterprise accounts, a Box Admin must approve the app. Apps from free developer (Individual) accounts are authorized automatically.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+       "title": "Platform app approval - Box Dev Docs",
+       "retrievedAt": "2026-12-07",
+       "quote": "For enterprise accounts, a Box Admin must approve the application."
+      },
+      {
+       "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+       "title": "Platform app approval",
+       "retrievedAt": "2026-12-07",
+       "quote": "Apps created by free developer (Individual) accounts are authorized automatically."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-admin-when-unpublished",
+     "text": "For enterprise accounts, a Box Admin must approve the app. A Box Admin or Co-Admin needs the app's Client ID to authorize or enable it in the Admin Console.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+       "title": "Platform app approval - Box Dev Docs",
+       "retrievedAt": "2026-12-07",
+       "quote": "For enterprise accounts, a Box Admin must approve the application."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "corrected",
+      "note": "Official Box docs say a Box Admin must approve apps in enterprise accounts; the 'only if settings changed' condition comes from an old blog post that current official docs override."
+     }
+    },
+    {
+     "id": "b-admin-when-limited",
+     "text": "Limited Access apps are authorized automatically unless the enterprise requires manual admin authorization. Then the admin uses Integrations > Platform Apps Manager > Add Platform App.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developer.box.com/guides/authorization/limited-access-approval",
+       "title": "Limited Access App Approval",
+       "retrievedAt": "2026-12-07",
+       "quote": "Limited Access Integrations are automatically authorized for use in an enterprise upon creation."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote only says Limited Access apps are authorized automatically on creation; it does not cover the manual-authorization exception or the Integrations > Platform Apps Manager > Add Platform App path."
+     }
+    },
+    {
+     "id": "b-admin-when-limit",
+     "text": "A new enterprise can authorize up to 10,000 custom apps. More requires contacting Box Support.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+       "title": "Platform app approval",
+       "retrievedAt": "2026-12-07",
+       "quote": "When a new enterprise is created, it can authorize up to 10,000 custom apps."
+      }
+     ],
+     "basis": "Box platform app approval page",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote supports the 10,000-app limit but does not say that more requires contacting Box Support."
+     }
+    }
+   ],
+   "note": "Please authorize our Box app. In the Admin Console, select the Platform tab, then the Platform Apps tab, then Add (top right), and enter this Client ID: [CLIENT ID]. You can also approve the request emailed to the Primary Admin from the Developer Console Enablement tab. If we later change scopes, we will ask you to use the ellipsis menu and Reauthorize."
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "Composio lists Box under managed OAuth, so it can provide the OAuth app your users authorize. You do not need to register your own app or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-own-app-redirect",
+     "text": "If you use your own Box app, register https://backend.composio.dev/api/v3/toolkits/auth/callback as a redirect URI in the Box Developer Console Configuration tab and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+       "title": "OAuth 2.0 without SDKs",
+       "retrievedAt": "2026-12-07",
+       "quote": "Ensure at least one redirect URI is configured in the configuration tab for the application."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-legacy-callback",
+     "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote does not mention the legacy v1 callback or any toolkit defaults."
+     }
+    },
+    {
+     "id": "b-composio-secret-location",
+     "text": "The Composio notes do not state exact field names for the client ID and secret. Likely you enter the Client ID and Client Secret from the Box Configuration tab in your Composio auth config.",
+     "tag": "I",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      },
+      {
+       "url": "https://developer.box.com/guides/applications/platform-apps/create",
+       "title": "Create a Platform App",
+       "retrievedAt": "2026-12-07",
+       "quote": "| User Authentication | OAuth 2.0 | Specify the client ID and client secret. |"
+      },
+      {
+       "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+       "title": "OAuth 2.0 without SDKs",
+       "retrievedAt": "2026-12-07",
+       "quote": "Ensure at least one redirect URI is configured in the configuration tab for the application."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [
+    {
+     "topic": "Whether unpublished apps need admin enablement",
+     "claims": [
+      "b-admin-when-unpublished",
+      "b-enablement-visibility",
+      "b-admin-approval-required"
+     ]
+    }
+   ],
+   "corrections": [
+    {
+     "claimId": "b-admin-when-unpublished",
+     "before": "Unpublished OAuth apps may need enabling by a Box Admin or Co-Admin, who needs the app's Client ID. This applies if the enterprise changed its app settings.",
+     "after": "For enterprise accounts, a Box Admin must approve the app. A Box Admin or Co-Admin needs the app's Client ID to authorize or enable it in the Admin Console.",
+     "reason": "Official Box docs say a Box Admin must approve apps in enterprise accounts; the 'only if settings changed' condition comes from an old blog post that current official docs override."
+    }
+   ],
+   "unknowns": [
+    {
+     "topic": "How long enterprise admin approval takes",
+     "howToFindOut": "Ask your Box Admin. Box publishes no time and forum reports vary widely."
+    },
+    {
+     "topic": "Lifetime of the developer token",
+     "howToFindOut": "Check the Developer Console Configuration tab and Box's developer token docs; the fetched pages do not give it."
+    },
+    {
+     "topic": "Review time and requirements for a Box Integrations listing",
+     "howToFindOut": "Email integrate@box.com. Box says the Partner team reviews as soon as possible and gives no time."
+    },
+    {
+     "topic": "Whether the Enablement tab and 'Disable unpublished apps by default' apply to your enterprise",
+     "howToFindOut": "Open your app in the Developer Console and ask your Box Admin to check the enterprise app settings."
+    },
+    {
+     "topic": "tokens",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "consent_screen",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "scopes",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "errors",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "cost",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait (official)",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "timeline": {
+  "schemaVersion": "lab-2",
+  "slug": "box",
+  "product": "Box",
+  "provider": "Box",
+  "lastReviewed": "2026-12-07",
+  "headline": "Let your users connect their Box to your app",
+  "tagline": "A Box OAuth 2.0 app your users can authorize, with your enterprise admin's approval where needed.",
+  "intro": "This guide was researched from Box's docs and developer reports and checked claim by claim, but not tested by hand. Answer the questions and it keeps only the steps you need.",
+  "prerequisites": [
+   {
+    "id": "account",
+    "need": "A Box account that can register apps",
+    "why": "You register the OAuth app with it.",
+    "stepId": "s-create-account"
+   }
+  ],
+  "testedHandsOn": false,
+  "problemsSorted": true,
+  "questions": [
+   {
+    "id": "audience",
+    "label": "Who will connect?",
+    "kind": "single",
+    "options": [
+     {
+      "value": "testing",
+      "label": "Just me and a few testers"
+     },
+     {
+      "value": "private",
+      "label": "People in my own organisation"
+     },
+     {
+      "value": "public",
+      "label": "Anyone (a public launch)"
+     }
+    ],
+    "default": [
+     "public"
+    ]
+   },
+   {
+    "id": "scopes",
+    "label": "What does your agent need to do with Box?",
+    "hint": "Each choice is an OAuth scope your app asks for. Pick the fewest you need: broader scopes can mean a stricter review.",
+    "link": {
+     "label": "All Box scopes",
+     "url": "https://developer.box.com/guides/applications/platform-apps/create"
+    },
+    "kind": "multi",
+    "options": [
+     {
+      "value": "Application Scopes (chosen in the Configuration tab)",
+      "label": "Application scopes (chosen in the configuration tab)",
+      "detail": "Application Scopes (chosen in the Configuration tab)",
+      "claimId": "v-scope-tier-unknown"
+     }
+    ],
+    "default": [
+     "Application Scopes (chosen in the Configuration tab)"
+    ]
+   }
+  ],
+  "scopeQuestion": "scopes",
+  "invalid": [],
+  "launch": {
+   "noneWhen": {
+    "audience": [
+     "testing"
+    ]
+   },
+   "none": {
+    "value": "Nothing to launch",
+    "note": "you and your testers can connect once the app works"
+   },
+   "as": {
+    "question": "audience",
+    "labels": {
+     "testing": "to your testers",
+     "private": "to your organisation",
+     "public": "publicly"
+    }
+   }
+  },
+  "fields": [
+   {
+    "id": "appName",
+    "label": "App name",
+    "default": "Acme Agent",
+    "wide": false
+   },
+   {
+    "id": "redirectUri",
+    "label": "Redirect URI",
+    "default": "http://localhost:8787/oauth/callback",
+    "wide": true
+   }
+  ],
+  "oauth": {
+   "authorize": "https://account.box.com/api/oauth2/authorize",
+   "token": "https://api.box.com/oauth2/token",
+   "envPrefix": "BOX",
+   "filename": "box-oauth",
+   "scopePrefix": "",
+   "scopeSeparator": " ",
+   "scopeParam": false,
+   "scopeNote": "",
+   "pkce": true,
+   "clientAuth": "body",
+   "tokenFormat": "form",
+   "tokenAcceptJson": true,
+   "grantedScope": false,
+   "refresh": true,
+   "expiresIn": false,
+   "accessTokenLife": "the time the token response states",
+   "redirectLabel": "the redirect URI registered with your app",
+   "errorsWith200": false,
+   "authParams": [],
+   "tokenParams": {},
+   "callbackHmac": false,
+   "callbackShop": false
+  },
+  "drafts": [
+   {
+    "key": "admin-note",
+    "title": "Note for your customer's admin",
+    "use": "Send it to the admin who has to approve or allow the app.",
+    "lang": "text",
+    "body": "Please authorize our Box app. In the Admin Console, select the Platform tab, then the Platform Apps tab, then Add (top right), and enter this Client ID: [CLIENT ID]. You can also approve the request emailed to the Primary Admin from the Developer Console Enablement tab. If we later change scopes, we will ask you to use the ellipsis menu and Reauthorize."
+   }
+  ],
+  "phases": [
+   {
+    "id": "start-now",
+    "kind": "parallel",
+    "title": "Start these now",
+    "summary": "They take calendar time, so start them alongside the setup.",
+    "steps": [
+     {
+      "id": "v-start-admin",
+      "title": "Identify the customer's Box Admin and ask for approval",
+      "why": "An enterprise admin must approve the app before its users can connect.",
+      "owner": "customer-admin",
+      "ownerWhy": "Only the customer's Box Admin can authorize the app in their Admin Console.",
+      "time": {
+       "activeMin": [
+        5,
+        30
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step a customer's admin does, once they act."
+      },
+      "effort": "medium",
+      "short": "Ask Box Admin",
+      "actions": [
+       {
+        "do": "Identify the customer's Box Admin and give them the app's Client ID."
+       },
+       {
+        "do": "Ask them to authorize or enable the app in the Admin Console."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-admin-claim",
+        "text": "An admin needs the app's Client ID to authorize or enable it in the Admin Console.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "A Box Admin or Co-Admin needs an application’s Client ID to authorize or enable it in the Admin Console."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "v-start-admin-lead",
+        "text": "Box gives no time for admin approval. Forum reports range from about a week to more than a month.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://box.dev/guides/applications/custom-apps/app-approval/",
+          "title": "App Approval - Box Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "Submitting the application for approval will send an email to your enterprise's Admin to approve the application."
+         },
+         {
+          "url": "https://support.box.com/hc/en-us/community/posts/360052983273-status-of-box-app",
+          "title": "status of box app",
+          "retrievedAt": "2026-12-07",
+          "quote": "its been a week since the authorization is pending"
+         },
+         {
+          "url": "https://support.box.com/hc/en-us/community/posts/13513292896147-My-Application-is-still-pending-and-it-has-been-more-than-a-month-that-it-is-in-Review",
+          "title": "My Application is still pending and it has been more than a month that it is in Review",
+          "retrievedAt": "2026-12-07",
+          "quote": "My Application is pending for approval for more than a month."
+         }
+        ],
+        "basis": "forum reports from 2021 to 2023",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "v-start-listing",
+      "title": "Contact Box Partner team about a listing",
+      "why": "A Box Integrations listing is reviewed by Box's Partner team.",
+      "owner": "provider",
+      "ownerWhy": "Only Box can review and approve a listing.",
+      "time": {
+       "activeMin": [
+        5,
+        10
+       ],
+       "basis": "Estimate, not measured: Writing a short email."
+      },
+      "effort": "low",
+      "short": "Contact Partner team",
+      "actions": [
+       {
+        "do": "Email integrate@box.com to ask about a listing and for a review time estimate."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-listing-lead",
+        "text": "Box gives no listing review time. Email integrate@box.com for an estimate.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/applications/integrations",
+          "title": "Integrations - Box Dev Docs",
+          "retrievedAt": "2026-12-07",
+          "quote": "the Box Partner team will be notified and review your request as soon as possible. For any questions, email integrate@box.com."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "setup",
+    "kind": "core",
+    "title": "Set up the app and connect your first account",
+    "summary": "Register the OAuth app with Box and get a first working connection.",
+    "steps": [
+     {
+      "id": "s-create-account",
+      "title": "Create a free Box developer account",
+      "why": "You need a Developer Console to create an OAuth 2.0 app.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        3,
+        6
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (Shopify 3–6 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Developer account",
+      "actions": [
+       {
+        "do": "Create a free Box developer account.",
+        "expect": "You can open the Developer Console."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Box documentation",
+        "url": "https://developer.box.com/guides/authentication/oauth2"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-account-free",
+        "text": "A free developer account gives access to the Developer Console, where an OAuth 2.0 app can be created.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authentication/oauth2",
+          "title": "OAuth 2.0 authentication",
+          "retrievedAt": "2026-12-07",
+          "quote": "A free developer account gives you access to the Developer Console, where you can create an OAuth 2.0 application and start authenticating users in minutes."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "States a number without saying where it comes from."
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-register-app",
+      "title": "Create a User Authentication app",
+      "why": "The app gives you the Client ID and secret for the OAuth flow.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–2 min, Notion under a minute, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Create app",
+      "actions": [
+       {
+        "do": "In the Developer Console, click \"New App\"."
+       },
+       {
+        "do": "Select the app type \"User\" and click \"Create\".",
+        "expect": "A developer token is created automatically with the app."
+       },
+       {
+        "do": "Do not choose a JWT or Client Credentials app. It fails with this flow."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "agentTask": "Create a User Authentication app.\n\n1. In the Developer Console, click \"New App\".\n2. Select the app type \"User\" and click \"Create\".\n3. Do not choose a JWT or Client Credentials app. It fails with this flow.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Box documentation",
+        "url": "https://developer.box.com/guides/applications/platform-apps/create"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-new-app",
+        "text": "In the Developer Console, click New App, select the app type User (for apps where users link their Box accounts), then click Create.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/applications/platform-apps/create",
+          "title": "Create a Platform App",
+          "retrievedAt": "2026-12-07",
+          "quote": "Navigate to the Developer Console. Click **New App**."
+         },
+         {
+          "url": "https://developer.box.com/guides/applications/platform-apps/create",
+          "title": "Create a Platform App",
+          "retrievedAt": "2026-12-07",
+          "quote": "Select an app type: **User** for apps where users link their Box accounts, or **Server** for backend services infrastructure."
+         },
+         {
+          "url": "https://developer.box.com/guides/applications/platform-apps/create",
+          "title": "Create a Platform App",
+          "retrievedAt": "2026-12-07",
+          "quote": "Click **Create**."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-oauth-type",
+        "text": "User Authentication apps use OAuth 2.0. A JWT or Client Credentials app is a different type and fails with this flow.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/applications/platform-apps/create",
+          "title": "Create a Platform App",
+          "retrievedAt": "2026-12-07",
+          "quote": "| User Authentication | OAuth 2.0 | Specify the client ID and client secret. |"
+         },
+         {
+          "url": "https://community.box.com/support-forum-47/the-client-credentials-are-invalid-8512",
+          "title": "The client credentials are invalid",
+          "retrievedAt": "2026-12-07",
+          "quote": "This client ID is set to standard oauth2 for authentication. If you could like to use client credentials grant you need to create a new application with type jwt"
+         }
+        ],
+        "errorStrings": [
+         "invalid_client"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited report is about a standard OAuth 2.0 app failing with the client credentials grant, not about a JWT or Client Credentials app failing with the OAuth code flow."
+        }
+       },
+       {
+        "id": "s-dev-token",
+        "text": "A developer token is created automatically with the app. The pages read do not state its lifetime.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/applications/platform-apps/create",
+          "title": "Create a Platform App",
+          "retrievedAt": "2026-12-07",
+          "quote": "**Developer Token** - a developer token is created automatically when you create a Platform App."
+         },
+         {
+          "url": "https://developer.box.com/guides/applications/platform-apps/create",
+          "title": "Create a Platform App",
+          "retrievedAt": "2026-12-07",
+          "quote": "a developer token is created automatically when you create a Platform App."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-credentials",
+      "title": "Copy client ID and handle the client secret",
+      "why": "The token request needs your Client ID and client secret.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        1,
+        5
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub 2–5 min, Google 1–3 min, Notion 1–3 min, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Copy credentials",
+      "actions": [
+       {
+        "do": "Open the Configuration tab and find the OAuth 2.0 Credentials section.",
+        "where": "Configuration tab"
+       },
+       {
+        "do": "Copy the Client ID and keep the client secret safe. Use the same values in the token request."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Box documentation",
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-cred-location",
+        "text": "The Configuration tab has an OAuth 2.0 Credentials section with the Client ID. The client secret is exchanged with the code for an access token and a refresh token.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Scroll down to the **OAuth 2.0 Credentials** section and copy the **Client ID** value to provide to a Box Admin or Co-Admin."
+         },
+         {
+          "url": "https://developer.box.com/guides/authentication/oauth2",
+          "title": "OAuth 2.0 authentication",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your application exchanges that code, along with its client secret, for an access token and a refresh token."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-cred-mismatch",
+        "text": "invalid_client means the Client ID or Client Secret in the token request differs from the Developer Console values.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://github.com/box/developer.box.com/blob/main/content/guides/api-calls/permissions-and-errors/common-errors.md",
+          "title": "developer.box.com common-errors.md",
+          "retrievedAt": "2026-12-07",
+          "quote": "Verify the Client ID and Client Secret in the token request match the values in the Developer Console."
+         }
+        ],
+        "errorStrings": [
+         "invalid_client"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-scopes",
+      "title": "Choose application scopes",
+      "why": "Scopes set what your app can do in a user's Box.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        5,
+        10
+       ],
+       "basis": "Estimate, not measured: Ticking options on one page."
+      },
+      "effort": "low",
+      "short": "Choose scopes",
+      "actions": [
+       {
+        "do": "Choose the scopes your app needs.",
+        "where": "Configuration tab › Application Scopes"
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Missing redirect URI",
+        "error": "redirect_uri_missing",
+        "fix": "Configure at least one redirect URI in the Configuration tab. Make the URL in the auth request match the Developer Console value exactly. An older report also says the app must be set to Standard OAuth 2.0 (redirect_uri_mismatch).",
+        "claimIds": [
+         "b-redirect-uri-missing",
+         "b-redirect-match"
+        ],
+        "blocker": false
+       }
+      ],
+      "agentTask": "Choose application scopes.\n\n1. Choose the scopes your app needs.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Box documentation",
+        "url": "https://developer.box.com/guides/applications/platform-apps/create"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-scopes-where",
+        "text": "Choose scopes in the Configuration tab under Application Scopes.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/applications/platform-apps/create",
+          "title": "Create a Platform App",
+          "retrievedAt": "2026-12-07",
+          "quote": "**Application Scopes** - choose the scopes you want to grant to your app."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-redirect-uri-missing",
+        "text": "With multiple redirect URIs configured, omitting redirect_uri from the authorize request causes a redirect_uri_missing error. The user is not sent back to the app.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+          "title": "OAuth 2.0 without SDKs",
+          "retrievedAt": "2026-12-07",
+          "quote": "the user will see a redirect_uri_missing error and will not be redirected back to the app."
+         }
+        ],
+        "errorStrings": [
+         "redirect_uri_missing"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-redirect-match",
+        "text": "Configure at least one redirect URI in the Configuration tab. Make the URL in the auth request match the Developer Console value exactly. An older report also says the app must be set to Standard OAuth 2.0 (redirect_uri_mismatch).",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+          "title": "OAuth 2.0 without SDKs",
+          "retrievedAt": "2026-12-07",
+          "quote": "Ensure at least one redirect URI is configured in the configuration tab for the application."
+         },
+         {
+          "url": "https://support.box.com/hc/en-us/community/posts/4404823874195-Error-redirect-uri-mismatch",
+          "title": "Error: redirect_uri_mismatch",
+          "retrievedAt": "2026-12-07",
+          "quote": "the URL received in the authentication URL does not exactly match what is configured in the developer console."
+         }
+        ],
+        "errorStrings": [
+         "redirect_uri_mismatch"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited mismatch quote covers only the exact URL match, not the Standard OAuth 2.0 setting."
+        }
+       }
+      ]
+     },
+     {
+      "id": "get-code",
+      "title": "Get the OAuth code for your stack",
+      "why": "The authorize URL is https://account.",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        5,
+        10
+       ],
+       "basis": "Estimate, as in our tested guides: copy the code and set two environment variables."
+      },
+      "effort": "low",
+      "short": "Get the OAuth code for your stack",
+      "actions": [
+       {
+        "do": "Pick your stack below and copy the code. It reads the client ID and secret from your environment, sends the user to the consent screen, exchanges the code for tokens and makes a first API call."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [
+       "code"
+      ],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-test-flow",
+        "text": "The authorize URL is https://account.box.com/api/oauth2/authorize with client_id and response_type=code. The token endpoint is https://api.box.com/oauth2/token. A state parameter is recommended.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+          "title": "OAuth 2.0 without SDKs",
+          "retrievedAt": "2026-12-07",
+          "quote": "https://account.box.com/api/oauth2/authorize?client_id=CLIENTIDHERE&response_type=code"
+         },
+         {
+          "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+          "title": "OAuth 2.0 without SDKs",
+          "retrievedAt": "2026-12-07",
+          "quote": "String authenticationUrl = \"https://api.box.com/oauth2/token\";"
+         },
+         {
+          "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+          "title": "OAuth 2.0 without SDKs",
+          "retrievedAt": "2026-12-07",
+          "quote": "Protects against cross-site request forgery"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-pkce",
+        "text": "A discovery document lists S256 as the PKCE method and authorization_code and refresh_token as grant types.",
+        "tag": "T-probe",
+        "sources": [
+         {
+          "url": "https://account.box.com/.well-known/oauth-authorization-server",
+          "title": "Probe of account.box.com",
+          "retrievedAt": "2026-12-07",
+          "quote": "{ \"issuer\": \"https://api.box.com\", \"authorization_endpoint\": \"https://account.box.com/api/oauth2/authorize\", \"token_endpoint\": \"https://api.box.com/oauth2/token\", \"response_types_supported\": [\"code\"], \"grant_types_supported\": [\"authorization_code\", \"refresh_token\"], \"token_endpoi"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-refresh",
+        "text": "The flow returns an access token and a refresh token. Token lifetimes and secret rotation rules were not in the notes, so they are unknown.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authentication/oauth2",
+          "title": "OAuth 2.0 authentication",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your application exchanges that code, along with its client secret, for an access token and a refresh token."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-test-own",
+      "title": "Test the connection with your own account",
+      "why": "Proves the OAuth flow works before anyone else uses it.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        20,
+        60
+       ],
+       "basis": "Estimate, not measured: Writing and running a small authorization code flow."
+      },
+      "effort": "medium",
+      "short": "Test own account",
+      "actions": [
+       {
+        "do": "Send your browser to https://account.box.com/api/oauth2/authorize with client_id and response_type=code. Add a state parameter."
+       },
+       {
+        "do": "Exchange the code at https://api.box.com/oauth2/token."
+       },
+       {
+        "do": "If you get unauthorized_client, check the app type and Client ID. A second active app of the wrong OAuth type can cause it."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Token exchange rejected: wrong client or app type",
+        "error": "invalid_client",
+        "fix": "Check that you use the Client ID and secret of a User Authentication (OAuth 2.0) app and the authorization_code grant. If you want the client credentials grant, create a new app of the JWT / Client Credentials type.",
+        "claimIds": [
+         "b-token-invalid-client",
+         "b-check-app-type"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "Re-authorization after scope change",
+        "fix": "Enterprise developers resubmit to their admin. Admins use the ellipsis menu and Reauthorize.",
+        "claimIds": [
+         "b-reauthorize",
+         "b-reauthorize-steps"
+        ],
+        "blocker": true
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Box documentation",
+        "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-test-grant-err",
+        "text": "A reported token exchange error unauthorized_client 'The grant type is unauthorized for this client_id' was caused by a second active app with the wrong OAuth type. Check the app type and Client ID.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.box.com/support-forum-47/oauth-setup-unauthorized-client-8487",
+          "title": "OAUTH setup - unauthorized_client ??",
+          "retrievedAt": "2026-12-07",
+          "quote": "I had a second application active ... This one was of the wrong OAUTH type (customer with grant)"
+         }
+        ],
+        "errorStrings": [
+         "unauthorized_client",
+         "The grant type is unauthorized for this client_id"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-token-invalid-client",
+        "text": "invalid_client means the Client ID or Client Secret in the token request differs from the Developer Console values. Reports also tie invalid_client and unauthorized_client ('The grant type is unauthorized for this client_id') to using a standard OAuth 2.0 app with the wrong grant, or to a second active app of the wrong OAuth type.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://github.com/box/developer.box.com/blob/main/content/guides/api-calls/permissions-and-errors/common-errors.md",
+          "title": "developer.box.com common-errors.md",
+          "retrievedAt": "2026-12-07",
+          "quote": "Verify the Client ID and Client Secret in the token request match the values in the Developer Console."
+         },
+         {
+          "url": "https://community.box.com/support-forum-47/oauth-setup-unauthorized-client-8487",
+          "title": "OAUTH setup - unauthorized_client ??",
+          "retrievedAt": "2026-12-07",
+          "quote": "I had a second application active ... This one was of the wrong OAUTH type (customer with grant)"
+         },
+         {
+          "url": "https://community.box.com/support-forum-47/the-client-credentials-are-invalid-8512",
+          "title": "The client credentials are invalid",
+          "retrievedAt": "2026-12-07",
+          "quote": "This client ID is set to standard oauth2 for authentication. If you could like to use client credentials grant you need to create a new application with type jwt"
+         }
+        ],
+        "errorStrings": [
+         "invalid_client",
+         "The client credentials are invalid",
+         "unauthorized_client",
+         "The grant type is unauthorized for this client_id"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "States a number without saying where it comes from."
+        }
+       },
+       {
+        "id": "b-check-app-type",
+        "text": "Check that you use the Client ID and secret of a User Authentication (OAuth 2.0) app and the authorization_code grant. If you want the client credentials grant, create a new app of the JWT / Client Credentials type.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://community.box.com/support-forum-47/oauth-setup-unauthorized-client-8487",
+          "title": "OAUTH setup - unauthorized_client ??",
+          "retrievedAt": "2026-12-07",
+          "quote": "I had a second application active ... This one was of the wrong OAUTH type (customer with grant)"
+         },
+         {
+          "url": "https://community.box.com/support-forum-47/the-client-credentials-are-invalid-8512",
+          "title": "The client credentials are invalid",
+          "retrievedAt": "2026-12-07",
+          "quote": "This client ID is set to standard oauth2 for authentication. If you could like to use client credentials grant you need to create a new application with type jwt"
+         },
+         {
+          "url": "https://github.com/box/developer.box.com/blob/main/content/guides/api-calls/permissions-and-errors/common-errors.md",
+          "title": "developer.box.com common-errors.md",
+          "retrievedAt": "2026-12-07",
+          "quote": "Verify the Client ID and Client Secret in the token request match the values in the Developer Console."
+         },
+         {
+          "url": "https://developer.box.com/guides/applications/platform-apps/create",
+          "title": "Create a Platform App",
+          "retrievedAt": "2026-12-07",
+          "quote": "Select an app type: **User** for apps where users link their Box accounts, or **Server** for backend services infrastructure."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-reauthorize",
+        "text": "When an app's scopes or access level change, the app must be re-authorized for the change to take effect.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "When an application’s scopes or access level change, the application must be re-authorized for the changes to take effect."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-reauthorize-steps",
+        "text": "Enterprise developers resubmit to their admin. Admins use the ellipsis menu and Reauthorize.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "When an application’s scopes or access level change, the application must be re-authorized for the changes to take effect."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quote only states that re-authorization is required, not the resubmit or ellipsis and Reauthorize steps."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "launch",
+    "kind": "launch",
+    "title": "Launch",
+    "summary": "What it takes to let people beyond your testers connect.",
+    "steps": [
+     {
+      "id": "s-free-auto",
+      "title": "Check how your account type authorizes the app",
+      "why": "Your account type decides whether an admin must approve the app.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Check account type",
+      "actions": [
+       {
+        "do": "Check whether your app comes from a free developer (Individual) account or an enterprise account.",
+        "expect": "Apps from free developer (Individual) accounts are authorized automatically."
+       },
+       {
+        "do": "In an enterprise, a Box Admin must approve the app. Admins or co-admins who create an app can authorize it directly. Other developers submit a request."
+       },
+       {
+        "do": "If you don't see the Enablement tab, an admin may need to have turned on 'Disable unpublished apps by default'."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "App waiting on enterprise admin approval",
+        "fix": "For user authentication apps, open the Enablement tab in the Developer Console and submit for approval. This emails the enterprise's Primary Admin, and you get an email with the decision. An admin can add the app manually: Admin Console, Platform tab, Platform Apps tab, then Add (top right), and enter the Client ID. Alternatively, hover over the app row and use the ellipsis to authorize and enable. Box gives no wait time for admin approval; the wait depends on your admin. Forum reports range from about a week to more than a month. One undated forum post describes an app stuck as 'Pending authorisation' with the poster being the admin and getting no email. The snippet gives no fix.",
+        "claimIds": [
+         "b-admin-approval-required",
+         "b-submit-enablement",
+         "b-admin-add-by-client-id",
+         "b-wait-unknown",
+         "b-pending-no-email"
+        ],
+        "blocker": true
+       },
+       {
+        "what": "Enablement tab or app not visible",
+        "fix": "Copy the Client ID from the OAuth 2.0 Credentials section of the Configuration tab and give it to a Box Admin or Co-Admin to authorize or enable the app.",
+        "claimIds": [
+         "b-enablement-visibility",
+         "b-give-client-id"
+        ],
+        "blocker": true
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Box documentation",
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-auto-free",
+        "text": "Apps created by free developer (Individual) accounts are authorized automatically. In enterprise accounts a Box Admin must approve the app.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Apps created by free developer (Individual) accounts are authorized automatically."
+         },
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval - Box Dev Docs",
+          "retrievedAt": "2026-12-07",
+          "quote": "For enterprise accounts, a Box Admin must approve the application."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-admin-direct",
+        "text": "Admins or co-admins who create an app can authorize it directly. Other developers submit a request.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval - Box Dev Docs",
+          "retrievedAt": "2026-12-07",
+          "quote": "For enterprise accounts, a Box Admin must approve the application."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quote only says a Box Admin must approve; it says nothing about admins authorizing directly or other developers submitting requests."
+        }
+       },
+       {
+        "id": "s-enablement-visible",
+        "text": "The Enablement tab may show only if a Box Admin turned on 'Disable unpublished apps by default'. A forum answer from May 2025 and an older blog say unpublished apps normally need no enablement.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.box.com/support-forum-47/authorization-in-personal-account-free-account-22307",
+          "title": "Authorization in Personal Account (free account)",
+          "retrievedAt": "2026-12-07",
+          "quote": "The Enablement tab is visible only if a Box Admin enabled the Disable unpublished apps by default setting."
+         },
+         {
+          "url": "https://medium.com/box-developer-blog/oauth-2-0-custom-application-enablement-fd17b7a30ea3",
+          "title": "OAuth 2.0 Custom Application Enablement",
+          "retrievedAt": "2026-12-07",
+          "quote": "By default, unpublished apps do not require enablement; however, if your Box Admin changes the enterprise settings for apps, you will have to request approval"
+         }
+        ],
+        "basis": "a May 2025 forum answer and an older Box blog",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-admin-approval-required",
+        "text": "For enterprise accounts, a Box Admin must approve the app. Admins or co-admins who create an app can authorize it directly; other developers submit a request. Apps from free developer (Individual) accounts are authorized automatically.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval - Box Dev Docs",
+          "retrievedAt": "2026-12-07",
+          "quote": "For enterprise accounts, a Box Admin must approve the application."
+         },
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Apps created by free developer (Individual) accounts are authorized automatically."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "No cited quote says admins or co-admins who create an app can authorize it directly or that other developers submit a request."
+        }
+       },
+       {
+        "id": "b-submit-enablement",
+        "text": "For user authentication apps, open the Enablement tab in the Developer Console and submit for approval. This emails the enterprise's Primary Admin, and you get an email with the decision.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Navigate to the **Enablement** tab for your application in the Developer Console."
+         },
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Submitting the application for approval sends an email to your enterprise’s Primary Admin to approve the application."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quotes do not say the developer gets an email with the decision."
+        }
+       },
+       {
+        "id": "b-admin-add-by-client-id",
+        "text": "An admin can add the app manually: Admin Console, Platform tab, Platform Apps tab, then Add (top right), and enter the Client ID. Alternatively, hover over the app row and use the ellipsis to authorize and enable.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Navigate to the Admin Console and select the **Platform** tab from the left navigation panel."
+         },
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "select **Add** in the top right corner to add a new app."
+         },
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "A Box Admin or Co-Admin needs an application’s Client ID to authorize or enable it in the Admin Console."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quotes do not mention the Platform Apps tab or the ellipsis hover option."
+        }
+       },
+       {
+        "id": "b-wait-unknown",
+        "text": "Box gives no wait time for admin approval; the wait depends on your admin. Forum reports range from about a week to more than a month.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://box.dev/guides/applications/custom-apps/app-approval/",
+          "title": "App Approval - Box Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "Submitting the application for approval will send an email to your enterprise's Admin to approve the application."
+         },
+         {
+          "url": "https://support.box.com/hc/en-us/community/posts/360052983273-status-of-box-app",
+          "title": "status of box app",
+          "retrievedAt": "2026-12-07",
+          "quote": "its been a week since the authorization is pending"
+         },
+         {
+          "url": "https://support.box.com/hc/en-us/community/posts/13513292896147-My-Application-is-still-pending-and-it-has-been-more-than-a-month-that-it-is-in-Review",
+          "title": "My Application is still pending and it has been more than a month that it is in Review",
+          "retrievedAt": "2026-12-07",
+          "quote": "My Application is pending for approval for more than a month."
+         },
+         {
+          "url": "https://community.box.com/support-forum-47/my-app-is-under-review-for-more-than-a-week-29900",
+          "title": "My app is under review for more than a week.",
+          "retrievedAt": "2026-12-07",
+          "quote": "it has been more than 2 weeks now"
+         }
+        ],
+        "basis": "forum reports from 2021 to 2025",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-pending-no-email",
+        "text": "One undated forum post describes an app stuck as 'Pending authorisation' with the poster being the admin and getting no email. The snippet gives no fix.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.box.com/box-platform-5",
+          "title": "Box Platform API Integration & Developer Tools",
+          "retrievedAt": "2026-12-07",
+          "quote": "it is showing as ‘Pending authorisation’, waiting for our admin to approve. But I am the admin and I’ve not received any emails"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-enablement-visibility",
+        "text": "An OAuth 2.0 app may not appear under Platform Apps in the Admin Console unless it is submitted for approval or an admin adds it by Client ID. This depends on the 'Disable unpublished apps by default' setting. A forum reply says the Enablement tab shows only if a Box Admin turned that setting on.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "If the enterprise has **Disable unpublished apps by default** turned off, the app appears only after it is submitted for approval or an admin adds it by Client ID."
+         },
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval - Box Dev Docs",
+          "retrievedAt": "2026-12-07",
+          "quote": "An OAuth 2.0 app might not appear under **Platform Apps** in the Admin Console."
+         },
+         {
+          "url": "https://community.box.com/support-forum-47/authorization-in-personal-account-free-account-22307",
+          "title": "Authorization in Personal Account (free account)",
+          "retrievedAt": "2026-12-07",
+          "quote": "The Enablement tab is visible only if a Box Admin enabled the Disable unpublished apps by default setting."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "States a number without saying where it comes from."
+        }
+       },
+       {
+        "id": "b-give-client-id",
+        "text": "Copy the Client ID from the OAuth 2.0 Credentials section of the Configuration tab and give it to a Box Admin or Co-Admin to authorize or enable the app.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Scroll down to the **OAuth 2.0 Credentials** section and copy the **Client ID** value to provide to a Box Admin or Co-Admin."
+         },
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "A Box Admin or Co-Admin needs an application’s Client ID to authorize or enable it in the Admin Console."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-submit-admin",
+      "title": "Submit the app for admin approval",
+      "why": "The enterprise admin must authorize the app before its users can connect.",
+      "owner": "you-only",
+      "ownerWhy": "Only a Box Admin or Co-Admin can authorize or enable the app in the Admin Console.",
+      "time": {
+       "activeMin": [
+        10,
+        20
+       ],
+       "basis": "Estimate, not measured: Submitting a form and sending the Client ID to an admin."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Submit for approval",
+      "actions": [
+       {
+        "do": "For a user authentication app, open the Enablement tab in the Developer Console and submit for approval.",
+        "where": "Enablement tab",
+        "expect": "The Primary Admin is emailed, and you get an email with the decision."
+       },
+       {
+        "do": "Or give the Client ID to the admin. They go to Admin Console, Platform tab, Platform Apps, select Add in the top right and enter the Client ID.",
+        "where": "Admin Console › Platform tab › Platform Apps"
+       },
+       {
+        "do": "Tell the admin which scopes you chose in Application Scopes. Scope or access level changes require re-authorization."
+       },
+       {
+        "do": "For Limited Access apps with manual authorization, the admin uses Integrations > Platform Apps Manager > Add Platform App.",
+        "where": "Integrations > Platform Apps Manager > Add Platform App"
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Box documentation",
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-submit-where",
+        "text": "For user authentication apps, open the Enablement tab in the Developer Console and submit for approval. The Primary Admin is emailed, and the developer gets an email with the decision.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Navigate to the **Enablement** tab for your application in the Developer Console."
+         },
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Submitting the application for approval sends an email to your enterprise’s Primary Admin to approve the application."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quotes cover the Enablement tab and the Primary Admin email, but not that the developer gets an email with the decision."
+        }
+       },
+       {
+        "id": "s-admin-manual",
+        "text": "An admin can instead go to Admin Console, Platform tab, Platform Apps, select Add in the top right and enter the Client ID. Or hover over the app row and use the ellipsis to authorize and enable.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Navigate to the Admin Console and select the **Platform** tab from the left navigation panel."
+         },
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "select **Add** in the top right corner to add a new app."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quotes cover the Platform tab and Add in the top right, but not the Platform Apps tab, entering the Client ID, or the ellipsis hover option."
+        }
+       },
+       {
+        "id": "s-not-listed",
+        "text": "An OAuth 2.0 app may not appear under Platform Apps until it is submitted for approval or an admin adds it by Client ID.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "If the enterprise has **Disable unpublished apps by default** turned off, the app appears only after it is submitted for approval or an admin adds it by Client ID."
+         },
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval - Box Dev Docs",
+          "retrievedAt": "2026-12-07",
+          "quote": "An OAuth 2.0 app might not appear under **Platform Apps** in the Admin Console."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "States a number without saying where it comes from."
+        }
+       },
+       {
+        "id": "s-limited",
+        "text": "Limited Access apps are authorized automatically unless the enterprise requires manual authorization. Then the admin uses Integrations > Platform Apps Manager > Add Platform App.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/limited-access-approval",
+          "title": "Limited Access App Approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Limited Access Integrations are automatically authorized for use in an enterprise upon creation."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote only says Limited Access apps are authorized automatically on creation; the manual-authorization exception and the console path are not in it."
+        }
+       },
+       {
+        "id": "s-chk-clientid",
+        "text": "A Box Admin or Co-Admin needs the app's Client ID to authorize or enable it in the Admin Console.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "A Box Admin or Co-Admin needs an application’s Client ID to authorize or enable it in the Admin Console."
+         },
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Scroll down to the **OAuth 2.0 Credentials** section and copy the **Client ID** value to provide to a Box Admin or Co-Admin."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-chk-scopes",
+        "text": "Scope or access level changes require re-authorization.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "When an application’s scopes or access level change, the application must be re-authorized for the changes to take effect."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-wait-admin",
+      "title": "Wait for the enterprise admin decision",
+      "why": "Approval depends on your enterprise admin acting.",
+      "owner": "provider",
+      "ownerWhy": "Only the enterprise admin can approve.",
+      "time": {
+       "activeMin": [
+        0,
+        0
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step the provider does (its waiting time is shown separately)."
+      },
+      "effort": "none",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Wait for admin",
+      "actions": [
+       {
+        "do": "Wait for the decision email. Ask your Box Admin directly if it takes long."
+       },
+       {
+        "do": "Box gives no wait time. Forum reports range from about a week to more than a month. One app showed 'Pending authorisation' with no email and no fix given."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Box documentation",
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-wait-stuck",
+        "text": "One undated forum post shows an app stuck as 'Pending authorisation' with no email, even though the poster was the admin. No fix is given.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.box.com/box-platform-5",
+          "title": "Box Platform API Integration & Developer Tools",
+          "retrievedAt": "2026-12-07",
+          "quote": "it is showing as ‘Pending authorisation’, waiting for our admin to approve. But I am the admin and I’ve not received any emails"
+         }
+        ],
+        "errorStrings": [
+         "Pending authorisation"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-wait-time",
+        "text": "Box gives no wait time for admin approval. It depends on your enterprise admin. Forum reports range from about a week to more than a month, and one JWT app was pending almost 2 months.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Submitting the application for approval sends an email to your enterprise’s Primary Admin to approve the application."
+         },
+         {
+          "url": "https://box.dev/guides/applications/custom-apps/app-approval/",
+          "title": "App Approval - Box Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "Submitting the application for approval will send an email to your enterprise's Admin to approve the application."
+         },
+         {
+          "url": "https://support.box.com/hc/en-us/community/posts/360052983273-status-of-box-app",
+          "title": "status of box app",
+          "retrievedAt": "2026-12-07",
+          "quote": "its been a week since the authorization is pending"
+         },
+         {
+          "url": "https://support.box.com/hc/en-us/community/posts/13513292896147-My-Application-is-still-pending-and-it-has-been-more-than-a-month-that-it-is-in-Review",
+          "title": "My Application is still pending and it has been more than a month that it is in Review",
+          "retrievedAt": "2026-12-07",
+          "quote": "My Application is pending for approval for more than a month."
+         },
+         {
+          "url": "https://community.box.com/support-forum-47/developer-app-authorization-30375",
+          "title": "Developer App Authorization",
+          "retrievedAt": "2026-12-07",
+          "quote": "authorization almost 2 months ago on on October 18, however, I still see the authorization in pending state"
+         },
+         {
+          "url": "https://community.box.com/support-forum-47/my-app-is-under-review-for-more-than-a-week-29900",
+          "title": "My app is under review for more than a week.",
+          "retrievedAt": "2026-12-07",
+          "quote": "it has been more than 2 weeks now"
+         }
+        ],
+        "basis": "Box community forum reports from 2021 to 2025",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-approved-private",
+      "title": "Confirm approval and test with enterprise users",
+      "why": "Confirms enterprise users can connect.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        15,
+        30
+       ],
+       "basis": "Estimate, not measured: Running the flow with a second account."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Confirm and test",
+      "actions": [
+       {
+        "do": "Check for the decision email.",
+        "expect": "The developer gets an email with the decision."
+       },
+       {
+        "do": "Test with enterprise users. A new enterprise can authorize up to 10,000 custom apps. More requires contacting Box Support."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Box documentation",
+        "url": "https://developer.box.com/guides/authorization/platform-app-approval"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-approval-email",
+        "text": "The developer gets an email with the decision.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "Navigate to the **Enablement** tab for your application in the Developer Console."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quote only says to navigate to the Enablement tab and says nothing about a decision email."
+        }
+       },
+       {
+        "id": "s-app-limit",
+        "text": "A new enterprise can authorize up to 10,000 custom apps. More requires contacting Box Support.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "When a new enterprise is created, it can authorize up to 10,000 custom apps."
+         }
+        ],
+        "basis": "Box platform app approval page",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote gives the 10,000 limit but not that more requires contacting Box Support."
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-public-listing",
+      "title": "Request a Box Integrations listing for wider reach",
+      "why": "A listing gives wider reach beyond a single enterprise.",
+      "owner": "you-only",
+      "ownerWhy": "The Box Partner team decides on listings.",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Request listing",
+      "actions": [
+       {
+        "do": "Make sure the app uses OAuth 2.0 auth."
+       },
+       {
+        "do": "Email integrate@box.com with your listing questions and request."
+       },
+       {
+        "do": "Expect two approvals: the Box admin in your enterprise, and Box for App Center listing."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Box documentation",
+        "url": "https://developer.box.com/guides/applications/integrations"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-listing-req",
+        "text": "The listing requires OAuth 2.0 auth. The Box Partner team reviews as soon as possible. Questions go to integrate@box.com.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/applications/integrations",
+          "title": "Integrations - Box Dev Docs",
+          "retrievedAt": "2026-12-07",
+          "quote": "the Box Partner team will be notified and review your request as soon as possible. For any questions, email integrate@box.com."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote covers the 'as soon as possible' review and the integrate@box.com contact, but not the OAuth 2.0 requirement."
+        }
+       },
+       {
+        "id": "s-listing-two",
+        "text": "Box says there are two approvals: the Box admin in your enterprise, and Box for App Center listing.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://support.box.com/hc/en-us/community/posts/8333535118355-App-Approval",
+          "title": "App Approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "I've been waiting since July 26, 2022"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quote only gives the poster's wait start date and does not mention two approvals."
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-wait-public",
+      "title": "Wait for the listing review",
+      "why": "Box reviews the listing before it goes live.",
+      "owner": "provider",
+      "ownerWhy": "Only Box can complete the review.",
+      "time": {
+       "activeMin": [
+        0,
+        0
+       ],
+       "waitDays": [
+        7,
+        14
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step the provider does (its waiting time is shown separately). Waiting: Box gives no official review time for listing. A Box employee said App Center review typically takes 1-2 weeks, but the report is undated and old. Email integrate@box.com for a current estimate."
+      },
+      "effort": "none",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Wait for listing",
+      "actions": [
+       {
+        "do": "Wait for the Box Partner team. Box states no review time."
+       },
+       {
+        "do": "A Box employee said App Center review typically takes 1-2 weeks, but the report is undated and old. One developer who submitted in mid-July had not heard back."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Box documentation",
+        "url": "https://developer.box.com/guides/applications/integrations"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-listing-unknown",
+        "text": "One forum developer who submitted in mid-July had not heard back and asked for an ETA. Review times can be long.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.box.com/box-platform-5",
+          "title": "Box Platform API Integration & Developer Tools",
+          "retrievedAt": "2026-12-07",
+          "quote": "we submitted our app mid July for review and haven't heard back from you."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-listing-wait",
+        "text": "Box states no review time for listing. A Box employee said App Center review typically takes 1-2 weeks, but the report is undated and old.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/applications/integrations",
+          "title": "Integrations - Box Dev Docs",
+          "retrievedAt": "2026-12-07",
+          "quote": "the Box Partner team will be notified and review your request as soon as possible. For any questions, email integrate@box.com."
+         },
+         {
+          "url": "https://community.box.com/admin-forum-25/box-app-onespan-sign-ca-hasn-t-been-listed-in-box-app-market-2945",
+          "title": "Box App \"OneSpan Sign CA\" hasn't been listed in Box App Market",
+          "retrievedAt": "2026-12-07",
+          "quote": "the app review typically takes 1-2 weeks. Your app is now in the App Center"
+         }
+        ],
+        "basis": "one undated community reply from a Box employee",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ongoing",
+    "kind": "ongoing",
+    "title": "Run it in production",
+    "summary": "What keeps the app approved and working after launch.",
+    "steps": [
+     {
+      "id": "after-1",
+      "title": "Re-authorize the app after scope or access level changes",
+      "why": "Scope or access level changes do not take effect until re-authorized.",
+      "owner": "you-only",
+      "ownerWhy": "Changes need enterprise admin approval.",
+      "time": {
+       "activeMin": [
+        1,
+        4
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–3 min, Shopify 1–4 min); not measured for this provider."
+      },
+      "effort": "low",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Re-authorize",
+      "actions": [
+       {
+        "do": "Enterprise developers resubmit to their admin."
+       },
+       {
+        "do": "Admins use the ellipsis menu and choose Reauthorize."
+       },
+       {
+        "do": "Expect a wait with no stated ETA. One developer reported about two weeks of Pending Reauthorization."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-reauth",
+        "text": "When scopes or access level change, the app must be re-authorized. Enterprise developers resubmit to their admin. Admins use the ellipsis menu and Reauthorize.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "title": "Platform app approval",
+          "retrievedAt": "2026-12-07",
+          "quote": "When an application’s scopes or access level change, the application must be re-authorized for the changes to take effect."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote supports the re-authorization requirement, but not the resubmit step or the admin ellipsis and Reauthorize step."
+        }
+       },
+       {
+        "id": "s-reauth-wait",
+        "text": "Changing platform app settings needs enterprise admin approval with no stated ETA, and one developer reported about two weeks of Pending Reauthorization.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://pulse.box.com/forums/909778-help-shape-the-future-of-box/suggestions/50882390-remove-platform-app-change-approval-requirement",
+          "title": "Remove Platform App Change Approval Requirement & Improve SDK/API support",
+          "retrievedAt": "2026-12-07",
+          "quote": "There is no ETA on how long this will take: days, weeks, months?"
+         },
+         {
+          "url": "https://support.box.com/hc/en-us/community/posts/13513292896147-My-Application-is-still-pending-and-it-has-been-more-than-a-month-that-it-is-in-Review",
+          "title": "My Application is still pending and it has been more than a month that it is in Review",
+          "retrievedAt": "2026-12-07",
+          "quote": "My Application is pending for approval for more than a month."
+         }
+        ],
+        "basis": "a Box ideas forum post and a 2023 community thread",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quotes do not mention about two weeks of Pending Reauthorization; the second quote describes a wait of more than a month for approval."
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-2",
+      "title": "Refresh tokens and keep the client secret safe",
+      "why": "The flow returns an access token and a refresh token to keep users connected.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        1,
+        5
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub 2–5 min, Google 1–3 min, Notion 1–3 min, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Refresh tokens",
+      "actions": [
+       {
+        "do": "Store the refresh token and keep the client secret safe. Token lifetimes and secret rotation rules are unknown."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": []
+     }
+    ]
+   }
+  ],
+  "mcp": {
+   "server": "https://mcp.box.com",
+   "registrationEndpoint": null,
+   "scopes": [],
+   "source": "https://api.box.com/.well-known/oauth-authorization-server",
+   "checkedOn": "2026-12-07"
+  }
+ },
+ "probes": [
+  {
+   "url": "https://account.box.com/.well-known/openid-configuration",
+   "at": "2026-12-07T10:45:29.805Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://account.box.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T10:45:30.825Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://account.box.com/api/oauth2/authorize; token endpoint https://api.box.com/oauth2/token; PKCE methods: S256; grant types: authorization_code, refresh_token."
+  },
+  {
+   "url": "https://developer.box.com/.well-known/openid-configuration",
+   "at": "2026-12-07T10:45:31.945Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://developer.box.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T10:45:32.723Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://support.box.com/.well-known/openid-configuration",
+   "at": "2026-12-07T10:45:33.359Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://support.box.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T10:45:34.318Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint not listed; 60 scopes listed."
+  },
+  {
+   "url": "https://api.box.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T10:45:34.619Z",
+   "status": 200,
+   "summary": "MCP server https://mcp.box.com uses OAuth; its authorization server lists no client registration endpoint, so connecting through it needs a registered OAuth app.",
+   "mcp": {
+    "server": "https://mcp.box.com",
+    "registrationEndpoint": null,
+    "pkce": [
+     "S256"
+    ],
+    "scopes": []
+   }
+  },
+  {
+   "url": "https://account.box.com/api/oauth2/authorize?client_id=oauth-guide-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-guide-hub.vercel.app%2Fprobe-callback",
+   "at": "2026-12-07T10:45:37.002Z",
+   "status": 200,
+   "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-07T10:47:30.183Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5",
+   "compose": "claude-sonnet-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 10147,
+   "probes": 8459,
+   "research": 36231,
+   "research.gap": 24938,
+   "draft": 30369,
+   "selfcheck": 28824,
+   "compose": 22581
+  },
+  "tokens": {
+   "input": 281047,
+   "output": 34520
+  },
+  "sourcesRead": 89,
+  "partial": false
+ }
+}

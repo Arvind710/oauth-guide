@@ -3,9 +3,13 @@ import { RESOLVE_SYSTEM, resolveUser } from "./prompts/resolve";
 import { ResolveOutput } from "./types";
 
 /** P1 resolve: product, provider, docs URL, auth type, ambiguity (A15). */
-export async function resolve(model: ModelClient, query: string): Promise<{ out: ResolveOutput; result: ModelResult }> {
+export async function resolve(
+  model: ModelClient,
+  query: string,
+  key = "resolve",
+): Promise<{ out: ResolveOutput; result: ModelResult }> {
   const result = await model.call({
-    key: "resolve",
+    key,
     stage: "resolve",
     system: RESOLVE_SYSTEM,
     messages: [{ role: "user", content: resolveUser(query) }],

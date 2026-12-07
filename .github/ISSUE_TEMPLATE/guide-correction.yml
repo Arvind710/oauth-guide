@@ -1,0 +1,29 @@
+name: Guide correction
+description: A step, time, label or fact in a guide is wrong or out of date.
+labels: [guide-correction]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Guide page
+      description: The guide URL, with the step anchor if you can (e.g. /guides/gmail#step-client).
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What the guide says
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What you saw instead
+      description: The console's exact labels, the error text, or the time it took. Crop out account names, emails and any client secret.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A provider docs page, a changelog entry, or "seen in the console on YYYY-MM-DD".

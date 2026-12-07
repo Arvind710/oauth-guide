@@ -18,7 +18,12 @@ import { saveGuideVersion } from "@/lib/guides";
 import { derive } from "./derive";
 import { addUsage, emptyUsage, type ModelId, type StageName, type Usage } from "./models";
 import type { DraftGroupKey } from "./prompts/draft";
+import { docsMap } from "./docs-map";
+import { stepOf } from "./steps-feed";
+import { fillGaps, missingFacts } from "./gaps";
+import { relatedNotes } from "./related";
 import { runProbes, type ProbeFetch, type ProbeRecord } from "./probes";
+import { voices } from "./voices";
 import { research, type ResearchResult } from "./research";
 import { hostOf, resolve, slugify } from "./resolve";
 import { selfCheck } from "./selfcheck";
@@ -131,7 +136,9 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
   let chain: Promise<unknown> = Promise.resolve();
   const emit = (raw: RunEvent) => {
     const e: RunEvent =
-      raw.type === "activity" || raw.type === "run.started" ? { ...raw, at: raw.at ?? now().toISOString() } : raw;
+      raw.type === "activity" || raw.type === "run.started" || raw.type === "step"
+        ? { ...raw, at: raw.at ?? now().toISOString() }
+        : raw;
     chain = chain.then(async () => {
       try {
         await deps.store.append(keys.runEvents(req.runId), e, TTL.runEvents);
@@ -144,8 +151,21 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
   };
   const activity = (stage: string, message: string, detail?: string) =>
     emit({ type: "activity", stage, message, ...(detail ? { detail } : {}) });
-  const fail = async (stage: string, code: string, message: string, recoverable: boolean) => {
-    await emit({ type: "run.error", stage, code, message, recoverable });
+  const fail = async (
+    stage: string,
+    code: string,
+    message: string,
+    recoverable: boolean,
+    suggestions?: { label: string; query: string }[],
+  ) => {
+    await emit({
+      type: "run.error",
+      stage,
+      code,
+      message,
+      recoverable,
+      ...(suggestions?.length ? { suggestions } : {}),
+    });
     await deps.store
       .set(
         keys.runMeta(req.runId),
@@ -164,7 +184,13 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
   const model: ModelClient = {
     async call(c) {
       try {
-        const r = await deps.model.call(c);
+        const r = await deps.model.call({
+          ...c,
+          onBlock: (b) => {
+            const st = stepOf(b);
+            if (st) void emit({ type: "step", stage: c.stage, ...st });
+          },
+        });
         await record(c.key, c.stage, r.model, r.usage);
         return r;
       } catch (e) {
@@ -231,26 +257,29 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
 
   // P1: resolve
   await activity("resolve", `Identifying "${req.query}"…`);
-  let resolved: ResolveOutput;
-  let resolveResult: ModelResult;
-  try {
-    const r = await timed("resolve", resolve(model, req.query));
-    resolved = r.out;
-    resolveResult = r.result;
-  } catch (e) {
+  // One automatic retry (about $0.02): identifying a real app occasionally fails once (EC-B15).
+  let attempt = await timed("resolve", resolve(model, req.query)).catch((e: unknown) => e);
+  if (attempt instanceof Error || !(attempt as Awaited<ReturnType<typeof resolve>>).out.found) {
+    await activity("resolve", "Couldn't identify it on the first try; trying once more…");
+    const second = await timed("resolve", resolve(model, req.query, "resolve.retry")).catch((e: unknown) => e);
+    if (!(second instanceof Error)) attempt = second;
+  }
+  if (attempt instanceof Error)
     return fail(
       "resolve",
-      e instanceof ModelStopError ? e.code : "resolve_failed",
-      `Couldn't resolve "${req.query}": ${message(e)}`,
+      attempt instanceof ModelStopError ? attempt.code : "resolve_failed",
+      `Couldn't identify "${req.query}" just now: ${message(attempt)}`,
       true,
     );
-  }
+  const resolved: ResolveOutput = (attempt as Awaited<ReturnType<typeof resolve>>).out;
+  const resolveResult: ModelResult = (attempt as Awaited<ReturnType<typeof resolve>>).result;
   if (!resolved.found)
     return fail(
       "resolve",
       "not_found",
-      `Couldn't identify a developer platform for "${req.query}". Try the product name or its developer-docs URL.`,
+      `Couldn't identify a developer platform for "${req.query}". Try the product's full name or its developer-docs URL.`,
       true,
+      resolved.alternatives.slice(0, 3),
     );
 
   const baseSlug = findToolkit(resolved.slug) ?? findToolkit(resolved.product) ?? resolved.slug;
@@ -323,14 +352,51 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     hostOf(resolved.authorizeUrl ?? ""),
     ...resolved.officialDomains.map((d) => d.replace(/^https?:\/\//, "").replace(/\/.*$/, "")),
   ].filter(Boolean);
-  const researchP = timed("research", research(model, resolved, { ...req.inputs, assumedDefaults: [] })).catch(
-    (e: unknown) => (e instanceof Error ? e : new Error(String(e))),
-  );
+  // Free leads first (plan 1c, 1d): the provider's docs index and other developers' threads.
+  void emit({
+    type: "step",
+    stage: "research",
+    kind: "read",
+    text: `the docs index of ${hostOf(resolved.devDocsUrl) || "the provider's docs"}`,
+  });
+  void emit({
+    type: "step",
+    stage: "research",
+    kind: "search",
+    text: `Stack Overflow, GitHub issues and ${resolved.provider}'s forum for "${resolved.product} OAuth"`,
+  });
+  const [startPages, threads] = await Promise.all([
+    docsMap(
+      { devDocsUrl: resolved.devDocsUrl, officialDomains: resolved.officialDomains, product: resolved.product },
+      { ...(deps.probeGet ? { get: deps.probeGet } : {}) },
+    ).catch(() => []),
+    voices(
+      { product: resolved.product, officialDomains: resolved.officialDomains },
+      { ...(deps.probeGet ? { get: deps.probeGet } : {}), now: now() },
+    ).catch(() => []),
+  ]);
+  if (startPages.length || threads.length)
+    await activity(
+      "research",
+      `Found ${startPages.length} relevant pages in ${resolved.provider}'s docs index and ${threads.length} developer threads to read first.`,
+    );
+  const researchP = timed(
+    "research",
+    research(model, resolved, { ...req.inputs, assumedDefaults: [] }, { startPages, voices: threads }),
+  ).catch((e: unknown) => (e instanceof Error ? e : new Error(String(e))));
   const probesP = timed(
     "probes",
     runProbes({ hosts: probeHosts, authorizeUrl: resolved.authorizeUrl ?? undefined }, { get: deps.probeGet, now }),
   );
   const [researchOut, probes] = await Promise.all([beforeStop(researchP), probesP.catch(() => [] as ProbeRecord[])]);
+  for (const p of probes)
+    void emit({
+      type: "step",
+      stage: "research",
+      kind: "check",
+      text: `${p.url.replace(/^https?:\/\//, "").slice(0, 90)} (no credentials): ${p.summary}`.slice(0, 200),
+      url: p.url,
+    });
 
   let researchResult: ResearchResult | undefined;
   if (researchOut === TIMEOUT) {
@@ -343,6 +409,24 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
       message(researchOut),
     );
   } else researchResult = researchOut;
+
+  // P2c: what's still missing, researched once and only that (plan 1e).
+  if (researchResult) {
+    const missing = missingFacts(researchResult.notes);
+    if (missing.length) {
+      await activity(
+        "research",
+        `Still missing: ${[...new Set(missing.map((m) => m.topic))].join(", ")}. Looking for exactly those…`,
+      );
+      const gap = await beforeStop(
+        timed("research.gap", fillGaps(model, resolved, { ...req.inputs, assumedDefaults: [] }, researchResult)),
+      ).catch(() => null);
+      if (gap && gap !== TIMEOUT) {
+        researchResult = gap.result;
+        await activity("research", `Follow-up research added ${gap.added} notes.`);
+      }
+    }
+  }
 
   const notes: EvidenceNote[] = [
     ...(researchResult?.notes ?? []),
@@ -376,6 +460,12 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
       quote: composio.redirect.sources[0].quote,
     },
   ];
+  // Our own tests of a related product in the same console (plan 1f); never for library runs.
+  if (!req.library) {
+    const related = await relatedNotes(resolved).catch(() => []);
+    notes.push(...related);
+    related.forEach((n) => allowed.add(normaliseUrl(n.url)));
+  }
   if (req.library) {
     notes.push(...req.library.notes);
     req.library.notes.forEach((n) => allowed.add(normaliseUrl(n.url)));

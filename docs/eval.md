@@ -25,6 +25,7 @@
 - [9. Reporting](#9-reporting)
 - [10. Threats to validity](#10-threats-to-validity)
 - [11. After launch](#11-after-launch)
+- [12. Agent v2 evaluation](#12-agent-v2-evaluation)
 
 ---
 
@@ -320,3 +321,49 @@ These are not measured in this project. They are the metrics that would continue
 - **Supply health:** % of BYO OAuth toolkits with a guide checked in the last 90 days (`health.yml`).
 - **Correction rate** per guide version, and confident-wrong reports.
 - **Product:** guide view → auth config created → first non-developer connected account, per toolkit.
+
+---
+
+## 12. Agent v2 evaluation
+
+Added 2026-12-07 for the agent upgrade (A42: owners, measured priors, docs map, developer threads, follow-up research, related products, live feed). It keeps §4's rules (key frozen before runs, one scored run, misses reported) and adds what §4 didn't measure: how close a generated guide comes to a tested one.
+
+### 12.1 Sets
+
+| Set | Apps | Key | Used for |
+|---|---|---|---|
+| **Gold** | GitHub, Gmail, Notion, Shopify | Our tested guides (`data/lab/*.json`), already committed | How close a fresh run comes to a guide we tested by hand. Run once, after tuning. |
+| **Held-out 2** | Google Drive, Microsoft OneDrive, Confluence, Zendesk, Stripe Connect, Airtable, X (Twitter) API, QuickBooks Online | `docs/eval-results/answer-key-2.md`, from official sources, committed before any run | Accuracy on apps never run before. Run once. Drive and OneDrive also test related-product reuse (EC-Q13). |
+| **Development** | §4.1's development set | none | Tuning, at most 6 runs. |
+
+Outlook is not in held-out 2: it has an evidence pack and an earlier guide here. §4's held-out apps have been run, so they are now seen.
+
+### 12.2 Metrics
+
+| ID | Metric | How measured | Threshold | Gate? |
+|---|---|---|---|---|
+| AE-1 | Pattern correct | Judged vs. key (§4.4) | ≥ 7 / 8 | **Gate** |
+| AE-2 | Review per stage correct | Judged vs. key | ≥ 22 / 24 | Reported |
+| AE-3 | Must-mention facts covered | Judged | ≥ 80 % | **Gate** |
+| AE-4 | Confident-wrong (verdict, must-mention, step instructions) | Judged | 0 | **Gate** |
+| AE-5 | Invented numbers and URLs | Automatic + graded (LE-2, LE-6) | 0 | **Gate** |
+| AE-6 | Time to full guide | Automatic | median ≤ 180 s, max ≤ 280 s | **Gate** (median) |
+| AE-7 | Work done by the developer's agent or the page | Automatic: share of steps owned by "Your agent" plus "Done for you" | median ≥ 25 % (tested guides: 32–45 %; old runs: 11–15 %) | Reported |
+| AE-8 | Click-level detail | Automatic: console steps with a path, an Open link or an expected result | median ≥ 60 % | Reported |
+| AE-9 | Times not guessed | Automatic: steps whose time is from a source or our measured runs | median ≥ 40 % | Reported |
+| AE-10 | Cost per guide | Automatic | median ≤ $1.00 | Reported |
+| GS-1 | Tested steps covered (gold) | Automatic match, confirmed by the grader | ≥ 70 % per app | **Gate** (3 of 4 apps) |
+| GS-2 | Owner agrees on matched steps (gold) | Automatic | ≥ 70 % | Reported |
+| GS-3 | Time within range on matched steps (gold) | Automatic: overlaps the tested range or within a factor of 2 | ≥ 70 % | Reported |
+| GS-4 | Tested blockers found (gold) | Automatic match, confirmed | ≥ 50 % | Reported |
+
+Baselines from the recorded runs (old prompt, today's converter): GitHub GS-1 25 %, Gmail 52 %; AE-7 12 % and 15 %.
+
+### 12.3 Procedure
+
+1. Write `answer-key-2.md` from official pages; commit it (E2).
+2. Development runs (`pnpm eval --set dev --apps …`), at most 6, then freeze the code.
+3. `pnpm eval --set gold`, then `pnpm eval --set heldout2`: in-process, storage in memory (never production), one app at a time.
+4. Grade against the key and confirm the gold matches; write `{date}-gold.md` and `{date}-heldout2.md`.
+5. Budget: final API budget $55 (maintainer, 2026-12-07); runs stop at the ledger limit.
+

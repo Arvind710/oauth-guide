@@ -74,7 +74,10 @@ export async function beginRun(body: RunRequestBody, headers: Headers, s: Store)
 
   try {
     const { done } = await startRun({ runId, query, inputs, regenerate });
-    after(done.catch(() => undefined).finally(() => s.del(lockKey)));
+    // A callback, not the promise itself (A41): Next carries out cache clears
+    // (revalidateTag on save) requested while an after() callback runs; for a
+    // promise it only waits, and the guide's page would stay stale.
+    after(() => done.catch(() => undefined).finally(() => s.del(lockKey)));
   } catch (e) {
     await s.del(lockKey);
     if (e instanceof BudgetExceededError)

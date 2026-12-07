@@ -27,6 +27,8 @@ export interface ModelCall {
   tools?: BetaToolUnion[];
   /** Zod schema for structured output (`output_config.format`). */
   schema?: z.ZodType;
+  /** Called with each content block as the stream completes it (searches and page reads, live). */
+  onBlock?: (b: BetaContentBlock) => void;
 }
 
 export interface ModelResult {
@@ -71,10 +73,24 @@ const sum = (a: Usage, b: Usage): Usage => ({
 });
 
 /** A function that sends one request and returns the final message (streamed in production). */
-export type Send = (params: Anthropic.Beta.Messages.MessageCreateParamsNonStreaming) => Promise<BetaMessage>;
+export type Send = (
+  params: Anthropic.Beta.Messages.MessageCreateParamsNonStreaming,
+  onBlock?: (b: BetaContentBlock) => void,
+) => Promise<BetaMessage>;
 
 export function streamingSend(client = new Anthropic()): Send {
-  return (params) => client.beta.messages.stream(params).finalMessage();
+  return (params, onBlock) => {
+    const stream = client.beta.messages.stream(params);
+    if (onBlock)
+      stream.on("contentBlock", (b) => {
+        try {
+          onBlock(b);
+        } catch {
+          // the feed is best-effort; never fail a call for it
+        }
+      });
+    return stream.finalMessage();
+  };
 }
 
 /**
@@ -89,19 +105,22 @@ export async function runCall(send: Send, c: ModelCall): Promise<ModelResult> {
   let usage = emptyUsage();
 
   for (let attempt = 0; attempt <= MAX_PAUSE_CONTINUATIONS; attempt++) {
-    const response = await send({
-      model: cfg.model,
-      max_tokens: cfg.maxTokens,
-      betas: [FALLBACK_BETA],
-      fallbacks: "default",
-      system: [{ type: "text", text: c.system, cache_control: { type: "ephemeral" } }],
-      messages,
-      ...(c.tools ? { tools: c.tools } : {}),
-      output_config: {
-        effort: cfg.effort,
-        ...(format ? { format: { type: format.type, schema: format.schema } } : {}),
+    const response = await send(
+      {
+        model: cfg.model,
+        max_tokens: cfg.maxTokens,
+        betas: [FALLBACK_BETA],
+        fallbacks: "default",
+        system: [{ type: "text", text: c.system, cache_control: { type: "ephemeral" } }],
+        messages,
+        ...(c.tools ? { tools: c.tools } : {}),
+        output_config: {
+          effort: cfg.effort,
+          ...(format ? { format: { type: format.type, schema: format.schema } } : {}),
+        },
       },
-    });
+      c.onBlock,
+    );
     responses.push(response);
     usage = sum(usage, usageOf(response));
 

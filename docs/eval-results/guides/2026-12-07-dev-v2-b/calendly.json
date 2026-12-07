@@ -1,0 +1,4168 @@
+{
+ "schemaVersion": 1,
+ "slug": "calendly",
+ "version": "01M986C0N1AFZSXY7K71SKA5FC",
+ "origin": "live",
+ "resolved": {
+  "product": "Calendly",
+  "provider": "Calendly",
+  "devDomain": "developer.calendly.com",
+  "authType": "oauth2",
+  "alternatives": []
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P1",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "easy",
+     "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-testing-trigger",
+       "v-testing-review",
+       "v-testing-effort",
+       "v-testing-wait",
+       "v-testing-cost-oneoff"
+      ]
+     },
+     "trigger": {
+      "id": "v-testing-trigger",
+      "text": "You enter this stage when you create an OAuth app with the Sandbox environment type, which Calendly recommends for development.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "**App name**: use letters, numbers, hyphens, and spaces only. **Redirect URI** ... Enter exactly one URI. **Environment type**: select **Sandbox** ... or **Production**"
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "We recommend that you start with a Sandbox app for development. Create a second app for Production when you are ready to use real customer data."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-testing-review",
+      "text": "The official create-app page describes no review or approval step for a Sandbox app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "select **Production** when your app is ready for real users."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "Environment type: select Sandbox for development and testing, or Production when your app is ready for real users."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-testing-effort",
+      "text": "Open Profile menu, select Developer, then on the OAuth apps tab select Create OAuth app. Enter app name, one redirect URI and environment type, select Next, pick at least one scope, then Create. Copy the Client ID, Client secret and Webhook signing key at once, because they are not shown again. Sandbox allows https URIs and http URIs on localhost.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "In Calendly, open the **Profile menu** and select **Developer**."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "On the **OAuth apps** tab, select **Create OAuth app**."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "**App name**: use letters, numbers, hyphens, and spaces only. **Redirect URI** ... Enter exactly one URI. **Environment type**: select **Sandbox** ... or **Production**"
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select the scopes that your app needs. Select at least one scope."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Copy all three values and store them securely before you leave this screen. You cannot view the client secret or the webhook signing key again."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Sandbox | `https` URIs, and `http` URIs on `localhost`. ... Production | `https` URIs only"
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "You cannot view the client secret or the webhook signing key again. At this time, you also cannot view the client ID again in Developer tools."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-testing-wait",
+       "text": "No wait is documented, and the app is created when you select Create. Test it yourself to see how long any activation takes.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+         "title": "Creating an OAuth app | Calendly | Developer Documentation",
+         "retrievedAt": "2026-12-07",
+         "quote": "Environment type: select Sandbox for development and testing, or Production when your app is ready for real users."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-testing-cost-oneoff",
+       "text": "No one-off cost is stated in the sources. The API works on any plan, including Free.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+         "title": "Frequently Asked Questions",
+         "retrievedAt": "2026-12-07",
+         "quote": "Developers can make GET and POST requests to API endpoints on behalf of a Calendly user on any subscription plan, including the Free plan"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "easy",
+     "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-private-trigger",
+       "v-private-review",
+       "v-private-effort",
+       "v-private-wait",
+       "v-private-cost-oneoff"
+      ]
+     },
+     "trigger": {
+      "id": "v-private-trigger",
+      "text": "You likely move here when you create a Production app for your own account or organisation's real data. The docs say to choose Production when the app is ready for real users.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "We recommend that you start with a Sandbox app for development. Create a second app for Production when you are ready to use real customer data."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "select **Production** when your app is ready for real users."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-private-review",
+      "text": "The official page describes no review or approval step for Production. It does not say whether Production needs approval.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "select **Production** when your app is ready for real users."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "Environment type: select Sandbox for development and testing, or Production when your app is ready for real users."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-private-effort",
+      "text": "Create a second app with the Production environment type. Production redirect URIs must be https only. Every app must use PKCE with S256.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Sandbox | `https` URIs, and `http` URIs on `localhost`. ... Production | `https` URIs only"
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "We recommend that you start with a Sandbox app for development. Create a second app for Production when you are ready to use real customer data."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the `S256` method. If the authorization request does not include a code challenge, the request fails."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-private-wait",
+       "text": "No wait is documented for Production. Create a Production app to find out.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-private-cost-oneoff",
+       "text": "No one-off cost is stated in the sources.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "hard",
+     "difficultyReason": "Hard: review required (review assumed: not confirmed) and wait not published.",
+     "facts": {
+      "reviewRequired": "unknown",
+      "securityAssessment": "unknown",
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-public-trigger",
+       "v-public-review",
+       "v-public-effort",
+       "v-public-wait",
+       "v-public-cost-oneoff"
+      ]
+     },
+     "trigger": {
+      "id": "v-public-trigger",
+      "text": "You likely enter this stage when users outside your organisation connect to a Production app. The docs describe no extra gate for that.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "select **Production** when your app is ready for real users."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "Environment type: select Sandbox for development and testing, or Production when your app is ready for real users."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-public-review",
+      "text": "The official create-app page describes no review or approval step. Whether Production needs approval for other customers is not stated.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "select **Production** when your app is ready for real users."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "Environment type: select Sandbox for development and testing, or Production when your app is ready for real users."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-public-effort",
+      "text": "Use authorize at https://auth.calendly.com/oauth/authorize with a PKCE S256 code challenge. Exchange the code at https://auth.calendly.com/oauth/token. Access tokens last 2 hours and refresh tokens last until used. Check which scopes the user granted, because users can decline scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+        "title": "Get Authorization Code",
+        "retrievedAt": "2026-12-07",
+        "quote": "Every OAuth app must use PKCE conforming to RFC 7636, with the `S256` method. If the request does not include a `code_challenge`, it fails."
+       },
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+        "title": "Get Authorization Code",
+        "retrievedAt": "2026-12-07",
+        "quote": "https://auth.calendly.com/oauth/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=com.site.app://auth/calendly&code_challenge_method=S256&code_challenge=CODE_CHALLENGE"
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Send a POST request to [Get Access Token] at `https://auth.calendly.com/oauth/token`."
+       },
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+        "title": "Get Access Token",
+        "retrievedAt": "2026-12-07",
+        "quote": "Access Tokens expire after 2 hours. Refresh Tokens don’t expire until they are used."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "title": "Authorization Scopes",
+        "retrievedAt": "2026-12-07",
+        "quote": "Confirm that the user granted all requested scopes (users can decline scopes during install)."
+       }
+      ],
+      "basis": "Calendly OAuth API reference",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-public-wait",
+       "text": "No wait is documented. Ask Calendly developer support if scopes need approval.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-public-cost-oneoff",
+       "text": "No one-off cost is stated in the sources.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Start now: Store the client ID, client secret and webhook signing key securely at creation.",
+     "S1": "Start now: Store the client ID, client secret and webhook signing key securely at creation.",
+     "S1a": "Start now: Store the client ID, client secret and webhook signing key securely at creation.",
+     "S1b": "Start now: Store the client ID, client secret and webhook signing key securely at creation.",
+     "S2": "Start now: Store the client ID, client secret and webhook signing key securely at creation.",
+     "S3": "Start now: Store the client ID, client secret and webhook signing key securely at creation.",
+     "S4": "Start now: Store the client ID, client secret and webhook signing key securely at creation.",
+     "S5": "Start now: Store the client ID, client secret and webhook signing key securely at creation.",
+     "S6": "Start now: Store the client ID, client secret and webhook signing key securely at creation.",
+     "S7": "Start now: Store the client ID, client secret and webhook signing key securely at creation.",
+     "S8": "Connect production users.",
+     "S9": "Connect production users.",
+     "S10": "Connect production users.",
+     "S11": "Connect production users.",
+     "S12": "Maintain the app and tokens."
+    },
+    "default": "Start now: Store the client ID, client secret and webhook signing key securely at creation."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": true,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio lists Calendly under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-app-composio",
+     "text": "You do not need your own Calendly OAuth app to connect users through Composio, because Composio lists Calendly under managed OAuth.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-app-reason",
+     "text": "You need your own app if you want your own app name, client ID and secret, or webhook signing key. If you register one, add the Composio callback https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in Composio. Calendly allows exactly one redirect URI per app.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+       "title": "Creating an OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "**App name**: use letters, numbers, hyphens, and spaces only. **Redirect URI** ... Enter exactly one URI. **Environment type**: select **Sandbox** ... or **Production**"
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-app-mcp",
+     "text": "Calendly's MCP server uses OAuth with a client registration endpoint, so an MCP client can likely register itself without a pre-created app.",
+     "tag": "T-probe",
+     "sources": [
+      {
+       "url": "https://calendly.com/.well-known/oauth-authorization-server",
+       "title": "Probe of calendly.com",
+       "retrievedAt": "2026-12-07",
+       "quote": "{\"issuer\":\"https://calendly.com/\",\"authorization_endpoint\":\"https://calendly.com/oauth/authorize\",\"token_endpoint\":\"https://calendly.com/oauth/token\",\"registration_endpoint\":\"https://calendly.com/oauth/register\",\"code_challenge_methods_supported\":[\"S256\"]}"
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "users:read",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-users-read",
+      "text": "users:read is a real Calendly scope name. Its tier is not stated in the sources.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Five of the derived scope names do not exist"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "scheduled_events:read",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-events-read",
+      "text": "scheduled_events:read is a real scope name for reading booked events. Its tier is not stated in the sources.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "a single granular scope is enough — `default` does not rescue a request it appears in."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "groups:read",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-groups-read",
+      "text": "groups:read and organizations:read are the real names, and user:read, user, group, organization and organization:read do not exist. Tiers are not stated.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Five of the derived scope names do not exist"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Request only the scopes you need",
+     "tradeoff": "Narrower access, but users can decline scopes and a 403 means you must request more and have the user reauthorize.",
+     "claims": [
+      {
+       "id": "v-opt-narrow",
+       "text": "Calendly says to list only the scopes your app needs, separated by spaces. A write scope includes the matching read scope.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.calendly.com/docs/authentication/scopes",
+         "title": "Authorization Scopes",
+         "retrievedAt": "2026-12-07",
+         "quote": "List scopes separated by spaces. Only include the scopes your app needs."
+        },
+        {
+         "url": "https://developer.calendly.com/docs/authentication/scopes",
+         "title": "Authorization Scopes",
+         "retrievedAt": "2026-12-07",
+         "quote": "A **`:write`** scope implicitly includes the corresponding **`:read`** scope within the same domain."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "v-opt-403",
+       "text": "A 403 error indicating missing scopes is fixed by requesting the right scopes and having the user reauthorize.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.calendly.com/docs/authentication/scopes",
+         "title": "Authorization Scopes",
+         "retrievedAt": "2026-12-07",
+         "quote": "If you receive a 403 error indicating missing scopes:"
+        }
+       ],
+       "errorStrings": [
+        "403"
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Use the Composio managed app",
+     "tradeoff": "No registration work, but the app is Composio's and not branded as yours.",
+     "claims": [
+      {
+       "id": "v-opt-managed",
+       "text": "Composio can provide the OAuth app your users authorize, so you need not register one.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.composio.dev/toolkits/managed-auth",
+         "title": "Composio managed-auth directory",
+         "retrievedAt": "2026-12-07",
+         "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Check scope enrolment on your own app",
+     "tradeoff": "Granular scopes may be refused on apps that predate scoped permissions, in which case only an unscoped request works.",
+     "claims": [
+      {
+       "id": "v-opt-scope-enrol",
+       "text": "Reported: an app not enrolled in scoped permissions rejected granular scopes with 'The requested scope is invalid, unknown, or malformed.' Omitting scope or sending default reached the consent screen.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://github.com/ComposioHQ/composio/issues/4392",
+         "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+         "retrievedAt": "2026-12-07",
+         "quote": "The requested scope is invalid, unknown, or malformed."
+        },
+        {
+         "url": "https://github.com/ComposioHQ/composio/issues/4392",
+         "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+         "retrievedAt": "2026-12-07",
+         "quote": "a single granular scope is enough — `default` does not rescue a request it appears in."
+        },
+        {
+         "url": "https://github.com/ComposioHQ/composio/issues/4392",
+         "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+         "retrievedAt": "2026-12-07",
+         "quote": "OAuth applications predating scoped permissions keep full access and accept only the unscoped grant, while granular scopes have to be requested and approved per application."
+        }
+       ],
+       "errorStrings": [
+        "The requested scope is invalid, unknown, or malformed."
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "v-opt-scope-pending",
+       "text": "Reported: this rejection happens on Calendly's page with no callback, so the connection stays pending until it times out.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://github.com/ComposioHQ/composio/issues/4392",
+         "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+         "retrievedAt": "2026-12-07",
+         "quote": "Authorization was started but not completed within 10 minutes"
+        }
+       ],
+       "errorStrings": [
+        "Authorization was started but not completed within 10 minutes"
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-save-credentials",
+    "item": "Store the client ID, client secret and webhook signing key securely at creation",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-save-credentials-c",
+      "text": "The client secret and webhook signing key are shown once, and the client ID cannot currently be viewed again in Developer tools.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "You cannot view the client secret or the webhook signing key again. At this time, you also cannot view the client ID again in Developer tools."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-pkce",
+    "item": "Build PKCE with S256 into the authorize flow",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-pkce-c",
+      "text": "Every Calendly OAuth app must use PKCE with S256, or the authorize request fails.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+        "title": "Get Authorization Code",
+        "retrievedAt": "2026-12-07",
+        "quote": "Every OAuth app must use PKCE conforming to RFC 7636, with the `S256` method. If the request does not include a `code_challenge`, it fails."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the `S256` method. If the authorization request does not include a code challenge, the request fails."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-scope-names",
+    "item": "Check scope names against Calendly's published list",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-scope-names-c",
+      "text": "New OAuth apps get no API access until scopes are requested and approved. Invented scope names are a reported cause of rejection.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "title": "Authorization Scopes",
+        "retrievedAt": "2026-12-07",
+        "quote": "For newly created OAuth apps and new Personal Access Tokens, no API access is granted until scopes are explicitly requested and approved."
+       },
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Five of the derived scope names do not exist"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-open-developer",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Open Developer tools in Calendly",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-open-developer-menu",
+      "text": "Log in or sign up to Calendly, open the Profile menu and select Developer.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "In Calendly, open the **Profile menu** and select **Developer**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-open-developer-missing",
+      "text": "If Developer is missing from the Profile menu, the account is still being moved. Manage OAuth apps at developer.calendly.com for now.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your account is still being moved. Until then, manage OAuth apps at [developer.calendly.com](https://developer.calendly.com/login)."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-open-developer-plan",
+      "text": "The API works on any Calendly plan, including Free, except a few Enterprise-only endpoints.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "retrievedAt": "2026-12-07",
+        "quote": "Developers can make GET and POST requests to API endpoints on behalf of a Calendly user on any subscription plan, including the Free plan"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app"
+   },
+   {
+    "id": "s-create-sandbox-app",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Create a Sandbox OAuth app",
+    "owner": "agent",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-create-tab",
+      "text": "On the OAuth apps tab, select Create OAuth app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "On the **OAuth apps** tab, select **Create OAuth app**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-fields",
+      "text": "The first screen asks for App name, one Redirect URI (exactly one) and Environment type. Select Sandbox for development.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "**App name**: use letters, numbers, hyphens, and spaces only. **Redirect URI** ... Enter exactly one URI. **Environment type**: select **Sandbox** ... or **Production**"
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "We recommend that you start with a Sandbox app for development. Create a second app for Production when you are ready to use real customer data."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-name",
+      "text": "The app name accepts only letters, numbers, hyphens and spaces. Other characters may be rejected.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "App name: use letters, numbers, hyphens, and spaces only."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-redirect-rules",
+      "text": "Sandbox allows https URIs and http URIs on localhost. Production allows https URIs only.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Sandbox | `https` URIs, and `http` URIs on `localhost`. ... Production | `https` URIs only"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app"
+   },
+   {
+    "id": "s-register-composio-redirect",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Register the Composio redirect URI in Calendly",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-composio-redirect",
+      "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the Redirect URI in the Calendly console and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-legacy",
+      "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-managed",
+      "text": "Composio lists Calendly under managed OAuth, so you do not need your own app to connect users. Register your own only if you want your own branding or credentials.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-07",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-one-uri",
+      "text": "Calendly accepts exactly one redirect URI per app at creation, so the Composio callback is likely the only one that app can use.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "**App name**: use letters, numbers, hyphens, and spaces only. **Redirect URI** ... Enter exactly one URI. **Environment type**: select **Sandbox** ... or **Production**"
+       },
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app"
+   },
+   {
+    "id": "s-choose-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Select scopes and create the app",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-scopes-select",
+      "text": "Select Next, then pick the scopes your app needs. At least one scope is required. Then select Create.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select the scopes that your app needs. Select at least one scope."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "App name: use letters, numbers, hyphens, and spaces only."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-minimal",
+      "text": "List scopes separated by spaces and include only the scopes your app needs. A write scope includes the matching read scope.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "title": "Authorization Scopes",
+        "retrievedAt": "2026-12-07",
+        "quote": "List scopes separated by spaces. Only include the scopes your app needs."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "title": "Authorization Scopes",
+        "retrievedAt": "2026-12-07",
+        "quote": "A **`:write`** scope implicitly includes the corresponding **`:read`** scope within the same domain."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-new-apps",
+      "text": "New OAuth apps get no API access until scopes are requested and approved. Legacy apps keep full access.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "title": "Authorization Scopes",
+        "retrievedAt": "2026-12-07",
+        "quote": "For newly created OAuth apps and new Personal Access Tokens, no API access is granted until scopes are explicitly requested and approved."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote covers only new apps; nothing cited establishes that legacy apps keep full access, and n32 calls that a third-party reading not confirmed on the official page."
+      }
+     },
+     {
+      "id": "s-scopes-names",
+      "text": "Reported: invented scope names such as user:read, user, group, organization and organization:read do not exist. The real names include users:read, groups:read and organizations:read, so check names against Calendly's published list.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Five of the derived scope names do not exist"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app"
+   },
+   {
+    "id": "s-save-credentials",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Copy and store the credentials",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-cred-once",
+      "text": "After Create, Calendly shows Client ID, Client secret and Webhook signing key. Copy all three and store them securely before leaving the screen.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Copy all three values and store them securely before you leave this screen. You cannot view the client secret or the webhook signing key again."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "**Client ID** ... **Client secret** ... **Webhook signing key**"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-cred-noview",
+      "text": "You cannot view the client secret or the webhook signing key again. At this time you also cannot view the client ID again in Developer tools.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "You cannot view the client secret or the webhook signing key again. At this time, you also cannot view the client ID again in Developer tools."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app"
+   },
+   {
+    "id": "s-test-own-account",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Test the connection with your own account",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-test-pkce",
+      "text": "Every OAuth app must use PKCE with the S256 method. An authorization request without a code challenge fails.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+        "title": "Get Authorization Code",
+        "retrievedAt": "2026-12-07",
+        "quote": "Every OAuth app must use PKCE conforming to RFC 7636, with the `S256` method. If the request does not include a `code_challenge`, it fails."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the `S256` method. If the authorization request does not include a code challenge, the request fails."
+       },
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+        "title": "Get Authorization Code",
+        "retrievedAt": "2026-12-07",
+        "quote": "The PKCE code challenge, built from your code verifier with SHA-256. Required for every app."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-authorize",
+      "text": "Open GET https://auth.calendly.com/oauth/authorize in a browser, then click Allow on the consent screen.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+        "title": "Get Authorization Code",
+        "retrievedAt": "2026-12-07",
+        "quote": "https://auth.calendly.com/oauth/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=com.site.app://auth/calendly&code_challenge_method=S256&code_challenge=CODE_CHALLENGE"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "No source mentions an 'Allow' button on the consent screen."
+      }
+     },
+     {
+      "id": "s-test-token",
+      "text": "Exchange the code with POST https://auth.calendly.com/oauth/token using grant_type, code, redirect_uri, client_id and code_verifier. Server apps also send the client secret via HTTP Basic.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Send a POST request to [Get Access Token] at `https://auth.calendly.com/oauth/token`."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-lifetime",
+      "text": "Access tokens expire after 2 hours. Refresh tokens do not expire until they are used.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+        "title": "Get Access Token",
+        "retrievedAt": "2026-12-07",
+        "quote": "Access Tokens expire after 2 hours. Refresh Tokens don’t expire until they are used."
+       }
+      ],
+      "basis": "Calendly refresh token API reference",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-rate",
+      "text": "Only 8 oauth tokens per user can be requested within 1 minute. The token endpoint can return 400, 401 and 429.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+        "title": "Get Access Token",
+        "retrievedAt": "2026-12-07",
+        "quote": "Only 8 oauth tokens per user can be requested within a span of 1 minute"
+       }
+      ],
+      "basis": "Calendly refresh token API reference",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-scope-reject",
+      "text": "Reported November 2026: on an app not enrolled in scoped permissions, an authorize request with any granular scope was rejected with this message before the consent screen. Omitting scope or sending default reached the consent screen.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "The requested scope is invalid, unknown, or malformed."
+       },
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "a single granular scope is enough — `default` does not rescue a request it appears in."
+       },
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "OAuth applications predating scoped permissions keep full access and accept only the unscoped grant, while granular scopes have to be requested and approved per application."
+       }
+      ],
+      "errorStrings": [
+       "The requested scope is invalid, unknown, or malformed."
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-pending",
+      "text": "Reported: the rejection happens on Calendly's page and never calls back, so the connection stays pending until it times out.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Authorization was started but not completed within 10 minutes"
+       }
+      ],
+      "errorStrings": [
+       "Authorization was started but not completed within 10 minutes"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-403",
+      "text": "A 403 error means missing scopes. Request the right scopes and have the user reauthorize.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "title": "Authorization Scopes",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you receive a 403 error indicating missing scopes:"
+       }
+      ],
+      "errorStrings": [
+       "403"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-granted",
+      "text": "Users can decline scopes at install, so confirm that all requested scopes were granted.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "title": "Authorization Scopes",
+        "retrievedAt": "2026-12-07",
+        "quote": "Confirm that the user granted all requested scopes (users can decline scopes during install)."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize"
+   },
+   {
+    "id": "s-create-production-app",
+    "stage": "private",
+    "journeyState": "S7",
+    "title": "Create a separate Production app",
+    "owner": "agent",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-prod-second-app",
+      "text": "Calendly recommends creating a second app for Production when you are ready to use real customer data.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "We recommend that you start with a Sandbox app for development. Create a second app for Production when you are ready to use real customer data."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prod-env",
+      "text": "Select Production as the Environment type. The Production redirect URI must be https.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "**App name**: use letters, numbers, hyphens, and spaces only. **Redirect URI** ... Enter exactly one URI. **Environment type**: select **Sandbox** ... or **Production**"
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Sandbox | `https` URIs, and `http` URIs on `localhost`. ... Production | `https` URIs only"
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "select **Production** when your app is ready for real users."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prod-no-review",
+      "text": "The official page describes no review or approval step and does not say whether Production needs approval. Any submission process is unknown.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "select **Production** when your app is ready for real users."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "Environment type: select Sandbox for development and testing, or Production when your app is ready for real users."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-prod-org-admin",
+      "text": "Creating an organization-scope webhook subscription needs an organization admin or owner.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "retrievedAt": "2026-12-07",
+        "quote": "To create an `organization`-scope webhook subscription, the user must be an organization admin or owner."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app"
+   },
+   {
+    "id": "s-go-live",
+    "stage": "public",
+    "journeyState": "S11",
+    "title": "Connect production users",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-live-wait",
+      "text": "No review wait is documented, so the time to go live is unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     },
+     {
+      "id": "s-live-owner",
+      "text": "The token response includes the owner user URI and organization URI.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+        "title": "Get Access Token",
+        "retrievedAt": "2026-12-07",
+        "quote": "\"owner\": \"https://api.calendly.com/users/EBHAAFHDCAEQTSEZ\", \"organization\": \"https://api.calendly.com/organizations/EBHAAFHDCAEQTSEZ\""
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "s-maintain-app",
+    "stage": "after_approval",
+    "journeyState": "S12",
+    "title": "Maintain the app and tokens",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-maintain-edit",
+      "text": "You can edit the name, redirect URI, environment type or scopes later with the pencil icon, and delete the app with the trash icon.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Change the app name, redirect URI, environment type, or scopes."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app"
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Re-authorize users whose tokens were revoked",
+    "recurrence": "When a user's login email, password or login method changes",
+    "claims": [
+     {
+      "id": "s-after-revoke-auto",
+      "text": "Tokens are revoked automatically when the account's login email, password or login method changes, so those users must reconnect.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "retrievedAt": "2026-12-07",
+        "quote": "The account’s login email is changed. The account’s password is changed. The account’s login method is changed."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Revoke tokens when a user disconnects",
+    "recurrence": "On demand",
+    "claims": [
+     {
+      "id": "s-after-revoke-api",
+      "text": "OAuth tokens can be revoked with a POST to the revoke endpoint.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "retrievedAt": "2026-12-07",
+        "quote": "OAuth access tokens can be revoked by submitting a POST request to the [revoke access/refresh token] endpoint."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Refresh access tokens and store the new refresh token",
+    "recurrence": "Before each access token expires",
+    "claims": [
+     {
+      "id": "s-after-refresh",
+      "text": "Access tokens last 2 hours and refresh tokens last until used, so store the new refresh token after each refresh.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+        "title": "Get Access Token",
+        "retrievedAt": "2026-12-07",
+        "quote": "Access Tokens expire after 2 hours. Refresh Tokens don’t expire until they are used."
+       }
+      ],
+      "basis": "Calendly refresh token API reference",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote gives token lifetimes but does not say that a refresh returns a new refresh token that must be stored."
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Re-request scopes when your needs change",
+    "recurrence": "When features change",
+    "claims": [
+     {
+      "id": "s-after-scopes",
+      "text": "After adding scopes, users likely need to reauthorize to grant them.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "title": "Authorization Scopes",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you receive a 403 error indicating missing scopes:"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "s-users-consent",
+       "text": "Users are sent to a Calendly consent screen in the browser and can decline scopes at install.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+         "title": "Get Authorization Code",
+         "retrievedAt": "2026-12-07",
+         "quote": "https://auth.calendly.com/oauth/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=com.site.app://auth/calendly&code_challenge_method=S256&code_challenge=CODE_CHALLENGE"
+        },
+        {
+         "url": "https://developer.calendly.com/docs/authentication/scopes",
+         "title": "Authorization Scopes",
+         "retrievedAt": "2026-12-07",
+         "quote": "Confirm that the user granted all requested scopes (users can decline scopes during install)."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "s-users-private-unknown",
+       "text": "What users see for a Production app beyond the consent screen, such as unverified-app warnings, is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "s-users-public-reject",
+       "text": "Reported: if a scope is refused, users see an error on Calendly's page and the app is never notified.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://github.com/ComposioHQ/composio/issues/4392",
+         "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+         "retrievedAt": "2026-12-07",
+         "quote": "The requested scope is invalid, unknown, or malformed."
+        },
+        {
+         "url": "https://github.com/ComposioHQ/composio/issues/4392",
+         "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+         "retrievedAt": "2026-12-07",
+         "quote": "Authorization was started but not completed within 10 minutes"
+        }
+       ],
+       "errorStrings": [
+        "The requested scope is invalid, unknown, or malformed."
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "after_approval",
+     "claims": [
+      {
+       "id": "s-users-reconnect",
+       "text": "Users whose login email, password or login method changed must connect again.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+         "title": "Frequently Asked Questions",
+         "retrievedAt": "2026-12-07",
+         "quote": "The account’s login email is changed. The account’s password is changed. The account’s login method is changed."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "You will be sent to a Calendly page to sign in and approve access. You can decline some permissions, and the app may then not work fully. If you change your Calendly login email, password or login method later, you will need to connect again."
+  },
+  "blockers": [
+   {
+    "title": "Authorize request fails without PKCE",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-pkce-required",
+     "text": "Every Calendly OAuth app must use PKCE with the S256 method. An authorization request without a code challenge fails.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+       "title": "Get Authorization Code",
+       "retrievedAt": "2026-12-07",
+       "quote": "Every OAuth app must use PKCE conforming to RFC 7636, with the `S256` method. If the request does not include a `code_challenge`, it fails."
+      },
+      {
+       "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+       "title": "Get Authorization Code",
+       "retrievedAt": "2026-12-07",
+       "quote": "The PKCE code challenge, built from your code verifier with SHA-256. Required for every app."
+      },
+      {
+       "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+       "title": "Creating an OAuth app | Calendly | Developer Documentation",
+       "retrievedAt": "2026-12-07",
+       "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the `S256` method. If the authorization request does not include a code challenge, the request fails."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-pkce-fix",
+      "text": "Add code_challenge_method=S256 and a code_challenge built from your code verifier with SHA-256 to the authorize URL. Send the code_verifier when you exchange the code at the token endpoint.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+        "title": "Get Authorization Code",
+        "retrievedAt": "2026-12-07",
+        "quote": "https://auth.calendly.com/oauth/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=com.site.app://auth/calendly&code_challenge_method=S256&code_challenge=CODE_CHALLENGE"
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Send a POST request to [Get Access Token] at `https://auth.calendly.com/oauth/token`."
+       },
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+        "title": "Get Authorization Code",
+        "retrievedAt": "2026-12-07",
+        "quote": "The PKCE code challenge, built from your code verifier with SHA-256. Required for every app."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Scope rejected on authorize page",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-scope-invalid",
+     "text": "Calendly can reject an authorize request that includes granular scopes with 'The requested scope is invalid, unknown, or malformed.' This was reported in November 2026 on an app not enrolled in scoped permissions. It happened before any consent screen appeared. A single granular scope such as users:read was refused, and adding default did not help.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://github.com/ComposioHQ/composio/issues/4392",
+       "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "The requested scope is invalid, unknown, or malformed."
+      },
+      {
+       "url": "https://github.com/ComposioHQ/composio/issues/4392",
+       "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "a single granular scope is enough — `default` does not rescue a request it appears in."
+      }
+     ],
+     "errorStrings": [
+      "The requested scope is invalid, unknown, or malformed."
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-scope-names",
+      "text": "Check scope names against Calendly's published list. Reported invented names that do not exist are user:read, user, group, organization and organization:read. The real names are users:read, groups:read and organizations:read.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Five of the derived scope names do not exist"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-scope-legacy",
+      "text": "For an app that predates scoped permissions, the reporter says only the unscoped grant works (omit scope or send default). This is a third-party reading and is not confirmed by the official page.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "a single granular scope is enough — `default` does not rescue a request it appears in."
+       },
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "OAuth applications predating scoped permissions keep full access and accept only the unscoped grant, while granular scopes have to be requested and approved per application."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-scope-new-app",
+      "text": "Official docs say a newly created OAuth app gets no API access until scopes are explicitly requested and approved. Select at least one scope when you create the app, and request only the scopes you need, separated by spaces.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select the scopes that your app needs. Select at least one scope."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "title": "Authorization Scopes",
+        "retrievedAt": "2026-12-07",
+        "quote": "List scopes separated by spaces. Only include the scopes your app needs."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "title": "Authorization Scopes",
+        "retrievedAt": "2026-12-07",
+        "quote": "For newly created OAuth apps and new Personal Access Tokens, no API access is granted until scopes are explicitly requested and approved."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Connection stays pending after Calendly rejects the request",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-pending-timeout",
+     "text": "The rejection happens on Calendly's page and never calls back to the integrator. The connection stays pending until it times out, so it looks like the user walked away. The timeout message reported was 'Authorization was started but not completed within 10 minutes'.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://github.com/ComposioHQ/composio/issues/4392",
+       "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "Authorization was started but not completed within 10 minutes"
+      }
+     ],
+     "basis": "one GitHub issue report from November 2026",
+     "errorStrings": [
+      "Authorization was started but not completed within 10 minutes"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-pending-fix",
+      "text": "Open the authorize URL yourself in a browser. If Calendly shows a scope error, fix the scope parameter and start a new connection.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+        "title": "Get Authorization Code",
+        "retrievedAt": "2026-12-07",
+        "quote": "https://auth.calendly.com/oauth/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=com.site.app://auth/calendly&code_challenge_method=S256&code_challenge=CODE_CHALLENGE"
+       },
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "The requested scope is invalid, unknown, or malformed."
+       },
+       {
+        "url": "https://github.com/ComposioHQ/composio/issues/4392",
+        "title": "[Bug]: Calendly auth configs are unconnectable — derived scopes are refused by the bundled Calendly OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Authorization was started but not completed within 10 minutes"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Lost client ID or secret",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-creds-once",
+     "text": "Calendly shows the Client ID, Client secret and Webhook signing key once, after Create. You cannot view the client secret or webhook signing key again. At this time you also cannot view the client ID again in Developer tools.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+       "title": "Creating an OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "Copy all three values and store them securely before you leave this screen. You cannot view the client secret or the webhook signing key again."
+      },
+      {
+       "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+       "title": "Creating an OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "**Client ID** ... **Client secret** ... **Webhook signing key**"
+      },
+      {
+       "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+       "title": "Creating an OAuth app | Calendly | Developer Documentation",
+       "retrievedAt": "2026-12-07",
+       "quote": "You cannot view the client secret or the webhook signing key again. At this time, you also cannot view the client ID again in Developer tools."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-creds-copy",
+      "text": "Copy all three values and store them securely before leaving the screen. If you lost them, the docs do not describe a way to view them again. Likely you need to create a new OAuth app.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Copy all three values and store them securely before you leave this screen. You cannot view the client secret or the webhook signing key again."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Change the app name, redirect URI, environment type, or scopes."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "You cannot view the client secret or the webhook signing key again. At this time, you also cannot view the client ID again in Developer tools."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Redirect URI or app name rejected at creation",
+    "journeyState": "S4",
+    "cause": {
+     "id": "b-redirect-rules",
+     "text": "The create form takes exactly one redirect URI. Sandbox allows https URIs and http URIs on localhost. Production allows https URIs only. The app name may use only letters, numbers, hyphens and spaces.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+       "title": "Creating an OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "**App name**: use letters, numbers, hyphens, and spaces only. **Redirect URI** ... Enter exactly one URI. **Environment type**: select **Sandbox** ... or **Production**"
+      },
+      {
+       "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+       "title": "Creating an OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "Sandbox | `https` URIs, and `http` URIs on `localhost`. ... Production | `https` URIs only"
+      },
+      {
+       "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+       "title": "Creating an OAuth app | Calendly | Developer Documentation",
+       "retrievedAt": "2026-12-07",
+       "quote": "App name: use letters, numbers, hyphens, and spaces only."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-redirect-fix",
+      "text": "Use an https redirect URI for Production. Use only letters, numbers, hyphens and spaces in the app name. You can later edit the name, redirect URI, environment type or scopes with the pencil icon.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Sandbox | `https` URIs, and `http` URIs on `localhost`. ... Production | `https` URIs only"
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Change the app name, redirect URI, environment type, or scopes."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+        "title": "Creating an OAuth app | Calendly | Developer Documentation",
+        "retrievedAt": "2026-12-07",
+        "quote": "App name: use letters, numbers, hyphens, and spaces only."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "403 for missing scopes at API call",
+    "journeyState": "S10",
+    "cause": {
+     "id": "b-403-scopes",
+     "text": "A 403 error indicating missing scopes means the token lacks a scope the endpoint needs. Users can also decline scopes at install.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.calendly.com/docs/authentication/scopes",
+       "title": "Authorization Scopes",
+       "retrievedAt": "2026-12-07",
+       "quote": "Confirm that the user granted all requested scopes (users can decline scopes during install)."
+      },
+      {
+       "url": "https://developer.calendly.com/docs/authentication/scopes",
+       "title": "Authorization Scopes",
+       "retrievedAt": "2026-12-07",
+       "quote": "If you receive a 403 error indicating missing scopes:"
+      }
+     ],
+     "errorStrings": [
+      "403"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-403-fix",
+      "text": "Request the right scopes and have the user reauthorize. Check which scopes were granted after install. A write scope includes the matching read scope.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "title": "Authorization Scopes",
+        "retrievedAt": "2026-12-07",
+        "quote": "A **`:write`** scope implicitly includes the corresponding **`:read`** scope within the same domain."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "title": "Authorization Scopes",
+        "retrievedAt": "2026-12-07",
+        "quote": "Confirm that the user granted all requested scopes (users can decline scopes during install)."
+       },
+       {
+        "url": "https://developer.calendly.com/docs/authentication/scopes",
+        "title": "Authorization Scopes",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you receive a 403 error indicating missing scopes:"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Token requests rate limited",
+    "journeyState": "S9",
+    "cause": {
+     "id": "b-token-rate",
+     "text": "Calendly allows only 8 OAuth tokens per user to be requested within 1 minute. The token endpoint can return 400, 401 and 429.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+       "title": "Get Access Token",
+       "retrievedAt": "2026-12-07",
+       "quote": "Only 8 oauth tokens per user can be requested within a span of 1 minute"
+      }
+     ],
+     "basis": "Calendly refresh token endpoint docs",
+     "errorStrings": [
+      "400",
+      "401",
+      "429"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-token-rate-fix",
+      "text": "Likely, slow down token requests for that user and retry after a pause. Reuse the access token for its 2-hour life instead of refreshing on every call.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+        "title": "Get Access Token",
+        "retrievedAt": "2026-12-07",
+        "quote": "Access Tokens expire after 2 hours. Refresh Tokens don’t expire until they are used."
+       },
+       {
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+        "title": "Get Access Token",
+        "retrievedAt": "2026-12-07",
+        "quote": "Only 8 oauth tokens per user can be requested within a span of 1 minute"
+       }
+      ],
+      "basis": "Calendly docs: access tokens expire after 2 hours",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Tokens revoked after account change",
+    "journeyState": "S11",
+    "cause": {
+     "id": "b-token-revoked",
+     "text": "Tokens are revoked automatically when the account's login email, password or login method changes.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+       "title": "Frequently Asked Questions",
+       "retrievedAt": "2026-12-07",
+       "quote": "The account’s login email is changed. The account’s password is changed. The account’s login method is changed."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-token-revoked-fix",
+      "text": "Likely, ask the user to connect again to get new tokens.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+        "title": "Frequently Asked Questions",
+        "retrievedAt": "2026-12-07",
+        "quote": "The account’s login email is changed. The account’s password is changed. The account’s login method is changed."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-webhook",
+     "text": "To create an organization-scope webhook subscription, the user must be an organization admin or owner.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+       "title": "Frequently Asked Questions",
+       "retrievedAt": "2026-12-07",
+       "quote": "To create an `organization`-scope webhook subscription, the user must be an organization admin or owner."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-admin-none",
+     "text": "The official notes describe no tenant consent or admin allow-listing step for connecting an app with user-level access.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+       "title": "Creating an OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "select **Production** when your app is ready for real users."
+      },
+      {
+       "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+       "title": "Creating an OAuth app | Calendly | Developer Documentation",
+       "retrievedAt": "2026-12-07",
+       "quote": "Environment type: select Sandbox for development and testing, or Production when your app is ready for real users."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "note": "Only needed if the app creates organization-scope webhook subscriptions: the person who connects must be a Calendly organization admin or owner. Otherwise no administrator approval is documented."
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "Composio lists Calendly under managed OAuth. Composio can provide the OAuth app, so you do not need to register your own or supply a client ID and secret. Composio managed app status for this toolkit is true as of the 2026-12-05 snapshot.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote does not state a managed-app status value or a 2026-12-05 snapshot date."
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "If you use your own app, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in Calendly and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-legacy",
+     "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-one-uri",
+     "text": "Calendly accepts exactly one redirect URI per app, so a Composio-callback app cannot also list your own redirect URI.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+       "title": "Creating an OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "**App name**: use letters, numbers, hyphens, and spaces only. **Redirect URI** ... Enter exactly one URI. **Environment type**: select **Sandbox** ... or **Production**"
+      },
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote only says the create form takes exactly one URI; it does not establish a permanent one-URI-per-app limit, and the inference is stated as certain rather than likely."
+     }
+    },
+    {
+     "id": "b-composio-creds",
+     "text": "Put the Calendly Client ID and Client secret into your Composio auth config for Calendly. Likely you copy them from the one-time screen after Create. The exact field labels are not in the notes.",
+     "tag": "I",
+     "sources": [
+      {
+       "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+       "title": "Creating an OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "Copy all three values and store them securely before you leave this screen. You cannot view the client secret or the webhook signing key again."
+      },
+      {
+       "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+       "title": "Creating an OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "**Client ID** ... **Client secret** ... **Webhook signing key**"
+      },
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [
+    {
+     "topic": "Which scopes a legacy app accepts: official docs say legacy apps keep full access, while a third-party report says granular scopes are refused on a non-enrolled app",
+     "claims": [
+      "b-scope-legacy",
+      "b-scope-new-app"
+     ]
+    }
+   ],
+   "corrections": [],
+   "unknowns": [
+    {
+     "topic": "Whether Production apps need Calendly approval and how long it takes",
+     "howToFindOut": "The official page documents no review step. Create a Production app in Developer tools and test with a non-owner account, or ask Calendly developer support."
+    },
+    {
+     "topic": "How scopes are requested and approved for a new app, and how long approval takes",
+     "howToFindOut": "Read https://developer.calendly.com/docs/authentication/scopes and try the scopes screen when creating an app. Contact Calendly developer support."
+    },
+    {
+     "topic": "Whether the Developer menu entry is present for every account",
+     "howToFindOut": "Check the Profile menu. If Developer is missing, sign in at developer.calendly.com."
+    },
+    {
+     "topic": "Whether a lost client ID or secret can be regenerated",
+     "howToFindOut": "Check the app's pencil (edit) screen in Developer tools or ask Calendly support."
+    },
+    {
+     "topic": "Which discovery document applies to custom OAuth apps",
+     "howToFindOut": "Test the authorize and token endpoints from the official docs (auth.calendly.com) against your app."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "tokens",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "admin_gate",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "consent_screen",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "cost",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "errors",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "timeline": {
+  "schemaVersion": "lab-2",
+  "slug": "calendly",
+  "product": "Calendly",
+  "provider": "Calendly",
+  "lastReviewed": "2026-12-07",
+  "headline": "Let your users connect their Calendly to your app",
+  "tagline": "A Calendly OAuth app with PKCE that lets your users connect their accounts, tested in Sandbox and ready for Production.",
+  "intro": "This guide was researched from Calendly's docs and developer reports and checked claim by claim, but not tested by hand. Answer the questions and it keeps only the steps you need.",
+  "prerequisites": [
+   {
+    "id": "account",
+    "need": "A Calendly account that can register apps",
+    "why": "You register the OAuth app with it.",
+    "stepId": "s-open-developer"
+   }
+  ],
+  "testedHandsOn": false,
+  "problemsSorted": true,
+  "questions": [
+   {
+    "id": "audience",
+    "label": "Who will connect?",
+    "kind": "single",
+    "options": [
+     {
+      "value": "testing",
+      "label": "Just me and a few testers"
+     },
+     {
+      "value": "private",
+      "label": "People in my own organisation"
+     },
+     {
+      "value": "public",
+      "label": "Anyone (a public launch)"
+     }
+    ],
+    "default": [
+     "public"
+    ]
+   },
+   {
+    "id": "scopes",
+    "label": "What does your agent need to do with Calendly?",
+    "hint": "Each choice is an OAuth scope your app asks for. Pick the fewest you need: broader scopes can mean a stricter review.",
+    "kind": "multi",
+    "options": [
+     {
+      "value": "default",
+      "label": "The access this guide describes"
+     }
+    ],
+    "default": [
+     "default"
+    ]
+   }
+  ],
+  "scopeQuestion": "scopes",
+  "invalid": [],
+  "launch": {
+   "noneWhen": {
+    "audience": [
+     "testing"
+    ]
+   },
+   "none": {
+    "value": "Nothing to launch",
+    "note": "you and your testers can connect once the app works"
+   },
+   "as": {
+    "question": "audience",
+    "labels": {
+     "testing": "to your testers",
+     "private": "to your organisation",
+     "public": "publicly"
+    }
+   }
+  },
+  "fields": [
+   {
+    "id": "appName",
+    "label": "App name",
+    "default": "Acme Agent",
+    "wide": false
+   },
+   {
+    "id": "redirectUri",
+    "label": "Redirect URI",
+    "default": "http://localhost:8787/oauth/callback",
+    "wide": true
+   }
+  ],
+  "oauth": {
+   "authorize": "https://auth.calendly.com/oauth/authorize",
+   "token": "https://auth.calendly.com/oauth/token",
+   "envPrefix": "CALENDLY",
+   "filename": "calendly-oauth",
+   "scopePrefix": "",
+   "scopeSeparator": " ",
+   "scopeParam": false,
+   "scopeNote": "",
+   "pkce": true,
+   "clientAuth": "basic",
+   "tokenFormat": "form",
+   "tokenAcceptJson": true,
+   "grantedScope": false,
+   "refresh": true,
+   "expiresIn": false,
+   "accessTokenLife": "the time the token response states",
+   "redirectLabel": "the redirect URI registered with your app",
+   "errorsWith200": false,
+   "authParams": [],
+   "tokenParams": {},
+   "callbackHmac": false,
+   "callbackShop": false
+  },
+  "drafts": [
+   {
+    "key": "admin-note",
+    "title": "Note for your customer's admin",
+    "use": "Send it to the admin who has to approve or allow the app.",
+    "lang": "text",
+    "body": "Only needed if the app creates organization-scope webhook subscriptions: the person who connects must be a Calendly organization admin or owner. Otherwise no administrator approval is documented."
+   }
+  ],
+  "phases": [
+   {
+    "id": "start-now",
+    "kind": "parallel",
+    "title": "Start these now",
+    "summary": "They take calendar time, so start them alongside the setup.",
+    "steps": [
+     {
+      "id": "v-start-save-credentials",
+      "title": "Store the client ID, client secret and webhook signing key securely at creation",
+      "why": "Calendly shows the secrets only once, so you need a safe place ready.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        1,
+        5
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub 2–5 min, Google 1–3 min, Notion 1–3 min, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Plan credential storage",
+      "actions": [
+       {
+        "do": "Prepare secure storage for the client ID, client secret and webhook signing key before you create the app."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-save-credentials-c",
+        "text": "The client secret and webhook signing key are shown once, and the client ID cannot currently be viewed again in Developer tools.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app | Calendly | Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "You cannot view the client secret or the webhook signing key again. At this time, you also cannot view the client ID again in Developer tools."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "v-start-pkce",
+      "title": "Build PKCE with S256 into the authorize flow",
+      "why": "Calendly rejects authorize requests that lack PKCE.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        1,
+        4
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–3 min, Shopify 1–4 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Build PKCE",
+      "actions": [
+       {
+        "do": "Add PKCE with S256 to your authorize flow."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-pkce-c",
+        "text": "Every Calendly OAuth app must use PKCE with S256, or the authorize request fails.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+          "title": "Get Authorization Code",
+          "retrievedAt": "2026-12-07",
+          "quote": "Every OAuth app must use PKCE conforming to RFC 7636, with the `S256` method. If the request does not include a `code_challenge`, it fails."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app | Calendly | Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the `S256` method. If the authorization request does not include a code challenge, the request fails."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "setup",
+    "kind": "core",
+    "title": "Set up the app and connect your first account",
+    "summary": "Register the OAuth app with Calendly and get a first working connection.",
+    "steps": [
+     {
+      "id": "s-open-developer",
+      "title": "Open Developer tools in Calendly",
+      "why": "The Developer area is where OAuth apps are managed.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        2,
+        5
+       ],
+       "basis": "Estimate, not measured: Logging in and opening a menu. The API works on any plan, including Free."
+      },
+      "effort": "low",
+      "short": "Open Developer tools",
+      "actions": [
+       {
+        "do": "Log in or sign up to Calendly, open the Profile menu and select Developer.",
+        "where": "Profile menu › Developer"
+       },
+       {
+        "do": "If Developer is missing, manage OAuth apps at developer.calendly.com for now."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Calendly documentation",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-open-developer-menu",
+        "text": "Log in or sign up to Calendly, open the Profile menu and select Developer.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "In Calendly, open the **Profile menu** and select **Developer**."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-open-developer-missing",
+        "text": "If Developer is missing from the Profile menu, the account is still being moved. Manage OAuth apps at developer.calendly.com for now.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your account is still being moved. Until then, manage OAuth apps at [developer.calendly.com](https://developer.calendly.com/login)."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-open-developer-plan",
+        "text": "The API works on any Calendly plan, including Free, except a few Enterprise-only endpoints.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+          "title": "Frequently Asked Questions",
+          "retrievedAt": "2026-12-07",
+          "quote": "Developers can make GET and POST requests to API endpoints on behalf of a Calendly user on any subscription plan, including the Free plan"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-create-sandbox-app",
+      "title": "Create a Sandbox OAuth app",
+      "why": "A Sandbox app lets you develop without real customer data.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–2 min, Notion under a minute, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Create Sandbox app",
+      "actions": [
+       {
+        "do": "On the OAuth apps tab, select \"Create OAuth app\"."
+       },
+       {
+        "do": "Enter App name, exactly one Redirect URI and Environment type. Select Sandbox."
+       },
+       {
+        "do": "Use only letters, numbers, hyphens and spaces in the app name. Use https, or http on localhost, for the redirect URI."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "agentTask": "Create a Sandbox OAuth app.\n\n1. On the OAuth apps tab, select \"Create OAuth app\".\n2. Enter App name, exactly one Redirect URI and Environment type. Select Sandbox.\n3. Use only letters, numbers, hyphens and spaces in the app name. Use https, or http on localhost, for the redirect URI.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Calendly documentation",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-create-tab",
+        "text": "On the OAuth apps tab, select Create OAuth app.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "On the **OAuth apps** tab, select **Create OAuth app**."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-create-fields",
+        "text": "The first screen asks for App name, one Redirect URI (exactly one) and Environment type. Select Sandbox for development.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "**App name**: use letters, numbers, hyphens, and spaces only. **Redirect URI** ... Enter exactly one URI. **Environment type**: select **Sandbox** ... or **Production**"
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "We recommend that you start with a Sandbox app for development. Create a second app for Production when you are ready to use real customer data."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-create-name",
+        "text": "The app name accepts only letters, numbers, hyphens and spaces. Other characters may be rejected.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app | Calendly | Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "App name: use letters, numbers, hyphens, and spaces only."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-create-redirect-rules",
+        "text": "Sandbox allows https URIs and http URIs on localhost. Production allows https URIs only.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Sandbox | `https` URIs, and `http` URIs on `localhost`. ... Production | `https` URIs only"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-choose-scopes",
+      "title": "Select scopes and create the app",
+      "why": "New apps get no API access until scopes are requested and approved.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–2 min, Notion under a minute, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Pick scopes",
+      "actions": [
+       {
+        "do": "Select Next, then pick the scopes your app needs. At least one is required."
+       },
+       {
+        "do": "Select Create."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Lost client ID or secret",
+        "fix": "Copy all three values and store them securely before leaving the screen. If you lost them, the docs do not describe a way to view them again. Likely you need to create a new OAuth app.",
+        "claimIds": [
+         "b-creds-once",
+         "b-creds-copy"
+        ],
+        "blocker": false
+       }
+      ],
+      "agentTask": "Select scopes and create the app.\n\n1. Select Next, then pick the scopes your app needs. At least one is required.\n2. Select Create.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Calendly documentation",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-scopes-select",
+        "text": "Select Next, then pick the scopes your app needs. At least one scope is required. Then select Create.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Select the scopes that your app needs. Select at least one scope."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app | Calendly | Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "App name: use letters, numbers, hyphens, and spaces only."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scopes-minimal",
+        "text": "List scopes separated by spaces and include only the scopes your app needs. A write scope includes the matching read scope.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/scopes",
+          "title": "Authorization Scopes",
+          "retrievedAt": "2026-12-07",
+          "quote": "List scopes separated by spaces. Only include the scopes your app needs."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/scopes",
+          "title": "Authorization Scopes",
+          "retrievedAt": "2026-12-07",
+          "quote": "A **`:write`** scope implicitly includes the corresponding **`:read`** scope within the same domain."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scopes-new-apps",
+        "text": "New OAuth apps get no API access until scopes are requested and approved. Legacy apps keep full access.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/scopes",
+          "title": "Authorization Scopes",
+          "retrievedAt": "2026-12-07",
+          "quote": "For newly created OAuth apps and new Personal Access Tokens, no API access is granted until scopes are explicitly requested and approved."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quote covers only new apps; nothing cited establishes that legacy apps keep full access, and n32 calls that a third-party reading not confirmed on the official page."
+        }
+       },
+       {
+        "id": "b-creds-once",
+        "text": "Calendly shows the Client ID, Client secret and Webhook signing key once, after Create. You cannot view the client secret or webhook signing key again. At this time you also cannot view the client ID again in Developer tools.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Copy all three values and store them securely before you leave this screen. You cannot view the client secret or the webhook signing key again."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "**Client ID** ... **Client secret** ... **Webhook signing key**"
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app | Calendly | Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "You cannot view the client secret or the webhook signing key again. At this time, you also cannot view the client ID again in Developer tools."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-creds-copy",
+        "text": "Copy all three values and store them securely before leaving the screen. If you lost them, the docs do not describe a way to view them again. Likely you need to create a new OAuth app.",
+        "tag": "I",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Copy all three values and store them securely before you leave this screen. You cannot view the client secret or the webhook signing key again."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Change the app name, redirect URI, environment type, or scopes."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app | Calendly | Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "You cannot view the client secret or the webhook signing key again. At this time, you also cannot view the client ID again in Developer tools."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-save-credentials",
+      "title": "Copy and store the credentials",
+      "why": "The values are shown only once.",
+      "owner": "you-only",
+      "ownerWhy": "Only you can store them in your own secret store.",
+      "time": {
+       "activeMin": [
+        2,
+        5
+       ],
+       "basis": "Estimate, not measured: Copying three values into a secret store."
+      },
+      "effort": "low",
+      "short": "Save credentials",
+      "actions": [
+       {
+        "do": "Copy the Client ID, Client secret and Webhook signing key and store them securely before leaving the screen.",
+        "expect": "Calendly shows Client ID, Client secret and Webhook signing key."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Calendly documentation",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-cred-once",
+        "text": "After Create, Calendly shows Client ID, Client secret and Webhook signing key. Copy all three and store them securely before leaving the screen.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Copy all three values and store them securely before you leave this screen. You cannot view the client secret or the webhook signing key again."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "**Client ID** ... **Client secret** ... **Webhook signing key**"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-cred-noview",
+        "text": "You cannot view the client secret or the webhook signing key again. At this time you also cannot view the client ID again in Developer tools.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app | Calendly | Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "You cannot view the client secret or the webhook signing key again. At this time, you also cannot view the client ID again in Developer tools."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "get-code",
+      "title": "Get the OAuth code for your stack",
+      "why": "Open GET https://auth.",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        5,
+        10
+       ],
+       "basis": "Estimate, as in our tested guides: copy the code and set two environment variables."
+      },
+      "effort": "low",
+      "short": "Get the OAuth code for your stack",
+      "actions": [
+       {
+        "do": "Pick your stack below and copy the code. It reads the client ID and secret from your environment, sends the user to the consent screen, exchanges the code for tokens and makes a first API call."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [
+       "code"
+      ],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-test-authorize",
+        "text": "Open GET https://auth.calendly.com/oauth/authorize in a browser, then click Allow on the consent screen.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+          "title": "Get Authorization Code",
+          "retrievedAt": "2026-12-07",
+          "quote": "https://auth.calendly.com/oauth/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=com.site.app://auth/calendly&code_challenge_method=S256&code_challenge=CODE_CHALLENGE"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "No source mentions an 'Allow' button on the consent screen."
+        }
+       },
+       {
+        "id": "s-test-token",
+        "text": "Exchange the code with POST https://auth.calendly.com/oauth/token using grant_type, code, redirect_uri, client_id and code_verifier. Server apps also send the client secret via HTTP Basic.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Send a POST request to [Get Access Token] at `https://auth.calendly.com/oauth/token`."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-pkce",
+        "text": "Every OAuth app must use PKCE with the S256 method. An authorization request without a code challenge fails.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+          "title": "Get Authorization Code",
+          "retrievedAt": "2026-12-07",
+          "quote": "Every OAuth app must use PKCE conforming to RFC 7636, with the `S256` method. If the request does not include a `code_challenge`, it fails."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app | Calendly | Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the `S256` method. If the authorization request does not include a code challenge, the request fails."
+         },
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+          "title": "Get Authorization Code",
+          "retrievedAt": "2026-12-07",
+          "quote": "The PKCE code challenge, built from your code verifier with SHA-256. Required for every app."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-lifetime",
+        "text": "Access tokens expire after 2 hours. Refresh tokens do not expire until they are used.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+          "title": "Get Access Token",
+          "retrievedAt": "2026-12-07",
+          "quote": "Access Tokens expire after 2 hours. Refresh Tokens don’t expire until they are used."
+         }
+        ],
+        "basis": "Calendly refresh token API reference",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-test-own-account",
+      "title": "Test the connection with your own account",
+      "why": "Proves the flow and token exchange work before real users.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        20,
+        60
+       ],
+       "basis": "Estimate, not measured: Depends on your code. Access tokens last 2 hours. Only 8 tokens per user per minute."
+      },
+      "effort": "medium",
+      "short": "Test own account",
+      "actions": [
+       {
+        "do": "Open GET https://auth.calendly.com/oauth/authorize in a browser with a PKCE S256 code challenge."
+       },
+       {
+        "do": "Click \"Allow\" on the consent screen."
+       },
+       {
+        "do": "Exchange the code with POST https://auth.calendly.com/oauth/token using grant_type, code, redirect_uri, client_id and code_verifier. Server apps also send the client secret via HTTP Basic."
+       },
+       {
+        "do": "Confirm that all requested scopes were granted. A 403 means missing scopes, so reauthorize."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Authorize request fails without PKCE",
+        "fix": "Add code_challenge_method=S256 and a code_challenge built from your code verifier with SHA-256 to the authorize URL. Send the code_verifier when you exchange the code at the token endpoint.",
+        "claimIds": [
+         "b-pkce-required",
+         "b-pkce-fix"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "Redirect URI or app name rejected at creation",
+        "fix": "Use an https redirect URI for Production. Use only letters, numbers, hyphens and spaces in the app name. You can later edit the name, redirect URI, environment type or scopes with the pencil icon.",
+        "claimIds": [
+         "b-redirect-rules",
+         "b-redirect-fix"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "403 for missing scopes at API call",
+        "error": "403",
+        "fix": "Request the right scopes and have the user reauthorize. Check which scopes were granted after install. A write scope includes the matching read scope.",
+        "claimIds": [
+         "b-403-scopes",
+         "b-403-fix"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "Token requests rate limited",
+        "error": "400",
+        "fix": "Likely, slow down token requests for that user and retry after a pause. Reuse the access token for its 2-hour life instead of refreshing on every call.",
+        "claimIds": [
+         "b-token-rate",
+         "b-token-rate-fix"
+        ],
+        "blocker": true
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Calendly documentation",
+        "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-test-rate",
+        "text": "Only 8 oauth tokens per user can be requested within 1 minute. The token endpoint can return 400, 401 and 429.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+          "title": "Get Access Token",
+          "retrievedAt": "2026-12-07",
+          "quote": "Only 8 oauth tokens per user can be requested within a span of 1 minute"
+         }
+        ],
+        "basis": "Calendly refresh token API reference",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-403",
+        "text": "A 403 error means missing scopes. Request the right scopes and have the user reauthorize.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/scopes",
+          "title": "Authorization Scopes",
+          "retrievedAt": "2026-12-07",
+          "quote": "If you receive a 403 error indicating missing scopes:"
+         }
+        ],
+        "errorStrings": [
+         "403"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-granted",
+        "text": "Users can decline scopes at install, so confirm that all requested scopes were granted.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/scopes",
+          "title": "Authorization Scopes",
+          "retrievedAt": "2026-12-07",
+          "quote": "Confirm that the user granted all requested scopes (users can decline scopes during install)."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-pkce-required",
+        "text": "Every Calendly OAuth app must use PKCE with the S256 method. An authorization request without a code challenge fails.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+          "title": "Get Authorization Code",
+          "retrievedAt": "2026-12-07",
+          "quote": "Every OAuth app must use PKCE conforming to RFC 7636, with the `S256` method. If the request does not include a `code_challenge`, it fails."
+         },
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+          "title": "Get Authorization Code",
+          "retrievedAt": "2026-12-07",
+          "quote": "The PKCE code challenge, built from your code verifier with SHA-256. Required for every app."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app | Calendly | Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the `S256` method. If the authorization request does not include a code challenge, the request fails."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-pkce-fix",
+        "text": "Add code_challenge_method=S256 and a code_challenge built from your code verifier with SHA-256 to the authorize URL. Send the code_verifier when you exchange the code at the token endpoint.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+          "title": "Get Authorization Code",
+          "retrievedAt": "2026-12-07",
+          "quote": "https://auth.calendly.com/oauth/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=com.site.app://auth/calendly&code_challenge_method=S256&code_challenge=CODE_CHALLENGE"
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Send a POST request to [Get Access Token] at `https://auth.calendly.com/oauth/token`."
+         },
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+          "title": "Get Authorization Code",
+          "retrievedAt": "2026-12-07",
+          "quote": "The PKCE code challenge, built from your code verifier with SHA-256. Required for every app."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-redirect-rules",
+        "text": "The create form takes exactly one redirect URI. Sandbox allows https URIs and http URIs on localhost. Production allows https URIs only. The app name may use only letters, numbers, hyphens and spaces.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "**App name**: use letters, numbers, hyphens, and spaces only. **Redirect URI** ... Enter exactly one URI. **Environment type**: select **Sandbox** ... or **Production**"
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Sandbox | `https` URIs, and `http` URIs on `localhost`. ... Production | `https` URIs only"
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app | Calendly | Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "App name: use letters, numbers, hyphens, and spaces only."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-redirect-fix",
+        "text": "Use an https redirect URI for Production. Use only letters, numbers, hyphens and spaces in the app name. You can later edit the name, redirect URI, environment type or scopes with the pencil icon.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Sandbox | `https` URIs, and `http` URIs on `localhost`. ... Production | `https` URIs only"
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Change the app name, redirect URI, environment type, or scopes."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app | Calendly | Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "App name: use letters, numbers, hyphens, and spaces only."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-403-scopes",
+        "text": "A 403 error indicating missing scopes means the token lacks a scope the endpoint needs. Users can also decline scopes at install.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/scopes",
+          "title": "Authorization Scopes",
+          "retrievedAt": "2026-12-07",
+          "quote": "Confirm that the user granted all requested scopes (users can decline scopes during install)."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/scopes",
+          "title": "Authorization Scopes",
+          "retrievedAt": "2026-12-07",
+          "quote": "If you receive a 403 error indicating missing scopes:"
+         }
+        ],
+        "errorStrings": [
+         "403"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-403-fix",
+        "text": "Request the right scopes and have the user reauthorize. Check which scopes were granted after install. A write scope includes the matching read scope.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/scopes",
+          "title": "Authorization Scopes",
+          "retrievedAt": "2026-12-07",
+          "quote": "A **`:write`** scope implicitly includes the corresponding **`:read`** scope within the same domain."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/scopes",
+          "title": "Authorization Scopes",
+          "retrievedAt": "2026-12-07",
+          "quote": "Confirm that the user granted all requested scopes (users can decline scopes during install)."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/scopes",
+          "title": "Authorization Scopes",
+          "retrievedAt": "2026-12-07",
+          "quote": "If you receive a 403 error indicating missing scopes:"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-token-rate",
+        "text": "Calendly allows only 8 OAuth tokens per user to be requested within 1 minute. The token endpoint can return 400, 401 and 429.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+          "title": "Get Access Token",
+          "retrievedAt": "2026-12-07",
+          "quote": "Only 8 oauth tokens per user can be requested within a span of 1 minute"
+         }
+        ],
+        "basis": "Calendly refresh token endpoint docs",
+        "errorStrings": [
+         "400",
+         "401",
+         "429"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-token-rate-fix",
+        "text": "Likely, slow down token requests for that user and retry after a pause. Reuse the access token for its 2-hour life instead of refreshing on every call.",
+        "tag": "I",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+          "title": "Get Access Token",
+          "retrievedAt": "2026-12-07",
+          "quote": "Access Tokens expire after 2 hours. Refresh Tokens don’t expire until they are used."
+         },
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+          "title": "Get Access Token",
+          "retrievedAt": "2026-12-07",
+          "quote": "Only 8 oauth tokens per user can be requested within a span of 1 minute"
+         }
+        ],
+        "basis": "Calendly docs: access tokens expire after 2 hours",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "launch",
+    "kind": "launch",
+    "title": "Launch",
+    "summary": "What it takes to let people beyond your testers connect.",
+    "steps": [
+     {
+      "id": "s-create-production-app",
+      "title": "Create a separate Production app",
+      "why": "Calendly recommends a second app for real customer data.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–2 min, Notion under a minute, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Create Production app",
+      "actions": [
+       {
+        "do": "Create a second app and select Production as the Environment type."
+       },
+       {
+        "do": "Use an https redirect URI."
+       },
+       {
+        "do": "For an organization-scope webhook subscription, have an organization admin or owner do it."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "agentTask": "Create a separate Production app.\n\n1. Create a second app and select Production as the Environment type.\n2. Use an https redirect URI.\n3. For an organization-scope webhook subscription, have an organization admin or owner do it.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Calendly documentation",
+        "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-prod-second-app",
+        "text": "Calendly recommends creating a second app for Production when you are ready to use real customer data.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "We recommend that you start with a Sandbox app for development. Create a second app for Production when you are ready to use real customer data."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-prod-env",
+        "text": "Select Production as the Environment type. The Production redirect URI must be https.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "**App name**: use letters, numbers, hyphens, and spaces only. **Redirect URI** ... Enter exactly one URI. **Environment type**: select **Sandbox** ... or **Production**"
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Sandbox | `https` URIs, and `http` URIs on `localhost`. ... Production | `https` URIs only"
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "select **Production** when your app is ready for real users."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-prod-no-review",
+        "text": "The official page describes no review or approval step and does not say whether Production needs approval. Any submission process is unknown.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app",
+          "retrievedAt": "2026-12-07",
+          "quote": "select **Production** when your app is ready for real users."
+         },
+         {
+          "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+          "title": "Creating an OAuth app | Calendly | Developer Documentation",
+          "retrievedAt": "2026-12-07",
+          "quote": "Environment type: select Sandbox for development and testing, or Production when your app is ready for real users."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-prod-org-admin",
+        "text": "Creating an organization-scope webhook subscription needs an organization admin or owner.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+          "title": "Frequently Asked Questions",
+          "retrievedAt": "2026-12-07",
+          "quote": "To create an `organization`-scope webhook subscription, the user must be an organization admin or owner."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-go-live",
+      "title": "Connect production users",
+      "why": "Connects real users to your Production app.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Go live",
+      "actions": [
+       {
+        "do": "Send users through the authorize flow. The token response includes the owner user URI and organization URI."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Tokens revoked after account change",
+        "fix": "Likely, ask the user to connect again to get new tokens.",
+        "claimIds": [
+         "b-token-revoked",
+         "b-token-revoked-fix"
+        ],
+        "blocker": false
+       }
+      ],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-live-wait",
+        "text": "No review wait is documented, so the time to go live is unknown.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "unknown"
+        }
+       },
+       {
+        "id": "s-live-owner",
+        "text": "The token response includes the owner user URI and organization URI.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+          "title": "Get Access Token",
+          "retrievedAt": "2026-12-07",
+          "quote": "\"owner\": \"https://api.calendly.com/users/EBHAAFHDCAEQTSEZ\", \"organization\": \"https://api.calendly.com/organizations/EBHAAFHDCAEQTSEZ\""
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-token-revoked",
+        "text": "Tokens are revoked automatically when the account's login email, password or login method changes.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+          "title": "Frequently Asked Questions",
+          "retrievedAt": "2026-12-07",
+          "quote": "The account’s login email is changed. The account’s password is changed. The account’s login method is changed."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-token-revoked-fix",
+        "text": "Likely, ask the user to connect again to get new tokens.",
+        "tag": "I",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+          "title": "Frequently Asked Questions",
+          "retrievedAt": "2026-12-07",
+          "quote": "The account’s login email is changed. The account’s password is changed. The account’s login method is changed."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ongoing",
+    "kind": "ongoing",
+    "title": "Run it in production",
+    "summary": "What keeps the app approved and working after launch.",
+    "steps": [
+     {
+      "id": "after-1",
+      "title": "Re-authorize users whose tokens were revoked",
+      "why": "Account changes revoke tokens automatically.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        1,
+        4
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–3 min, Shopify 1–4 min); not measured for this provider."
+      },
+      "effort": "low",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Re-authorize users",
+      "actions": [
+       {
+        "do": "Ask users to reconnect when their login email, password or login method changed."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-after-revoke-auto",
+        "text": "Tokens are revoked automatically when the account's login email, password or login method changes, so those users must reconnect.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+          "title": "Frequently Asked Questions",
+          "retrievedAt": "2026-12-07",
+          "quote": "The account’s login email is changed. The account’s password is changed. The account’s login method is changed."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-2",
+      "title": "Revoke tokens when a user disconnects",
+      "why": "Disconnected users should no longer have valid tokens.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Revoke tokens",
+      "actions": [
+       {
+        "do": "Send a POST to the revoke endpoint when a user disconnects."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-after-revoke-api",
+        "text": "OAuth tokens can be revoked with a POST to the revoke endpoint.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions",
+          "title": "Frequently Asked Questions",
+          "retrievedAt": "2026-12-07",
+          "quote": "OAuth access tokens can be revoked by submitting a POST request to the [revoke access/refresh token] endpoint."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-3",
+      "title": "Refresh access tokens and store the new refresh token",
+      "why": "Access tokens last only 2 hours.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Refresh tokens",
+      "actions": [
+       {
+        "do": "Refresh the access token and store the new refresh token after each refresh."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-after-refresh",
+        "text": "Access tokens last 2 hours and refresh tokens last until used, so store the new refresh token after each refresh.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+          "title": "Get Access Token",
+          "retrievedAt": "2026-12-07",
+          "quote": "Access Tokens expire after 2 hours. Refresh Tokens don’t expire until they are used."
+         }
+        ],
+        "basis": "Calendly refresh token API reference",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quote gives token lifetimes but does not say that a refresh returns a new refresh token that must be stored."
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-4",
+      "title": "Re-request scopes when your needs change",
+      "why": "New scopes need user consent.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Re-request scopes",
+      "actions": [
+       {
+        "do": "After adding scopes, ask users to reauthorize to grant them."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-after-scopes",
+        "text": "After adding scopes, users likely need to reauthorize to grant them.",
+        "tag": "I",
+        "sources": [
+         {
+          "url": "https://developer.calendly.com/docs/authentication/scopes",
+          "title": "Authorization Scopes",
+          "retrievedAt": "2026-12-07",
+          "quote": "If you receive a 403 error indicating missing scopes:"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "mcp": {
+   "server": "https://mcp.calendly.com/",
+   "registrationEndpoint": "https://calendly.com/oauth/register",
+   "scopes": [],
+   "source": "https://calendly.com/.well-known/oauth-authorization-server",
+   "checkedOn": "2026-12-07"
+  }
+ },
+ "probes": [
+  {
+   "url": "https://auth.calendly.com/.well-known/openid-configuration",
+   "at": "2026-12-07T12:06:33.752Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://auth.calendly.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T12:06:34.462Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://developer.calendly.com/.well-known/openid-configuration",
+   "at": "2026-12-07T12:06:34.717Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://developer.calendly.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T12:06:35.919Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://developer.calendly.com/_mcp/oauth/authorize; token endpoint https://developer.calendly.com/_mcp/oauth/token; 0 scopes listed; PKCE methods: S256; grant types: authorization_code, refresh_token."
+  },
+  {
+   "url": "https://calendly.com/.well-known/openid-configuration",
+   "at": "2026-12-07T12:06:36.162Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://calendly.com/oauth/authorize; token endpoint https://calendly.com/oauth/token; PKCE methods: S256."
+  },
+  {
+   "url": "https://calendly.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T12:06:36.637Z",
+   "status": 200,
+   "summary": "MCP server https://mcp.calendly.com/ uses OAuth; its authorization server lists a client registration endpoint (https://calendly.com/oauth/register), so an MCP client can register itself without a pre-created OAuth app.",
+   "mcp": {
+    "server": "https://mcp.calendly.com/",
+    "registrationEndpoint": "https://calendly.com/oauth/register",
+    "pkce": [
+     "S256"
+    ],
+    "scopes": []
+   }
+  },
+  {
+   "url": "https://auth.calendly.com/oauth/authorize?client_id=oauth-guide-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-guide-hub.vercel.app%2Fprobe-callback",
+   "at": "2026-12-07T12:06:37.676Z",
+   "status": 200,
+   "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-07T12:08:11.897Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "repair": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5",
+   "compose": "claude-sonnet-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 7397,
+   "probes": 5583,
+   "research": 30053,
+   "research.gap": 18884,
+   "draft": 26720,
+   "selfcheck": 22461,
+   "compose": 19301
+  },
+  "tokens": {
+   "input": 268571,
+   "output": 32312
+  },
+  "sourcesRead": 43,
+  "partial": false
+ }
+}

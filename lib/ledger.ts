@@ -8,7 +8,8 @@ import path from "node:path";
  * write here (no writable disk); their usage is stored in each guide's meta.
  */
 export const LEDGER_FILE = path.join(process.cwd(), ".ledger", "usage.jsonl");
-export const DEFAULT_BUDGET_USD = 25;
+/** $25 at the start, $35 after M8, $55 final (maintainer, 2026-12-07); production runs count against it by estimate. */
+export const DEFAULT_BUDGET_USD = 55;
 
 export interface LedgerEntry {
   at: string;

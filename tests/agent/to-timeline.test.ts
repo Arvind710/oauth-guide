@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { pathFromAction, pathGrounded, toTimeline, urlGrounded } from "@/lib/agent/to-timeline";
 import { codeArtifacts } from "@/lib/lab/templates";
-import type { ComposeOutput } from "@/lib/agent/types";
+import { ComposeOutputRecorded, type ComposeOutput } from "@/lib/agent/types";
 import { STOP } from "@/lib/lab/stop";
 import { Guide } from "@/lib/schema/guide";
 import { labGuideProblems } from "@/lib/schema/guide-v2";
@@ -20,7 +20,9 @@ describe("toTimeline: code-only conversion (A37)", () => {
       expect(JSON.stringify(t)).not.toMatch(/composio/i);
       expect(t.testedHandsOn).toBe(false);
       expect(t.oauth).toBeUndefined(); // no compose, so no endpoints for code
-      for (const s of steps(t)) expect(s.time.basis).toMatch(/^Estimate, not measured/);
+      // Without compose nothing is sourced: every time is an estimate (ours, or measured elsewhere and said so).
+      for (const s of steps(t))
+        expect(s.time.basis).toMatch(/^Estimate(, not measured| from our measured runs|, as in our tested guides)/);
     });
 
   it("maps owners, keeps launch steps for launch audiences, and carries error strings into known problems", () => {
@@ -35,7 +37,8 @@ describe("toTimeline: code-only conversion (A37)", () => {
     };
     for (const v1 of g.sections.steps) {
       const s = all.find((x) => x.id === v1.id);
-      if (s) expect(s.owner).toBe(OWNER[v1.owner]);
+      // Picking scopes is the page's (the scopes question), whoever the draft gave it to.
+      if (s) expect(s.owner).toBe(/^Choose scopes/.test(v1.title) ? "done-for-you" : OWNER[v1.owner]);
     }
     for (const s of all.filter((x) => x.owner === "your-agent")) expect(s.agentTask).toContain(STOP);
     expect(t.phases.find((p) => p.id === "launch")?.steps.every((s) => s.when?.audience)).toBe(true);
@@ -278,5 +281,117 @@ describe("Blockers and pitfalls in researched guides", () => {
     const t = toTimeline(g, { ...base, problems: [] });
     expect(pitfalls(t).every((p) => p.blocker)).toBe(true);
     expect(t!.problemsSorted).toBeUndefined();
+  });
+});
+
+describe("Measured priors (plan 1b)", () => {
+  it("a generated secret or register step starts from the range our runs measured, and says so", () => {
+    const t = toTimeline(sample("github"))!;
+    const all = steps(t);
+    const withPrior = all.filter((s) => s.time.basis.startsWith("Estimate from our measured runs"));
+    expect(withPrior.length).toBeGreaterThan(0);
+    for (const s of withPrior) {
+      expect(s.time.basis).toMatch(/GitHub|Google|Notion|Shopify/);
+      expect(s.time.activeMin[1]).toBeLessThanOrEqual(6);
+    }
+  });
+
+  it("the page writes the code: a done-for-you step before the first connection, when there is OAuth to write", () => {
+    const g = sample("github");
+    const plain = toTimeline(g)!;
+    expect(steps(plain).some((s) => s.id === "get-code")).toBe(false); // no compose oauth, no code step
+  });
+});
+
+describe("Recorded runs through today's converter", () => {
+  const recorded = (slug: string) => {
+    const r = JSON.parse(readFileSync(`tests/fixtures/runs/${slug}.json`, "utf8"));
+    const text = (r.calls.compose.final.content as { type: string; text?: string }[]).find(
+      (b) => b.type === "text",
+    )!.text!;
+    return { g: Guide.parse(r.guide), c: ComposeOutputRecorded.parse(JSON.parse(text)) as ComposeOutput };
+  };
+
+  it("github: the code step is done for you, sits just before the first connection, and carries the code", () => {
+    const { g, c } = recorded("github");
+    const all = steps(toTimeline(g, c)!);
+    const i = all.findIndex((s) => s.id === "get-code");
+    expect(i).toBeGreaterThan(-1);
+    expect(all[i]).toMatchObject({ owner: "done-for-you", artifacts: ["code"] });
+    expect(all[i].time.activeMin).toEqual([5, 10]);
+    expect(all.filter((s) => s.artifacts.includes("code"))).toHaveLength(1);
+  });
+});
+
+describe("done for you, as in the tested guides", () => {
+  it("picking scopes is done on the page when it offers scope options; adding them in a console is not", () => {
+    const g = sample("gmail");
+    const pick = steps(toTimeline(g)!).find((x) => x.title === "Choose Gmail scopes")!;
+    expect(pick.owner).toBe("done-for-you");
+    expect(pick.time.activeMin).toEqual([1, 2]);
+    const add = structuredClone(g);
+    add.sections.steps.find((x) => x.id === "s-choose-scopes")!.title = "Add the Gmail scopes in the console";
+    expect(steps(toTimeline(add)!).find((x) => x.title.startsWith("Add the Gmail scopes"))!.owner).toBe("you-only");
+  });
+});
+
+describe("owners a draft can't override", () => {
+  it("an agent never signs in or approves consent: such a step is yours; picking scopes is the page's", () => {
+    const g = sample("gmail");
+    const t = structuredClone(g);
+    const test = t.sections.steps.find((x) => x.id === "s-test-own")!;
+    test.owner = "agent";
+    const pick = t.sections.steps.find((x) => x.id === "s-choose-scopes")!;
+    pick.owner = "agent";
+    const out = steps(toTimeline(t)!);
+    expect(out.find((x) => x.title === test.title)!.owner).toBe("you-only");
+    expect(out.find((x) => x.title === pick.title)!.owner).toBe("done-for-you");
+    // Console form work stays with the agent.
+    expect(out.find((x) => x.title === "Create an OAuth client ID")!.owner).toBe("your-agent");
+  });
+});
+
+describe("stored guides get today's owner rules when read", () => {
+  it("a timeline saved with the agent signing in, and the agent picking scopes, reads with both fixed", async () => {
+    const { timelineOf } = await import("@/lib/guides");
+    const g = sample("gmail");
+    const t = toTimeline(g)!;
+    const all = steps(t);
+    const test = all.find((x) => x.title === "Test with your own account as a test user")!;
+    const pick = all.find((x) => x.title === "Choose Gmail scopes")!;
+    // As an older run stored it.
+    test.owner = "your-agent";
+    test.agentTask = "Test it.";
+    pick.owner = "your-agent";
+    pick.agentTask = "Pick them.";
+    const read = steps(timelineOf({ ...g, timeline: t } as typeof g)!);
+    expect(read.find((x) => x.id === test.id)).toMatchObject({ owner: "you-only" });
+    expect(read.find((x) => x.id === test.id)!.agentTask).toBeUndefined();
+    expect(read.find((x) => x.id === pick.id)).toMatchObject({ owner: "done-for-you", time: { activeMin: [1, 2] } });
+  });
+});
+
+describe("copying the client ID and secret", () => {
+  const withClaim = (text: string) => {
+    const g = sample("github");
+    const st = g.sections.steps.find((x) => x.title === "Register a new OAuth app")!;
+    st.claims = [...st.claims, { ...st.claims[0], id: "c-copy", text }];
+    // No step that already copies credentials.
+    g.sections.steps = g.sections.steps.filter((x) => !/secret|client id|credential/i.test(x.title));
+    return steps(toTimeline(g)!);
+  };
+  it("is added after the step that creates the app when a claim says where the credentials appear", () => {
+    const all = withClaim("The client ID appears on the app page; click Generate a new client secret.");
+    const i = all.findIndex((x) => x.id === "copy-credentials");
+    expect(i).toBeGreaterThan(0);
+    expect(all[i - 1].title).toBe("Register a new OAuth app");
+    expect(all[i]).toMatchObject({ owner: "you-only", title: "Copy the client ID and secret" });
+    expect(all[i].claims.map((c) => c.id)).toContain("c-copy");
+  });
+  it("never rests on a claim that only names them, or on production keys", () => {
+    const cites = (all: ReturnType<typeof withClaim>) =>
+      all.find((x) => x.id === "copy-credentials")?.claims.map((c) => c.id) ?? [];
+    expect(cites(withClaim("Apps are free to register; you get a client ID."))).not.toContain("c-copy");
+    expect(cites(withClaim("Production client ID and secret appear after approval."))).not.toContain("c-copy");
   });
 });

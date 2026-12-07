@@ -23,7 +23,10 @@ export function quoteLink(url: string, quote: string | undefined): string {
     .split(/\s*(?:\.\.\.|…|\[\.\.\.\])\s*/)
     .map((p) =>
       p
-        .replace(/[`*_"“”]/g, "")
+        // Markdown emphasis and code marks, not the underscores inside words (offline_access, client_id).
+        .replace(/[`"“”]/g, "")
+        .replace(/\*\*|__/g, "")
+        .replace(/(^|[\s(])[*_]+(?=\S)|(?<=\S)[*_]+(?=$|[\s.,;:!?)])/g, "$1")
         .replace(/\s+/g, " ")
         .trim(),
     )

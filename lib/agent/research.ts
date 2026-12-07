@@ -2,6 +2,8 @@ import type { BetaMessage } from "@anthropic-ai/sdk/resources/beta/messages/mess
 import type { Inputs } from "@/lib/schema/guide";
 import { normaliseUrl } from "@/lib/rules/invariants";
 import { parseStructured, seenUrls, textOf, toolErrors, type ModelClient } from "./anthropic";
+import type { DocPage } from "./docs-map";
+import type { Voice } from "./voices";
 import { REPAIR_SYSTEM, RESEARCH_A_SYSTEM, RESEARCH_B_SYSTEM, researchUser } from "./prompts/research";
 import { baseDomain, hostOf, isOnDomains } from "./resolve";
 import { LenientResearch, ResearchOutput, type EvidenceNote, type ResolveOutput } from "./types";
@@ -33,11 +35,24 @@ export function officialDomainsOf(r: Pick<ResolveOutput, "officialDomains" | "de
  * P2 research: pass A (official docs only) and pass B (gaps from any domain)
  * run in parallel; notes are merged and kept only if their URL was seen.
  */
-export async function research(model: ModelClient, r: ResolveOutput, inputs: Inputs): Promise<ResearchResult> {
+export async function research(
+  model: ModelClient,
+  r: ResolveOutput,
+  inputs: Inputs,
+  leads: { startPages?: DocPage[]; voices?: Voice[] } = {},
+): Promise<ResearchResult> {
   const official = officialDomainsOf(r);
   const user = researchUser({ ...r, ...inputs });
+  // Leads found for free before research (plan 1c, 1d): the official pass starts from the docs
+  // index's best pages, the gaps pass from real threads.
+  const userA = leads.startPages?.length
+    ? `${user}\n\nPages from ${r.provider}'s own docs index, most relevant first. Fetch these rather than searching when they cover a topic:\n${leads.startPages.map((p) => `- ${p.title}: ${p.url}`).join("\n")}`
+    : user;
+  const userB = leads.voices?.length
+    ? `${user}\n\nDeveloper threads found through search APIs (month of last activity, source, votes or replies, whether answered), best first. Fetch the ones that cover your topics before searching; each note keeps the thread's month:\n${leads.voices.map((v) => `- [${v.date || "undated"}] ${v.source}, ${v.score}${v.answered ? ", answered" : ""}: ${v.title} ${v.url}`).join("\n")}`
+    : user;
   const passes = await Promise.allSettled([
-    runPass(model, "research.a", RESEARCH_A_SYSTEM, user, [
+    runPass(model, "research.a", RESEARCH_A_SYSTEM, userA, [
       {
         type: "web_search_20260318",
         name: "web_search",
@@ -51,7 +66,7 @@ export async function research(model: ModelClient, r: ResolveOutput, inputs: Inp
         ...(official.length ? { allowed_domains: official } : {}),
       },
     ]),
-    runPass(model, "research.b", RESEARCH_B_SYSTEM, user, [
+    runPass(model, "research.b", RESEARCH_B_SYSTEM, userB, [
       { type: "web_search_20260318", name: "web_search", max_uses: 5 },
       { type: "web_fetch_20260318", name: "web_fetch", max_uses: 3 },
     ]),

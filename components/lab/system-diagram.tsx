@@ -115,8 +115,12 @@ export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Answ
           </caption>
           <thead>
             <tr className="border-b bg-muted/40">
-              <th scope="col" className="w-28 p-2 text-left text-xs font-medium text-muted-foreground">
-                Who
+              {/* Names both directions of the grid: stages run across, owners down. */}
+              <th scope="col" className="w-28 p-2 text-xs font-medium text-muted-foreground">
+                <span className="flex flex-col gap-1">
+                  <span className="self-end whitespace-nowrap">Stage →</span>
+                  <span className="self-start whitespace-nowrap">Who ↓</span>
+                </span>
               </th>
               {phases.map((p, i) => (
                 <th key={p.id} scope="col" className="p-2 text-left text-xs font-semibold">
@@ -231,7 +235,7 @@ function Node({ step, n, card, hint }: { step: LabStep; n: number; card: Cards; 
         >
           <span className="flex items-start justify-between gap-1">
             <span className="font-medium">
-              <span className="text-muted-foreground">{n}.</span> {step.short}
+              <span className="text-foreground/70">{n}.</span> {step.short}
             </span>
             {blocker ? (
               <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-rose-600" aria-label="has a known blocker" />
@@ -239,7 +243,7 @@ function Node({ step, n, card, hint }: { step: LabStep; n: number; card: Cards; 
               <Info className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-label="details available" />
             ) : null}
           </span>
-          <span className="flex items-center justify-between text-[11px] text-muted-foreground">
+          <span className="flex items-center justify-between text-[11px] text-foreground/70">
             <span>
               {fmtMinutes(step.time.activeMin)}
               {wait}
@@ -273,7 +277,7 @@ function Node({ step, n, card, hint }: { step: LabStep; n: number; card: Cards; 
 function Effort({ level }: { level: LabStep["effort"] }) {
   const n = EFFORT_DOTS[level];
   return (
-    <span className="inline-flex gap-0.5" aria-label={`effort ${level}`} title={`Effort: ${level}`}>
+    <span className="inline-flex gap-0.5" role="img" aria-label={`effort ${level}`} title={`Effort: ${level}`}>
       {[1, 2, 3].map((i) => (
         <span key={i} className={cn("size-1.5 rounded-full", i <= n ? "bg-foreground/70" : "bg-foreground/15")} />
       ))}

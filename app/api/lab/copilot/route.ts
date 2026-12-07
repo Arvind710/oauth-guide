@@ -3,6 +3,7 @@ import { metered, meter } from "@/lib/copilot/meter";
 import { copilotModel } from "@/lib/copilot/model";
 import { hasAnthropic } from "@/lib/env";
 import { runLabCopilot } from "@/lib/lab/copilot";
+import { labSlugs, loadLabGuide } from "@/lib/lab/load";
 import { loadTimeline } from "@/lib/guides";
 import { cleanAnswers, invalidReason } from "@/lib/lab/path";
 import { cleanInputs } from "@/lib/lab/templates";
@@ -34,6 +35,16 @@ const Body = z.object({
   stepId: z.string().max(80).optional(),
   /** Steps marked done in this browser; unknown IDs are ignored. */
   done: z.array(z.string().max(80)).max(200).default([]),
+  /** A screenshot for the latest message: base64, at most about 1.5 MB decoded. */
+  image: z
+    .object({
+      mediaType: z.enum(["image/png", "image/jpeg", "image/webp", "image/gif"]),
+      data: z
+        .string()
+        .max(2_000_000)
+        .regex(/^[A-Za-z0-9+/]+={0,2}$/, "The screenshot must be base64."),
+    })
+    .optional(),
 });
 
 const json = (body: unknown, status: number, headers: Record<string, string> = {}) =>
@@ -71,6 +82,8 @@ export async function POST(request: Request) {
           choice,
           inputs,
           done: parsed.data.done.filter((id) => guide.phases.some((p) => p.steps.some((x) => x.id === id))),
+          others: labSlugs().map((x) => loadLabGuide(x)!),
+          ...(parsed.data.image ? { image: parsed.data.image } : {}),
           ...(stepId ? { stepId } : {}),
         })) {
           if (e.type === "answer" && e.notCovered) outcome = "not_covered";
@@ -85,7 +98,12 @@ export async function POST(request: Request) {
         } as never);
       } finally {
         controller.close();
-        await m.done(outcome, { slug, lab: true, ...(error ? { error } : {}) });
+        await m.done(outcome, {
+          slug,
+          lab: true,
+          ...(parsed.data.image ? { image: true } : {}),
+          ...(error ? { error } : {}),
+        });
       }
     },
   });

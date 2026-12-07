@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { errorIndexEntries } from "@/lib/agent/derive";
-import { toTimeline } from "@/lib/agent/to-timeline";
+import { ownerRules, toTimeline } from "@/lib/agent/to-timeline";
 import { labSlugs, loadLabGuide } from "@/lib/lab/load";
 import { LabGuide, labGuideProblems } from "@/lib/schema/guide-v2";
 import { defaultAnswers, type KeyFigure, keyFigures, summarize } from "@/lib/lab/path";
@@ -145,7 +145,7 @@ export async function listGuides(s: Store = defaultStore()): Promise<GuideSummar
  */
 export function timelineOf(g: Guide): LabGuide | undefined {
   const stored = LabGuide.safeParse(g.timeline);
-  if (stored.success && labGuideProblems(stored.data).length === 0) return markBlockers(stored.data);
+  if (stored.success && labGuideProblems(stored.data).length === 0) return ownerRules(markBlockers(stored.data));
   return toTimeline(g) ?? undefined;
 }
 

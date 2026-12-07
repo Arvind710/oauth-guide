@@ -1,0 +1,711 @@
+{
+ "meta": {
+  "commit": "ac0d3714ec02fdf69089d1513a7d4ea81ded2553",
+  "keyCommit": null,
+  "set": "gold",
+  "label": "after-fixes",
+  "rerun": null,
+  "date": "2026-12-07",
+  "complete": true
+ },
+ "aggregate": {
+  "n": 4,
+  "LE3": {
+   "median": 177.4,
+   "max": 191.3,
+   "gate": false
+  },
+  "LE4": {
+   "met": 4,
+   "of": 4
+  },
+  "LE5": {
+   "met": 4,
+   "of": 4
+  },
+  "LE6": {
+   "inventedUrls": 0
+  },
+  "LE2candidates": 0,
+  "LE10": {
+   "median": 106.5
+  },
+  "LE11": {
+   "median": 0.9,
+   "total": 3.414
+  },
+  "LE12": {
+   "partial": 0
+  }
+ },
+ "apps": [
+  {
+   "app": "GitHub",
+   "runId": "01M98A7EAGR4XWQN90X7ANED2Q",
+   "outcome": "done",
+   "slug": "github",
+   "version": "01M98A7Q9KAB8QJD78WVQG8X8F",
+   "pattern": "P1",
+   "resolvedProduct": "GitHub",
+   "fullGuideS": 165.4,
+   "firstSectionS": 101.8,
+   "costUsd": 0.9752,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 96,
+    "downgraded": 35,
+    "corrected": 0,
+    "hedgedAfter": 43
+   },
+   "violations": []
+  },
+  {
+   "app": "Gmail",
+   "runId": "01M98ACFTNRBR69G2ZTJMWXQPS",
+   "outcome": "done",
+   "slug": "gmail",
+   "version": "01M98ACSYJZW0RFRYN7WD06BDV",
+   "pattern": "P3",
+   "resolvedProduct": "Gmail",
+   "fullGuideS": 191.3,
+   "firstSectionS": 120.6,
+   "costUsd": 0.919,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 6,
+    "candidatesAfter": 0,
+    "claimsJudged": 101,
+    "downgraded": 18,
+    "corrected": 0,
+    "hedgedAfter": 27
+   },
+   "violations": []
+  },
+  {
+   "app": "Notion",
+   "runId": "01M98AJAM35K7S7AM42C6FZAYZ",
+   "outcome": "done",
+   "slug": "notion",
+   "version": "01M98AJGNNGMDC78NK0T2V64C4",
+   "pattern": "P1",
+   "resolvedProduct": "Notion",
+   "fullGuideS": 125.3,
+   "firstSectionS": 69.5,
+   "costUsd": 0.6112,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 85,
+    "downgraded": 22,
+    "corrected": 0,
+    "hedgedAfter": 33
+   },
+   "violations": []
+  },
+  {
+   "app": "Shopify",
+   "runId": "01M98AP4YMGZ8EDJAHNHTE3JW8",
+   "outcome": "done",
+   "slug": "shopify",
+   "version": "01M98APEPCGSX6SN2QXFB4GPBM",
+   "pattern": "P5",
+   "resolvedProduct": "Shopify Admin API",
+   "fullGuideS": 189.5,
+   "firstSectionS": 111.2,
+   "costUsd": 0.9082,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 2,
+    "candidatesAfter": 0,
+    "claimsJudged": 101,
+    "downgraded": 25,
+    "corrected": 0,
+    "hedgedAfter": 35
+   },
+   "violations": []
+  }
+ ],
+ "timelines": [
+  {
+   "app": "GitHub",
+   "metrics": {
+    "steps": 16,
+    "owners": {
+     "customer-admin": 2,
+     "you-only": 11,
+     "your-agent": 1,
+     "done-for-you": 2
+    },
+    "agentShare": 6,
+    "doneForYouShare": 13,
+    "detailShare": 50,
+    "timeBasis": {
+     "source": 0,
+     "measured": 2,
+     "estimate": 14
+    },
+    "blockers": 1,
+    "pitfalls": 5,
+    "code": true
+   },
+   "gold": {
+    "matches": [
+     {
+      "tested": "Confirm an OAuth app is the right kind",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Register it under the account that should own it",
+      "generated": "Test the flow with your own account",
+      "ownerAgrees": true,
+      "timeInRange": false
+     },
+     {
+      "tested": "Pick the narrowest scopes",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Register a new OAuth app",
+      "generated": "Register a new OAuth app",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Generate a client secret and store it",
+      "generated": "Copy the client ID and secret",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Get the OAuth code for your stack",
+      "generated": "Get the OAuth code for your stack",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Authorize the app on GitHub's screen",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Exchange the code, refresh, and make the first API call",
+      "generated": "Exchange the code, refresh and make the first API call",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "An organisation owner approves the app",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Submit a Marketplace listing",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Refresh tokens and stay under the token limits",
+      "generated": "Refresh expiring tokens",
+      "ownerAgrees": false,
+      "timeInRange": true
+     },
+     {
+      "tested": "Tell users how to disconnect",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     }
+    ],
+    "coverage": 50,
+    "ownerAgreement": 83,
+    "timeInRange": 83,
+    "blockers": {
+     "found": 1,
+     "of": 1
+    }
+   }
+  },
+  {
+   "app": "Gmail",
+   "metrics": {
+    "steps": 19,
+    "owners": {
+     "you-only": 16,
+     "your-agent": 1,
+     "done-for-you": 2
+    },
+    "agentShare": 5,
+    "doneForYouShare": 11,
+    "detailShare": 53,
+    "timeBasis": {
+     "source": 0,
+     "measured": 4,
+     "estimate": 15
+    },
+    "blockers": 5,
+    "pitfalls": 7,
+    "code": true
+   },
+   "gold": {
+    "matches": [
+     {
+      "tested": "Confirm you need your own Google OAuth app",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Choose the Google account that will own the project",
+      "generated": "Test the connection with your own account",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Choose who will connect: testers, your organisation, or the public",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Pick the narrowest Gmail scopes",
+      "generated": "Choose the narrowest Gmail scopes",
+      "ownerAgrees": true,
+      "timeInRange": false
+     },
+     {
+      "tested": "Publish a homepage and a privacy policy on your own domain",
+      "generated": "Register a homepage and domain you own",
+      "ownerAgrees": false,
+      "timeInRange": false
+     },
+     {
+      "tested": "Verify your domain in Google Search Console",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Line up a security assessor (restricted scopes)",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Create a Google Cloud project",
+      "generated": "Create a Google Cloud project and enable the Gmail API",
+      "ownerAgrees": false,
+      "timeInRange": false
+     },
+     {
+      "tested": "Enable the Gmail API",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Configure the consent screen (Google Auth platform › Branding)",
+      "generated": "Configure the OAuth consent screen and branding",
+      "ownerAgrees": false,
+      "timeInRange": true
+     },
+     {
+      "tested": "Add your scopes (Google Auth platform › Data access)",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Add test users (Google Auth platform › Audience)",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Create the OAuth client (Google Auth platform › Clients)",
+      "generated": "Create an OAuth client in the Cloud console",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Copy the client ID and secret into your environment",
+      "generated": "Copy the client ID and secret",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Get the OAuth code for your stack",
+      "generated": "Get the OAuth code for your stack",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Open the link, pass the warning and click Allow",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Tokens, a refresh and the first Gmail call",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Brief pilot users before they connect",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Make the app Internal",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Complete Branding: homepage, privacy policy, authorized domain",
+      "generated": "Submit for brand and restricted-scope verification",
+      "ownerAgrees": false,
+      "timeInRange": true
+     },
+     {
+      "tested": "Publish the app (Audience › Publish app)",
+      "generated": "Decide whether a Workspace admin route fits a private audience",
+      "ownerAgrees": true,
+      "timeInRange": false
+     },
+     {
+      "tested": "Prepare and submit verification",
+      "generated": "Prepare the verification submission",
+      "ownerAgrees": true,
+      "timeInRange": false
+     },
+     {
+      "tested": "Wait for Google's review and answer reviewer emails",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Pass the security assessment (restricted scopes)",
+      "generated": "Repeat the security assessment",
+      "ownerAgrees": false,
+      "timeInRange": false
+     },
+     {
+      "tested": "Help customers' Workspace admins allow your app",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Store, refresh and lose tokens gracefully",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Re-verify every year (restricted scopes)",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     }
+    ],
+    "coverage": 44,
+    "ownerAgreement": 58,
+    "timeInRange": 50,
+    "blockers": {
+     "found": 0,
+     "of": 10
+    }
+   }
+  },
+  {
+   "app": "Notion",
+   "metrics": {
+    "steps": 16,
+    "owners": {
+     "you-only": 9,
+     "customer-admin": 2,
+     "your-agent": 2,
+     "done-for-you": 2,
+     "provider": 1
+    },
+    "agentShare": 13,
+    "doneForYouShare": 13,
+    "detailShare": 64,
+    "timeBasis": {
+     "source": 0,
+     "measured": 3,
+     "estimate": 13
+    },
+    "blockers": 3,
+    "pitfalls": 8,
+    "code": true
+   },
+   "gold": {
+    "matches": [
+     {
+      "tested": "Confirm you need an OAuth connection",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Choose which workspaces can install it",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Pick the capabilities your agent needs",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Fill in a new OAuth connection",
+      "generated": "Create a new OAuth connection",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Click Create, accepting Notion's Developer Terms",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Set the capabilities on the connection page",
+      "generated": "Choose capabilities",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Copy the client ID and secret",
+      "generated": "Copy the client ID and secret",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Get the OAuth code for your stack",
+      "generated": "Get the OAuth code for your stack",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Choose a workspace and select pages on Notion's screen",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Exchange the code, refresh, and make the first API call",
+      "generated": "Exchange the code, refresh and make the first API call",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Submit a Marketplace listing",
+      "generated": "Set up a Marketplace profile if you want a listing",
+      "ownerAgrees": true,
+      "timeInRange": false
+     },
+     {
+      "tested": "Refresh tokens and save the new pair each time",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Tell users how to share more pages",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     }
+    ],
+    "coverage": 46,
+    "ownerAgreement": 100,
+    "timeInRange": 83,
+    "blockers": {
+     "found": 0,
+     "of": 0
+    }
+   }
+  },
+  {
+   "app": "Shopify",
+   "metrics": {
+    "steps": 20,
+    "owners": {
+     "you-only": 15,
+     "your-agent": 2,
+     "done-for-you": 2,
+     "provider": 1
+    },
+    "agentShare": 10,
+    "doneForYouShare": 10,
+    "detailShare": 53,
+    "timeBasis": {
+     "source": 0,
+     "measured": 7,
+     "estimate": 13
+    },
+    "blockers": 4,
+    "pitfalls": 7,
+    "code": true
+   },
+   "gold": {
+    "matches": [
+     {
+      "tested": "Confirm your agent uses the authorization code grant",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Choose which stores will install it",
+      "generated": "Re-authorize merchants when the refresh token fails",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Pick the scopes your agent needs",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Create a Shopify Partner organization",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Create a dev store to test on",
+      "generated": "Create the app in the Dev Dashboard",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Create the app and release its first version",
+      "generated": "Create an app version and set the URLs",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Copy the client ID and secret",
+      "generated": "Copy the client ID and secret",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Get the OAuth code for your stack",
+      "generated": "Get the OAuth code for your stack",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Click Install on your store's Install app screen",
+      "generated": "Send an install link to a known store",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Exchange the code for an expiring token, refresh, and make the first API call",
+      "generated": "Refresh the access token",
+      "ownerAgrees": false,
+      "timeInRange": false
+     },
+     {
+      "tested": "Choose custom distribution and generate an install link",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "The store owner opens the link and installs",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Register for the App Store and submit the listing",
+      "generated": "Register for the Shopify App Store",
+      "ownerAgrees": true,
+      "timeInRange": false
+     },
+     {
+      "tested": "Request access to protected customer data",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Wait for Shopify's app review",
+      "generated": "Submit for review and wait",
+      "ownerAgrees": true,
+      "timeInRange": true
+     },
+     {
+      "tested": "Refresh tokens before they expire, and save the new pair",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     },
+     {
+      "tested": "Handle new scopes and uninstalls",
+      "generated": null,
+      "ownerAgrees": null,
+      "timeInRange": null
+     }
+    ],
+    "coverage": 53,
+    "ownerAgreement": 89,
+    "timeInRange": 78,
+    "blockers": {
+     "found": 0,
+     "of": 1
+    }
+   }
+  }
+ ]
+}

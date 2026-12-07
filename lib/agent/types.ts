@@ -16,7 +16,7 @@ export const RESEARCH_TOPICS = [
  */
 export interface EvidenceNote {
   id: string;
-  kind: "official" | "reported" | "probe" | "composio" | "hands_on";
+  kind: "official" | "reported" | "probe" | "composio" | "hands_on" | "related";
   topic: string;
   fact: string;
   url: string;

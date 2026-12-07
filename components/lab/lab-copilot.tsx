@@ -1,5 +1,6 @@
 "use client";
 
+import { quoteLink } from "@/lib/text-fragment";
 import {
   AlertTriangle,
   FlaskConical,
@@ -11,6 +12,7 @@ import {
   Trash2,
   Undo2,
   X,
+  ImagePlus,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Cited, DraftBox } from "@/components/copilot/copilot-panel";
@@ -44,11 +46,11 @@ interface ResearchClaim {
   text: string;
   tag: Tag;
   check: string;
-  sources: { url: string; title: string }[];
+  sources: { url: string; title: string; quote?: string }[];
 }
 
 type Item =
-  | { kind: "user"; text: string }
+  | { kind: "user"; text: string; image?: boolean }
   | { kind: "answer"; text: string; citations: Citation[]; notCovered: boolean; draft?: string; research?: string }
   | { kind: "hits"; hits: PitfallHit[]; free: boolean; question?: string; stepId?: string }
   | { kind: "draft"; title: string; text: string }
@@ -90,6 +92,29 @@ export function LabCopilotPanel() {
   const itemsRef = useRef(items);
   itemsRef.current = items;
   const [input, setInput] = useState("");
+  /** A screenshot waiting to be sent with the next message (never saved with the chat). */
+  const [shot, setShot] = useState<{ mediaType: "image/jpeg"; data: string; url: string } | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  /** Downscales to at most 1600 px wide as JPEG, so a screenshot stays well under the request limit. */
+  async function attach(file: File | null | undefined) {
+    if (!file || !file.type.startsWith("image/")) return;
+    try {
+      const bmp = await createImageBitmap(file);
+      const scale = Math.min(1, 1600 / bmp.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(bmp.width * scale);
+      canvas.height = Math.round(bmp.height * scale);
+      canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      const url = canvas.toDataURL("image/jpeg", 0.85);
+      const data = url.slice(url.indexOf(",") + 1);
+      if (data.length > 2_000_000)
+        return push({ kind: "error", text: "That screenshot is too large; crop it and try again." });
+      setShot({ mediaType: "image/jpeg", data, url });
+    } catch {
+      push({ kind: "error", text: "Couldn't read that image." });
+    }
+  }
   const [busy, setBusy] = useState<string | null>(null);
   /** The step attached as context, like a file in a chat: optional, and removable. */
   const [picked, setPicked] = useState<string | undefined>();
@@ -185,10 +210,13 @@ export function LabCopilotPanel() {
   }
 
   async function send(text: string, at = stepId, direct = false) {
-    const q = text.trim();
+    const img = shot;
+    const q = text.trim() || (img ? "What does this screenshot show, and what should I do?" : "");
     if (!q || busy) return;
     setInput("");
-    push({ kind: "user", text: q });
+    setShot(null);
+    push({ kind: "user", text: q, ...(img ? { image: true } : {}) });
+    if (img) return callModel(at, undefined, img);
 
     // Free first: where you are, and pasted errors or known problems, are answered in the browser.
     if (!direct) {
@@ -199,7 +227,7 @@ export function LabCopilotPanel() {
     await callModel(at);
   }
 
-  async function callModel(at: string | undefined, note?: string) {
+  async function callModel(at: string | undefined, note?: string, img?: { mediaType: string; data: string }) {
     setBusy("Reading the guide…");
     try {
       const res = await fetch("/api/lab/copilot", {
@@ -212,6 +240,7 @@ export function LabCopilotPanel() {
           inputs,
           done,
           ...(at ? { stepId: at } : {}),
+          ...(img ? { image: { mediaType: img.mediaType, data: img.data } } : {}),
         }),
       });
       if (!res.ok || !res.body) {
@@ -415,6 +444,21 @@ export function LabCopilotPanel() {
         )}
       </div>
 
+      {shot && (
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a local data URL preview */}
+          <img src={shot.url} alt="Screenshot to send" className="h-12 rounded border object-cover" />
+          <span>Screenshot attached. It&apos;s sent with your next message and not saved.</span>
+          <button
+            type="button"
+            onClick={() => setShot(null)}
+            aria-label="Remove the screenshot"
+            className="rounded p-0.5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <X aria-hidden="true" className="size-3" />
+          </button>
+        </div>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -430,6 +474,13 @@ export function LabCopilotPanel() {
           id="lab-copilot-input"
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          onPaste={(e) => {
+            const file = [...e.clipboardData.items].find((i) => i.type.startsWith("image/"))?.getAsFile();
+            if (file) {
+              e.preventDefault();
+              void attach(file);
+            }
+          }}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
               e.preventDefault();
@@ -441,7 +492,30 @@ export function LabCopilotPanel() {
           placeholder="e.g. Error 400: redirect_uri_mismatch"
           className="min-h-9 flex-1 resize-none rounded-md border bg-background px-2 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-ring"
         />
-        <Button type="submit" size="icon" disabled={!!busy || !input.trim()} aria-label="Send">
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/*"
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden="true"
+          onChange={(e) => {
+            void attach(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
+        <Button
+          type="button"
+          size="icon"
+          variant="outline"
+          onClick={() => fileRef.current?.click()}
+          disabled={!!busy}
+          aria-label="Attach a screenshot"
+          title="Attach a screenshot (or paste one)"
+        >
+          <ImagePlus aria-hidden="true" className="size-4" />
+        </Button>
+        <Button type="submit" size="icon" disabled={!!busy || (!input.trim() && !shot)} aria-label="Send">
           <Send aria-hidden="true" className="size-4" />
         </Button>
       </form>
@@ -516,7 +590,7 @@ function ItemView({
                     {c.sources.slice(0, 2).map((x) => (
                       <a
                         key={x.url}
-                        href={x.url}
+                        href={quoteLink(x.url, x.quote)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mr-2 text-muted-foreground underline underline-offset-2"
@@ -535,7 +609,12 @@ function ItemView({
         </div>
       );
     case "user":
-      return <p className="ml-6 rounded-lg bg-muted px-3 py-2 whitespace-pre-wrap">{item.text}</p>;
+      return (
+        <p className="ml-6 rounded-lg bg-muted px-3 py-2 whitespace-pre-wrap">
+          {item.image && <span className="mb-1 block text-xs text-muted-foreground">Screenshot attached</span>}
+          {item.text}
+        </p>
+      );
     case "note":
       return <p className="text-xs text-muted-foreground">{item.text}</p>;
     case "error":
@@ -550,7 +629,7 @@ function ItemView({
             <ol className="space-y-1 border-l-2 pl-2 text-xs text-muted-foreground">
               {item.citations.map((c, i) => (
                 <li key={c.id}>
-                  <a href={`#claim-${c.id}`} className="hover:underline">
+                  <a href={c.href ?? `#claim-${c.id}`} className="hover:underline">
                     [{i + 1}] {c.text}
                   </a>{" "}
                   <TagChip tag={c.tag} />

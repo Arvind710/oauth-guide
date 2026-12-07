@@ -25,7 +25,8 @@
     "check-quotes": "tsx scripts/check-quotes.ts",
     "delete-guide": "tsx scripts/delete-guide.ts",
     "check-staleness": "tsx scripts/check-staleness.ts",
-    "copilot-check": "tsx --env-file-if-exists=.env.local scripts/copilot-check.ts"
+    "copilot-check": "tsx --env-file-if-exists=.env.local scripts/copilot-check.ts",
+    "lab-copilot-eval": "tsx --env-file-if-exists=.env.local scripts/lab-copilot-eval.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

@@ -382,4 +382,49 @@ describe("pipeline (synthetic responses)", () => {
     expect(outcome.guide).toBeNull();
     expect(events.at(-1)).toMatchObject({ type: "run.error", code: "not_found", recoverable: true });
   });
+
+  it("EC-B15: identifying the app is retried once; a failed first answer doesn't stop the run", async () => {
+    const m = fakeModel({
+      resolve: async () => {
+        const msg = message([text("I could not produce JSON this time.")]);
+        return {
+          responses: [msg],
+          final: msg,
+          model: "claude-sonnet-5-5",
+          usage: { input: 1, output: 1, cacheRead: 0, cacheWrite: 0, webSearches: 0 },
+        };
+      },
+    });
+    // The retry answers like the default resolve.
+    const base = fakeModel();
+    const client: ModelClient = {
+      call: (c) => (c.key === "resolve.retry" ? base.client.call({ ...c, key: "resolve" }) : m.client.call(c)),
+    };
+    const { events } = await run({ model: client });
+    expect(events.some((e) => e.type === "activity" && /trying once more/.test(e.message))).toBe(true);
+    expect(events.some((e) => e.type === "run.error" && e.stage === "resolve")).toBe(false);
+  });
+
+  it("EC-B15: an app it can't place offers what it might be", async () => {
+    const notFound = async () => {
+      const msg = message([
+        text(
+          '```json\n{"found":false,"product":"","provider":"","slug":"","devDocsUrl":"","officialDomains":[],"authType":"other","authorizeUrl":null,"authEvidence":null,"assumption":null,"alternatives":[{"label":"Calendly API","query":"Calendly"}]}\n```',
+        ),
+      ]);
+      return {
+        responses: [msg],
+        final: msg,
+        model: "claude-sonnet-5-5" as const,
+        usage: { input: 1, output: 1, cacheRead: 0, cacheWrite: 0, webSearches: 0 },
+      };
+    };
+    const m = fakeModel({ resolve: notFound, "resolve.retry": notFound });
+    const { events } = await run({ model: m.client }, "calendy");
+    expect(events.at(-1)).toMatchObject({
+      type: "run.error",
+      code: "not_found",
+      suggestions: [{ label: "Calendly API", query: "Calendly" }],
+    });
+  });
 });
