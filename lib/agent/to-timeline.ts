@@ -747,7 +747,9 @@ export function ownerRules(t: LabGuide): LabGuide {
         if (
           st.owner === "you-only" &&
           CONSOLE_FORM.test(st.title) &&
-          !NOT_AGENT.test(`${st.title} ${st.actions.map((a) => a.do).join(" ")}`)
+          // The title decides, as on the run view's cards: actions often mention a later step
+          // (installing, a CLI login), and the agent's task already stops before those.
+          !NOT_AGENT.test(st.title)
         ) {
           return {
             ...st,
