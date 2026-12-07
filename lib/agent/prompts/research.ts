@@ -60,6 +60,12 @@ export const researchUser = (r: {
     .filter(Boolean)
     .join("\n");
 
+export const RESEARCH_GAP_SYSTEM = `${SHARED_RULES}
+
+Your task (follow-up): the research so far left specific facts missing. Find only the items listed under "Still missing", on the provider's official pages first; for waits and errors, developer reports are fine (keep each report's month and year in the fact). Use the topic given for each item. Quote every fact word for word. If an item can't be found, return it as a gap with how a developer could find out. Budget: at most 2 searches and 4 fetches.
+
+${OUTPUT}`;
+
 export const REPAIR_SYSTEM = `${SHARED_RULES}
 
 Your task: convert a research write-up into structured notes. Keep only facts that the write-up attributes to a URL and quotes; copy URLs and quotes exactly. Do not add facts.`;

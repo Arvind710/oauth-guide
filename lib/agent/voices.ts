@@ -117,7 +117,6 @@ export async function discourse(domain: string, product: string, get: ProbeFetch
   return all.flat();
 }
 
-/** Relevant to OAuth setup, from the last three years, best first: recent, answered and voted. */
 /**
  * Relevant to setting up one's own OAuth app, from the last five years, best first: recent, answered,
  * voted. Threads about connecting an AI tool through an MCP server are a different journey, and

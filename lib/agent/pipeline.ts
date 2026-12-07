@@ -19,6 +19,7 @@ import { derive } from "./derive";
 import { addUsage, emptyUsage, type ModelId, type StageName, type Usage } from "./models";
 import type { DraftGroupKey } from "./prompts/draft";
 import { docsMap } from "./docs-map";
+import { fillGaps, missingFacts } from "./gaps";
 import { runProbes, type ProbeFetch, type ProbeRecord } from "./probes";
 import { voices } from "./voices";
 import { research, type ResearchResult } from "./research";
@@ -362,6 +363,24 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
       message(researchOut),
     );
   } else researchResult = researchOut;
+
+  // P2c: what's still missing, researched once and only that (plan 1e).
+  if (researchResult) {
+    const missing = missingFacts(researchResult.notes);
+    if (missing.length) {
+      await activity(
+        "research",
+        `Still missing: ${[...new Set(missing.map((m) => m.topic))].join(", ")}. Looking for exactly those…`,
+      );
+      const gap = await beforeStop(
+        timed("research.gap", fillGaps(model, resolved, { ...req.inputs, assumedDefaults: [] }, researchResult)),
+      ).catch(() => null);
+      if (gap && gap !== TIMEOUT) {
+        researchResult = gap.result;
+        await activity("research", `Follow-up research added ${gap.added} notes.`);
+      }
+    }
+  }
 
   const notes: EvidenceNote[] = [
     ...(researchResult?.notes ?? []),
