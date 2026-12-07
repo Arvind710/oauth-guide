@@ -378,7 +378,7 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
   if (startPages.length || threads.length)
     await activity(
       "research",
-      `Found ${startPages.length} relevant pages in ${resolved.provider}'s docs index and ${threads.length} developer threads to read first.`,
+      `Found ${startPages.length} relevant ${startPages.length === 1 ? "page" : "pages"} in ${resolved.provider}'s docs index and ${threads.length} developer ${threads.length === 1 ? "thread" : "threads"} to read first.`,
     );
   const researchP = timed(
     "research",

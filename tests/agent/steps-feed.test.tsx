@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Orb } from "@/components/run/run-view";
+import { Spheres } from "@/components/run/run-view";
 import { runCall, type Send } from "@/lib/agent/anthropic";
 import { runPipeline } from "@/lib/agent/pipeline";
 import { stepOf } from "@/lib/agent/steps-feed";
@@ -58,9 +58,9 @@ describe("live feed (plan 2)", () => {
     expect(steps.every((s) => s.at)).toBe(true);
   });
 
-  it("the orb has a state and is hidden from screen readers", () => {
-    const html = renderToStaticMarkup(<Orb state="working" />);
-    expect(html).toContain('data-state="working"');
+  it("the working spheres are three, and hidden from screen readers", () => {
+    const html = renderToStaticMarkup(<Spheres />);
+    expect(html.match(/<i>/g)).toHaveLength(3);
     expect(html).toContain('aria-hidden="true"');
   });
 });

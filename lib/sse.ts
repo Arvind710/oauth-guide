@@ -48,8 +48,9 @@ export function replayStream(
           }
           await new Promise((r) => setTimeout(r, POLL_MS));
         }
-      } catch {
-        /* client gone or store error: close quietly */
+      } catch (e) {
+        // Client gone, or a storage error: close; the browser reconnects from the last event ID.
+        if (!options.signal?.aborted) console.error("run.stream", runId, e instanceof Error ? e.message : e);
       }
       try {
         controller.close();

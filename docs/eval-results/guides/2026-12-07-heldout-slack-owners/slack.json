@@ -1,0 +1,4581 @@
+{
+ "schemaVersion": 1,
+ "slug": "slack",
+ "version": "01M98N5BYT39PAA56J2TJP4JYB",
+ "origin": "live",
+ "resolved": {
+  "product": "Slack",
+  "provider": "Slack (Salesforce)",
+  "devDomain": "docs.slack.dev",
+  "authType": "oauth2",
+  "alternatives": []
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P5",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "easy",
+     "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-testing",
+       "v-review-testing",
+       "v-effort-testing",
+       "v-wait-testing",
+       "v-cost-oneoff-testing"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-testing",
+      "text": "You create an app from scratch on the Your Apps page and pick the workspace where you develop it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://api.slack.com/quickstart",
+        "title": "Slack API Quickstart",
+        "retrievedAt": "2026-12-07",
+        "quote": "On the **Your Apps** page, select **Create New App**. Select **From scratch**."
+       },
+       {
+        "url": "https://api.slack.com/quickstart",
+        "title": "Slack API Quickstart",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enter your **App Name**. For this example, enter \"Grocery Reminders\". Select the **Workspace** where you'll be developing your app. Select **Create App**."
+       },
+       {
+        "url": "https://api.slack.com/quickstart",
+        "title": "Slack API Quickstart",
+        "retrievedAt": "2026-12-07",
+        "quote": "You'll be able to distribute your app to other workspaces later if you choose."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-testing",
+      "text": "No review is described for an app installed only on the workspace that owns it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app can only be installed on the workspace that owns it."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-effort-testing",
+      "text": "Choose Create New App, then From scratch, enter an App Name, select a Workspace and select Create App. Then add an HTTPS Redirect URL under OAuth & Permissions.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://api.slack.com/quickstart",
+        "title": "Slack API Quickstart",
+        "retrievedAt": "2026-12-07",
+        "quote": "On the **Your Apps** page, select **Create New App**. Select **From scratch**."
+       },
+       {
+        "url": "https://api.slack.com/quickstart",
+        "title": "Slack API Quickstart",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enter your **App Name**. For this example, enter \"Grocery Reminders\". Select the **Workspace** where you'll be developing your app. Select **Create App**."
+       },
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "configure a Redirect URL in the **App Management** page under **OAuth & Permissions**. A Redirect URL must also use HTTPS."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-testing",
+       "text": "No wait is stated in the sources for creating and installing an app in your own workspace.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-testing",
+       "text": "The sources read do not state any fee for creating an app. Cost is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "easy",
+     "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-private",
+       "v-review-private",
+       "v-effort-private",
+       "v-wait-private",
+       "v-cost-oneoff-private"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-private",
+      "text": "An app that is not publicly distributed installs only on the workspace that owns it, or inside the same Enterprise org if it supports org-wide install. Installing on any other workspace needs distribution.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app can only be installed on the workspace that owns it."
+       },
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "`invalid_team_for_non_distributed_app`: Occurs when attempting to install/authorize an undistributed Slack API app on a team where the app was not created."
+       }
+      ],
+      "errorStrings": [
+       "invalid_team_for_non_distributed_app"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-private",
+      "text": "No Slack review is described for this internal use. Moving an app already on individual workspaces to an org-level install may need an Org Owner or Org Admin.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app can only be installed on the workspace that owns it."
+       },
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "upgrading to an org-level installation may require an Org Owner or Org Admin"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-effort-private",
+      "text": "Configure the redirect URL, request bot scopes in scope and user scopes in user_scope, and exchange the code at oauth.v2.access.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "configure a Redirect URL in the **App Management** page under **OAuth & Permissions**. A Redirect URL must also use HTTPS."
+       },
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Bot scopes should be added as `scope=<bot_scope>`, and user scopes should be added as `user_scope=<user_scope>`."
+       },
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "curl -F code=1234 -F client_id=3336676.569200954261 -F client_secret=ABCDEFGH https://slack.com/api/oauth.v2.access"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-private",
+       "text": "No wait is stated in the sources. An org-level upgrade depends on an Org Owner or Org Admin acting.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+         "title": "Installing via OAuth authorization code flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "upgrading to an org-level installation may require an Org Owner or Org Admin"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote says an org-level upgrade 'may require' an Org Owner or Org Admin, but the claim states it always depends on them."
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-private",
+       "text": "No fee is stated in the sources read. Cost is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "very_hard",
+     "difficultyReason": "Very hard: review required and wait may exceed 8 weeks.",
+     "facts": {
+      "reviewRequired": true,
+      "reviewKind": "review",
+      "securityAssessment": "unknown",
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-workspaces"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-public",
+       "v-review-public",
+       "v-effort-public",
+       "v-wait-public",
+       "v-cost-oneoff-public",
+       "v-prereq-workspaces"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-public",
+      "text": "You need Slack Marketplace review when you want a published app whose scopes are approved. Installing a published app with unapproved scopes fails with unapproved_scope.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "`unapproved_scope`: Occurs if attempting to install a published app for which the requested scopes aren't approved"
+       },
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+       }
+      ],
+      "errorStrings": [
+       "unapproved_scope"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-public",
+      "text": "The Slack Marketplace team reviews in two parts: a preliminary check, then a functional review. Feedback arrives in the app settings and by email.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+       },
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "1. Preliminary: confirming the app is ready for review 2. Functional:"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-effort-public",
+      "text": "Apps must demonstrate use of all scopes, required and optional, and handle missing optional scopes gracefully. Get the 10 workspace installs first.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Apps must demonstrate usage of all scopes (both required and optional) and handle the absence of optional scopes gracefully."
+       },
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+       }
+      ],
+      "basis": "Slack app review guide",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-public",
+       "text": "Slack says preliminary feedback takes up to 10 business days. The functional review takes up to 10 weeks for new submissions and 6 weeks for resubmitted changes. Turnaround varies with volume, and the estimate shows on the submission page in app settings. Slack will not accelerate review for a launch. An older blog reported 4-6 weeks.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://api.slack.com/directory/app-review-guide",
+         "title": "App Directory review guide",
+         "retrievedAt": "2026-12-07",
+         "quote": "Feedback from this part of the review generally takes up to 10 business days"
+        },
+        {
+         "url": "https://api.slack.com/directory/app-review-guide",
+         "title": "App Directory review guide",
+         "retrievedAt": "2026-12-07",
+         "quote": "generally takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes"
+        },
+        {
+         "url": "https://api.slack.com/directory/app-review-guide",
+         "title": "App Directory review guide",
+         "retrievedAt": "2026-12-07",
+         "quote": "Our review turnaround time can vary depending on volume"
+        },
+        {
+         "url": "https://api.slack.com/directory/app-review-guide",
+         "title": "App Directory review guide",
+         "retrievedAt": "2026-12-07",
+         "quote": "we will not be able to skip or accelerate the review process in order to coordinate with your launch"
+        },
+        {
+         "url": "https://chatbotsjournal.com/how-to-submit-your-slack-app-to-the-app-directory-and-why-it-matters-2e371fd72567?gi=ceeb523cb128",
+         "title": "How to submit your Slack app to the App Directory and why it matters",
+         "retrievedAt": "2026-12-07",
+         "quote": "this can take anywhere between 4–6 weeks depending on how busy they are"
+        }
+       ],
+       "basis": "Slack app review guide; older third-party blog for the 4-6 weeks",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "lowDays": 70,
+      "highDays": 70,
+      "unknown": false
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-public",
+       "text": "No review fee is stated in the sources read. Cost is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Start now: Install the app on enough active workspaces.",
+     "S1": "Start now: Install the app on enough active workspaces.",
+     "S1a": "Start now: Install the app on enough active workspaces.",
+     "S1b": "Start now: Install the app on enough active workspaces.",
+     "S2": "Start now: Install the app on enough active workspaces.",
+     "S3": "Start now: Install the app on enough active workspaces.",
+     "S4": "Start now: Install the app on enough active workspaces.",
+     "S5": "Start now: Install the app on enough active workspaces.",
+     "S6": "Start now: Install the app on enough active workspaces.",
+     "S7": "Start now: Install the app on enough active workspaces.",
+     "S8": "Submit for review and wait.",
+     "S9": "Answer reviewer feedback.",
+     "S10": "Onboard production users.",
+     "S11": "Onboard production users.",
+     "S12": "You've reached the end of the path. See After approval for ongoing obligations."
+    },
+    "default": "Start now: Install the app on enough active workspaces."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": true,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio lists Slack under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-composio",
+     "text": "You do not need your own Slack OAuth app to connect users through Composio, which offers a managed OAuth app for Slack.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-reasons",
+     "text": "If you register your own app, register the Composio callback as the redirect URI and set the same URL as oauth_redirect_uri in Composio.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+       "title": "Installing via OAuth authorization code flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "configure a Redirect URL in the **App Management** page under **OAuth & Permissions**. A Redirect URL must also use HTTPS."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-mcp",
+     "text": "Slack's MCP server at mcp.slack.com lists no client registration endpoint, so connecting through it needs a registered OAuth app.",
+     "tag": "T-probe",
+     "sources": [
+      {
+       "url": "https://mcp.slack.com/.well-known/oauth-authorization-server",
+       "title": "Probe of mcp.slack.com",
+       "retrievedAt": "2026-12-07",
+       "quote": "{\"issuer\":\"https://mcp.slack.com\",\"authorization_endpoint\":\"https://slack.com/oauth/v2_user/authorize\",\"token_endpoint\":\"https://slack.com/api/oauth.v2.user.access\",\"registration_endpoint\":null,\"code_challenge_methods_supported\":[\"S256\"]}"
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "chat:write",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-chat-write",
+      "text": "The notes do not give a tier for chat:write. Slack tiers are unknown here.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    },
+    {
+     "scope": "channels:history",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-channels-history",
+      "text": "The notes do not give a tier for channels:history. It appears only as an example scope in the user-centric flow.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "https://slack.com/oauth/v2_user/authorize?client_id=YOUR_CLIENT_ID&scope=chat:write,channels:history"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Use Composio's managed app",
+     "tradeoff": "You skip registration and review but depend on Composio's app and its scopes.",
+     "claims": [
+      {
+       "id": "v-opt-managed",
+       "text": "Composio provides the OAuth app, so you do not need to register one.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.composio.dev/toolkits/managed-auth",
+         "title": "Composio managed-auth directory",
+         "retrievedAt": "2026-12-07",
+         "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Mark scopes optional",
+     "tradeoff": "Users choose which optional scopes to grant, so the app must work without them. Slack still expects all scopes to be demonstrated in review.",
+     "claims": [
+      {
+       "id": "v-opt-optional",
+       "text": "Scopes can be marked optional in app settings or with bot_optional and user_optional in the manifest. Users then pick which pre-approved optional scopes to grant.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+         "title": "Installing via OAuth authorization code flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "Apps must demonstrate usage of all scopes (both required and optional) and handle the absence of optional scopes gracefully."
+        },
+        {
+         "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+         "title": "Installing via OAuth authorization code flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "users are presented with the optional scopes the admin has pre-approved and can choose which ones to grant."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Request only the scopes you need",
+     "tradeoff": "Scopes cannot be removed from a token without revoking it, so adding scopes later means reauthorising.",
+     "claims": [
+      {
+       "id": "v-opt-narrow",
+       "text": "Scopes are additive across installs and cannot be removed from an existing token without revoking it.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+         "title": "Installing via OAuth authorization code flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "There is no way to remove scopes from an existing token without revoking it entirely."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-workspaces",
+    "item": "Get the app installed and used on enough active workspaces",
+    "owner": "developer",
+    "leadTime": {
+     "id": "v-start-workspaces-lead",
+     "text": "Submission needs 10 or more active workspaces, each used within the past 28 days. How long this takes is unknown.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://api.slack.com/directory/app-review-guide",
+       "title": "App Directory review guide",
+       "retrievedAt": "2026-12-07",
+       "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+      },
+      {
+       "url": "https://api.slack.com/directory/app-review-guide",
+       "title": "App Directory review guide",
+       "retrievedAt": "2026-12-07",
+       "quote": "An active workspace is a workspace that has been used in the past 28 days."
+      }
+     ],
+     "basis": "Slack app review guide",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "v-start-workspaces-claim",
+      "text": "Apps without the required installs are blocked from submitting.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "An active workspace is a workspace that has been used in the past 28 days."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-submit",
+    "item": "Submit for Marketplace review early",
+    "owner": "developer",
+    "leadTime": {
+     "id": "v-start-submit-lead",
+     "text": "Functional review takes up to 10 weeks for new submissions, plus up to 10 business days for the preliminary check.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://api.slack.com/directory/app-review-guide",
+       "title": "App Directory review guide",
+       "retrievedAt": "2026-12-07",
+       "quote": "Feedback from this part of the review generally takes up to 10 business days"
+      },
+      {
+       "url": "https://api.slack.com/directory/app-review-guide",
+       "title": "App Directory review guide",
+       "retrievedAt": "2026-12-07",
+       "quote": "generally takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes"
+      }
+     ],
+     "basis": "Slack app review guide",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "v-start-submit-claim",
+      "text": "Slack will not skip or accelerate review to fit a launch date.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "we will not be able to skip or accelerate the review process in order to coordinate with your launch"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-workspaces",
+    "item": "Install the app on enough active workspaces",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-workspaces",
+      "text": "Before submission the app must be installed on 10 or more active workspaces and tested on them. Otherwise the submission is blocked. An active workspace was used in the past 28 days.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+       },
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "An active workspace is a workspace that has been used in the past 28 days."
+       }
+      ],
+      "basis": "Slack app review guide",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-create-app",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Create a Slack app from scratch",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-create-app-path",
+      "text": "On the Your Apps page, select Create New App, then From scratch.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://api.slack.com/quickstart",
+        "title": "Slack API Quickstart",
+        "retrievedAt": "2026-12-07",
+        "quote": "On the **Your Apps** page, select **Create New App**. Select **From scratch**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-form",
+      "text": "Enter an App Name, select the Workspace where you will develop the app, then select Create App.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://api.slack.com/quickstart",
+        "title": "Slack API Quickstart",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enter your **App Name**. For this example, enter \"Grocery Reminders\". Select the **Workspace** where you'll be developing your app. Select **Create App**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-workspace",
+      "text": "A new app is created in one workspace. You can distribute it to other workspaces later.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://api.slack.com/quickstart",
+        "title": "Slack API Quickstart",
+        "retrievedAt": "2026-12-07",
+        "quote": "You'll be able to distribute your app to other workspaces later if you choose."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-url",
+      "text": "The apps console is likely at api.slack.com/apps. The official quickstart only names a 'Your Apps' button; the /apps path is confirmed by the developer docs link to App Management.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Include both your app's client ID, which is found in the [**App Management**](https://api.slack.com/apps) page"
+       },
+       {
+        "url": "https://api.slack.com/quickstart",
+        "title": "Slack API Quickstart",
+        "retrievedAt": "2026-12-07",
+        "quote": "Create a Slack app via the apps page by selecting the following button: Go to Your Apps"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://api.slack.com/quickstart"
+   },
+   {
+    "id": "s-copy-client",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Copy the client ID and secret",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-copy-client-id",
+      "text": "The client ID is on the App Management page at api.slack.com/apps.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Include both your app's client ID, which is found in the [**App Management**](https://api.slack.com/apps) page"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-copy-secret-unknown",
+      "text": "The notes do not say where the console shows the client secret or whether it is shown only once. This is unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ],
+    "officialLink": "https://docs.slack.dev/authentication/installing-with-oauth/"
+   },
+   {
+    "id": "s-redirect-url",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Add your redirect URL in the console",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-redirect-where",
+      "text": "Configure Redirect URLs in App Management, under OAuth & Permissions.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "configure a Redirect URL in the **App Management** page under **OAuth & Permissions**. A Redirect URL must also use HTTPS."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-rules",
+      "text": "A Redirect URL must use HTTPS and cannot contain an anchor (#).",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "configure a Redirect URL in the **App Management** page under **OAuth & Permissions**. A Redirect URL must also use HTTPS."
+       },
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your `redirect_uri` must match or be a subdirectory of a Redirect URL configured under **App Management**. A Redirect URL can *not* contain an anchor (`#`)."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-match",
+      "text": "The redirect_uri in your request must match a configured Redirect URL or be a subdirectory of one.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your `redirect_uri` must match or be a subdirectory of a Redirect URL configured under **App Management**. A Redirect URL can *not* contain an anchor (`#`)."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-error",
+      "text": "bad_redirect_uri occurs when several redirect_url values are configured and they do not match.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "`bad_redirect_uri`: Occurs when there are multiple `redirect_url` parameter values configured and they do not match."
+       }
+      ],
+      "errorStrings": [
+       "bad_redirect_uri"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.slack.dev/authentication/installing-with-oauth/"
+   },
+   {
+    "id": "s-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Choose bot and user scopes",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-scopes-params",
+      "text": "Bot scopes go in the scope parameter. User scopes go in the user_scope parameter.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Bot scopes should be added as `scope=<bot_scope>`, and user scopes should be added as `user_scope=<user_scope>`."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-additive",
+      "text": "There is no way to remove scopes from an existing token without revoking it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "There is no way to remove scopes from an existing token without revoking it entirely."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-separate",
+      "text": "Sign in with Slack user scopes must be requested in a separate OAuth flow from other scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Each set of scopes must be requested in a separate OAuth flow."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-optional",
+      "text": "Scopes can be marked optional by unchecking a box in app settings or with bot_optional/user_optional in the manifest. Apps must demonstrate use of all scopes.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Apps must demonstrate usage of all scopes (both required and optional) and handle the absence of optional scopes gracefully."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote covers demonstrating scope use but not the uncheck-box or bot_optional/user_optional mechanism."
+      }
+     }
+    ],
+    "officialLink": "https://docs.slack.dev/authentication/installing-with-oauth/"
+   },
+   {
+    "id": "s-test-own",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Install and test with your own workspace",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-test-authz",
+      "text": "Authorization endpoint: redirect users to https://slack.com/oauth/v2/authorize. GovSlack apps use slack-gov.com instead.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "To request scopes, redirect Slack users to `https://slack.com/oauth/v2/authorize`."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote gives the authorize URL but says nothing about GovSlack using slack-gov.com."
+      }
+     },
+     {
+      "id": "s-test-token",
+      "text": "Token endpoint: https://slack.com/api/oauth.v2.access, which takes code, client_id and client_secret.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "curl -F code=1234 -F client_id=3336676.569200954261 -F client_secret=ABCDEFGH https://slack.com/api/oauth.v2.access"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-read",
+      "text": "A simple authenticated read is GET /api/conversations.list?limit=50 with the header Authorization: Bearer <token>. The docs example is on the slack.com/api host.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "GET /api/conversations.list?limit=50\n\nAuthorization: Bearer xoxb-1234-abcdefgh"
+       },
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "curl -F code=1234 -F client_id=3336676.569200954261 -F client_secret=ABCDEFGH https://slack.com/api/oauth.v2.access"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The read example shows only the path /api/conversations.list, not the host, so the slack.com/api host is not established for it."
+      }
+     },
+     {
+      "id": "s-test-code",
+      "text": "The temporary authorization code expires after ten minutes. Check state to detect forgery.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "That's your temporary authorization code, which expires after ten minutes."
+       }
+      ],
+      "basis": "Slack installing-with-OAuth docs",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote supports the ten-minute expiry but says nothing about checking state to detect forgery."
+      }
+     },
+     {
+      "id": "s-test-response",
+      "text": "The bot token is returned under access_token. A requested user token is under authed_user.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you requested scopes for a user token, you'll find them with a user access token under the `authed_user` property."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote covers the user token under authed_user but not the bot token under access_token."
+      }
+     },
+     {
+      "id": "s-test-only-owner",
+      "text": "An app that is not publicly distributed can only be installed on the workspace that owns it, or in the same Enterprise org if it supports org-wide install.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app can only be installed on the workspace that owns it."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not mention the Enterprise org-wide install exception."
+      }
+     },
+     {
+      "id": "s-test-undistributed-error",
+      "text": "Installing an undistributed app on another workspace returns invalid_team_for_non_distributed_app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "`invalid_team_for_non_distributed_app`: Occurs when attempting to install/authorize an undistributed Slack API app on a team where the app was not created."
+       }
+      ],
+      "errorStrings": [
+       "invalid_team_for_non_distributed_app"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.slack.dev/authentication/installing-with-oauth/"
+   },
+   {
+    "id": "s-pkce-decision",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Decide whether to enable PKCE",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-pkce-optional",
+      "text": "PKCE is supported but optional. It is enabled per app, and the only supported hash is SHA-256.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/using-pkce",
+        "title": "Using PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "The only supported hashing algorithm for now is SHA-256."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote states only the SHA-256 limit, not that PKCE is optional or enabled per app."
+      }
+     },
+     {
+      "id": "s-pkce-where",
+      "text": "For standard apps the PKCE setting is in app settings under the OAuth & Permissions sidebar section. Directory apps have it under Published App Settings.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/using-pkce",
+        "title": "Using PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "you can find the PKCE setting in the [app settings](https://api.slack.com/apps) under the **OAuth & Permissions** sidebar section."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not mention Directory apps or Published App Settings."
+      }
+     },
+     {
+      "id": "s-pkce-oneway",
+      "text": "Enabling PKCE is one-way and can only be undone by contacting Slack support. With PKCE on, refresh tokens expire after 30 days.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/using-pkce",
+        "title": "Using PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enabling PKCE marks your app as a public client, which is is a one-way operation. It cannot be disabled without contacting Slack support."
+       }
+      ],
+      "basis": "Slack PKCE docs",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote supports the one-way setting but not the 30-day refresh token expiry."
+      }
+     }
+    ],
+    "officialLink": "https://docs.slack.dev/authentication/using-pkce"
+   },
+   {
+    "id": "s-enable-distribution",
+    "stage": "private",
+    "journeyState": "S7",
+    "title": "Distribute the app to other workspaces",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-distribute-needed",
+      "text": "An undistributed app can only be installed on the workspace that created it. Distribution must be enabled before other workspaces can install it. The notes do not give the exact console label for this setting, so it is unknown.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "`invalid_team_for_non_distributed_app`: Occurs when attempting to install/authorize an undistributed Slack API app on a team where the app was not created."
+       },
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app can only be installed on the workspace that owns it."
+       }
+      ],
+      "errorStrings": [
+       "invalid_team_for_non_distributed_app"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-distribute-org",
+      "text": "Upgrading to an org-level install when the app is already on individual workspaces may need an Org Owner or Org Admin.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "upgrading to an org-level installation may require an Org Owner or Org Admin"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.slack.dev/authentication/installing-with-oauth/"
+   },
+   {
+    "id": "s-prepare-submission",
+    "stage": "public",
+    "journeyState": "S7",
+    "title": "Prepare the Marketplace submission",
+    "owner": "developer",
+    "checklist": [
+     {
+      "item": "Install the app on enough active workspaces and test it there",
+      "claim": {
+       "id": "s-check-workspaces",
+       "text": "The app must be installed on 10 or more active workspaces and tested on them before submission, or the submission is blocked.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://api.slack.com/directory/app-review-guide",
+         "title": "App Directory review guide",
+         "retrievedAt": "2026-12-07",
+         "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+        },
+        {
+         "url": "https://api.slack.com/directory/app-review-guide",
+         "title": "App Directory review guide",
+         "retrievedAt": "2026-12-07",
+         "quote": "An active workspace is a workspace that has been used in the past 28 days."
+        }
+       ],
+       "basis": "Slack app review guide",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "downgraded",
+        "note": "The quotes state the 10-workspace requirement but not that a submission is blocked if it is unmet."
+       }
+      }
+     },
+     {
+      "item": "Confirm workspaces count as active",
+      "claim": {
+       "id": "s-check-active",
+       "text": "An active workspace is one used in the past 28 days.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://api.slack.com/directory/app-review-guide",
+         "title": "App Directory review guide",
+         "retrievedAt": "2026-12-07",
+         "quote": "An active workspace is a workspace that has been used in the past 28 days."
+        }
+       ],
+       "basis": "Slack app review guide",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Show use of every scope, required and optional",
+      "claim": {
+       "id": "s-check-scopes",
+       "text": "Apps must demonstrate usage of all scopes, required and optional, and handle missing optional scopes gracefully.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+         "title": "Installing via OAuth authorization code flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "Apps must demonstrate usage of all scopes (both required and optional) and handle the absence of optional scopes gracefully."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-prepare-other-items",
+      "text": "The notes do not list other package items such as privacy policy, demo video or security assessment. This is unknown here.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ],
+    "officialLink": "https://api.slack.com/directory/app-review-guide"
+   },
+   {
+    "id": "s-submit-wait",
+    "stage": "public",
+    "journeyState": "S8",
+    "title": "Submit for review and wait",
+    "owner": "developer",
+    "estTime": {
+     "id": "s-time-functional",
+     "text": "Slack says the preliminary review takes up to 10 business days to give feedback, and the functional review takes up to 10 weeks for new submissions.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://api.slack.com/directory/app-review-guide",
+       "title": "App Directory review guide",
+       "retrievedAt": "2026-12-07",
+       "quote": "Feedback from this part of the review generally takes up to 10 business days"
+      },
+      {
+       "url": "https://api.slack.com/directory/app-review-guide",
+       "title": "App Directory review guide",
+       "retrievedAt": "2026-12-07",
+       "quote": "generally takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes"
+      }
+     ],
+     "basis": "Slack app review guide",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "s-review-parts",
+      "text": "The Slack Marketplace team reviews in two parts: a preliminary check, then a functional review.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+       },
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "1. Preliminary: confirming the app is ready for review 2. Functional:"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes show the two parts but do not say the Slack Marketplace team does the review."
+      }
+     },
+     {
+      "id": "s-review-estimate",
+      "text": "Turnaround varies with volume. The estimated time is shown on the submission page in the app's settings.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "Our review turnaround time can vary depending on volume"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says turnaround varies with volume but not that an estimate appears on the submission page."
+      }
+     },
+     {
+      "id": "s-review-nofast",
+      "text": "Slack will not skip or accelerate the review to fit a launch. Submit early.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "we will not be able to skip or accelerate the review process in order to coordinate with your launch"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-review-blog",
+      "text": "An older third-party blog reported a 4-6 week queue. This is older than the official figures.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://chatbotsjournal.com/how-to-submit-your-slack-app-to-the-app-directory-and-why-it-matters-2e371fd72567?gi=ceeb523cb128",
+        "title": "How to submit your Slack app to the App Directory and why it matters",
+        "retrievedAt": "2026-12-07",
+        "quote": "this can take anywhere between 4–6 weeks depending on how busy they are"
+       }
+      ],
+      "basis": "one undated third-party blog",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The blog is undated and the quote does not show it is older than the official figures."
+      }
+     },
+     {
+      "id": "s-review-unapproved",
+      "text": "Until scopes are approved, installing a published app returns unapproved_scope.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "`unapproved_scope`: Occurs if attempting to install a published app for which the requested scopes aren't approved"
+       }
+      ],
+      "errorStrings": [
+       "unapproved_scope"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://api.slack.com/directory/app-review-guide"
+   },
+   {
+    "id": "s-reviewer-feedback",
+    "stage": "public",
+    "journeyState": "S9",
+    "title": "Answer reviewer feedback",
+    "owner": "developer",
+    "estTime": {
+     "id": "s-time-resubmit",
+     "text": "Resubmitted changes to published apps take up to 6 weeks for functional review; small copy or URL edits are handled faster.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://api.slack.com/directory/app-review-guide",
+       "title": "App Directory review guide",
+       "retrievedAt": "2026-12-07",
+       "quote": "generally takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes"
+      }
+     ],
+     "basis": "Slack app review guide",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote gives the 6-week figure but says nothing about small copy or URL edits being faster."
+     }
+    },
+    "claims": [
+     {
+      "id": "s-feedback-where",
+      "text": "Feedback arrives in the app settings and by email.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "1. Preliminary: confirming the app is ready for review 2. Functional:"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote lists the review parts but not where feedback arrives."
+      }
+     }
+    ],
+    "officialLink": "https://api.slack.com/directory/app-review-guide"
+   },
+   {
+    "id": "s-live",
+    "stage": "after_approval",
+    "journeyState": "S11",
+    "title": "Onboard production users",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-live-scope-errors",
+      "text": "Enterprise org installs with scopes that are not org-compatible return scope_not_allowed_on_enterprise.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "`scope_not_allowed_on_enterprise`: Occurs when attempting to install an app in an Enterprise org containing scopes that are not org-compatible."
+       }
+      ],
+      "errorStrings": [
+       "scope_not_allowed_on_enterprise"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-live-composio",
+      "text": "Composio lists Slack under managed OAuth, so you may not need your own app to connect users.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-07",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote describes Composio managed OAuth in general and does not show that Slack is listed."
+      }
+     }
+    ]
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Handle token revocation",
+    "recurrence": "When it happens",
+    "claims": [
+     {
+      "id": "s-aa-revoke",
+      "text": "Tokens are revoked on full uninstall, when a user removes their configuration, or when the installing user's account is deactivated.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Revocation of an OAuth token happens if a workspace owner fully uninstalls the app, a user individually removes their configurations"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not mention revocation when the installing user's account is deactivated."
+      }
+     },
+     {
+      "id": "s-aa-expiry",
+      "text": "Slack OAuth tokens do not expire by default. Token rotation is opt-in.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "OAuth tokens do not expire. If they are no longer needed, they can be revoked."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says tokens do not expire but does not say 'by default' or that token rotation is opt-in."
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Resubmit changes for review",
+    "recurrence": "When published app changes",
+    "claims": [
+     {
+      "id": "s-aa-resubmit",
+      "text": "Published apps resubmitting changes take up to 6 weeks for functional review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "generally takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes"
+       }
+      ],
+      "basis": "Slack app review guide",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Check enterprise customer domain",
+    "recurrence": "At each connection by an enterprise customer",
+    "claims": [
+     {
+      "id": "s-aa-domain",
+      "text": "Slack recommends enterprise-customer apps check that the connecting user's domain matches the customer's, using team.info and users.info.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Call the `team.info` and `users.info` API methods to retrieve the workspace's domain configuration."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only says to call team.info and users.info for domain configuration, not that Slack recommends a domain-match check for enterprise-customer apps."
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "s-users-test",
+       "text": "Only members of the workspace that owns the app can install it.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+         "title": "Installing via OAuth authorization code flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "Your app can only be installed on the workspace that owns it."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "s-users-private",
+       "text": "Users see the optional scopes the admin pre-approved and choose which to grant. They can also switch the install target on the authorization screen.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+         "title": "Installing via OAuth authorization code flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "users are presented with the optional scopes the admin has pre-approved and can choose which ones to grant."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote does not mention switching the install target on the authorization screen."
+       }
+      },
+      {
+       "id": "s-users-org",
+       "text": "An Org Owner or Org Admin may be needed to upgrade to an org-level install.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+         "title": "Installing via OAuth authorization code flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "upgrading to an org-level installation may require an Org Owner or Org Admin"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "s-users-public",
+       "text": "Before scopes are approved, installing a published app fails with unapproved_scope.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+         "title": "Installing via OAuth authorization code flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "`unapproved_scope`: Occurs if attempting to install a published app for which the requested scopes aren't approved"
+        }
+       ],
+       "errorStrings": [
+        "unapproved_scope"
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "after_approval",
+     "claims": [
+      {
+       "id": "s-users-after",
+       "text": "Users see the optional scopes the admin pre-approved and choose which to grant.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+         "title": "Installing via OAuth authorization code flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "users are presented with the optional scopes the admin has pre-approved and can choose which ones to grant."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "When you connect Slack, you will be sent to a Slack authorization screen. You can pick which optional permissions to grant and choose where to install. In some company setups an Org Owner or Org Admin may need to approve the install first."
+  },
+  "blockers": [
+   {
+    "title": "Undistributed app installed on another workspace",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-undistributed-team",
+     "text": "Slack returns invalid_team_for_non_distributed_app when an undistributed app is installed or authorized on a workspace other than the one where it was created.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+       "title": "Installing via OAuth authorization code flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "`invalid_team_for_non_distributed_app`: Occurs when attempting to install/authorize an undistributed Slack API app on a team where the app was not created."
+      },
+      {
+       "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+       "title": "Installing via OAuth authorization code flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "Your app can only be installed on the workspace that owns it."
+      }
+     ],
+     "errorStrings": [
+      "invalid_team_for_non_distributed_app"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-undistributed-scope",
+      "text": "An app that is not publicly distributed can only be installed on the workspace that owns it, or inside the same Enterprise org if it supports org-wide install.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app can only be installed on the workspace that owns it."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote only says the app can be installed on the workspace that owns it; it does not mention the Enterprise org-wide exception."
+      }
+     },
+     {
+      "id": "b-undistributed-later",
+      "text": "A new app is created in one workspace. Slack says you can distribute it to other workspaces later. The notes do not give the exact distribution steps.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://api.slack.com/quickstart",
+        "title": "Slack API Quickstart",
+        "retrievedAt": "2026-12-07",
+        "quote": "You'll be able to distribute your app to other workspaces later if you choose."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Redirect URL mismatch",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-bad-redirect",
+     "text": "Slack returns bad_redirect_uri when several redirect_url values are configured and they do not match. A redirect_uri must match or be a subdirectory of a configured Redirect URL.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+       "title": "Installing via OAuth authorization code flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "`bad_redirect_uri`: Occurs when there are multiple `redirect_url` parameter values configured and they do not match."
+      },
+      {
+       "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+       "title": "Installing via OAuth authorization code flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "Your `redirect_uri` must match or be a subdirectory of a Redirect URL configured under **App Management**. A Redirect URL can *not* contain an anchor (`#`)."
+      }
+     ],
+     "errorStrings": [
+      "bad_redirect_uri"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-redirect-config",
+      "text": "Configure Redirect URLs in App Management under OAuth & Permissions. They must use HTTPS and cannot contain an anchor (#).",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "configure a Redirect URL in the **App Management** page under **OAuth & Permissions**. A Redirect URL must also use HTTPS."
+       },
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your `redirect_uri` must match or be a subdirectory of a Redirect URL configured under **App Management**. A Redirect URL can *not* contain an anchor (`#`)."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Scopes not approved for a published app",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-unapproved-scope",
+     "text": "Slack returns unapproved_scope when a published app is installed while its requested scopes are not approved. Slack lists this as an install error for published apps whose scopes are not approved.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+       "title": "Installing via OAuth authorization code flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "`unapproved_scope`: Occurs if attempting to install a published app for which the requested scopes aren't approved"
+      }
+     ],
+     "errorStrings": [
+      "unapproved_scope"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-unapproved-review",
+      "text": "The Slack Marketplace listing is reviewed by the Slack Marketplace team. Feedback arrives in the app settings and by email.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+       },
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "1. Preliminary: confirming the app is ready for review 2. Functional:"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quotes cover the 10-workspace requirement and the review stages, not who reviews the listing or how feedback is delivered."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Scopes not allowed in an Enterprise org",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-scope-enterprise",
+     "text": "Slack returns scope_not_allowed_on_enterprise when an app is installed in an Enterprise org with scopes that are not org-compatible.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+       "title": "Installing via OAuth authorization code flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "`scope_not_allowed_on_enterprise`: Occurs when attempting to install an app in an Enterprise org containing scopes that are not org-compatible."
+      }
+     ],
+     "errorStrings": [
+      "scope_not_allowed_on_enterprise"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-scope-enterprise-fix",
+      "text": "The notes do not say which scopes are org-compatible, so the fix is likely to remove or replace the incompatible scopes. Check the scope docs.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+        "title": "Installing via OAuth authorization code flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "`scope_not_allowed_on_enterprise`: Occurs when attempting to install an app in an Enterprise org containing scopes that are not org-compatible."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Marketplace submission blocked by workspace count",
+    "journeyState": "S9",
+    "cause": {
+     "id": "b-submit-blocked",
+     "text": "An app must be installed on 10 or more active workspaces before it can be submitted to the Slack Marketplace. Apps that do not meet this are blocked from submitting. An active workspace is one used in the past 28 days.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://api.slack.com/directory/app-review-guide",
+       "title": "App Directory review guide",
+       "retrievedAt": "2026-12-07",
+       "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+      },
+      {
+       "url": "https://api.slack.com/directory/app-review-guide",
+       "title": "App Directory review guide",
+       "retrievedAt": "2026-12-07",
+       "quote": "An active workspace is a workspace that has been used in the past 28 days."
+      }
+     ],
+     "basis": "Slack app review guide",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quotes state the 10-active-workspace criterion and define an active workspace, but do not say non-qualifying apps are blocked from submitting."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-submit-install",
+      "text": "Install and test the app on at least 10 active workspaces first.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+       }
+      ],
+      "basis": "Slack app review guide",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Long Marketplace review wait",
+    "journeyState": "S10",
+    "cause": {
+     "id": "b-review-wait",
+     "text": "Slack states the preliminary review takes up to 10 business days for feedback. The functional review takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://api.slack.com/directory/app-review-guide",
+       "title": "App Directory review guide",
+       "retrievedAt": "2026-12-07",
+       "quote": "Feedback from this part of the review generally takes up to 10 business days"
+      },
+      {
+       "url": "https://api.slack.com/directory/app-review-guide",
+       "title": "App Directory review guide",
+       "retrievedAt": "2026-12-07",
+       "quote": "generally takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes"
+      }
+     ],
+     "basis": "Slack app review guide",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-review-early",
+      "text": "Slack says turnaround varies with volume and it will not skip or accelerate review for a launch date, so submit early. The estimated time is shown on the submission page in the app's settings.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "Our review turnaround time can vary depending on volume"
+       },
+       {
+        "url": "https://api.slack.com/directory/app-review-guide",
+        "title": "App Directory review guide",
+        "retrievedAt": "2026-12-07",
+        "quote": "we will not be able to skip or accelerate the review process in order to coordinate with your launch"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quotes do not say the estimated time is shown on the submission page in the app's settings."
+      }
+     }
+    ]
+   },
+   {
+    "title": "PKCE enabled by mistake",
+    "journeyState": "S4",
+    "cause": {
+     "id": "b-pkce-oneway",
+     "text": "Enabling PKCE marks the app as a public client. This is one-way and cannot be disabled without contacting Slack support. With PKCE on, refresh tokens expire after 30 days.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.slack.dev/authentication/using-pkce",
+       "title": "Using PKCE",
+       "retrievedAt": "2026-12-07",
+       "quote": "Enabling PKCE marks your app as a public client, which is is a one-way operation. It cannot be disabled without contacting Slack support."
+      }
+     ],
+     "basis": "Slack PKCE docs",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote supports the one-way public-client change but says nothing about refresh tokens expiring after 30 days."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-pkce-support",
+      "text": "Contact Slack support to disable PKCE. Check the setting first: it is under OAuth & Permissions in app settings for standard apps.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.slack.dev/authentication/using-pkce",
+        "title": "Using PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enabling PKCE marks your app as a public client, which is is a one-way operation. It cannot be disabled without contacting Slack support."
+       },
+       {
+        "url": "https://docs.slack.dev/authentication/using-pkce",
+        "title": "Using PKCE",
+        "retrievedAt": "2026-12-07",
+        "quote": "you can find the PKCE setting in the [app settings](https://api.slack.com/apps) under the **OAuth & Permissions** sidebar section."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-org",
+     "text": "Upgrading to an org-level install when the app is already on individual workspaces may require an Org Owner or Org Admin.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+       "title": "Installing via OAuth authorization code flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "upgrading to an org-level installation may require an Org Owner or Org Admin"
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-admin-optional",
+     "text": "If an admin pre-approves optional scopes, users see them and can choose which to grant.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+       "title": "Installing via OAuth authorization code flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "users are presented with the optional scopes the admin has pre-approved and can choose which ones to grant."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "note": "Our app asks to be installed in your Slack workspace or Enterprise org. Upgrading an existing workspace install to org-level may need an Org Owner or Org Admin. Please review the requested scopes. If optional scopes are used, you can pre-approve them and users choose which to grant."
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "Composio lists Slack under managed OAuth, so it can provide the OAuth app your users authorize. You do not need to register your own or supply a client ID and secret to connect users.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote describes managed OAuth for toolkits generally and does not name Slack as a managed-OAuth toolkit."
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "If you use your own app, register https://backend.composio.dev/api/v3/toolkits/auth/callback as a Redirect URL in the Slack app under OAuth & Permissions. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+       "title": "Installing via OAuth authorization code flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "configure a Redirect URL in the **App Management** page under **OAuth & Permissions**. A Redirect URL must also use HTTPS."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-legacy",
+     "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote only gives the v3 callback URL and does not mention the legacy v1 callback or toolkit defaults."
+     }
+    },
+    {
+     "id": "b-composio-creds",
+     "text": "Your own client ID is on the App Management page at api.slack.com/apps. The notes do not show the exact Composio field names for the client ID and secret.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+       "title": "Installing via OAuth authorization code flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "Include both your app's client ID, which is found in the [**App Management**](https://api.slack.com/apps) page"
+      },
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [
+    {
+     "topic": "Marketplace review duration: official figures versus an older third-party report",
+     "claims": [
+      "b-review-wait"
+     ]
+    }
+   ],
+   "corrections": [],
+   "unknowns": [
+    {
+     "topic": "Exact Composio auth config field names and steps for Slack with a custom app",
+     "howToFindOut": "Open the Slack toolkit in the Composio dashboard and create a custom auth config, or read the Composio Slack toolkit page."
+    },
+    {
+     "topic": "Whether Marketplace listing is required for customers outside your own workspace",
+     "howToFindOut": "Read Slack's docs on distributing apps and test installing a distributed app on a second workspace."
+    },
+    {
+     "topic": "Current Marketplace review wait beyond the stated maximums",
+     "howToFindOut": "Check the estimated time on the submission page in the app's settings."
+    },
+    {
+     "topic": "Which scopes are org-compatible for Enterprise installs",
+     "howToFindOut": "Check Slack's scope reference and try an install in a test Enterprise org."
+    },
+    {
+     "topic": "registration",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "prerequisites",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "tokens",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "consent_screen",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "admin_gate",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Tool limits were exceeded before any source could be fetched. Check the Slack Marketplace app review status in your app dashboard. Ask in the Slack developer community, or email feedback@slack.com. Internal-only or custom apps don't need Marketplace review."
+    },
+    {
+     "topic": "cost",
+     "howToFindOut": "Read Slack's pricing page, and check whether your target workspace's plan limits app installs or API rate limits. Slack doesn't charge for registering an app. I did not verify that from a source."
+    },
+    {
+     "topic": "errors",
+     "howToFindOut": "Search GitHub issues and Stack Overflow for the exact strings 'bad_redirect_uri', 'invalid_code', 'missing_scope' and 'invalid_client_id'. Thread candidates: n8n issue 17694 (missing required OAuth scopes) and openclaw issue 42747 (token rotation). I could not fetch either, so I can't confirm their fixes."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "timeline": {
+  "schemaVersion": "lab-2",
+  "slug": "slack",
+  "product": "Slack",
+  "provider": "Slack (Salesforce)",
+  "lastReviewed": "2026-12-07",
+  "headline": "Let your users connect their Slack to your app",
+  "tagline": "A Slack app your users can install and authorize, from a test app in your own workspace up to a reviewed Marketplace listing.",
+  "intro": "This guide was researched from Slack's docs and developer reports and checked claim by claim, but not tested by hand. Answer the questions and it keeps only the steps you need.",
+  "prerequisites": [
+   {
+    "id": "account",
+    "need": "A Slack (Salesforce) account that can register apps",
+    "why": "You register the OAuth app with it.",
+    "stepId": "s-create-app"
+   }
+  ],
+  "testedHandsOn": false,
+  "problemsSorted": true,
+  "questions": [
+   {
+    "id": "audience",
+    "label": "Who will connect?",
+    "kind": "single",
+    "options": [
+     {
+      "value": "testing",
+      "label": "Just me and a few testers"
+     },
+     {
+      "value": "private",
+      "label": "People in my own organisation"
+     },
+     {
+      "value": "public",
+      "label": "Anyone (a public launch)"
+     }
+    ],
+    "default": [
+     "public"
+    ]
+   },
+   {
+    "id": "scopes",
+    "label": "What does your agent need to do with Slack?",
+    "hint": "Each choice is an OAuth scope your app asks for. Pick the fewest you need: broader scopes can mean a stricter review.",
+    "link": {
+     "label": "All Slack (Salesforce) scopes",
+     "url": "https://docs.slack.dev/authentication/installing-with-oauth/"
+    },
+    "kind": "multi",
+    "options": [
+     {
+      "value": "chat:write",
+      "label": "Post messages",
+      "detail": "chat:write",
+      "claimId": "v-scope-chat-write"
+     },
+     {
+      "value": "channels:history",
+      "label": "Read channel history",
+      "detail": "channels:history",
+      "claimId": "v-scope-channels-history"
+     }
+    ],
+    "default": [
+     "chat:write"
+    ]
+   }
+  ],
+  "scopeQuestion": "scopes",
+  "invalid": [],
+  "launch": {
+   "noneWhen": {
+    "audience": [
+     "testing"
+    ]
+   },
+   "none": {
+    "value": "Nothing to launch",
+    "note": "you and your testers can connect once the app works"
+   },
+   "as": {
+    "question": "audience",
+    "labels": {
+     "testing": "to your testers",
+     "private": "to your organisation",
+     "public": "publicly"
+    }
+   }
+  },
+  "fields": [
+   {
+    "id": "appName",
+    "label": "App name",
+    "default": "Acme Agent",
+    "wide": false
+   },
+   {
+    "id": "redirectUri",
+    "label": "Redirect URI",
+    "default": "http://localhost:8787/oauth/callback",
+    "wide": true
+   }
+  ],
+  "oauth": {
+   "authorize": "https://slack.com/oauth/v2/authorize",
+   "token": "https://slack.com/api/oauth.v2.access",
+   "envPrefix": "SLACK",
+   "filename": "slack-oauth",
+   "scopePrefix": "",
+   "scopeSeparator": " ",
+   "scopeParam": true,
+   "scopeNote": "",
+   "pkce": true,
+   "clientAuth": "body",
+   "tokenFormat": "form",
+   "tokenAcceptJson": true,
+   "grantedScope": false,
+   "refresh": false,
+   "expiresIn": false,
+   "accessTokenLife": "the time the token response states",
+   "redirectLabel": "the redirect URI registered with your app",
+   "errorsWith200": false,
+   "authParams": [],
+   "tokenParams": {},
+   "callbackHmac": false,
+   "callbackShop": false
+  },
+  "drafts": [
+   {
+    "key": "admin-note",
+    "title": "Note for your customer's admin",
+    "use": "Send it to the admin who has to approve or allow the app.",
+    "lang": "text",
+    "body": "Our app asks to be installed in your Slack workspace or Enterprise org. Upgrading an existing workspace install to org-level may need an Org Owner or Org Admin. Please review the requested scopes. If optional scopes are used, you can pre-approve them and users choose which to grant."
+   }
+  ],
+  "phases": [
+   {
+    "id": "start-now",
+    "kind": "parallel",
+    "title": "Start these now",
+    "summary": "They take calendar time, so start them alongside the setup.",
+    "steps": [
+     {
+      "id": "v-start-workspaces",
+      "title": "Get the app installed and used on enough active workspaces",
+      "why": "Slack blocks Marketplace submission until the app has enough active workspaces.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Get active installs",
+      "actions": [
+       {
+        "do": "Get the app installed and used on 10 or more active workspaces, each used within the past 28 days."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-workspaces-claim",
+        "text": "Apps without the required installs are blocked from submitting.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "An active workspace is a workspace that has been used in the past 28 days."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "v-start-workspaces-lead",
+        "text": "Submission needs 10 or more active workspaces, each used within the past 28 days. How long this takes is unknown.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+         },
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "An active workspace is a workspace that has been used in the past 28 days."
+         }
+        ],
+        "basis": "Slack app review guide",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "v-start-submit",
+      "title": "Submit for Marketplace review early",
+      "why": "Review is slow and Slack will not speed it up for a launch date.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Submit early",
+      "actions": [
+       {
+        "do": "Submit for Marketplace review as early as you can."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-submit-claim",
+        "text": "Slack will not skip or accelerate review to fit a launch date.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "we will not be able to skip or accelerate the review process in order to coordinate with your launch"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "v-start-submit-lead",
+        "text": "Functional review takes up to 10 weeks for new submissions, plus up to 10 business days for the preliminary check.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "Feedback from this part of the review generally takes up to 10 business days"
+         },
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "generally takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes"
+         }
+        ],
+        "basis": "Slack app review guide",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "prereq-v-prereq-workspaces",
+      "title": "Install the app on enough active workspaces",
+      "why": "The app must be tested on 10 or more active workspaces before submission.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        1,
+        4
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–3 min, Shopify 1–4 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Install on workspaces",
+      "actions": [
+       {
+        "do": "Install the app on 10 or more active workspaces and test it on them."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-prereq-workspaces",
+        "text": "Before submission the app must be installed on 10 or more active workspaces and tested on them. Otherwise the submission is blocked. An active workspace was used in the past 28 days.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+         },
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "An active workspace is a workspace that has been used in the past 28 days."
+         }
+        ],
+        "basis": "Slack app review guide",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "setup",
+    "kind": "core",
+    "title": "Set up the app and connect your first account",
+    "summary": "Register the OAuth app with Slack (Salesforce) and get a first working connection.",
+    "steps": [
+     {
+      "id": "s-create-app",
+      "title": "Create a Slack app from scratch",
+      "why": "The app holds your client ID, redirect URLs and scopes.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–2 min, Notion under a minute, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Create Slack app",
+      "actions": [
+       {
+        "do": "Select \"Create New App\", then \"From scratch\".",
+        "where": "Your Apps"
+       },
+       {
+        "do": "Enter an \"App Name\", select the Workspace where you will develop the app, then select \"Create App\"."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "agentTask": "Create a Slack app from scratch.\n\n1. Select \"Create New App\", then \"From scratch\".\n2. Enter an \"App Name\", select the Workspace where you will develop the app, then select \"Create App\".\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Slack (Salesforce) documentation",
+        "url": "https://api.slack.com/quickstart"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-create-app-path",
+        "text": "On the Your Apps page, select Create New App, then From scratch.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/quickstart",
+          "title": "Slack API Quickstart",
+          "retrievedAt": "2026-12-07",
+          "quote": "On the **Your Apps** page, select **Create New App**. Select **From scratch**."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-create-app-form",
+        "text": "Enter an App Name, select the Workspace where you will develop the app, then select Create App.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/quickstart",
+          "title": "Slack API Quickstart",
+          "retrievedAt": "2026-12-07",
+          "quote": "Enter your **App Name**. For this example, enter \"Grocery Reminders\". Select the **Workspace** where you'll be developing your app. Select **Create App**."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-create-app-workspace",
+        "text": "A new app is created in one workspace. You can distribute it to other workspaces later.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/quickstart",
+          "title": "Slack API Quickstart",
+          "retrievedAt": "2026-12-07",
+          "quote": "You'll be able to distribute your app to other workspaces later if you choose."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-create-app-url",
+        "text": "The apps console is likely at api.slack.com/apps. The official quickstart only names a 'Your Apps' button; the /apps path is confirmed by the developer docs link to App Management.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Include both your app's client ID, which is found in the [**App Management**](https://api.slack.com/apps) page"
+         },
+         {
+          "url": "https://api.slack.com/quickstart",
+          "title": "Slack API Quickstart",
+          "retrievedAt": "2026-12-07",
+          "quote": "Create a Slack app via the apps page by selecting the following button: Go to Your Apps"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-copy-client",
+      "title": "Copy the client ID and secret",
+      "why": "Your server needs the client ID and secret to exchange the code.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        1,
+        5
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub 2–5 min, Google 1–3 min, Notion 1–3 min, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Copy client credentials",
+      "actions": [
+       {
+        "do": "Open the App Management page and copy the client ID.",
+        "where": "api.slack.com/apps"
+       },
+       {
+        "do": "Find the client secret. The sources do not say where the console shows it."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Slack (Salesforce) documentation",
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-copy-client-id",
+        "text": "The client ID is on the App Management page at api.slack.com/apps.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Include both your app's client ID, which is found in the [**App Management**](https://api.slack.com/apps) page"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-copy-secret-unknown",
+        "text": "The notes do not say where the console shows the client secret or whether it is shown only once. This is unknown.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "unknown"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-redirect-url",
+      "title": "Add your redirect URL in the console",
+      "why": "Slack only sends users back to a redirect URL you registered.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        2,
+        5
+       ],
+       "basis": "Estimate, not measured: One console field."
+      },
+      "effort": "low",
+      "short": "Add redirect URL",
+      "actions": [
+       {
+        "do": "Add a Redirect URL. It must use HTTPS and cannot contain an anchor (#).",
+        "where": "App Management › OAuth & Permissions"
+       },
+       {
+        "do": "Make the redirect_uri in your request match a configured Redirect URL or be a subdirectory of one."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "PKCE enabled by mistake",
+        "fix": "Contact Slack support to disable PKCE. Check the setting first: it is under OAuth & Permissions in app settings for standard apps.",
+        "claimIds": [
+         "b-pkce-oneway",
+         "b-pkce-support"
+        ],
+        "blocker": false
+       }
+      ],
+      "agentTask": "Add your redirect URL in the console.\n\n1. Add a Redirect URL. It must use HTTPS and cannot contain an anchor (#).\n2. Make the redirect_uri in your request match a configured Redirect URL or be a subdirectory of one.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Slack (Salesforce) documentation",
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-redirect-where",
+        "text": "Configure Redirect URLs in App Management, under OAuth & Permissions.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "configure a Redirect URL in the **App Management** page under **OAuth & Permissions**. A Redirect URL must also use HTTPS."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-redirect-rules",
+        "text": "A Redirect URL must use HTTPS and cannot contain an anchor (#).",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "configure a Redirect URL in the **App Management** page under **OAuth & Permissions**. A Redirect URL must also use HTTPS."
+         },
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your `redirect_uri` must match or be a subdirectory of a Redirect URL configured under **App Management**. A Redirect URL can *not* contain an anchor (`#`)."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-redirect-match",
+        "text": "The redirect_uri in your request must match a configured Redirect URL or be a subdirectory of one.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your `redirect_uri` must match or be a subdirectory of a Redirect URL configured under **App Management**. A Redirect URL can *not* contain an anchor (`#`)."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-redirect-error",
+        "text": "bad_redirect_uri occurs when several redirect_url values are configured and they do not match.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "`bad_redirect_uri`: Occurs when there are multiple `redirect_url` parameter values configured and they do not match."
+         }
+        ],
+        "errorStrings": [
+         "bad_redirect_uri"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-pkce-oneway",
+        "text": "Enabling PKCE marks the app as a public client. This is one-way and cannot be disabled without contacting Slack support. With PKCE on, refresh tokens expire after 30 days.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/using-pkce",
+          "title": "Using PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "Enabling PKCE marks your app as a public client, which is is a one-way operation. It cannot be disabled without contacting Slack support."
+         }
+        ],
+        "basis": "Slack PKCE docs",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quote supports the one-way public-client change but says nothing about refresh tokens expiring after 30 days."
+        }
+       },
+       {
+        "id": "b-pkce-support",
+        "text": "Contact Slack support to disable PKCE. Check the setting first: it is under OAuth & Permissions in app settings for standard apps.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/using-pkce",
+          "title": "Using PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "Enabling PKCE marks your app as a public client, which is is a one-way operation. It cannot be disabled without contacting Slack support."
+         },
+         {
+          "url": "https://docs.slack.dev/authentication/using-pkce",
+          "title": "Using PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "you can find the PKCE setting in the [app settings](https://api.slack.com/apps) under the **OAuth & Permissions** sidebar section."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-scopes",
+      "title": "Choose bot and user scopes",
+      "why": "Scopes decide what your app can do in Slack.",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate, as in our tested guides: ticking options in this guide; the scope list is written for you."
+      },
+      "effort": "low",
+      "short": "Choose scopes",
+      "actions": [
+       {
+        "do": "Put bot scopes in the scope parameter and user scopes in the user_scope parameter."
+       },
+       {
+        "do": "Request Sign in with Slack user scopes in a separate OAuth flow from other scopes."
+       },
+       {
+        "do": "Choose carefully. You cannot remove scopes from an existing token without revoking it."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Redirect URL mismatch",
+        "error": "bad_redirect_uri",
+        "fix": "Configure Redirect URLs in App Management under OAuth & Permissions. They must use HTTPS and cannot contain an anchor (#).",
+        "claimIds": [
+         "b-bad-redirect",
+         "b-redirect-config"
+        ],
+        "blocker": false
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Slack (Salesforce) documentation",
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-scopes-params",
+        "text": "Bot scopes go in the scope parameter. User scopes go in the user_scope parameter.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Bot scopes should be added as `scope=<bot_scope>`, and user scopes should be added as `user_scope=<user_scope>`."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scopes-additive",
+        "text": "There is no way to remove scopes from an existing token without revoking it.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "There is no way to remove scopes from an existing token without revoking it entirely."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scopes-separate",
+        "text": "Sign in with Slack user scopes must be requested in a separate OAuth flow from other scopes.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Each set of scopes must be requested in a separate OAuth flow."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scopes-optional",
+        "text": "Scopes can be marked optional by unchecking a box in app settings or with bot_optional/user_optional in the manifest. Apps must demonstrate use of all scopes.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Apps must demonstrate usage of all scopes (both required and optional) and handle the absence of optional scopes gracefully."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote covers demonstrating scope use but not the uncheck-box or bot_optional/user_optional mechanism."
+        }
+       },
+       {
+        "id": "b-bad-redirect",
+        "text": "Slack returns bad_redirect_uri when several redirect_url values are configured and they do not match. A redirect_uri must match or be a subdirectory of a configured Redirect URL.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "`bad_redirect_uri`: Occurs when there are multiple `redirect_url` parameter values configured and they do not match."
+         },
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your `redirect_uri` must match or be a subdirectory of a Redirect URL configured under **App Management**. A Redirect URL can *not* contain an anchor (`#`)."
+         }
+        ],
+        "errorStrings": [
+         "bad_redirect_uri"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-redirect-config",
+        "text": "Configure Redirect URLs in App Management under OAuth & Permissions. They must use HTTPS and cannot contain an anchor (#).",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "configure a Redirect URL in the **App Management** page under **OAuth & Permissions**. A Redirect URL must also use HTTPS."
+         },
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your `redirect_uri` must match or be a subdirectory of a Redirect URL configured under **App Management**. A Redirect URL can *not* contain an anchor (`#`)."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ],
+      "ownerWhy": "You tick the scopes in this guide's question; the list is written for you."
+     },
+     {
+      "id": "get-code",
+      "title": "Get the OAuth code for your stack",
+      "why": "Authorization endpoint: redirect users to https://slack.",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        5,
+        10
+       ],
+       "basis": "Estimate, as in our tested guides: copy the code and set two environment variables."
+      },
+      "effort": "low",
+      "short": "Get the OAuth code for your stack",
+      "actions": [
+       {
+        "do": "Pick your stack below and copy the code. It reads the client ID and secret from your environment, sends the user to the consent screen, exchanges the code for tokens and makes a first API call."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [
+       "code"
+      ],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-test-authz",
+        "text": "Authorization endpoint: redirect users to https://slack.com/oauth/v2/authorize. GovSlack apps use slack-gov.com instead.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "To request scopes, redirect Slack users to `https://slack.com/oauth/v2/authorize`."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote gives the authorize URL but says nothing about GovSlack using slack-gov.com."
+        }
+       },
+       {
+        "id": "s-test-token",
+        "text": "Token endpoint: https://slack.com/api/oauth.v2.access, which takes code, client_id and client_secret.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "curl -F code=1234 -F client_id=3336676.569200954261 -F client_secret=ABCDEFGH https://slack.com/api/oauth.v2.access"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-read",
+        "text": "A simple authenticated read is GET /api/conversations.list?limit=50 with the header Authorization: Bearer <token>. The docs example is on the slack.com/api host.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "GET /api/conversations.list?limit=50\n\nAuthorization: Bearer xoxb-1234-abcdefgh"
+         },
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "curl -F code=1234 -F client_id=3336676.569200954261 -F client_secret=ABCDEFGH https://slack.com/api/oauth.v2.access"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The read example shows only the path /api/conversations.list, not the host, so the slack.com/api host is not established for it."
+        }
+       },
+       {
+        "id": "s-pkce-optional",
+        "text": "PKCE is supported but optional. It is enabled per app, and the only supported hash is SHA-256.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/using-pkce",
+          "title": "Using PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "The only supported hashing algorithm for now is SHA-256."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote states only the SHA-256 limit, not that PKCE is optional or enabled per app."
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-test-own",
+      "title": "Install and test with your own workspace",
+      "why": "Proves the OAuth flow works before anyone else installs it.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        1,
+        4
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–3 min, Shopify 1–4 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Test in own workspace",
+      "actions": [
+       {
+        "do": "Redirect users to https://slack.com/oauth/v2/authorize."
+       },
+       {
+        "do": "Exchange the code (valid ten minutes) at https://slack.com/api/oauth.v2.access with code, client_id and client_secret, and check state."
+       },
+       {
+        "do": "Read the bot token from access_token and any user token from authed_user."
+       },
+       {
+        "do": "Prove the token works with GET /api/conversations.list?limit=50 and the header Authorization: Bearer <token>."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Slack (Salesforce) documentation",
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-test-code",
+        "text": "The temporary authorization code expires after ten minutes. Check state to detect forgery.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "That's your temporary authorization code, which expires after ten minutes."
+         }
+        ],
+        "basis": "Slack installing-with-OAuth docs",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote supports the ten-minute expiry but says nothing about checking state to detect forgery."
+        }
+       },
+       {
+        "id": "s-test-response",
+        "text": "The bot token is returned under access_token. A requested user token is under authed_user.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "If you requested scopes for a user token, you'll find them with a user access token under the `authed_user` property."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote covers the user token under authed_user but not the bot token under access_token."
+        }
+       },
+       {
+        "id": "s-test-only-owner",
+        "text": "An app that is not publicly distributed can only be installed on the workspace that owns it, or in the same Enterprise org if it supports org-wide install.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app can only be installed on the workspace that owns it."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote does not mention the Enterprise org-wide install exception."
+        }
+       },
+       {
+        "id": "s-test-undistributed-error",
+        "text": "Installing an undistributed app on another workspace returns invalid_team_for_non_distributed_app.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "`invalid_team_for_non_distributed_app`: Occurs when attempting to install/authorize an undistributed Slack API app on a team where the app was not created."
+         }
+        ],
+        "errorStrings": [
+         "invalid_team_for_non_distributed_app"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-pkce-decision",
+      "title": "Decide whether to enable PKCE",
+      "why": "PKCE is optional and turning it on is hard to undo.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Decide on PKCE",
+      "actions": [
+       {
+        "do": "Decide whether to enable PKCE. It is one-way and only SHA-256 is supported. With PKCE on, refresh tokens expire after 30 days.",
+        "where": "OAuth & Permissions"
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Long Marketplace review wait",
+        "fix": "Slack says turnaround varies with volume and it will not skip or accelerate review for a launch date, so submit early. The estimated time is shown on the submission page in the app's settings.",
+        "claimIds": [
+         "b-review-wait",
+         "b-review-early"
+        ],
+        "blocker": true
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Slack (Salesforce) documentation",
+        "url": "https://docs.slack.dev/authentication/using-pkce"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-pkce-where",
+        "text": "For standard apps the PKCE setting is in app settings under the OAuth & Permissions sidebar section. Directory apps have it under Published App Settings.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/using-pkce",
+          "title": "Using PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "you can find the PKCE setting in the [app settings](https://api.slack.com/apps) under the **OAuth & Permissions** sidebar section."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote does not mention Directory apps or Published App Settings."
+        }
+       },
+       {
+        "id": "s-pkce-oneway",
+        "text": "Enabling PKCE is one-way and can only be undone by contacting Slack support. With PKCE on, refresh tokens expire after 30 days.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/using-pkce",
+          "title": "Using PKCE",
+          "retrievedAt": "2026-12-07",
+          "quote": "Enabling PKCE marks your app as a public client, which is is a one-way operation. It cannot be disabled without contacting Slack support."
+         }
+        ],
+        "basis": "Slack PKCE docs",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote supports the one-way setting but not the 30-day refresh token expiry."
+        }
+       },
+       {
+        "id": "b-review-wait",
+        "text": "Slack states the preliminary review takes up to 10 business days for feedback. The functional review takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "Feedback from this part of the review generally takes up to 10 business days"
+         },
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "generally takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes"
+         }
+        ],
+        "basis": "Slack app review guide",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-review-early",
+        "text": "Slack says turnaround varies with volume and it will not skip or accelerate review for a launch date, so submit early. The estimated time is shown on the submission page in the app's settings.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "Our review turnaround time can vary depending on volume"
+         },
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "we will not be able to skip or accelerate the review process in order to coordinate with your launch"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quotes do not say the estimated time is shown on the submission page in the app's settings."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "launch",
+    "kind": "launch",
+    "title": "Launch",
+    "summary": "What it takes to let people beyond your testers connect.",
+    "steps": [
+     {
+      "id": "s-enable-distribution",
+      "title": "Distribute the app to other workspaces",
+      "why": "An undistributed app installs only on the workspace that created it.",
+      "owner": "you-only",
+      "ownerWhy": "An org-level upgrade may need an Org Owner or Org Admin.",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Enable distribution",
+      "actions": [
+       {
+        "do": "Enable distribution so other workspaces can install the app. The sources do not give the console label."
+       },
+       {
+        "do": "If moving an app already on individual workspaces to an org-level install, ask an Org Owner or Org Admin."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Slack (Salesforce) documentation",
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth/"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-distribute-needed",
+        "text": "An undistributed app can only be installed on the workspace that created it. Distribution must be enabled before other workspaces can install it. The notes do not give the exact console label for this setting, so it is unknown.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "`invalid_team_for_non_distributed_app`: Occurs when attempting to install/authorize an undistributed Slack API app on a team where the app was not created."
+         },
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app can only be installed on the workspace that owns it."
+         }
+        ],
+        "errorStrings": [
+         "invalid_team_for_non_distributed_app"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-distribute-org",
+        "text": "Upgrading to an org-level install when the app is already on individual workspaces may need an Org Owner or Org Admin.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "upgrading to an org-level installation may require an Org Owner or Org Admin"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-prepare-submission",
+      "title": "Prepare the Marketplace submission",
+      "why": "Slack checks installs and scope use before it reviews.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Prepare submission",
+      "actions": [
+       {
+        "do": "Install the app on 10 or more active workspaces and test it there."
+       },
+       {
+        "do": "Confirm the workspaces count as active: used in the past 28 days."
+       },
+       {
+        "do": "Show use of every scope, required and optional, and handle missing optional scopes gracefully."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Slack (Salesforce) documentation",
+        "url": "https://api.slack.com/directory/app-review-guide"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-prepare-other-items",
+        "text": "The notes do not list other package items such as privacy policy, demo video or security assessment. This is unknown here.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "unknown"
+        }
+       },
+       {
+        "id": "s-check-workspaces",
+        "text": "The app must be installed on 10 or more active workspaces and tested on them before submission, or the submission is blocked.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+         },
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "An active workspace is a workspace that has been used in the past 28 days."
+         }
+        ],
+        "basis": "Slack app review guide",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quotes state the 10-workspace requirement but not that a submission is blocked if it is unmet."
+        }
+       },
+       {
+        "id": "s-check-active",
+        "text": "An active workspace is one used in the past 28 days.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "An active workspace is a workspace that has been used in the past 28 days."
+         }
+        ],
+        "basis": "Slack app review guide",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-check-scopes",
+        "text": "Apps must demonstrate usage of all scopes, required and optional, and handle missing optional scopes gracefully.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Apps must demonstrate usage of all scopes (both required and optional) and handle the absence of optional scopes gracefully."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-submit-wait",
+      "title": "Submit for review and wait",
+      "why": "The Slack Marketplace team must review the app before it is listed.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Submit and wait",
+      "actions": [
+       {
+        "do": "Submit the app for review. Check the estimated time on the submission page in the app's settings."
+       },
+       {
+        "do": "Wait. Preliminary feedback takes up to 10 business days. Functional review takes up to 10 weeks for new submissions."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Undistributed app installed on another workspace",
+        "error": "invalid_team_for_non_distributed_app",
+        "fix": "An app that is not publicly distributed can only be installed on the workspace that owns it, or inside the same Enterprise org if it supports org-wide install. A new app is created in one workspace. Slack says you can distribute it to other workspaces later. The notes do not give the exact distribution steps.",
+        "claimIds": [
+         "b-undistributed-team",
+         "b-undistributed-scope",
+         "b-undistributed-later"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "Scopes not approved for a published app",
+        "error": "unapproved_scope",
+        "fix": "The Slack Marketplace listing is reviewed by the Slack Marketplace team. Feedback arrives in the app settings and by email.",
+        "claimIds": [
+         "b-unapproved-scope",
+         "b-unapproved-review"
+        ],
+        "blocker": true
+       },
+       {
+        "what": "Scopes not allowed in an Enterprise org",
+        "error": "scope_not_allowed_on_enterprise",
+        "fix": "The notes do not say which scopes are org-compatible, so the fix is likely to remove or replace the incompatible scopes. Check the scope docs.",
+        "claimIds": [
+         "b-scope-enterprise",
+         "b-scope-enterprise-fix"
+        ],
+        "blocker": false
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Slack (Salesforce) documentation",
+        "url": "https://api.slack.com/directory/app-review-guide"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-review-parts",
+        "text": "The Slack Marketplace team reviews in two parts: a preliminary check, then a functional review.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+         },
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "1. Preliminary: confirming the app is ready for review 2. Functional:"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quotes show the two parts but do not say the Slack Marketplace team does the review."
+        }
+       },
+       {
+        "id": "s-review-estimate",
+        "text": "Turnaround varies with volume. The estimated time is shown on the submission page in the app's settings.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "Our review turnaround time can vary depending on volume"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote says turnaround varies with volume but not that an estimate appears on the submission page."
+        }
+       },
+       {
+        "id": "s-review-nofast",
+        "text": "Slack will not skip or accelerate the review to fit a launch. Submit early.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "we will not be able to skip or accelerate the review process in order to coordinate with your launch"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-review-blog",
+        "text": "An older third-party blog reported a 4-6 week queue. This is older than the official figures.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://chatbotsjournal.com/how-to-submit-your-slack-app-to-the-app-directory-and-why-it-matters-2e371fd72567?gi=ceeb523cb128",
+          "title": "How to submit your Slack app to the App Directory and why it matters",
+          "retrievedAt": "2026-12-07",
+          "quote": "this can take anywhere between 4–6 weeks depending on how busy they are"
+         }
+        ],
+        "basis": "one undated third-party blog",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The blog is undated and the quote does not show it is older than the official figures."
+        }
+       },
+       {
+        "id": "s-review-unapproved",
+        "text": "Until scopes are approved, installing a published app returns unapproved_scope.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "`unapproved_scope`: Occurs if attempting to install a published app for which the requested scopes aren't approved"
+         }
+        ],
+        "errorStrings": [
+         "unapproved_scope"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-time-functional",
+        "text": "Slack says the preliminary review takes up to 10 business days to give feedback, and the functional review takes up to 10 weeks for new submissions.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "Feedback from this part of the review generally takes up to 10 business days"
+         },
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "generally takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes"
+         }
+        ],
+        "basis": "Slack app review guide",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-undistributed-team",
+        "text": "Slack returns invalid_team_for_non_distributed_app when an undistributed app is installed or authorized on a workspace other than the one where it was created.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "`invalid_team_for_non_distributed_app`: Occurs when attempting to install/authorize an undistributed Slack API app on a team where the app was not created."
+         },
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app can only be installed on the workspace that owns it."
+         }
+        ],
+        "errorStrings": [
+         "invalid_team_for_non_distributed_app"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-undistributed-scope",
+        "text": "An app that is not publicly distributed can only be installed on the workspace that owns it, or inside the same Enterprise org if it supports org-wide install.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app can only be installed on the workspace that owns it."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quote only says the app can be installed on the workspace that owns it; it does not mention the Enterprise org-wide exception."
+        }
+       },
+       {
+        "id": "b-undistributed-later",
+        "text": "A new app is created in one workspace. Slack says you can distribute it to other workspaces later. The notes do not give the exact distribution steps.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/quickstart",
+          "title": "Slack API Quickstart",
+          "retrievedAt": "2026-12-07",
+          "quote": "You'll be able to distribute your app to other workspaces later if you choose."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-unapproved-scope",
+        "text": "Slack returns unapproved_scope when a published app is installed while its requested scopes are not approved. Slack lists this as an install error for published apps whose scopes are not approved.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "`unapproved_scope`: Occurs if attempting to install a published app for which the requested scopes aren't approved"
+         }
+        ],
+        "errorStrings": [
+         "unapproved_scope"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-unapproved-review",
+        "text": "The Slack Marketplace listing is reviewed by the Slack Marketplace team. Feedback arrives in the app settings and by email.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+         },
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "1. Preliminary: confirming the app is ready for review 2. Functional:"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quotes cover the 10-workspace requirement and the review stages, not who reviews the listing or how feedback is delivered."
+        }
+       },
+       {
+        "id": "b-scope-enterprise",
+        "text": "Slack returns scope_not_allowed_on_enterprise when an app is installed in an Enterprise org with scopes that are not org-compatible.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "`scope_not_allowed_on_enterprise`: Occurs when attempting to install an app in an Enterprise org containing scopes that are not org-compatible."
+         }
+        ],
+        "errorStrings": [
+         "scope_not_allowed_on_enterprise"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-scope-enterprise-fix",
+        "text": "The notes do not say which scopes are org-compatible, so the fix is likely to remove or replace the incompatible scopes. Check the scope docs.",
+        "tag": "I",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "`scope_not_allowed_on_enterprise`: Occurs when attempting to install an app in an Enterprise org containing scopes that are not org-compatible."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-reviewer-feedback",
+      "title": "Answer reviewer feedback",
+      "why": "Reviewers may ask for changes before approval.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Answer feedback",
+      "actions": [
+       {
+        "do": "Watch the app settings and your email for feedback, then resubmit changes."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Marketplace submission blocked by workspace count",
+        "fix": "Install and test the app on at least 10 active workspaces first.",
+        "claimIds": [
+         "b-submit-blocked",
+         "b-submit-install"
+        ],
+        "blocker": true
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Slack (Salesforce) documentation",
+        "url": "https://api.slack.com/directory/app-review-guide"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-feedback-where",
+        "text": "Feedback arrives in the app settings and by email.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "1. Preliminary: confirming the app is ready for review 2. Functional:"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote lists the review parts but not where feedback arrives."
+        }
+       },
+       {
+        "id": "s-time-resubmit",
+        "text": "Resubmitted changes to published apps take up to 6 weeks for functional review; small copy or URL edits are handled faster.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "generally takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes"
+         }
+        ],
+        "basis": "Slack app review guide",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote gives the 6-week figure but says nothing about small copy or URL edits being faster."
+        }
+       },
+       {
+        "id": "b-submit-blocked",
+        "text": "An app must be installed on 10 or more active workspaces before it can be submitted to the Slack Marketplace. Apps that do not meet this are blocked from submitting. An active workspace is one used in the past 28 days.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+         },
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "An active workspace is a workspace that has been used in the past 28 days."
+         }
+        ],
+        "basis": "Slack app review guide",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quotes state the 10-active-workspace criterion and define an active workspace, but do not say non-qualifying apps are blocked from submitting."
+        }
+       },
+       {
+        "id": "b-submit-install",
+        "text": "Install and test the app on at least 10 active workspaces first.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces"
+         }
+        ],
+        "basis": "Slack app review guide",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ongoing",
+    "kind": "ongoing",
+    "title": "Run it in production",
+    "summary": "What keeps the app approved and working after launch.",
+    "steps": [
+     {
+      "id": "after-1",
+      "title": "Handle token revocation",
+      "why": "Tokens can stop working.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Handle revocation",
+      "actions": [
+       {
+        "do": "Handle revoked tokens: full uninstall, a user removing their configuration, or the installing user's account being deactivated."
+       },
+       {
+        "do": "Know that tokens do not expire by default. Token rotation is opt-in."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-aa-revoke",
+        "text": "Tokens are revoked on full uninstall, when a user removes their configuration, or when the installing user's account is deactivated.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Revocation of an OAuth token happens if a workspace owner fully uninstalls the app, a user individually removes their configurations"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote does not mention revocation when the installing user's account is deactivated."
+        }
+       },
+       {
+        "id": "s-aa-expiry",
+        "text": "Slack OAuth tokens do not expire by default. Token rotation is opt-in.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "OAuth tokens do not expire. If they are no longer needed, they can be revoked."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote says tokens do not expire but does not say 'by default' or that token rotation is opt-in."
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-2",
+      "title": "Resubmit changes for review",
+      "why": "Changes to a published app go back through review.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Resubmit changes",
+      "actions": [
+       {
+        "do": "Resubmit changes for review. Functional review takes up to 6 weeks."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-aa-resubmit",
+        "text": "Published apps resubmitting changes take up to 6 weeks for functional review.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://api.slack.com/directory/app-review-guide",
+          "title": "App Directory review guide",
+          "retrievedAt": "2026-12-07",
+          "quote": "generally takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes"
+         }
+        ],
+        "basis": "Slack app review guide",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-3",
+      "title": "Check enterprise customer domain",
+      "why": "Slack recommends it for enterprise-customer apps.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Check customer domain",
+      "actions": [
+       {
+        "do": "Check that the connecting user's domain matches the customer's, using team.info and users.info."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-aa-domain",
+        "text": "Slack recommends enterprise-customer apps check that the connecting user's domain matches the customer's, using team.info and users.info.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "title": "Installing via OAuth authorization code flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Call the `team.info` and `users.info` API methods to retrieve the workspace's domain configuration."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote only says to call team.info and users.info for domain configuration, not that Slack recommends a domain-match check for enterprise-customer apps."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "mcp": {
+   "server": "https://mcp.slack.com",
+   "registrationEndpoint": null,
+   "scopes": [
+    "canvases:read",
+    "canvases:write",
+    "channels:history",
+    "channels:read",
+    "channels:write",
+    "chat:write",
+    "emoji:read",
+    "files:read",
+    "files:write",
+    "groups:history",
+    "groups:read",
+    "groups:write"
+   ],
+   "source": "https://mcp.slack.com/.well-known/oauth-authorization-server",
+   "checkedOn": "2026-12-07"
+  }
+ },
+ "probes": [
+  {
+   "url": "https://slack.com/.well-known/openid-configuration",
+   "at": "2026-12-07T16:25:04.808Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://slack.com/openid/connect/authorize; token endpoint https://slack.com/api/openid.connect.token; 3 scopes listed; grant types: authorization_code."
+  },
+  {
+   "url": "https://docs.slack.dev/.well-known/openid-configuration",
+   "at": "2026-12-07T16:25:05.169Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://docs.slack.dev/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T16:25:05.597Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://api.slack.com/.well-known/openid-configuration",
+   "at": "2026-12-07T16:25:06.053Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://slack.com/openid/connect/authorize; token endpoint https://slack.com/api/openid.connect.token; 3 scopes listed; grant types: authorization_code."
+  },
+  {
+   "url": "https://mcp.slack.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T16:25:06.395Z",
+   "status": 200,
+   "summary": "MCP server https://mcp.slack.com uses OAuth; its authorization server lists no client registration endpoint, so connecting through it needs a registered OAuth app.",
+   "mcp": {
+    "server": "https://mcp.slack.com",
+    "registrationEndpoint": null,
+    "pkce": [
+     "S256"
+    ],
+    "scopes": [
+     "canvases:read",
+     "canvases:write",
+     "channels:history",
+     "channels:read",
+     "channels:write",
+     "chat:write",
+     "emoji:read",
+     "files:read",
+     "files:write",
+     "groups:history",
+     "groups:read",
+     "groups:write"
+    ]
+   }
+  },
+  {
+   "url": "https://slack.com/oauth/v2/authorize?client_id=oauth-guide-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-guide-hub.vercel.app%2Fprobe-callback",
+   "at": "2026-12-07T16:25:07.176Z",
+   "status": 200,
+   "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-07T16:28:56.347Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "repair": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5",
+   "compose": "claude-sonnet-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 10443,
+   "probes": 2611,
+   "research": 129548,
+   "research.gap": 34764,
+   "draft": 36596,
+   "selfcheck": 30590,
+   "compose": 22990
+  },
+  "tokens": {
+   "input": 307196,
+   "output": 36399
+  },
+  "sourcesRead": 45,
+  "partial": false
+ }
+}
