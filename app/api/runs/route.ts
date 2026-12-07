@@ -3,6 +3,7 @@ import { knownGuideFor } from "@/lib/agent/known-guide";
 import { candidateSlug, freshGuide, guideSlug } from "@/lib/agent/pipeline";
 import { replayStream, SSE_HEADERS } from "@/lib/sse";
 import { store } from "@/lib/store";
+import { isWithdrawn, WITHDRAWN_MESSAGE } from "@/lib/withdrawn";
 
 /**
  * POST /api/runs: start a live run (architecture §7). Responds with the run's
@@ -21,6 +22,8 @@ export async function POST(request: Request) {
   // A tested app, by name or by a URL on its sites, opens its tested guide: no run, nothing spent.
   const known = parsed.data.regenerate ? undefined : knownGuideFor(parsed.data.query);
   if (known && wantsJson) return json({ url: `/guides/${known}`, tested: true }, 200);
+  if (!parsed.data.regenerate && isWithdrawn(candidateSlug(parsed.data.query)))
+    return json({ error: WITHDRAWN_MESSAGE }, 409);
   const s = store();
   // So does an app with a guide from the last 7 days: the page opens it at once, without the run
   // page, its event stream and its "Opening it…" pause (the pipeline would only replay the guide).

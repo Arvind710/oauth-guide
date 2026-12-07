@@ -4,6 +4,7 @@ import { z } from "zod";
 import { candidateSlug, freshGuide, guideSlug, inputsHash } from "@/lib/agent/pipeline";
 import { startRun } from "@/lib/agent/run";
 import { hasAnthropic } from "@/lib/env";
+import { isWithdrawn, WITHDRAWN_MESSAGE } from "@/lib/withdrawn";
 import { BudgetExceededError } from "@/lib/ledger";
 import { clientIp, consumeDailyCap, hashIp, rateLimiter } from "@/lib/ratelimit";
 import { AccountType, AudienceStage } from "@/lib/schema/guide";
@@ -32,7 +33,7 @@ export type RunRequestBody = z.infer<typeof RunRequestBody>;
 
 export type BeginRunResult =
   | { ok: true; runId: string; attached: boolean }
-  | { ok: false; status: 429 | 503; error: string; retryAfterS?: number };
+  | { ok: false; status: 409 | 429 | 503; error: string; retryAfterS?: number };
 
 /**
  * Start a live run under the generation limits (A10, architecture §7), shared
@@ -44,6 +45,8 @@ export async function beginRun(body: RunRequestBody, headers: Headers, s: Store)
   const { query, inputs, regenerate } = body;
   if (!hasAnthropic())
     return { ok: false, status: 503, error: "Live generation is not configured on this deployment." };
+
+  if (isWithdrawn(candidateSlug(query)) && !regenerate) return { ok: false, status: 409, error: WITHDRAWN_MESSAGE };
 
   const lockKey = keys.runLock(candidateSlug(query), inputsHash(inputs) || "default");
   const runId = ulid();

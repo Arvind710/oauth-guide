@@ -1,4 +1,5 @@
 import { readdir, readFile } from "node:fs/promises";
+import { isWithdrawn } from "@/lib/withdrawn";
 import path from "node:path";
 import { errorIndexEntries } from "@/lib/agent/derive";
 import { ownerRules, toTimeline } from "@/lib/agent/to-timeline";
@@ -70,7 +71,7 @@ async function fromStore(s: Store, slug: string, version?: string): Promise<Guid
 
 /** The current guide for a slug, by precedence. */
 export async function loadGuide(slug: string, s: Store = defaultStore()): Promise<LoadedGuide | null> {
-  if (!isSlug(slug)) return null;
+  if (!isSlug(slug) || isWithdrawn(slug)) return null;
   const library = await readFileGuide("library", slug);
   if (library) {
     // A follow-up research version of the library guide supersedes it (A32).
@@ -90,7 +91,7 @@ export async function loadGuideVersion(
   version: string,
   s: Store = defaultStore(),
 ): Promise<LoadedGuide | null> {
-  if (!isSlug(slug) || !isVersion(version)) return null;
+  if (!isSlug(slug) || !isVersion(version) || isWithdrawn(slug)) return null;
   for (const dir of ["library", "samples"] as const) {
     const g = await readFileGuide(dir, slug);
     if (g?.version === version) return { guide: g, source: dir === "library" ? "library" : "sample" };
@@ -214,7 +215,7 @@ export function testedCards(): TestedCard[] {
 export async function generatedGuides(s: Store = defaultStore()): Promise<GuideSummary[]> {
   const tested = new Set(labSlugs());
   return (await listGuides(s))
-    .filter((g) => !tested.has(g.slug) && g.source !== "library")
+    .filter((g) => !tested.has(g.slug) && g.source !== "library" && !isWithdrawn(g.slug))
     .sort((a, b) => b.generatedAt.localeCompare(a.generatedAt));
 }
 
