@@ -30,6 +30,7 @@
 - [K. Sharing, rendering, MCP](#k-sharing-rendering-mcp)
 - [Q. Agent v2: leads, gaps, related products, live feed](#q-agent-v2-leads-gaps-related-products-live-feed)
 - [L. Library and guide data](#l-library-and-guide-data)
+- [R. Whole app: caching, security, pages, older guides](#r-whole-app-caching-security-pages-older-guides)
 - [P. Provider situations a guide must express](#p-provider-situations-a-guide-must-express)
 - [Coverage of architecture §13](#coverage-of-architecture-13)
 - [Architecture changes made by this document](#architecture-changes-made-by-this-document)
@@ -275,6 +276,35 @@ Added 2026-12-07 with the agent upgrade (A42). Tests carry the case ID in their 
 | EC-Q20 | A streamed block can't be turned into a feed line, or the callback throws | `stepOf` returns null; try/catch in `streamingSend` | Nothing shown for that block; the model call is never affected. Only tool inputs (a query, a URL) are shown, never model text. | — | U (`steps-feed.test.tsx`) |
 | EC-Q21 | Reduced motion | `prefers-reduced-motion` | The orb and the shimmering line stay still. | — | M |
 | EC-Q22 | A replay mode switch reaching production | `AGENT_REPLAY` read only when `NODE_ENV` isn't production | Ignored in production builds. | — | U |
+
+## R. Whole app: caching, security, pages, older guides
+
+Checked in step 6 of the launch plan. Status is filled in when each is executed.
+
+| ID | Case | Detection | Behaviour | User sees | Test |
+|---|---|---|---|---|---|
+| EC-R01 | A run saves a new version of a guide whose page is cached | Save in `after()` | The save's `revalidateTag` runs (after() callback, A41a); the next load shows the new version. | The new guide | U (`begin-run-after.test.ts`), M (local production build, old vs new code) |
+| EC-R02 | "Research it" saves a follow-up while the page is cached | Route saves before responding | Same tag cleared; the follow-up shows on the next load. | The follow-up section | M (preview) |
+| EC-R03 | A guide deleted from storage (`pnpm delete-guide`) | Cache life backstop | Gone within the cache life; the deploy rebuilds pages from storage. | 404 page | M |
+| EC-R04 | A generated guide stored under older rules (owners, blockers) | Read-time passes `markBlockers`, `ownerRules` | Today's rules apply when it is read; tested guides are left as written. | Corrected owners | U (`to-timeline.test.ts`) |
+| EC-R05 | A feature reaches tested guides but not generated ones | Feature-parity test | CI fails. | — | U (`feature-parity.test.tsx`) |
+| EC-R06 | Unknown guide, version, or run URL | Route lookup | A 404 page with a way back (home, latest version, or the guide the run produced). | "Guide not found" / EC-G08 copy | U, M |
+| EC-R07 | Server error while rendering a page | Error boundary | A short error page with the error ID and a link home; no stack trace. | "Something went wrong" + ID | M |
+| EC-R08 | Security headers on every response | `next.config` headers | HSTS, `X-Content-Type-Options`, `Referrer-Policy`, frame-ancestors none, a Content-Security-Policy that allows only our own scripts. | — | U (header test), M (production `curl -I`) |
+| EC-R09 | A fetched page or claim tries to inject HTML or script into a guide | Renderer escapes; Markdown HTML off (EC-K02) | Rendered as text. | Escaped text | U |
+| EC-R10 | Timing feedback or "Did it work?" posted repeatedly or with junk | Zod + per-IP limiter on `/api/feedback` | 400 for junk, 429 when over the limit; nothing stored. | — | U |
+| EC-R11 | MCP endpoint called in a loop | Per-IP limiter on generating tools; reads cached | `generate_guide` gets EC-I06; reads stay cheap. | Tool error text | U |
+| EC-R12 | Preview deployments share production storage and the daily cap | — (documented) | Never start paid runs on a preview without the user's OK; local runs blank `UPSTASH_*`. | — | — (process rule) |
+| EC-R13 | Old domain `oauth-path-guides.vercel.app` | Vercel redirect | 308 to `oauth-guide-hub.vercel.app`, path kept. | — | M (`curl -I`) |
+| EC-R14 | Phone-width screen (375 px) | Layout | Diagram scrolls sideways inside its box; steps, copilot and run page fit; no horizontal page scroll. | — | M (Chrome, resized window) |
+| EC-R15 | Keyboard-only and screen-reader use | Landmarks, labels, focus order | Every control reachable and named; Lighthouse accessibility 100 on home, a tested guide, a generated guide and a run page. | — | M (Lighthouse) |
+| EC-R16 | Reduced-motion preference | `prefers-reduced-motion` | Orb, shimmer and pulses don't animate. | Still orb | U (CSS), M |
+| EC-R17 | A secret committed by mistake | gitleaks over the full history in CI | CI fails. | — | CI |
+| EC-R18 | A dependency with a known vulnerability | `pnpm audit --prod` | High or critical findings fixed or documented before launch. | — | Manual, before launch |
+| EC-R19 | Evidence link opens a provider page that loads images late or has reworded the quote | Browser text fragment | The sentence is highlighted when found; otherwise the page opens at the top. Our part is a correct fragment. | Highlighted sentence | U (`text-fragment*.test.ts`), M (Chrome click) |
+| EC-R20 | Budget ledger reaches the cap during a run | `assertBudget` before each run | New runs refused; guides still served. | EC-D copy | U |
+
+---
 
 ## P. Provider situations a guide must express
 
