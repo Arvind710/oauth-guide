@@ -18,7 +18,9 @@ import { saveGuideVersion } from "@/lib/guides";
 import { derive } from "./derive";
 import { addUsage, emptyUsage, type ModelId, type StageName, type Usage } from "./models";
 import type { DraftGroupKey } from "./prompts/draft";
+import { docsMap } from "./docs-map";
 import { runProbes, type ProbeFetch, type ProbeRecord } from "./probes";
+import { voices } from "./voices";
 import { research, type ResearchResult } from "./research";
 import { hostOf, resolve, slugify } from "./resolve";
 import { selfCheck } from "./selfcheck";
@@ -323,9 +325,26 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     hostOf(resolved.authorizeUrl ?? ""),
     ...resolved.officialDomains.map((d) => d.replace(/^https?:\/\//, "").replace(/\/.*$/, "")),
   ].filter(Boolean);
-  const researchP = timed("research", research(model, resolved, { ...req.inputs, assumedDefaults: [] })).catch(
-    (e: unknown) => (e instanceof Error ? e : new Error(String(e))),
-  );
+  // Free leads first (plan 1c, 1d): the provider's docs index and other developers' threads.
+  const [startPages, threads] = await Promise.all([
+    docsMap(
+      { devDocsUrl: resolved.devDocsUrl, officialDomains: resolved.officialDomains, product: resolved.product },
+      { ...(deps.probeGet ? { get: deps.probeGet } : {}) },
+    ).catch(() => []),
+    voices(
+      { product: resolved.product, officialDomains: resolved.officialDomains },
+      { ...(deps.probeGet ? { get: deps.probeGet } : {}), now: now() },
+    ).catch(() => []),
+  ]);
+  if (startPages.length || threads.length)
+    await activity(
+      "research",
+      `Found ${startPages.length} relevant pages in ${resolved.provider}'s docs index and ${threads.length} developer threads to read first.`,
+    );
+  const researchP = timed(
+    "research",
+    research(model, resolved, { ...req.inputs, assumedDefaults: [] }, { startPages, voices: threads }),
+  ).catch((e: unknown) => (e instanceof Error ? e : new Error(String(e))));
   const probesP = timed(
     "probes",
     runProbes({ hosts: probeHosts, authorizeUrl: resolved.authorizeUrl ?? undefined }, { get: deps.probeGet, now }),
