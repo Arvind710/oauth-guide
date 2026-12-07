@@ -20,6 +20,7 @@ import { addUsage, emptyUsage, type ModelId, type StageName, type Usage } from "
 import type { DraftGroupKey } from "./prompts/draft";
 import { docsMap } from "./docs-map";
 import { fillGaps, missingFacts } from "./gaps";
+import { relatedNotes } from "./related";
 import { runProbes, type ProbeFetch, type ProbeRecord } from "./probes";
 import { voices } from "./voices";
 import { research, type ResearchResult } from "./research";
@@ -414,6 +415,12 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
       quote: composio.redirect.sources[0].quote,
     },
   ];
+  // Our own tests of a related product in the same console (plan 1f); never for library runs.
+  if (!req.library) {
+    const related = await relatedNotes(resolved).catch(() => []);
+    notes.push(...related);
+    related.forEach((n) => allowed.add(normaliseUrl(n.url)));
+  }
   if (req.library) {
     notes.push(...req.library.notes);
     req.library.notes.forEach((n) => allowed.add(normaliseUrl(n.url)));

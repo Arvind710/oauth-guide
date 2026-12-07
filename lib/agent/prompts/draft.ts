@@ -13,7 +13,7 @@ const CLAIM_RULES = `Claims:
 - Every factual sentence is a claim: {id, text, tag, noteIds, basis, errorStrings}.
 - id: unique, lower-case, prefixed with "{PREFIX}" (e.g. "{PREFIX}review-public").
 - noteIds: the notes that support the text. A claim may say only what its notes say.
-- tag: "T" if supported by a hands_on note (first-hand test by the maintainers; prefer it for console labels, timings and end-user screens), "S" if supported by an official or composio note, "T-probe" by a probe note, "R" by reported notes only, "I" for your own inference from cited notes (say "likely" in the text), "?" when no note supports it (then say it is unknown and noteIds may be empty).
+- tag: "T" if supported by a hands_on note (first-hand test by the maintainers; prefer it for console labels, timings and end-user screens), "S" if supported by an official or composio note, "T-probe" by a probe note, "R" by reported notes only, "I" when it rests only on related notes (observed first-hand by the maintainers on a related product in the same console: say so, and "likely"), "I" for your own inference from cited notes (say "likely" in the text), "?" when no note supports it (then say it is unknown and noteIds may be empty).
 - basis: required whenever the text states a number (days, weeks, dollars, users, hours, percentages): one short phrase on where the number comes from (e.g. "Google's verification help page", "two forum reports from 2026"). Otherwise null.
 - errorStrings: exact error messages or codes the text mentions (e.g. "Error 403: access_denied"), else [].
 - Titles, checklist items, obligations, recurrences and trade-offs are labels: they must not contain numbers or durations; put those in claims.`;

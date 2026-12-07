@@ -110,6 +110,8 @@ export function tagFor(requested: DraftClaim["tag"], cited: EvidenceNote[]): Tag
   if (requested === "?" || cited.length === 0) return "?";
   if (requested === "I") return "I";
   if (cited.some((n) => n.kind === "hands_on")) return "T";
+  // Tested on a related product (plan 1f): at most an inference for this one, unless a source says it.
+  if (cited.every((n) => n.kind === "related")) return "I";
   if (cited.some((n) => n.kind === "official" || n.kind === "composio")) return "S";
   if (cited.some((n) => n.kind === "probe")) return "T-probe";
   return "R";
