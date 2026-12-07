@@ -165,6 +165,9 @@ export function expectGrounded(expect: string, sourceText: string): boolean {
   return own.length >= 2 && own.filter((w) => text.has(w)).length / own.length >= 0.7;
 }
 
+/** A step that decides which scopes to request (not one that adds them in a console). */
+const PICK_SCOPES = /\b(choose|pick|select|decide( on)?)\b.*\b(scopes?|permissions?|capabilities)\b/i;
+
 /** The OAuth block for generated code, only when both endpoints and the first call are backed by the evidence. */
 function oauthFrom(
   g: Guide,
@@ -292,7 +295,9 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
   const fromStep = (st: Step): Source => ({
     id: st.id,
     title: st.title,
-    owner: OWNER[st.owner],
+    // Deciding which scopes to ask for is done on this page (the scopes question), as in the
+    // tested guides; adding them in the provider's console stays a console step.
+    owner: scoped && st.owner === "developer" && PICK_SCOPES.test(st.title) ? "done-for-you" : OWNER[st.owner],
     claims: [...st.claims, ...(st.checklist ?? []).map((c) => c.claim), ...(st.estTime ? [st.estTime] : [])],
     actions: (st.checklist ?? []).map((c) => c.item),
     link: st.officialLink,
@@ -353,6 +358,12 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
     } else if (src.id === "get-code") {
       activeMin = [5, 10];
       basis = "Estimate, as in our tested guides: copy the code and set two environment variables.";
+    } else if (src.id === "first-call") {
+      activeMin = [0, 1];
+      basis = "Estimate, as in our tested guides: the generated code runs in seconds.";
+    } else if (src.owner === "done-for-you" && PICK_SCOPES.test(src.title)) {
+      activeMin = [1, 2];
+      basis = "Estimate, as in our tested guides: ticking options in this guide; the scope list is written for you.";
     } else if (prior) {
       activeMin = prior.activeMin;
       basis = prior.basis;
@@ -479,6 +490,21 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
                 { artifacts: ["code"] },
               ),
               build(fromStep(st), { v1: st }),
+              // The code exchanges the code for tokens and makes the first call once the developer has
+              // signed in: only when that call is grounded in the evidence.
+              ...(oauth.firstCall
+                ? [
+                    build({
+                      id: "first-call",
+                      title: `Exchange the code${oauth.refresh ? ", refresh" : ""} and make the first API call`,
+                      owner: "done-for-you",
+                      claims: [],
+                      actions: [
+                        `The code from the step before swaps the authorization code for tokens${oauth.refresh ? ", refreshes them when they expire" : ""} and calls ${oauth.firstCall.label || oauth.firstCall.url}. Check that it prints a result, not an error.`,
+                      ],
+                    }),
+                  ]
+                : []),
             ]
           : [build(fromStep(st), { v1: st })],
       ),

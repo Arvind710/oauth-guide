@@ -21,7 +21,8 @@ describe("toTimeline: code-only conversion (A37)", () => {
       expect(t.testedHandsOn).toBe(false);
       expect(t.oauth).toBeUndefined(); // no compose, so no endpoints for code
       // Without compose nothing is sourced: every time is an estimate (ours, or measured elsewhere and said so).
-      for (const s of steps(t)) expect(s.time.basis).toMatch(/^Estimate(, not measured| from our measured runs)/);
+      for (const s of steps(t))
+        expect(s.time.basis).toMatch(/^Estimate(, not measured| from our measured runs|, as in our tested guides)/);
     });
 
   it("maps owners, keeps launch steps for launch audiences, and carries error strings into known problems", () => {
@@ -318,5 +319,17 @@ describe("Recorded runs through today's converter", () => {
     expect(all[i]).toMatchObject({ owner: "done-for-you", artifacts: ["code"] });
     expect(all[i].time.activeMin).toEqual([5, 10]);
     expect(all.filter((s) => s.artifacts.includes("code"))).toHaveLength(1);
+  });
+});
+
+describe("done for you, as in the tested guides", () => {
+  it("picking scopes is done on the page when it offers scope options; adding them in a console is not", () => {
+    const g = sample("gmail");
+    const pick = steps(toTimeline(g)!).find((x) => x.title === "Choose Gmail scopes")!;
+    expect(pick.owner).toBe("done-for-you");
+    expect(pick.time.activeMin).toEqual([1, 2]);
+    const add = structuredClone(g);
+    add.sections.steps.find((x) => x.id === "s-choose-scopes")!.title = "Add the Gmail scopes in the console";
+    expect(steps(toTimeline(add)!).find((x) => x.title.startsWith("Add the Gmail scopes"))!.owner).toBe("you-only");
   });
 });
