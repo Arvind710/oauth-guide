@@ -100,7 +100,7 @@ describe("developer voices (plan 1d)", () => {
         JSON.stringify({
           items: [
             {
-              title: "OAuth token refresh fails",
+              title: "Acme OAuth token refresh fails",
               html_url: "https://gh/i/2",
               updated_at: "2026-09-01T00:00:00Z",
               state: "open",
