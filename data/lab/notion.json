@@ -287,7 +287,7 @@
           "ownerWhy": "A product decision that can't be undone.",
           "time": {
             "activeMin": [2, 5],
-            "basis": "Estimate."
+            "basis": "Estimate: a decision, no portal work."
           },
           "actions": [
             {
@@ -363,6 +363,12 @@
                 "status": "confirmed"
               }
             }
+          ],
+          "links": [
+            {
+              "label": "Open the Notion developer portal",
+              "url": "https://app.notion.com/developers/connections"
+            }
           ]
         },
         {
@@ -375,7 +381,7 @@
           "ownerWhy": "Tick them in the questions at the top; the config below lists them.",
           "time": {
             "activeMin": [1, 2],
-            "basis": "Estimate."
+            "basis": "Estimate: ticking options in this guide."
           },
           "actions": [
             {
@@ -641,7 +647,12 @@
           "media": [],
           "pitfalls": [],
           "artifacts": [],
-          "links": []
+          "links": [
+            {
+              "label": "Open the Notion developer portal",
+              "url": "https://app.notion.com/developers/connections"
+            }
+          ]
         },
         {
           "id": "configure",
@@ -694,7 +705,12 @@
           ],
           "pitfalls": [],
           "artifacts": [],
-          "links": []
+          "links": [
+            {
+              "label": "Open the Notion developer portal",
+              "url": "https://app.notion.com/developers/connections"
+            }
+          ]
         },
         {
           "id": "secret",
@@ -742,7 +758,12 @@
             }
           ],
           "artifacts": [],
-          "links": []
+          "links": [
+            {
+              "label": "Open the Notion developer portal",
+              "url": "https://app.notion.com/developers/connections"
+            }
+          ]
         }
       ]
     },
@@ -1527,6 +1548,13 @@
                 "status": "confirmed"
               }
             }
+          ],
+          "notTried": "We never submit Marketplace listings, so this comes from Notion's docs.",
+          "links": [
+            {
+              "label": "Open the Marketplace listing dashboard",
+              "url": "https://www.notion.so/profile/connections"
+            }
           ]
         }
       ]
@@ -1646,7 +1674,7 @@
           "ownerWhy": "Your product's wording.",
           "time": {
             "activeMin": [10, 20],
-            "basis": "Estimate."
+            "basis": "Estimate: a short paragraph in your help pages on sharing pages with the connection."
           },
           "actions": [
             {
@@ -1712,5 +1740,20 @@
     "scopes": ["default", "ema_issuer:manage"],
     "source": "https://mcp.notion.com/.well-known/oauth-authorization-server",
     "checkedOn": "2026-12-07"
+  },
+  "contact": {
+    "note": "Notion doesn't review OAuth connections, so there's no reviewer to write to unless you list on the Marketplace: then Notion sends feedback on your submission, and you follow it in the listing dashboard.",
+    "channels": [
+      {
+        "label": "Notion Devs on Slack",
+        "url": "https://join.slack.com/t/notiondevs/shared_invite/zt-3u9oid9q8-HLUBmMVWYK~g9HFo4U4raA",
+        "use": "Notion's developer community, linked from its developer docs. Ask about the API and connections here."
+      },
+      {
+        "label": "Marketplace listing dashboard",
+        "url": "https://www.notion.so/profile/connections",
+        "use": "The status of a Marketplace submission and Notion's feedback on it."
+      }
+    ]
   }
 }

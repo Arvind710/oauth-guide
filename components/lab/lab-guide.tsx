@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { applies, fmtMinutes } from "@/lib/lab/path";
 import { fill } from "@/lib/lab/templates";
+import { AskProvider, HowWeKnow } from "./how-we-know";
 import { OwnerChip } from "./owner";
 import { useLab } from "./lab-context";
 import { PathPicker } from "./path-picker";
@@ -36,6 +37,10 @@ export function LabGuideView() {
       <NowBar />
 
       <Timeline />
+
+      <AskProvider />
+
+      <HowWeKnow />
     </div>
   );
 }

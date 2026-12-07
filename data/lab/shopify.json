@@ -248,7 +248,7 @@
           "ownerWhy": "A product decision that can't be undone.",
           "time": {
             "activeMin": [2, 5],
-            "basis": "Estimate."
+            "basis": "Estimate: a decision, no dashboard work."
           },
           "actions": [
             {
@@ -338,7 +338,7 @@
           "ownerWhy": "Tick them in the questions at the top; the code and form values use them.",
           "time": {
             "activeMin": [1, 2],
-            "basis": "Estimate."
+            "basis": "Estimate: ticking options in this guide."
           },
           "actions": [
             {
@@ -576,6 +576,12 @@
                 "status": "confirmed"
               }
             }
+          ],
+          "links": [
+            {
+              "label": "Open the Dev Dashboard",
+              "url": "https://dev.shopify.com/dashboard"
+            }
           ]
         },
         {
@@ -719,6 +725,12 @@
                 "note": "Reviewed 2026-12-06: Shopify rewrote the authorization page (Partner Dashboard is now the Dev Dashboard); the old quote is gone. Dashboard renamed."
               }
             }
+          ],
+          "links": [
+            {
+              "label": "Open the Dev Dashboard",
+              "url": "https://dev.shopify.com/dashboard"
+            }
           ]
         },
         {
@@ -755,6 +767,12 @@
               "check": {
                 "status": "confirmed"
               }
+            }
+          ],
+          "links": [
+            {
+              "label": "Open the Dev Dashboard",
+              "url": "https://dev.shopify.com/dashboard"
             }
           ]
         }
@@ -1196,7 +1214,7 @@
           },
           "time": {
             "activeMin": [5, 10],
-            "basis": "Estimate."
+            "basis": "Estimate: a few fields in the Dev Dashboard (not tested: no merchant store)."
           },
           "actions": [
             {
@@ -1285,6 +1303,13 @@
               "check": {
                 "status": "confirmed"
               }
+            }
+          ],
+          "notTried": "Not done in our run: it needs a merchant store outside our Partner organisation. From Shopify's docs.",
+          "links": [
+            {
+              "label": "Open the Dev Dashboard",
+              "url": "https://dev.shopify.com/dashboard"
             }
           ]
         },
@@ -1432,6 +1457,13 @@
                 "status": "confirmed"
               }
             }
+          ],
+          "notTried": "We never submit apps for review, so this comes from Shopify's docs and developer reports.",
+          "links": [
+            {
+              "label": "Open the Dev Dashboard",
+              "url": "https://dev.shopify.com/dashboard"
+            }
           ]
         },
         {
@@ -1516,6 +1548,13 @@
               "check": {
                 "status": "confirmed"
               }
+            }
+          ],
+          "notTried": "We never submit apps for review, so this comes from Shopify's docs and developer reports.",
+          "links": [
+            {
+              "label": "Open the Dev Dashboard",
+              "url": "https://dev.shopify.com/dashboard"
             }
           ]
         },
@@ -1677,7 +1716,8 @@
                 "status": "confirmed"
               }
             }
-          ]
+          ],
+          "notTried": "We never submit apps for review, so this comes from Shopify's docs and developer reports."
         }
       ]
     },
@@ -1792,7 +1832,7 @@
           "ownerWhy": "Your product's wording and timing.",
           "time": {
             "activeMin": [15, 30],
-            "basis": "Estimate."
+            "basis": "Estimate: a webhook handler and a re-authorization prompt in your app."
           },
           "actions": [
             {
@@ -1866,5 +1906,25 @@
         }
       ]
     }
-  ]
+  ],
+  "contact": {
+    "note": "Shopify's app review talks to you by email: you get an email when the app is submitted, paused or reviewed, and when a reviewer needs changes you reply to that email to continue. For anything else:",
+    "channels": [
+      {
+        "label": "Shopify Developer Community Forums",
+        "url": "https://community.shopify.dev",
+        "use": "Questions to other app developers; Shopify staff answer there too."
+      },
+      {
+        "label": "About the app review process",
+        "url": "https://shopify.dev/docs/apps/launch/app-store-review/review-process",
+        "use": "What each review status means and what Shopify emails you at each one."
+      },
+      {
+        "label": "Dev Dashboard",
+        "url": "https://dev.shopify.com/dashboard",
+        "use": "Where you manage the app and its App Store submission."
+      }
+    ]
+  }
 }

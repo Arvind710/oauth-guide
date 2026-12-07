@@ -73,3 +73,30 @@ export function builder(slug, date, sources) {
 
   return { copy, claim, measured, stepIn, write, used };
 }
+
+/**
+ * Add "go there" links to steps (the provider page where the step happens),
+ * skipping any the step already links to. Throws on an unknown step ID.
+ * @param {{ steps: { id: string, links?: {label: string, url: string}[], actions?: {url?: string}[] }[] }[]} phases
+ * @param {Record<string, {label: string, url: string}[]>} links
+ */
+export function addLinks(phases, links) {
+  const steps = phases.flatMap((p) => p.steps);
+  for (const [id, add] of Object.entries(links)) {
+    const s = steps.find((x) => x.id === id);
+    if (!s) throw new Error(`no step ${id}`);
+    s.links ??= [];
+    for (const l of add)
+      if (!s.links.some((x) => x.url === l.url) && !(s.actions ?? []).some((a) => a.url === l.url)) s.links.push(l);
+  }
+}
+
+/** Mark steps the hands-on run did not do, with why (shown as "Not tried by us"). */
+export function markNotTried(phases, reasons) {
+  const steps = phases.flatMap((p) => p.steps);
+  for (const [id, why] of Object.entries(reasons)) {
+    const s = steps.find((x) => x.id === id);
+    if (!s) throw new Error(`no step ${id}`);
+    s.notTried = why;
+  }
+}

@@ -24,7 +24,7 @@ export default function Home() {
             </Suspense>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
-            Tested guides:{" "}
+            Tested step by step:{" "}
             {cards.map((c, i) => (
               <span key={c.slug}>
                 {i > 0 && " · "}
@@ -44,7 +44,7 @@ export default function Home() {
         <section id="guides" aria-labelledby="guides-h" className="scroll-mt-20">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <h2 id="guides-h" className="text-2xl font-semibold tracking-tight">
-              Tested guides
+              Tested step by step
             </h2>
             <p className="text-sm text-muted-foreground">Each run end to end in the provider&apos;s console</p>
           </div>
@@ -56,10 +56,10 @@ export default function Home() {
         <section id="generated" aria-labelledby="generated-h" className="scroll-mt-20">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <h2 id="generated-h" className="text-2xl font-semibold tracking-tight">
-              Other apps
+              Researched by AI, not tested
             </h2>
             <p className="text-sm text-muted-foreground">
-              Researched from the provider&apos;s docs and developer reports; not tested by hand
+              Written by our research agent from the provider&apos;s docs and developer reports
             </p>
           </div>
           <div className="mt-6">

@@ -3,6 +3,7 @@
 // new claims come from the desk research and the hands-on session of 2026-12-06.
 // Run: node scripts/lab/build-gmail.mjs
 import { readFileSync, writeFileSync } from "node:fs";
+import { addLinks, markNotTried } from "./lib.mjs";
 
 const lib = JSON.parse(readFileSync("data/library/gmail.json", "utf8"));
 const byId = new Map();
@@ -249,7 +250,10 @@ const phases = [
         title: "Choose the Google account that will own the project",
         why: "It decides whether the Internal option (no review) exists at all, and who receives Google's review emails.",
         ownerWhy: "Your account and organisation.",
-        time: { activeMin: [2, 10], basis: "Estimate." },
+        time: {
+          activeMin: [2, 10],
+          basis: "Estimate: choosing the account; longer if you first need a Workspace account.",
+        },
         actions: [
           {
             do: "Use a Google Workspace account in your company's organisation if you have one: it unlocks the Internal user type, and the project belongs to the company, not a person.",
@@ -295,7 +299,7 @@ const phases = [
         title: "Choose who will connect: testers, your organisation, or the public",
         why: "Review is triggered by the audience, not by creating the app.",
         ownerWhy: "A product decision.",
-        time: { activeMin: [2, 5], basis: "Estimate." },
+        time: { activeMin: [2, 5], basis: "Estimate: a decision, no console work." },
         actions: [
           { do: "Testers only: up to 100 named Google accounts, no review, tokens expire every 7 days." },
           { do: "My organisation only (Internal): everyone in your Workspace, no review for any Gmail scope." },
@@ -504,7 +508,7 @@ const phases = [
         title: "Create a Google Cloud project",
         why: "The project holds the API, the consent screen and the OAuth client.",
         ownerWhy: "On a first visit, you accept the Google Cloud terms yourself.",
-        time: { activeMin: [2, 5], basis: "Estimate." },
+        time: { activeMin: [2, 5], basis: "Estimate: a short console form." },
         actions: [
           {
             do: "Open the project creation page.",
@@ -547,7 +551,7 @@ const phases = [
         effort: "none",
         title: "Enable the Gmail API",
         why: "Gmail scopes only appear on the Data access page once the API is enabled.",
-        time: { activeMin: [1, 2], basis: "Estimate." },
+        time: { activeMin: [1, 2], basis: "Estimate: one button in the console." },
         actions: [
           {
             do: "Open the Gmail API page in the API Library with the new project selected, and click Enable.",
@@ -568,7 +572,7 @@ const phases = [
         title: "Configure the consent screen (Google Auth platform › Branding)",
         why: "Every OAuth app needs one; it is what users see when they connect.",
         ownerWhy: "Your agent fills the wizard; you agree to the Google API Services User Data Policy yourself.",
-        time: { activeMin: [3, 8], basis: "Estimate." },
+        time: { activeMin: [3, 8], basis: "Estimate: a short console wizard." },
         actions: [
           {
             do: "Open Google Auth platform › Branding and click Get started.",
@@ -609,7 +613,7 @@ const phases = [
         effort: "low",
         title: "Add your scopes (Google Auth platform › Data access)",
         why: "Requested scopes must be registered on the consent screen; the console labels each one's tier.",
-        time: { activeMin: [2, 5], basis: "Estimate." },
+        time: { activeMin: [2, 5], basis: "Estimate: adding a few scopes in the console." },
         actions: [
           {
             do: "Open Data access and click Add or remove scopes.",
@@ -692,7 +696,7 @@ const phases = [
         effort: "low",
         title: "Create the OAuth client (Google Auth platform › Clients)",
         why: "The client ID identifies your app on every request; the redirect URI is where Google sends users back.",
-        time: { activeMin: [2, 5], basis: "Estimate." },
+        time: { activeMin: [2, 5], basis: "Estimate: a short console form." },
         actions: [
           { do: "Open Clients and click Create client.", url: "https://console.cloud.google.com/auth/clients" },
           {
@@ -763,7 +767,7 @@ const phases = [
         title: "Copy the client ID and secret into your environment",
         why: "Your server needs both to exchange codes for tokens.",
         ownerWhy: "A secret should pass only from Google's dialog to your secret store, never through an agent's chat.",
-        time: { activeMin: [1, 3], basis: "Estimate." },
+        time: { activeMin: [1, 3], basis: "Estimate: copying two values into your environment." },
         actions: [
           {
             do: "From the creation dialog, copy the Client ID and Client secret into your secret store or a local .env file that is git-ignored.",
@@ -821,7 +825,7 @@ const phases = [
         title: "Open the link, pass the warning and click Allow",
         why: "Consent is a person granting access to their own mailbox; only they can do it.",
         ownerWhy: "Granting access to a mailbox is the account owner's decision.",
-        time: { activeMin: [1, 3], basis: "Estimate." },
+        time: { activeMin: [1, 3], basis: "Estimate: one consent screen." },
         actions: [
           { do: "Open the printed link and choose a Google account that is on your test-user list." },
           {
@@ -880,7 +884,7 @@ const phases = [
         title: "Tokens, a refresh and the first Gmail call",
         why: "Proves the refresh token works, which is what your agent will use when the user isn't around.",
         ownerWhy: "The generated code does it.",
-        time: { activeMin: [0, 1], basis: "Runs in seconds." },
+        time: { activeMin: [0, 1], basis: "Estimate: the generated code runs in seconds." },
         actions: [
           {
             do: "The code exchanges the one-time code, refreshes once, then calls users.getProfile.",
@@ -921,7 +925,7 @@ const phases = [
         title: "Brief pilot users before they connect",
         why: "Without a heads-up, testers stop at Google's warning.",
         ownerWhy: "Sent from you; the guide drafts it.",
-        time: { activeMin: [5, 10], basis: "Estimate." },
+        time: { activeMin: [5, 10], basis: "Estimate: sending the generated brief to each pilot user." },
         artifacts: ["pilot-brief"],
         claims: [copy("b-unverified-brief")],
       },
@@ -943,7 +947,7 @@ const phases = [
         when: { audience: ["internal"] },
         title: "Make the app Internal",
         why: "Internal apps skip review entirely, for every Gmail scope.",
-        time: { activeMin: [1, 2], basis: "Estimate." },
+        time: { activeMin: [1, 2], basis: "Estimate: one switch in the console." },
         actions: [
           {
             do: "Open Audience and click Make internal, then Confirm.",
@@ -961,7 +965,7 @@ const phases = [
         when: PUBLIC,
         title: "Complete Branding: homepage, privacy policy, authorized domain",
         why: "Publish stays disabled until these are filled; they are also what brand review checks.",
-        time: { activeMin: [3, 10], basis: "Estimate." },
+        time: { activeMin: [3, 10], basis: "Estimate: three fields, once your homepage and privacy policy are live." },
         actions: [
           {
             do: "Open Branding and fill App domain and Authorized domains.",
@@ -1007,7 +1011,7 @@ const phases = [
         title: "Publish the app (Audience › Publish app)",
         why: "Moves the app from Testing to In production: anyone can connect, and the 7-day token expiry ends.",
         ownerWhy: "It changes who can sign in to your app.",
-        time: { activeMin: [1, 2], basis: "Estimate." },
+        time: { activeMin: [1, 2], basis: "Estimate: one button and a confirmation." },
         actions: [
           {
             do: "Open Audience, click Publish app and confirm.",
@@ -1827,6 +1831,49 @@ const guide = {
   },
   drafts: DRAFTS,
   phases,
+};
+
+// Where each step happens, and where to ask Google (checked on Google's pages, 2026-12-07).
+markNotTried(phases, {
+  publish: "We never submit apps for review, so this comes from Google's docs and developer reports.",
+  submit: "We never submit apps for review, so this comes from Google's docs and developer reports.",
+  review: "We never submit apps for review, so this comes from Google's docs and developer reports.",
+  casa: "We never submit apps for review, so this comes from Google's docs and developer reports.",
+  reverify: "We never submit apps for review, so this comes from Google's docs and developer reports.",
+  homepage: "Not done in our run; this comes from Google's docs and developer reports.",
+  domain: "Not done in our run; this comes from Google's docs and developer reports.",
+  assessor: "Not done in our run; this comes from Google's docs and developer reports.",
+  internal: "Not done in our run; this comes from Google's docs and developer reports.",
+  admins: "Not done in our run; this comes from Google's docs and developer reports.",
+});
+addLinks(phases, {
+  secret: [{ label: "Open Google Auth platform › Clients", url: "https://console.cloud.google.com/auth/clients" }],
+  review: [{ label: "Open the Verification Center", url: "https://console.cloud.google.com/auth/verification" }],
+});
+guide.contact = {
+  note: "Google's OAuth review team writes only by email, to the Google Cloud project's owners and editors, and you answer by replying. Keep those contacts current before you submit. For questions outside a review:",
+  channels: [
+    {
+      label: "Verification Center",
+      url: "https://console.cloud.google.com/auth/verification",
+      use: "Your app's verification status and what Google still needs from you.",
+    },
+    {
+      label: "OAuth App Verification Help Center",
+      url: "https://support.google.com/cloud/answer/13463073",
+      use: "Google's answers on verification, the security assessment and re-verification, with an FAQ.",
+    },
+    {
+      label: "Google Developer forum",
+      url: "https://discuss.google.dev",
+      use: "Other developers' threads about verification, including reviews that stalled.",
+    },
+    {
+      label: "Google Cloud Support",
+      url: "https://cloud.google.com/support/",
+      use: "Google's support plans, for account and project problems.",
+    },
+  ],
 };
 
 if (/composio/i.test(JSON.stringify(guide))) throw new Error("Composio content found");

@@ -302,7 +302,7 @@
           "ownerWhy": "Your account and organisation.",
           "time": {
             "activeMin": [2, 5],
-            "basis": "Estimate."
+            "basis": "Estimate: one choice, your account or your organisation, made in the registration form."
           },
           "actions": [
             {
@@ -372,6 +372,12 @@
                 "status": "confirmed"
               }
             }
+          ],
+          "links": [
+            {
+              "label": "Open Developer settings › OAuth Apps",
+              "url": "https://github.com/settings/developers"
+            }
           ]
         },
         {
@@ -384,7 +390,7 @@
           "ownerWhy": "Tick what your agent needs in the questions at the top; the code below requests exactly those.",
           "time": {
             "activeMin": [1, 2],
-            "basis": "Estimate."
+            "basis": "Estimate: ticking options in this guide; the scope list is written for you."
           },
           "actions": [
             {
@@ -807,6 +813,12 @@
               "check": {
                 "status": "confirmed"
               }
+            }
+          ],
+          "links": [
+            {
+              "label": "Open Developer settings › OAuth Apps",
+              "url": "https://github.com/settings/developers"
             }
           ]
         }
@@ -1349,7 +1361,8 @@
                 "status": "unknown"
               }
             }
-          ]
+          ],
+          "notTried": "Not done in our run: it needs an organisation owner to approve a real app. From GitHub's docs."
         }
       ]
     },
@@ -1460,6 +1473,13 @@
               "check": {
                 "status": "confirmed"
               }
+            }
+          ],
+          "notTried": "We never submit Marketplace listings, so this comes from GitHub's docs and a developer report.",
+          "links": [
+            {
+              "label": "Open a new Marketplace listing",
+              "url": "https://github.com/marketplace/new"
             }
           ]
         }
@@ -1628,7 +1648,7 @@
           "ownerWhy": "Your product's wording.",
           "time": {
             "activeMin": [10, 20],
-            "basis": "Estimate."
+            "basis": "Estimate: a short paragraph in your help pages and a link to GitHub's Authorized OAuth Apps page."
           },
           "actions": [
             {
@@ -1695,5 +1715,20 @@
         }
       ]
     }
-  ]
+  ],
+  "contact": {
+    "note": "GitHub doesn't review OAuth apps, so there's no reviewer to write to. GitHub's docs point to two places for questions.",
+    "channels": [
+      {
+        "label": "Ask the GitHub community",
+        "url": "https://github.com/orgs/community/discussions",
+        "use": "Public questions answered by other developers. Search first: most OAuth app questions are already there."
+      },
+      {
+        "label": "GitHub Support",
+        "url": "https://support.github.com/",
+        "use": "Problems only GitHub can fix, such as your account or your Marketplace listing."
+      }
+    ]
+  }
 }

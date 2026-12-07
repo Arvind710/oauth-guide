@@ -136,6 +136,11 @@ export const LabStep = z.object({
   owner: LabOwner,
   /** Why it has this owner (e.g. "needs your signature on Google's terms"). */
   ownerWhy: nonEmpty.optional(),
+  /**
+   * Set on a tested guide's steps that the hands-on run did not do (submitting,
+   * review, listing…), with why. The step then comes from docs and reports only.
+   */
+  notTried: nonEmpty.optional(),
   time: StepTime,
   effort: Effort,
   when: PathFilter.optional(),
@@ -310,6 +315,16 @@ export const LabGuide = z.object({
       scopes: z.array(z.string()).default([]),
       source: httpUrl,
       checkedOn: z.iso.date(),
+    })
+    .optional(),
+  /**
+   * Where to ask the provider what the guide doesn't answer, checked on the
+   * provider's pages. Absent on generated guides: `contactFor` derives it.
+   */
+  contact: z
+    .object({
+      note: nonEmpty,
+      channels: z.array(z.object({ label: nonEmpty, url: httpUrl, use: nonEmpty })).min(1),
     })
     .optional(),
 });

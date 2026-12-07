@@ -21,6 +21,8 @@ export const keys = {
   /** `date` is a UTC calendar date, YYYY-MM-DD. */
   dailyCap: (date: string) => `cap:${date}`,
   feedback: (slug: string, version: string) => `fb:${slug}:${version}`,
+  /** "How long did this take you?" counts and sums per step (lib/lab/timing.ts). */
+  timing: (slug: string) => `timing:${slug}`,
   errorIndex: (normalisedError: string) => `err:${normalisedError}`,
   /** Set of JSON {error, slug, version, claimId}: the corpus for fuzzy error lookup (A23). */
   errorCorpus: "err:all",

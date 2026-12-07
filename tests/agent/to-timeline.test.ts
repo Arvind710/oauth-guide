@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { toTimeline } from "@/lib/agent/to-timeline";
+import { pathFromAction, pathGrounded, toTimeline, urlGrounded } from "@/lib/agent/to-timeline";
 import { codeArtifacts } from "@/lib/lab/templates";
 import type { ComposeOutput } from "@/lib/agent/types";
 import { STOP } from "@/lib/lab/stop";
@@ -77,6 +77,7 @@ describe("toTimeline with compose", () => {
     minutesClaimId: null,
     estimateNote: "a short web form",
     claimIds: [reg.claims[0].id, "made-up-id"],
+    goTo: null,
     ...over,
   });
 
@@ -85,7 +86,7 @@ describe("toTimeline with compose", () => {
     const s = steps(t).find((x) => x.id === reg.id)!;
     expect(s.actions[0]).toMatchObject({ do: "Open OAuth Apps and click New OAuth App" });
     expect(s.actions[0].expect).toBeUndefined(); // not in the step's sources: dropped (g1)
-    expect(s.time).toMatchObject({ activeMin: [5, 10], basis: "Estimate, not measured: a short web form" });
+    expect(s.time).toMatchObject({ activeMin: [5, 10], basis: "Estimate, not measured: a short web form." });
     expect(s.claims.map((c) => c.id)).not.toContain("made-up-id");
     expect(t.headline).toBe(base.headline);
   });
@@ -221,5 +222,35 @@ describe("scope question", () => {
     expect(q.options[0].detail).toContain(first.scope);
     if (second) expect(q.options[1].label).toBe(scopeLabel(second.scope)); // a number or the scope name: dropped
     expect(q.hint).toMatch(/OAuth scope/);
+  });
+});
+
+describe("Console paths and links from compose (grounded only)", () => {
+  it("reads a path from the instruction", () => {
+    expect(
+      pathFromAction("Click your profile picture, then click Settings, then Developer settings, then OAuth apps."),
+    ).toBe("profile picture › Settings › Developer settings › OAuth apps");
+    expect(pathFromAction('In "APIs & Services" › "Credentials", click "Create credentials".')).toBeNull();
+    expect(pathFromAction("Register under your personal account or under an organization.")).toBeNull();
+  });
+
+  it("keeps a derived path only if every part is in the sources", () => {
+    const src =
+      "In the upper-right corner of any page, click your profile picture, then click Settings. Click Developer settings. Click OAuth apps.";
+    expect(pathGrounded(pathFromAction("Click Settings, then Developer settings, then OAuth apps.")!, src)).toBe(true);
+    expect(pathGrounded(pathFromAction("Click Settings, then Billing, then Plans.")!, src)).toBe(false);
+  });
+
+  it("keeps a console URL only if a cited quote has it", () => {
+    expect(
+      urlGrounded(
+        "https://github.com/settings/developers",
+        'Go to https://github.com/settings/developers and click "New OAuth App".',
+      ),
+    ).toBe(true);
+    expect(
+      urlGrounded("https://github.com/settings/applications/new", "Go to https://github.com/settings/developers."),
+    ).toBe(false);
+    expect(urlGrounded("javascript:alert(1)", "javascript:alert(1)")).toBe(false);
   });
 });

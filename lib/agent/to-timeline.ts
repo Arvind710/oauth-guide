@@ -26,6 +26,15 @@ const DEFAULT_MIN: Record<LabOwner, [number, number]> = {
   "customer-admin": [5, 30],
 };
 
+/** What the default range assumes, by owner (said in the step's time basis). */
+const DEFAULT_WHY: Record<LabOwner, string> = {
+  "done-for-you": "this guide does for you",
+  "your-agent": "an agent does in a console form",
+  "you-only": "you do yourself, such as a form, a decision or a click-through",
+  provider: "the provider does (its waiting time is shown separately)",
+  "customer-admin": "a customer's admin does, once they act",
+};
+
 const AUDIENCE_LABEL = {
   testing: { label: "Just me and a few testers", launch: "to your testers" },
   private: { label: "People in my own organisation", launch: "to your organisation" },
@@ -115,6 +124,35 @@ export function pathGrounded(where: string, sourceText: string): boolean {
     .map(words)
     .filter(Boolean);
   return parts.length > 0 && parts.every((p) => text.includes(p));
+}
+
+/**
+ * A console path read from the instruction itself: "Click Settings, then
+ * click Developer settings, then OAuth apps." → "Settings › Developer settings
+ * › OAuth apps". Used when the model left "where" empty; kept only if grounded.
+ */
+export function pathFromAction(text: string): string | null {
+  const parts = text
+    .replace(/\.$/, "")
+    .split(/,?\s+then\s+|\s*›\s*/i)
+    .map((p) =>
+      p
+        .replace(/^(in|on|from|under|open|go to|select|choose|click( on)?|navigate to)\s+/i, "")
+        .replace(/^(the|your)\s+/i, "")
+        .replace(/^(click( on)?|select|open|choose)\s+/i, "")
+        .replace(/\s+(in|at|on|from) the (upper|lower|top|bottom|left|right|side)\b.*$/i, "")
+        .replace(/\s+(page|tab|menu|section|sidebar)$/i, "")
+        .replace(/["“”]/g, "")
+        .trim(),
+    );
+  // Two or more short parts that look like labels; anything sentence-like is not a path.
+  if (parts.length < 2 || parts.some((p) => !p || p.split(/\s+/).length > 4 || /[.:;,]/.test(p))) return null;
+  return parts.join(" › ");
+}
+
+/** A console URL is kept only if it appears in the step's cited quotes, as given. */
+export function urlGrounded(url: string, quotes: string): boolean {
+  return /^https:\/\/[^\s]+$/.test(url) && quotes.includes(url.replace(/\/$/, ""));
 }
 
 /** "You should see …" is kept only if most of its words (three or more) come from the step's sources. */
@@ -278,7 +316,8 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
         ...(b.cause.errorStrings?.[0] ? { error: b.cause.errorStrings[0] } : {}),
         fix: b.recovery.map((r) => r.text).join(" ") || b.cause.text,
         claimIds: ids,
-        blocker: false,
+        // The guide's blockers section lists what stops developers or users until fixed.
+        blocker: true,
       },
     ]);
     pitfallClaims.set(at.id, [...(pitfallClaims.get(at.id) ?? []), b.cause, ...b.recovery]);
@@ -296,14 +335,17 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
     const id = stepId(src.id);
     // Time: a cited claim that states the numbers, else a labelled estimate.
     let activeMin = DEFAULT_MIN[src.owner];
-    let basis = "Estimate, not measured: no source gives a time for this step.";
+    let basis = `Estimate, not measured: no source gives a time, so this is our usual range for a step ${DEFAULT_WHY[src.owner]}.`;
     if (c && c.minutesLow !== null && c.minutesHigh !== null && c.minutesHigh >= c.minutesLow && c.minutesLow >= 0) {
       activeMin = [c.minutesLow, c.minutesHigh];
       const cited = c.minutesClaimId ? claims.get(c.minutesClaimId) : undefined;
       const stated = cited && [c.minutesLow, c.minutesHigh].every((n) => n === 0 || cited.text.includes(String(n)));
       basis = stated
         ? `From the source: ${cited.text}`
-        : `Estimate, not measured${c.estimateNote ? `: ${c.estimateNote}` : "."}`;
+        : `Estimate, not measured: ${c.estimateNote ?? `no source gives a time; judged from the kind of work`}.`.replace(
+            /\.\.$/,
+            ".",
+          );
     }
     const waitDays = waitFor(extra.v1);
     if (waitDays) {
@@ -321,12 +363,17 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
     // Exact labels and "you should see" only when this step's sources say them (g1).
     const sourceText = stepClaims.flatMap((cl) => [cl.text, ...cl.sources.map((x) => x.quote)]).join("\n");
     const actions = c?.actions.length
-      ? c.actions.map((a) => ({
-          do: a.do,
-          ...(a.where && pathGrounded(a.where, sourceText) ? { where: a.where } : {}),
-          ...(a.expect && expectGrounded(a.expect, sourceText) ? { expect: a.expect } : {}),
-        }))
+      ? c.actions.map((a) => {
+          const where = a.where ?? pathFromAction(a.do);
+          return {
+            do: a.do,
+            ...(where && pathGrounded(where, sourceText) ? { where } : {}),
+            ...(a.expect && expectGrounded(a.expect, sourceText) ? { expect: a.expect } : {}),
+          };
+        })
       : src.actions.map((a) => ({ do: a }));
+    const quotes = stepClaims.flatMap((cl) => cl.sources.map((x) => x.quote)).join("\n");
+    const goTo = c?.goTo && urlGrounded(c.goTo, quotes) ? c.goTo : null;
     const why = c?.why || (stepClaims[0] ? firstSentence(stepClaims[0].text) : src.title);
     return {
       id,
@@ -349,7 +396,10 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
           }
         : {}),
       artifacts: extra.artifacts ?? [],
-      links: src.link ? [{ label: `${provider} documentation`, url: src.link }] : [],
+      links: [
+        ...(goTo ? [{ label: `Open ${goTo.replace(/^https:\/\//, "").replace(/\/$/, "")}`, url: goTo }] : []),
+        ...(src.link && src.link !== goTo ? [{ label: `${provider} documentation`, url: src.link }] : []),
+      ],
       claims: stepClaims,
     };
   }

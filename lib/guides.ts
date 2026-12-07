@@ -145,8 +145,23 @@ export async function listGuides(s: Store = defaultStore()): Promise<GuideSummar
  */
 export function timelineOf(g: Guide): LabGuide | undefined {
   const stored = LabGuide.safeParse(g.timeline);
-  if (stored.success && labGuideProblems(stored.data).length === 0) return stored.data;
+  if (stored.success && labGuideProblems(stored.data).length === 0) return markBlockers(stored.data);
   return toTimeline(g) ?? undefined;
+}
+
+/**
+ * A generated guide's known problems all come from its blockers section, so each
+ * is a blocker. Guides converted before that was set stored them unmarked.
+ */
+function markBlockers(t: LabGuide): LabGuide {
+  if (t.testedHandsOn) return t;
+  return {
+    ...t,
+    phases: t.phases.map((p) => ({
+      ...p,
+      steps: p.steps.map((s) => ({ ...s, pitfalls: s.pitfalls.map((x) => ({ ...x, blocker: true })) })),
+    })),
+  };
 }
 
 /**

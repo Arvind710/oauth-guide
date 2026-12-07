@@ -6,6 +6,7 @@ import { ClaimText } from "@/components/guide/claim-text";
 import { TagChip } from "@/components/guide/tag-chip";
 import { CopyButton } from "@/components/site/copy-button";
 import { Button } from "@/components/ui/button";
+import { basisKind, stepDocLinks, type TimeBasis } from "@/lib/lab/evidence";
 import { fmtDays, fmtMinutes, stepsFor } from "@/lib/lab/path";
 import { fill } from "@/lib/lab/templates";
 import type { LabStep } from "@/lib/schema/guide-v2";
@@ -13,6 +14,19 @@ import { AgentHandoff } from "./agent-handoff";
 import { Artifacts } from "./artifacts";
 import { useLab } from "./lab-context";
 import { OWNER, OwnerChip, ownerLabel } from "./owner";
+import { StepTiming } from "./step-timing";
+
+/** The basis without the words the label already says ("Measured …:", "Estimate:"). */
+const basisReason = (b: string) =>
+  b
+    .replace(/^(Measured[^:]*|Estimate, not measured|Estimate|From the source)[:.;]?\s*/i, "")
+    .replace(/^./, (c) => c.toUpperCase()) || "No source gives a time for this step.";
+
+const BASIS_LABEL: Record<TimeBasis, string> = {
+  measured: "Time measured in our run",
+  source: "Time from the source",
+  estimate: "Time is our estimate",
+};
 
 /**
  * The end-to-end timeline (NewP idea 3): every step on the chosen path,
@@ -66,6 +80,7 @@ function Step({ step }: { step: LabStep }) {
   const byId = new Map(step.claims.map((c) => [c.id, c]));
   const expect = [...step.actions].reverse().find((a) => a.expect)?.expect;
   const blockers = step.pitfalls.filter((p) => p.blocker).length;
+  const docs = stepDocLinks(step);
   const bodyId = `step-body-${step.id}`;
   return (
     <li id={`step-${step.id}`} className="relative scroll-mt-40 pb-6 pl-6 last:pb-2">
@@ -108,6 +123,14 @@ function Step({ step }: { step: LabStep }) {
         {step.time.waitDays?.[1] ? (
           <span className="rounded-full border border-sky-600 px-2 py-0.5">wait {fmtDays(step.time.waitDays)}</span>
         ) : null}
+        {step.notTried && (
+          <span
+            className="rounded-full border border-dashed border-muted-foreground/60 px-2 py-0.5 text-muted-foreground"
+            title={step.notTried}
+          >
+            Not tried by us
+          </span>
+        )}
         {!open && blockers > 0 && (
           <span className="inline-flex items-center gap-1 rounded-full border border-rose-300 px-2 py-0.5 text-rose-700 dark:text-rose-400">
             <AlertTriangle className="size-3" aria-hidden="true" /> {blockers} known blocker{blockers > 1 ? "s" : ""}
@@ -136,12 +159,47 @@ function Step({ step }: { step: LabStep }) {
           </label>
         </span>
       </div>
+      <div className="pl-5">
+        <StepTiming step={step} done={done} open={open} />
+      </div>
       {open && (
         <div id={bodyId} className="pl-5">
           <p className="mt-2 max-w-prose text-sm">{step.why}</p>
           {step.ownerWhy && (
             <p className="mt-0.5 max-w-prose text-xs text-muted-foreground">
-              Why {ownerLabel(OWNER[step.owner].label, guide.provider).toLowerCase()}: {step.ownerWhy}
+              Why{" "}
+              {step.owner === "provider"
+                ? guide.provider
+                : ownerLabel(OWNER[step.owner].label, guide.provider).toLowerCase()}
+              : {step.ownerWhy}
+            </p>
+          )}
+          {step.notTried && (
+            <p className="mt-0.5 max-w-prose text-xs text-muted-foreground">
+              <span className="font-medium text-foreground">Not tried by us</span>: {step.notTried}
+            </p>
+          )}
+          <p className="mt-0.5 max-w-prose text-xs text-muted-foreground">
+            <span className="font-medium text-foreground">{BASIS_LABEL[basisKind(step.time.basis)]}</span>:{" "}
+            {basisReason(step.time.basis)}
+          </p>
+
+          {/* Where the step is done: the page to open first, the same on every step that has one. */}
+          {step.links.length > 0 && (
+            <p className="mt-3 flex max-w-prose flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+              {step.links.map((l) => (
+                <a
+                  key={l.url}
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-medium hover:bg-muted"
+                >
+                  {l.label.startsWith("Open") ? l.label : `Open ${l.label}`}
+                  <ExternalLink className="size-3" aria-hidden="true" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              ))}
             </p>
           )}
 
@@ -238,12 +296,18 @@ function Step({ step }: { step: LabStep }) {
             </div>
           )}
 
-          {step.links.length > 0 && (
-            <ul className="mt-3 flex flex-wrap gap-3 text-sm">
-              {step.links.map((l) => (
+          {docs.length > 0 && (
+            <ul className="mt-3 flex max-w-prose flex-wrap gap-x-4 gap-y-1 text-sm">
+              {docs.map((l) => (
                 <li key={l.url}>
-                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-                    {l.label}
+                  <a
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 underline underline-offset-2"
+                  >
+                    <span className="text-muted-foreground">{guide.provider} docs:</span> {l.title}
+                    <ExternalLink className="size-3" aria-hidden="true" />
                   </a>
                 </li>
               ))}
@@ -260,6 +324,12 @@ function Step({ step }: { step: LabStep }) {
                   </span>
                 )}
               </summary>
+              <p className="mt-1 text-xs text-muted-foreground">
+                T tested · S official · R reported · I inferred · ? uncertain.{" "}
+                <a href="#how-we-know" className="underline underline-offset-2">
+                  What the tags mean
+                </a>
+              </p>
               <ul className="mt-2 space-y-2 border-l-2 pl-3">
                 {step.claims.map((c) => (
                   <li key={c.id}>

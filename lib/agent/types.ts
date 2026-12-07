@@ -214,6 +214,8 @@ export const ComposeStep = z.object({
   /** Why this estimate, in a few words (used when no claim states the time). */
   estimateNote: z.string().nullable(),
   claimIds: z.array(z.string()),
+  /** The console page where the step is done, exactly as a cited quote gives it; code drops any other. */
+  goTo: z.string().nullable(),
 });
 export type ComposeStep = z.infer<typeof ComposeStep>;
 
@@ -238,5 +240,10 @@ export const ComposeOutput = z.object({
     .nullable(),
   /** Plain task labels for the scope question ("Read mail"); code keeps only labels for listed scopes. */
   scopeTasks: z.array(z.object({ scope: z.string(), task: z.string() })).optional(),
+});
+
+/** For parsing: runs recorded before `goTo` existed still replay (it reads as null). */
+export const ComposeOutputRecorded = ComposeOutput.extend({
+  steps: z.array(ComposeStep.extend({ goTo: z.string().nullable().default(null) })),
 });
 export type ComposeOutput = z.infer<typeof ComposeOutput>;

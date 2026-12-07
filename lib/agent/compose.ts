@@ -2,7 +2,7 @@ import type { z } from "zod";
 import type { Claim, Guide } from "@/lib/schema/guide";
 import { parseStructured, type ModelClient, type ModelResult } from "./anthropic";
 import { COMPOSE_SYSTEM, composeUser } from "./prompts/compose";
-import { ComposeOutput } from "./types";
+import { ComposeOutput, ComposeOutputRecorded } from "./types";
 
 /**
  * P4c compose (A37): one structured call that writes per-step instructions,
@@ -65,5 +65,5 @@ export async function compose(model: ModelClient, g: Guide): Promise<{ data: Com
     messages: [{ role: "user", content: composeUser(composeContext(g)) }],
     schema: ComposeOutput,
   });
-  return { data: parseStructured(ComposeOutput as z.ZodType<ComposeOutput>, result.final), result };
+  return { data: parseStructured(ComposeOutputRecorded as z.ZodType<ComposeOutput>, result.final), result };
 }

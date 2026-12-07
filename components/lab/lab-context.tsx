@@ -6,6 +6,7 @@ import { cleanInputs, fillValues, type Filled, type LabInputs } from "@/lib/lab/
 import type { LabGuide, LabStep } from "@/lib/schema/guide-v2";
 import { registerCopilotOpener } from "@/components/site/copilot-bridge";
 import { usePersistent } from "./use-persistent";
+import type { StepTiming, Took } from "@/lib/lab/timing";
 
 /**
  * Everything the timeline page shares: the path, the developer's details,
@@ -65,6 +66,10 @@ interface LabState {
   shareUrl: () => string;
   /** Claims whose quoted source no longer has the quote, and when that was checked. */
   sourceChanged: { ids: ReadonlySet<string>; checkedOn: string | null };
+  /** What developers reported about each step's time, and the steps this browser reported. */
+  timing: Record<string, StepTiming>;
+  timed: readonly string[];
+  reportTiming: (stepId: string, took: Took, amount?: number) => Promise<boolean>;
 }
 
 const Ctx = createContext<LabState | null>(null);
@@ -151,6 +156,39 @@ export function LabProvider({
     };
   }, [guide.slug]);
 
+  // "How long did this take you?": everyone's reports, and which steps this browser has reported.
+  const [timing, setTiming] = useState<Record<string, StepTiming>>({});
+  const [timed, setTimed] = usePersistent<string[]>(`lab:${guide.slug}:timed`, NO_DONE);
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/guides/${guide.slug}/timing`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((t: Record<string, StepTiming> | null) => {
+        if (live && t) setTiming(t);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [guide.slug]);
+  const reportTiming = async (stepId: string, took: Took, amount?: number) => {
+    const res = await fetch(`/api/guides/${guide.slug}/timing`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ stepId, took, ...(amount !== undefined ? { amount } : {}) }),
+    }).catch(() => null);
+    if (!res?.ok) return false;
+    setTimed([...timed.filter((x) => x !== stepId), stepId]);
+    setTiming((all) => {
+      const t = all[stepId] ?? { less: 0, about: 0, more: 0, withAmount: 0, average: null };
+      const withAmount = t.withAmount + (amount !== undefined ? 1 : 0);
+      const average =
+        amount === undefined ? t.average : Math.round(((t.average ?? 0) * t.withAmount + amount) / withAmount);
+      return { ...all, [stepId]: { ...t, [took]: t[took] + 1, withAmount, average } };
+    });
+    return true;
+  };
+
   // The site header's "Ask the copilot" opens this page's copilot.
   const uiRef = useRef(ui);
   useEffect(() => {
@@ -199,6 +237,9 @@ export function LabProvider({
 
   const value: LabState = {
     sourceChanged,
+    timing,
+    timed,
+    reportTiming,
     guide,
     choice,
     answered: storedAnswers !== NOTHING_STORED,

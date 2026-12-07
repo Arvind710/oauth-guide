@@ -3,7 +3,7 @@
 // Composio excluded) and the hands-on run of 2026-12-06 (docs/evidence/hands-on/github-lab.md,
 // LGH1–LGH11): measured times, screenshots and tested claims ("lab-…").
 // Run: node scripts/lab/build-github.mjs
-import { builder, media, task } from "./lib.mjs";
+import { builder, media, task, addLinks, markNotTried } from "./lib.mjs";
 
 const D = "2026-12-06";
 const { copy, claim, measured, write } = builder("github", D, {
@@ -97,7 +97,10 @@ const phases = [
         title: "Register it under the account that should own it",
         why: "Users see the owner on the authorize screen, and the app belongs to whoever created it.",
         ownerWhy: "Your account and organisation.",
-        time: { activeMin: [2, 5], basis: "Estimate." },
+        time: {
+          activeMin: [2, 5],
+          basis: "Estimate: one choice, your account or your organisation, made in the registration form.",
+        },
         actions: [
           {
             do: "For a company product, register the app under your company's GitHub organisation (you need to be an organisation owner or admin), so it doesn't belong to one person.",
@@ -121,7 +124,10 @@ const phases = [
         title: "Pick the narrowest scopes",
         why: "Users see every scope on the authorize screen, and organisation owners judge the app by them.",
         ownerWhy: "Tick what your agent needs in the questions at the top; the code below requests exactly those.",
-        time: { activeMin: [1, 2], basis: "Estimate." },
+        time: {
+          activeMin: [1, 2],
+          basis: "Estimate: ticking options in this guide; the scope list is written for you.",
+        },
         actions: [
           {
             do: "In the questions at the top, tick only what your agent needs. Your selection: {{scopeList}}.",
@@ -603,7 +609,10 @@ const phases = [
         title: "Tell users how to disconnect",
         why: "Users can revoke the app on GitHub at any time; your app should cope and say where.",
         ownerWhy: "Your product's wording.",
-        time: { activeMin: [10, 20], basis: "Estimate." },
+        time: {
+          activeMin: [10, 20],
+          basis: "Estimate: a short paragraph in your help pages and a link to GitHub's Authorized OAuth Apps page.",
+        },
         actions: [
           {
             do: "Link users to GitHub's Settings › Applications › Authorized OAuth Apps to revoke access.",
@@ -762,6 +771,33 @@ const guide = {
   },
   drafts: DRAFTS,
   phases,
+};
+
+// Where each step happens, and where to ask GitHub (checked on GitHub's pages, 2026-12-07).
+const devSettings = { label: "Open Developer settings › OAuth Apps", url: "https://github.com/settings/developers" };
+markNotTried(phases, {
+  "org-approval": "Not done in our run: it needs an organisation owner to approve a real app. From GitHub's docs.",
+  listing: "We never submit Marketplace listings, so this comes from GitHub's docs and a developer report.",
+});
+addLinks(phases, {
+  owner: [devSettings],
+  secret: [devSettings],
+  listing: [{ label: "Open a new Marketplace listing", url: "https://github.com/marketplace/new" }],
+});
+guide.contact = {
+  note: "GitHub doesn't review OAuth apps, so there's no reviewer to write to. GitHub's docs point to two places for questions.",
+  channels: [
+    {
+      label: "Ask the GitHub community",
+      url: "https://github.com/orgs/community/discussions",
+      use: "Public questions answered by other developers. Search first: most OAuth app questions are already there.",
+    },
+    {
+      label: "GitHub Support",
+      url: "https://support.github.com/",
+      use: "Problems only GitHub can fix, such as your account or your Marketplace listing.",
+    },
+  ],
 };
 
 write(guide);

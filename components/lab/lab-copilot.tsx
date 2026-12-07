@@ -1,6 +1,17 @@
 "use client";
 
-import { AlertTriangle, FlaskConical, Loader2, MessageSquare, Paperclip, Send, Trash2, Undo2, X } from "lucide-react";
+import {
+  AlertTriangle,
+  FlaskConical,
+  History,
+  Loader2,
+  MessageSquare,
+  Paperclip,
+  Send,
+  Trash2,
+  Undo2,
+  X,
+} from "lucide-react";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Cited, DraftBox } from "@/components/copilot/copilot-panel";
 import { TagChip } from "@/components/guide/tag-chip";
@@ -68,8 +79,12 @@ function starters(phase: string | undefined, step: LabStep | undefined, hasCode:
 export function LabCopilotPanel() {
   const lab = useLab();
   const { guide, choice, inputs, filled, steps, number, current, goTo, done } = lab;
-  const [stored, setStored] = usePersistent<Item[]>(`lab:chat:${guide.slug}`, NO_ITEMS);
-  const items = useMemo(() => (Array.isArray(stored) ? stored : NO_ITEMS), [stored]);
+  // The open chat lasts for this tab (sessionStorage), so a new visit starts fresh;
+  // the last chat is also kept in localStorage and offered as "Continue last chat".
+  const [open, setOpen] = usePersistent<Item[]>(`lab:chat:${guide.slug}`, NO_ITEMS, "session");
+  const [last, setLast] = usePersistent<Item[]>(`lab:chat:${guide.slug}`, NO_ITEMS);
+  const items = useMemo(() => (Array.isArray(open) ? open : NO_ITEMS), [open]);
+  const lastChat = Array.isArray(last) ? last : NO_ITEMS;
   const itemsRef = useRef(items);
   itemsRef.current = items;
   const [input, setInput] = useState("");
@@ -90,7 +105,8 @@ export function LabCopilotPanel() {
 
   const save = (next: Item[]) => {
     itemsRef.current = next.slice(-KEEP);
-    setStored(itemsRef.current);
+    setOpen(itemsRef.current);
+    setLast(itemsRef.current);
   };
   const push = (...add: Item[]) => {
     save([...itemsRef.current, ...add]);
@@ -299,6 +315,16 @@ export function LabCopilotPanel() {
           <li className="text-muted-foreground">
             Paste an error, describe what you see, or ask about a step. Known problems are matched for free. I can also
             mark steps done, change your answers or fill in your details.
+            {lastChat.length > 0 && (
+              <button
+                type="button"
+                onClick={() => save(lastChat)}
+                className="mt-2 flex items-center gap-1 rounded-md border px-2 py-1 text-xs text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <History aria-hidden="true" className="size-3" /> Continue last chat ({lastChat.length}{" "}
+                {lastChat.length === 1 ? "message" : "messages"})
+              </button>
+            )}
           </li>
         )}
         {items.map((item, i) => (
@@ -322,7 +348,7 @@ export function LabCopilotPanel() {
         )}
       </ol>
 
-      {!busy && (
+      {!busy && items.length === 0 && (
         <div className="flex flex-wrap gap-1.5" aria-label="Suggestions">
           {picks.map((s) => (
             <button
@@ -417,7 +443,7 @@ export function LabCopilotPanel() {
         </Button>
       </form>
       <p className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-        <span>Answers come only from this guide. The chat is kept in this browser.</span>
+        <span>Answers come only from this guide. Your last chat stays in this browser.</span>
         {items.length > 0 && (
           <button
             type="button"
