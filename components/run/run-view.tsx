@@ -196,10 +196,11 @@ export function RunView({ runId }: { runId: string }) {
     return () => clearInterval(t);
   }, [finished]);
 
-  // Open the guide a moment after it's ready.
+  // Open the guide a moment after it's ready, in place of this page: Back from the guide then goes to
+  // where the search started, not to this page, which would open the guide again.
   useEffect(() => {
     if (!view.done) return;
-    const t = setTimeout(() => router.push(`/guides/${view.done!.slug}`), 2500);
+    const t = setTimeout(() => router.replace(`/guides/${view.done!.slug}`), 2500);
     return () => clearTimeout(t);
   }, [view.done, router]);
 
