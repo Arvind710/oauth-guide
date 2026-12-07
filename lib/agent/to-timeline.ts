@@ -165,6 +165,13 @@ export function expectGrounded(expect: string, sourceText: string): boolean {
   return own.length >= 2 && own.filter((w) => text.has(w)).length / own.length >= 0.7;
 }
 
+/**
+ * Signing in, approving a consent screen or testing with your own account is yours: an agent
+ * never clicks Allow on your behalf (as in every tested guide), whatever the draft said.
+ */
+const YOURS_ONLY =
+  /\b(sign(ing)? in|log(ging)? in|consent|authori[sz]e|approve|allow)\b|\byour own (account|user)\b|\btest\b.*\b(account|sign-in|flow)\b/i;
+
 /** A step that decides which scopes to request (not one that adds them in a console). */
 const PICK_SCOPES = /\b(choose|pick|select|decide( on)?)\b.*\b(scopes?|permissions?|capabilities)\b/i;
 
@@ -297,7 +304,12 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
     title: st.title,
     // Deciding which scopes to ask for is done on this page (the scopes question), as in the
     // tested guides; adding them in the provider's console stays a console step.
-    owner: scoped && st.owner === "developer" && PICK_SCOPES.test(st.title) ? "done-for-you" : OWNER[st.owner],
+    owner:
+      scoped && (st.owner === "developer" || st.owner === "agent") && PICK_SCOPES.test(st.title)
+        ? "done-for-you"
+        : st.owner === "agent" && YOURS_ONLY.test(st.title)
+          ? "you-only"
+          : OWNER[st.owner],
     claims: [...st.claims, ...(st.checklist ?? []).map((c) => c.claim), ...(st.estTime ? [st.estTime] : [])],
     actions: (st.checklist ?? []).map((c) => c.item),
     link: st.officialLink,

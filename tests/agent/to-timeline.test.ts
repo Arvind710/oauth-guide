@@ -37,7 +37,8 @@ describe("toTimeline: code-only conversion (A37)", () => {
     };
     for (const v1 of g.sections.steps) {
       const s = all.find((x) => x.id === v1.id);
-      if (s) expect(s.owner).toBe(OWNER[v1.owner]);
+      // Picking scopes is the page's (the scopes question), whoever the draft gave it to.
+      if (s) expect(s.owner).toBe(/^Choose scopes/.test(v1.title) ? "done-for-you" : OWNER[v1.owner]);
     }
     for (const s of all.filter((x) => x.owner === "your-agent")) expect(s.agentTask).toContain(STOP);
     expect(t.phases.find((p) => p.id === "launch")?.steps.every((s) => s.when?.audience)).toBe(true);
@@ -331,5 +332,21 @@ describe("done for you, as in the tested guides", () => {
     const add = structuredClone(g);
     add.sections.steps.find((x) => x.id === "s-choose-scopes")!.title = "Add the Gmail scopes in the console";
     expect(steps(toTimeline(add)!).find((x) => x.title.startsWith("Add the Gmail scopes"))!.owner).toBe("you-only");
+  });
+});
+
+describe("owners a draft can't override", () => {
+  it("an agent never signs in or approves consent: such a step is yours; picking scopes is the page's", () => {
+    const g = sample("gmail");
+    const t = structuredClone(g);
+    const test = t.sections.steps.find((x) => x.id === "s-test-own")!;
+    test.owner = "agent";
+    const pick = t.sections.steps.find((x) => x.id === "s-choose-scopes")!;
+    pick.owner = "agent";
+    const out = steps(toTimeline(t)!);
+    expect(out.find((x) => x.title === test.title)!.owner).toBe("you-only");
+    expect(out.find((x) => x.title === pick.title)!.owner).toBe("done-for-you");
+    // Console form work stays with the agent.
+    expect(out.find((x) => x.title === "Create an OAuth client ID")!.owner).toBe("your-agent");
   });
 });
