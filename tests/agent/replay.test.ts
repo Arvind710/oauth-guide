@@ -64,10 +64,11 @@ describe.each(fixtures)("replay: $name", (fx) => {
   it("writes a valid timeline guide from the compose pass (A37)", async () => {
     const { outcome, events } = await replay();
     const g = outcome.guide!;
-    if (g.pattern === "NOT_OAUTH2") return expect(g.timeline).toBeUndefined();
     const t = LabGuide.parse(g.timeline);
     expect(labGuideProblems(t)).toEqual([]);
     expect(JSON.stringify(t)).not.toMatch(/composio/i);
+    // Every guide is in the timeline format, apps without OAuth included (EC-B03).
+    if (g.pattern === "NOT_OAUTH2") return expect(t.noOAuthApp).toBe(true);
     // Compose wrote the instructions: at least one action names a place in the console, as a path or a quoted label.
     expect(
       t.phases.flatMap((p) => p.steps).some((s) => s.actions.some((a) => a.where || /["“][^"”]{3,}["”]/.test(a.do))),

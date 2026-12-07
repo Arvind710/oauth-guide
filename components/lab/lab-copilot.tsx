@@ -64,13 +64,19 @@ const NO_ITEMS: Item[] = [];
 const WHERE = /^(what('s| should i do)? next|where am i)\??$/i;
 
 /** Starters for where the developer is: the current step's phase and owner. */
-function starters(phase: string | undefined, step: LabStep | undefined, hasCode: boolean, hasDrafts: boolean) {
+function starters(
+  phase: string | undefined,
+  step: LabStep | undefined,
+  hasCode: boolean,
+  hasDrafts: boolean,
+  noOAuthApp = false,
+) {
   const out = ["Where am I?"];
   const owner = step?.owner;
   if (step && /redirect/i.test(JSON.stringify(step.actions))) out.push("Check my redirect URI");
   if (phase === "core") out.push(ERROR_STARTER);
   if (step?.artifacts.includes("code") && hasCode) out.push("Show me the code");
-  if (phase === "launch") out.push("What happens while I wait for review?");
+  if (phase === "launch" && !noOAuthApp) out.push("What happens while I wait for review?");
   if (phase === "launch" && hasDrafts) out.push("Draft a note for my customer's admin");
   if (phase === "parallel") out.push("Why start this now?");
   if (owner === "your-agent") out.push("Give this step to my agent");
@@ -337,7 +343,13 @@ export function LabCopilotPanel() {
     [lab.registerCopilot], // eslint-disable-line react-hooks/exhaustive-deps -- stable callback
   );
 
-  const picks = starters(at ? phaseOf.get(at.id) : undefined, at, !!guide.oauth, guide.drafts.length > 0);
+  const picks = starters(
+    at ? phaseOf.get(at.id) : undefined,
+    at,
+    !!guide.oauth,
+    guide.drafts.length > 0,
+    !!guide.noOAuthApp,
+  );
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3 text-sm">

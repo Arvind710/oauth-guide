@@ -29,7 +29,7 @@ export function LabHeader() {
     <header>
       <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
         <span>
-          {guide.product} · {guide.provider} OAuth
+          {guide.product} · {guide.provider} {guide.noOAuthApp ? "API" : "OAuth"}
         </span>
         <span aria-hidden="true">·</span>
         <span className="inline-flex items-center gap-1">

@@ -1,3 +1,4 @@
+import { LabGuide, labGuideProblems } from "@/lib/schema/guide-v2";
 import { describe, expect, it } from "vitest";
 import type { ModelCall, ModelClient, ModelResult } from "@/lib/agent/anthropic";
 import { runPipeline, type PipelineDeps } from "@/lib/agent/pipeline";
@@ -308,46 +309,98 @@ describe("pipeline (synthetic responses)", () => {
     expect(events.at(-1)?.type).toBe("run.done");
   });
 
-  it("writes a NOT_OAUTH2 short guide without research", async () => {
-    const m = fakeModel({
-      resolve: async () => {
-        const msg = message([
-          searchResult([{ url: "https://weather.example/docs/auth", title: "Auth" }]),
-          text(
-            "```json\n" +
-              JSON.stringify({
-                found: true,
-                product: "Weather API",
-                provider: "Weather",
-                slug: "weatherapi",
-                devDocsUrl: "https://weather.example/docs/auth",
-                officialDomains: ["weather.example"],
-                authType: "api_key",
-                authorizeUrl: null,
-                authEvidence: {
-                  url: "https://weather.example/docs/auth",
-                  title: "Auth",
-                  quote: "Pass your API key in the appid parameter.",
-                },
-                assumption: null,
-                alternatives: [],
-              }) +
-              "\n```",
-          ),
-        ]);
-        return {
-          responses: [msg],
-          final: msg,
-          model: "claude-sonnet-5-5",
-          usage: { input: 1, output: 1, cacheRead: 0, cacheWrite: 0, webSearches: 0 },
-        };
-      },
-    });
+  // EC-B03, after the Amplitude guide (2026-12-07): a "not OAuth" first look is confirmed from the
+  // provider's own docs, only official pages are [S], and the guide is in the timeline format.
+  const weatherResolve = (authType: string) => async () => {
+    const msg = message([
+      searchResult([{ url: "https://weather.example/docs/auth", title: "Auth" }]),
+      text(
+        "```json\n" +
+          JSON.stringify({
+            found: true,
+            product: "Weather API",
+            provider: "Weather",
+            slug: "weatherapi",
+            devDocsUrl: "https://weather.example/docs/auth",
+            officialDomains: ["weather.example"],
+            authType,
+            authorizeUrl: null,
+            authEvidence: {
+              url: "https://weather.example/docs/auth",
+              title: "Auth",
+              quote: "Pass your API key in the appid parameter.",
+            },
+            assumption: null,
+            alternatives: [],
+          }) +
+          "\n```",
+      ),
+    ]);
+    return {
+      responses: [msg],
+      final: msg,
+      model: "claude-sonnet-5-5" as const,
+      usage: { input: 1, output: 1, cacheRead: 0, cacheWrite: 0, webSearches: 0 },
+    };
+  };
+  const noauth = (verdict: string) => async () => {
+    const msg = message([
+      searchResult([
+        { url: "https://weather.example/docs/auth", title: "Auth" },
+        { url: "https://connectors.example/weather", title: "Weather connector" },
+      ]),
+      text(
+        "```json\n" +
+          JSON.stringify({
+            notes: [
+              {
+                topic: "auth-method",
+                fact: "Weather API authenticates every request with an API key.",
+                url: "https://weather.example/docs/auth",
+                title: "Auth",
+                quote: "Pass your API key in the appid parameter.",
+              },
+              {
+                topic: "get-credential",
+                fact: "A connector vendor says keys are under Account, API keys.",
+                url: "https://connectors.example/weather",
+                title: "Weather connector",
+                quote: "Find your key under Account > API keys.",
+              },
+            ],
+            gaps: [],
+            verdict,
+          }) +
+          "\n```",
+      ),
+    ]);
+    return {
+      responses: [msg],
+      final: msg,
+      model: "claude-sonnet-5-5" as const,
+      usage: { input: 1, output: 1, cacheRead: 0, cacheWrite: 0, webSearches: 0 },
+    };
+  };
+
+  it("confirms a 'not OAuth' first look from the docs and writes a timeline guide", async () => {
+    const m = fakeModel({ resolve: weatherResolve("api_key"), noauth: noauth("no-oauth") });
     const { outcome } = await run({ model: m.client }, "Weather API");
-    expect(m.calls).toEqual(["resolve"]);
-    expect(outcome.guide).toMatchObject({ pattern: "NOT_OAUTH2", resolved: { authType: "api_key" } });
-    expect(outcome.guide!.sections.needOwnApp.claims[0]).toMatchObject({ tag: "S" });
-    expect(checkInvariants(outcome.guide!)).toEqual([]);
+    expect(m.calls.slice(0, 2)).toEqual(["resolve", "noauth"]);
+    const g = outcome.guide!;
+    expect(g).toMatchObject({ pattern: "NOT_OAUTH2", resolved: { authType: "api_key" } });
+    const claims = g.sections.needOwnApp.claims;
+    expect(claims.find((c) => c.id.startsWith("auth-method"))?.tag).toBe("S");
+    // A connector vendor's page is a report, never [S].
+    expect(claims.find((c) => c.id.startsWith("get-credential"))?.tag).toBe("R");
+    expect(g.timeline).toMatchObject({ noOAuthApp: true, headline: "Weather API: no OAuth app to register" });
+    expect(labGuideProblems(LabGuide.parse(g.timeline))).toEqual([]);
+    expect(JSON.stringify(g.timeline) + g.sections.verdict.doThisNext.default).not.toMatch(/composio/i);
+  });
+
+  it("writes the full guide when the docs show OAuth for third-party apps after all", async () => {
+    const m = fakeModel({ resolve: weatherResolve("api_key"), noauth: noauth("oauth") });
+    await run({ model: m.client }, "Weather API");
+    expect(m.calls).toContain("research.a");
   });
 
   it("persists a partial guide when the deadline is reached (forced)", async () => {

@@ -1,4 +1,5 @@
 import { compose } from "./compose";
+import { isWithdrawnVersion } from "@/lib/withdrawn";
 import { toTimeline } from "./to-timeline";
 import type { ComposeOutput } from "./types";
 import type { LabGuide } from "@/lib/schema/guide-v2";
@@ -25,6 +26,7 @@ import { relatedNotes } from "./related";
 import { runProbes, type ProbeFetch, type ProbeRecord } from "./probes";
 import { voices } from "./voices";
 import { research, type ResearchResult } from "./research";
+import { confirmNoOAuth } from "./no-oauth";
 import { hostOf, resolve, slugify } from "./resolve";
 import { selfCheck } from "./selfcheck";
 import type { EvidenceNote, ResolveOutput } from "./types";
@@ -113,7 +115,7 @@ export async function freshGuide(store: Store, slug: string, now: Date): Promise
   const version = await store.get<string>(keys.guideLatest(slug));
   if (!version) return null;
   const guide = await store.get<Guide>(keys.guideVersion(slug, version));
-  if (!guide) return null;
+  if (!guide || isWithdrawnVersion(slug, guide.meta.generatedAt)) return null;
   const ageDays = (now.getTime() - new Date(guide.meta.generatedAt).getTime()) / 86_400_000;
   return ageDays <= FRESH_DAYS ? guide : null;
 }
@@ -296,7 +298,6 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
 
   const status = toolkitStatus(baseSlug);
   const composio = composioClaims(status);
-  const f = new ClaimFactory([], today);
   const allowed = new Set<string>(snapshotUrls.map(normaliseUrl));
   seenUrls(resolveResult.responses).forEach((s) => allowed.add(normaliseUrl(s.url)));
 
@@ -317,33 +318,12 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     inputs: { ...req.inputs, assumedDefaults: assumedDefaults(req.inputs) },
   };
 
-  // Not OAuth 2.0: short guide (EC-A05)
+  // Not OAuth 2.0? (EC-B03) Identifying the app only guessed it. Confirm from the provider's own
+  // docs and the free endpoint checks (OAuth metadata, an MCP server) before saying so; if the docs
+  // show OAuth for third-party apps after all, carry on with the full guide.
   if (resolved.authType !== "oauth2") {
-    const ev = resolved.authEvidence;
-    const authClaim: Claim =
-      ev && allowed.has(normaliseUrl(ev.url)) && ev.quote.trim()
-        ? {
-            id: "auth-type",
-            text: `${resolved.product} does not offer an OAuth 2.0 authorization flow for third-party apps; it uses ${AUTH_LABEL[resolved.authType]}. You don't need to create or get approval for an OAuth app: each user supplies their own credential, which Composio stores in a connected account.`,
-            tag: "S",
-            sources: [
-              { url: ev.url, title: ev.title || hostOf(ev.url), quote: ev.quote.slice(0, 300), retrievedAt: today },
-            ],
-            lastChecked: today,
-            check: { status: "unknown" },
-          }
-        : f.unknown(
-            "auth-type",
-            `${resolved.product} appears not to offer OAuth 2.0 for third-party apps (${AUTH_LABEL[resolved.authType]}); no source confirmed this.`,
-          );
-    const guide = emptyGuide(base, "NOT_OAUTH2", [authClaim], today);
-    guide.sections.verdict.doThisNext = {
-      byState: {},
-      default: `No OAuth app is needed: ${resolved.product} uses ${AUTH_LABEL[resolved.authType]}. Set up a Composio auth config of that type.`,
-    };
-    guide.meta = meta(false);
-    await emit({ type: "section.ready", section: "needOwnApp", data: guide.sections.needOwnApp });
-    return persist(guide, allowed);
+    const outcome = await notOAuth();
+    if (outcome) return outcome;
   }
 
   // P2 research ∥ P2b probes
@@ -621,6 +601,85 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
 
   // ---- helpers bound to this run ----
 
+  /** The short guide for an app without OAuth for third-party apps; null when the docs show OAuth after all. */
+  async function notOAuth(): Promise<RunOutcome | null> {
+    await activity(
+      "research",
+      `The first look says ${resolved.product} uses ${AUTH_LABEL[resolved.authType]}, not OAuth. Checking its own docs and endpoints before saying so…`,
+    );
+    const hosts = resolved.officialDomains
+      .map((d) => d.replace(/^https?:\/\//, "").replace(/\/.*$/, ""))
+      .filter(Boolean);
+    const [confirmed, probes] = await Promise.all([
+      beforeStop(timed("research", confirmNoOAuth(model, resolved))).catch((e: unknown) =>
+        e instanceof Error ? e : new Error(String(e)),
+      ),
+      timed("probes", runProbes({ hosts }, { get: deps.probeGet, now })).catch(() => [] as ProbeRecord[]),
+    ]);
+    for (const p of probes)
+      void emit({
+        type: "step",
+        stage: "research",
+        kind: "check",
+        text: `${p.url.replace(/^https?:\/\//, "").slice(0, 90)} (no credentials): ${p.summary}`.slice(0, 200),
+        url: p.url,
+      });
+    const result = confirmed === TIMEOUT || confirmed instanceof Error ? null : confirmed;
+    if (!result) partial = true;
+    if (result?.verdict === "oauth") {
+      await activity(
+        "research",
+        `${resolved.product}'s docs show OAuth for third-party apps after all: writing the full guide.`,
+      );
+      resolved.authType = "oauth2";
+      return null;
+    }
+    result?.seen.forEach((x) => allowed.add(normaliseUrl(x.url)));
+    probes.forEach((p) => allowed.add(normaliseUrl(p.url)));
+    const claims = noOAuthClaims(result?.notes ?? [], resolved, today);
+    const guide = emptyGuide(base, "NOT_OAUTH2", claims, today);
+    guide.probes = probes;
+    const mcp = probes.find((p) => p.mcp)?.mcp;
+    guide.sections.verdict.doThisNext = {
+      byState: {},
+      default: mcp
+        ? `No OAuth app to register: connect your agent through ${resolved.product}'s MCP server, which handles OAuth itself, or use ${AUTH_LABEL[resolved.authType]} on its API.`
+        : `No OAuth app to register: ${resolved.product} uses ${AUTH_LABEL[resolved.authType]}.`,
+    };
+    await emit({ type: "section.ready", section: "needOwnApp", data: guide.sections.needOwnApp });
+    if (Date.now() < stopAt) {
+      await emit({ type: "progress", stage: "selfcheck", counts: { claims: collectClaims(guide).length } });
+      await activity("selfcheck", "Checking every claim against its sources…");
+      const report = await beforeStop(
+        timed(
+          "selfcheck",
+          selfCheck(model, guide, result?.notes ?? [], {
+            allowedUrls: allowed,
+            today,
+            onChecked: (c) =>
+              void emit({
+                type: "claim.checked",
+                claimId: c.id,
+                status: c.check.status,
+                ...(c.check.note ? { note: c.check.note } : {}),
+              }),
+          }),
+        ),
+      );
+      if (report === TIMEOUT) partial = true;
+      else guide.sections.evidence.corrections = report.corrections;
+    } else partial = true;
+    guide.meta = meta(partial);
+    await activity("compose", "Writing the guide from the checked claims…");
+    const why: string[] = [];
+    guide.timeline = toTimeline(guide, undefined, why) ?? undefined;
+    if (!guide.timeline) {
+      await activity("compose", "Couldn't assemble the guide.", why.join("; ").slice(0, 300));
+      return fail("compose", "invalid_guide", "Couldn't assemble the guide in the page format. Try again.", true);
+    }
+    return persist(guide, allowed);
+  }
+
   /** P4c: the timeline format (A37). Compose adds instructions and times; without it the conversion is code-only. */
   async function timelineOf(g: Guide): Promise<LabGuide | null> {
     let composed: ComposeOutput | undefined;
@@ -740,6 +799,41 @@ function countChecks(g: Guide) {
   const counts = { confirmed: 0, downgraded: 0, corrected: 0, unknown: 0 };
   for (const { claim } of collectClaims(g)) counts[claim.check.status]++;
   return counts;
+}
+
+/**
+ * Claims for an app without OAuth for third-party apps, from the confirmation notes: [S] only on the
+ * provider's own pages, [R] otherwise (the Amplitude guide had a connector vendor's page as [S]).
+ * With no note on the auth method, an unknown claim says so.
+ */
+export function noOAuthClaims(
+  notes: EvidenceNote[],
+  r: Pick<ResolveOutput, "product" | "authType">,
+  today: string,
+): Claim[] {
+  const order = ["auth-method", "other-oauth", "get-credential", "first-call"];
+  const claims: Claim[] = notes
+    .filter((n) => order.includes(n.topic))
+    .sort((a, b) => order.indexOf(a.topic) - order.indexOf(b.topic))
+    .slice(0, 10)
+    .map((n, i) => ({
+      id: `${n.topic}-${i + 1}`,
+      text: n.fact,
+      tag: n.kind === "official" ? ("S" as const) : ("R" as const),
+      sources: [{ url: n.url, title: n.title, quote: n.quote, retrievedAt: today }],
+      lastChecked: today,
+      check: { status: "unknown" as const },
+    }));
+  if (!claims.some((c) => c.id.startsWith("auth-method")))
+    claims.unshift({
+      id: "auth-method-0",
+      text: `${r.product} appears not to offer OAuth 2.0 to third-party apps (it seems to use ${AUTH_LABEL[r.authType]}); no official page read in this run confirmed it.`,
+      tag: "?",
+      sources: [],
+      lastChecked: today,
+      check: { status: "unknown" },
+    });
+  return claims;
 }
 
 function emptyGuide(
