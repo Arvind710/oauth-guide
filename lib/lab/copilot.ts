@@ -69,7 +69,9 @@ Rules that always apply:
 - Answer only from the guide. Cite every claim you rely on with its ID in square brackets right after the sentence, e.g. "Test users are capped at 100 [s-test-cap]." Never cite an ID that is not in the guide. Pitfalls and actions have no IDs: when you rely only on them, cite a claim from the same step.
 - If the guide does not answer the question, say so plainly and set notCovered to true. Never answer from general knowledge.
 - Say when a claim is tagged ? (unverified) or I (inferred).
+- Lead with the answer: the first sentence answers the question, with its citation. Then the steps or detail.
 - Be brief: two to five short sentences with exact console labels. Name the step by number and title.
+- The guide below shows only the developer's path. For anything off it (another audience, a different answer, a step they skipped), call search_guide: it searches every step of the guide.
 - When the developer is stuck or pastes an error, call find_error first. When the answer lives in a step, call go_to_step so their page opens it.
 - Act on the page when the developer asks or clearly says so: "I've done step 3" → mark_done; "only my team will use it" → set_answer; "my redirect URI is …" → set_field; "show me the code" → show_code; "give this to my agent" → hand_off. The developer can undo each. Never mark a step done unless they say they did it.
 - After an action, keep your text to what changed and any cited facts: uncited text after an action is dropped.
@@ -78,6 +80,7 @@ Rules that always apply:
 
 export const LabToolInputs = {
   find_error: z.object({ text: z.string().min(1).max(2000) }),
+  search_guide: z.object({ query: z.string().min(2).max(300) }),
   go_to_step: z.object({ stepId: z.string().min(1).max(80) }),
   draft: z.object({ kind: z.string().min(1).max(40) }),
   mark_done: z.object({ stepId: z.string().min(1).max(80) }),
@@ -91,6 +94,7 @@ type LabToolName = keyof typeof LabToolInputs;
 
 const LAB_DESCRIPTIONS: Record<LabToolName, string> = {
   find_error: "Match a pasted error or a description of what went wrong against this guide's known pitfalls. Returns step, problem and fix.",
+  search_guide: "Search every step of the guide, including steps not on the developer's path, for a topic. Returns matching steps with their claims and IDs, and whether each step is on their path.",
   go_to_step: "Open and scroll the developer's page to a step, by its step ID (the {step:…} label).",
   draft: "Return one of the guide's drafts (by key, from the list in the guide), filled with the developer's details, to show in the panel.",
   mark_done: "Mark a step done on the developer's page, by step ID. Only when they say they did it.",
@@ -142,6 +146,20 @@ export async function runLabTool(
               .join("\n")
           : "No known pitfall matches.",
         ...(hits.length ? { action: { kind: "pitfalls" as const, hits } } : {}),
+      };
+    }
+    case "search_guide": {
+      const { query } = parsed.data as { query: string };
+      const hits = searchGuide(g, query, new Set(onPath.map((s) => s.id)));
+      return {
+        result: hits.length
+          ? hits
+              .map(
+                (h) =>
+                  `${h.onPath ? "On their path" : "Not on their path"}: {step:${h.step.id}} ${h.step.title}. ${h.step.why}\n${h.step.claims.map((c) => `{${c.id}} [${c.tag}] ${c.text}`).join("\n")}`,
+              )
+              .join("\n\n")
+          : "Nothing in the guide matches.",
       };
     }
     case "go_to_step": {
@@ -214,6 +232,39 @@ export async function runLabTool(
   return { result: `Unknown tool: ${name}` };
 }
 
+const WORD = (s: string) =>
+  new Set(
+    s
+      .toLowerCase()
+      .replace(/[^a-z0-9_ ]+/g, " ")
+      .split(" ")
+      .filter((w) => w.length > 2)
+      .map((w) => (/^[a-z]{4,}s$/.test(w) ? w.slice(0, -1) : w)),
+  );
+
+/** Steps whose title, why, actions, pitfalls and claims share the most words with the query, best first. */
+export function searchGuide(g: LabGuide, query: string, onPath: Set<string>, limit = 4) {
+  const q = WORD(query);
+  if (!q.size) return [];
+  return g.phases
+    .flatMap((p) => p.steps)
+    .map((step) => {
+      const text = [
+        step.title,
+        step.why,
+        ...step.actions.map((a) => a.do),
+        ...step.pitfalls.map((x) => `${x.what} ${x.error ?? ""} ${x.fix}`),
+        ...step.claims.map((c) => c.text),
+      ].join(" ");
+      const w = WORD(text);
+      const shared = [...q].filter((x) => w.has(x)).length;
+      return { step, onPath: onPath.has(step.id), score: shared / q.size };
+    })
+    .filter((h) => h.score >= 0.34)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit);
+}
+
 export function runLabCopilot(
   g: LabGuide,
   chat: ChatMessage[],
@@ -232,6 +283,7 @@ export function runLabCopilot(
       tools: schemaTools(LabToolInputs, LAB_DESCRIPTIONS),
       activity: {
         find_error: "Checking the known problems…",
+        search_guide: "Searching the whole guide…",
         go_to_step: "Opening the step…",
         draft: "Filling in the draft…",
         mark_done: "Marking the step done…",

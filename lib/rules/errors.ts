@@ -37,13 +37,20 @@ const STOPWORDS = new Set([
   "error",
 ]);
 
+/** "uris" and "uri", "scopes" and "scope" are the same token; codes are kept as they are. */
+const stem = (t: string) => (/^[a-z]{4,}s$/.test(t) && !/ss$/.test(t) ? t.slice(0, -1) : t);
+
 export function errorTokens(text: string): Set<string> {
   return new Set(
     normaliseError(text)
       .split(/[\s:.]+/)
-      .filter((t) => t.length >= 2 && !STOPWORDS.has(t)),
+      .filter((t) => t.length >= 2 && !STOPWORDS.has(t))
+      .map(stem),
   );
 }
+
+/** Tokens that name one error on their own: AADSTS50011, redirect_uri_mismatch, invalid_grant, 403. */
+const isCode = (t: string) => /^(?:[a-z]+\d{3,}|[a-z]+(?:_[a-z]+)+|[45]\d\d)$/.test(t);
 
 export interface ErrorMatch<T> {
   item: T;
@@ -64,8 +71,12 @@ export function matchError<T>(
 ): ErrorMatch<T>[] {
   const q = normaliseError(query);
   if (!q) return [];
+  // Exact, or a whole stored error inside a longer paste (a log, a full error page).
   const exact = entries
-    .filter((e) => normaliseError(e.error) === q)
+    .filter((e) => {
+      const n = normaliseError(e.error);
+      return n === q || (n.length >= 12 && q.includes(n));
+    })
     .map((e) => ({ item: e.item, score: 1, exact: true }));
   if (exact.length > 0) return exact;
 
@@ -74,9 +85,12 @@ export function matchError<T>(
   return entries
     .map((e) => {
       const et = errorTokens(e.error);
-      const shared = [...qt].filter((t) => et.has(t)).length;
+      const sharedTokens = [...qt].filter((t) => et.has(t));
       const smaller = Math.min(qt.size, et.size);
-      return { item: e.item, score: smaller === 0 ? 0 : shared / smaller, exact: false };
+      const overlap = smaller === 0 ? 0 : sharedTokens.length / smaller;
+      // A shared error code is strong evidence even in a long paste; a shared status alone (403) is not.
+      const code = sharedTokens.some((t) => isCode(t) && !/^\d+$/.test(t));
+      return { item: e.item, score: code ? Math.max(overlap, 0.8) : overlap, exact: false };
     })
     .filter((m) => m.score >= threshold)
     .sort((a, b) => b.score - a.score);
