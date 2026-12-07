@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { generatedGuideList } from "@/lib/guide-cache";
 import type { GuideSummary } from "@/lib/guides";
+import { MoreRows } from "./more-rows";
 
 const SHOWN = 5;
 
@@ -25,7 +26,7 @@ function Row({ g }: { g: GuideSummary }) {
 
 /**
  * Guides the research agent made for other apps, kept apart from the tested
- * library: newest first, five shown, the rest one click away.
+ * library: newest first, five shown, the rest one click away (opening below them).
  */
 export async function GeneratedList() {
   const guides = await generatedGuideList();
@@ -44,16 +45,11 @@ export async function GeneratedList() {
         ))}
       </ul>
       {rest.length > 0 && (
-        <details className="border-t">
-          <summary className="cursor-pointer px-3 py-2 text-sm font-medium hover:underline">
-            Show all {guides.length}
-          </summary>
-          <ul className="divide-y border-t">
-            {rest.map((g) => (
-              <Row key={g.slug} g={g} />
-            ))}
-          </ul>
-        </details>
+        <MoreRows count={rest.length}>
+          {rest.map((g) => (
+            <Row key={g.slug} g={g} />
+          ))}
+        </MoreRows>
       )}
     </div>
   );

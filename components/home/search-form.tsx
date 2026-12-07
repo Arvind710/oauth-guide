@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -17,6 +17,23 @@ export function SearchForm() {
   const [query, setQuery] = useState(params.get("q") ?? "");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // Next.js keeps this page alive (hidden) after navigating to a run, and the browser may restore it
+  // from its back/forward cache: either way, come back to an empty box and "Get the guide", not the
+  // last query stuck on "Starting…".
+  useEffect(() => {
+    const reset = () => {
+      setBusy(false);
+      setQuery("");
+      setError(null);
+    };
+    const onShow = (e: PageTransitionEvent) => e.persisted && reset();
+    window.addEventListener("pageshow", onShow);
+    return () => {
+      window.removeEventListener("pageshow", onShow);
+      reset();
+    };
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
