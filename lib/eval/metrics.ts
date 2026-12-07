@@ -10,6 +10,24 @@ import type { Claim, Guide } from "@/lib/schema/guide";
 
 export const DEV_SET = ["Asana", "Calendly", "Spotify", "Discord", "Box", "Pipedrive", "Figma", "Intercom"];
 export const HELDOUT_SET = ["Jira", "Slack", "HubSpot", "Salesforce", "Xero", "Zoom", "Dropbox", "Linear"];
+/** Agent v2 (eval.md §12): the tested apps, scored against their tested guides. */
+export const GOLD_SET: Record<string, string> = {
+  GitHub: "github",
+  Gmail: "gmail",
+  Notion: "notion",
+  Shopify: "shopify",
+};
+/** Agent v2 held-out set: never run before the key was frozen (answer-key-2.md). */
+export const HELDOUT2_SET = [
+  "Google Drive",
+  "Microsoft OneDrive",
+  "Confluence",
+  "Zendesk",
+  "Stripe Connect",
+  "Airtable",
+  "X (Twitter) API",
+  "QuickBooks Online",
+];
 
 /** The numbers inside a quantity ("2–4 weeks" → ["2", "4"]), commas dropped. */
 
