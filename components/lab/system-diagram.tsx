@@ -115,8 +115,12 @@ export function SystemDiagram({ guide, choice }: { guide: LabGuide; choice: Answ
           </caption>
           <thead>
             <tr className="border-b bg-muted/40">
-              <th scope="col" className="w-28 p-2 text-left text-xs font-medium text-muted-foreground">
-                Who
+              {/* Names both directions of the grid: stages run across, owners down. */}
+              <th scope="col" className="w-28 p-2 text-xs font-medium text-muted-foreground">
+                <span className="flex flex-col gap-1">
+                  <span className="self-end whitespace-nowrap">Stage →</span>
+                  <span className="self-start whitespace-nowrap">Who ↓</span>
+                </span>
               </th>
               {phases.map((p, i) => (
                 <th key={p.id} scope="col" className="p-2 text-left text-xs font-semibold">

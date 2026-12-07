@@ -167,4 +167,13 @@ describe("Researched guides on the page", () => {
     expect(out).toContain("The setup steps were done end to end");
     expect(out).toContain("docs/verification.md");
   });
+
+  it("the diagram names both directions in its corner, for tested and generated guides alike", () => {
+    const generated = toTimeline(Guide.parse(JSON.parse(readFileSync("data/samples/github.json", "utf8"))))!;
+    for (const guide of [g, generated]) {
+      const out = render(guide);
+      expect(out).toContain("Stage →");
+      expect(out).toContain("Who ↓");
+    }
+  });
 });

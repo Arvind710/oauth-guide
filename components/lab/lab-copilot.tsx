@@ -1,5 +1,6 @@
 "use client";
 
+import { quoteLink } from "@/lib/text-fragment";
 import {
   AlertTriangle,
   FlaskConical,
@@ -44,7 +45,7 @@ interface ResearchClaim {
   text: string;
   tag: Tag;
   check: string;
-  sources: { url: string; title: string }[];
+  sources: { url: string; title: string; quote?: string }[];
 }
 
 type Item =
@@ -516,7 +517,7 @@ function ItemView({
                     {c.sources.slice(0, 2).map((x) => (
                       <a
                         key={x.url}
-                        href={x.url}
+                        href={quoteLink(x.url, x.quote)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mr-2 text-muted-foreground underline underline-offset-2"
