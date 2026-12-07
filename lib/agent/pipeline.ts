@@ -19,6 +19,7 @@ import { derive } from "./derive";
 import { addUsage, emptyUsage, type ModelId, type StageName, type Usage } from "./models";
 import type { DraftGroupKey } from "./prompts/draft";
 import { docsMap } from "./docs-map";
+import { stepOf } from "./steps-feed";
 import { fillGaps, missingFacts } from "./gaps";
 import { relatedNotes } from "./related";
 import { runProbes, type ProbeFetch, type ProbeRecord } from "./probes";
@@ -135,7 +136,9 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
   let chain: Promise<unknown> = Promise.resolve();
   const emit = (raw: RunEvent) => {
     const e: RunEvent =
-      raw.type === "activity" || raw.type === "run.started" ? { ...raw, at: raw.at ?? now().toISOString() } : raw;
+      raw.type === "activity" || raw.type === "run.started" || raw.type === "step"
+        ? { ...raw, at: raw.at ?? now().toISOString() }
+        : raw;
     chain = chain.then(async () => {
       try {
         await deps.store.append(keys.runEvents(req.runId), e, TTL.runEvents);
@@ -168,7 +171,13 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
   const model: ModelClient = {
     async call(c) {
       try {
-        const r = await deps.model.call(c);
+        const r = await deps.model.call({
+          ...c,
+          onBlock: (b) => {
+            const st = stepOf(b);
+            if (st) void emit({ type: "step", stage: c.stage, ...st });
+          },
+        });
         await record(c.key, c.stage, r.model, r.usage);
         return r;
       } catch (e) {
@@ -328,6 +337,18 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     ...resolved.officialDomains.map((d) => d.replace(/^https?:\/\//, "").replace(/\/.*$/, "")),
   ].filter(Boolean);
   // Free leads first (plan 1c, 1d): the provider's docs index and other developers' threads.
+  void emit({
+    type: "step",
+    stage: "research",
+    kind: "read",
+    text: `the docs index of ${hostOf(resolved.devDocsUrl) || "the provider's docs"}`,
+  });
+  void emit({
+    type: "step",
+    stage: "research",
+    kind: "search",
+    text: `Stack Overflow, GitHub issues and ${resolved.provider}'s forum for "${resolved.product} OAuth"`,
+  });
   const [startPages, threads] = await Promise.all([
     docsMap(
       { devDocsUrl: resolved.devDocsUrl, officialDomains: resolved.officialDomains, product: resolved.product },
@@ -352,6 +373,14 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     runProbes({ hosts: probeHosts, authorizeUrl: resolved.authorizeUrl ?? undefined }, { get: deps.probeGet, now }),
   );
   const [researchOut, probes] = await Promise.all([beforeStop(researchP), probesP.catch(() => [] as ProbeRecord[])]);
+  for (const p of probes)
+    void emit({
+      type: "step",
+      stage: "research",
+      kind: "check",
+      text: `${p.url.replace(/^https?:\/\//, "").slice(0, 90)} (no credentials): ${p.summary}`.slice(0, 200),
+      url: p.url,
+    });
 
   let researchResult: ResearchResult | undefined;
   if (researchOut === TIMEOUT) {

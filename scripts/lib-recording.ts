@@ -63,6 +63,8 @@ export function replayer(rec: Recording): { model: ModelClient; probe: ProbeFetc
       async call(c) {
         const r = rec.calls[c.key];
         if (!r) throw new Error(`No recorded response for ${c.key}`);
+        // Replay the live feed too: each recorded block, as the stream would have completed it.
+        for (const m of r.responses) for (const b of m.content) c.onBlock?.(b);
         return r;
       },
     },

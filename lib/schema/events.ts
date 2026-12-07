@@ -18,6 +18,15 @@ export const RunEvent = z.discriminatedUnion("type", [
     detail: z.string().optional(),
     at: z.string().optional(),
   }),
+  /** One small piece of work as it happens (a search, a page read), for the run view's live feed. */
+  z.object({
+    type: z.literal("step"),
+    stage: z.string(),
+    kind: z.enum(["search", "read", "check", "note"]),
+    text: z.string(),
+    url: z.string().optional(),
+    at: z.string().optional(),
+  }),
   /** Counts for the run view (pages read, claims to check, steps written); no model text. */
   z.object({ type: z.literal("progress"), stage: z.string(), counts: z.record(z.string(), z.number()) }),
   z.object({ type: z.literal("section.ready"), section: z.string(), data: z.unknown() }),

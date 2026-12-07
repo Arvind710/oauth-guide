@@ -3,6 +3,7 @@ import { ulid } from "ulid";
 import { assertBudget, ledgerEnabled, recordUsage } from "@/lib/ledger";
 import type { RunEvent } from "@/lib/schema/events";
 import { store, type Store } from "@/lib/store";
+import { devReplay } from "./dev-replay";
 import { anthropicClient, type ModelClient } from "./anthropic";
 import { addUsage, costUsd, emptyUsage, ESTIMATED_RUN_USD, type Usage } from "./models";
 import type { ProbeFetch } from "./probes";
@@ -76,12 +77,13 @@ export async function startRun(
   let spent = 0;
   let calls = 0;
   let total = emptyUsage();
+  const replay = o.model ? undefined : devReplay();
   const done = runPipeline(
     { ...req, runId },
     {
-      model: o.model ?? anthropicClient(),
+      model: o.model ?? replay?.model ?? anthropicClient(),
       store: o.store ?? store(),
-      probeGet: o.probeGet,
+      probeGet: o.probeGet ?? replay?.probeGet,
       stopAt: o.stopAt ?? stopAtFromDeadline(),
       onEvent: o.onEvent,
       onUsage: async ({ stage, key, model, usage }) => {

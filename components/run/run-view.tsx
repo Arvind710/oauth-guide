@@ -1,20 +1,24 @@
 "use client";
 
-import { Check, Loader2 } from "lucide-react";
+import { Check, ChevronDown, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { RunEvent } from "@/lib/schema/events";
 
 /**
  * Live run view (A8): watch the agent build a guide. A stage tracker with the
  * time each stage took, live counts (sources read, claims checked), and the
- * guide's steps appearing as they are drafted. Reloading replays the stored
- * events and continues. When the guide is ready, the page opens it.
+ * guide's steps appearing as they are drafted. An orb and one live line say
+ * what it is doing right now (a search, a page, a check); the line opens the
+ * full feed, which folds into a one-line summary when the guide is ready
+ * (plan 2). Reloading replays the stored events and continues. When the guide
+ * is ready, the page opens it.
  */
 const TYPES = [
   "run.started",
   "activity",
+  "step",
   "progress",
   "section.ready",
   "claim.checked",
@@ -43,12 +47,41 @@ const secs = (ms: number) => {
   return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`;
 };
 
+type FeedItem = { kind: "search" | "read" | "check" | "note"; text: string; url?: string; at?: string };
+
+const VERB: Record<FeedItem["kind"], string> = {
+  search: "Searched",
+  read: "Read",
+  check: "Checked",
+  note: "",
+};
+
+const NOW: Record<FeedItem["kind"], string> = {
+  search: "Searching",
+  read: "Reading",
+  check: "Checking",
+  note: "",
+};
+
+export function Orb({ state, size = 40 }: { state: "working" | "done" | "error"; size?: number }) {
+  return (
+    <span
+      className="run-orb inline-block shrink-0"
+      data-state={state}
+      style={{ width: size, height: size }}
+      aria-hidden="true"
+    />
+  );
+}
+
 export function RunView({ runId }: { runId: string }) {
   const router = useRouter();
   const [events, setEvents] = useState<RunEvent[]>([]);
   const [connection, setConnection] = useState<"open" | "closed" | "error">("open");
   const [mountedAt] = useState(() => Date.now());
   const [now, setNow] = useState(() => Date.now());
+  const [feedOpen, setFeedOpen] = useState(false);
+  const feedRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
     const source = new EventSource(`/api/runs/${runId}/events`);
@@ -87,8 +120,18 @@ export function RunView({ runId }: { runId: string }) {
       const key = (a.stage === "persist" ? "compose" : a.stage) as StageKey;
       if (STAGES.some((s) => s.key === key) && !startOf.has(key)) startOf.set(key, a.at ? Date.parse(a.at) : mountedAt);
     }
+    const feed: FeedItem[] = events.flatMap((e): FeedItem[] =>
+      e.type === "step"
+        ? [{ kind: e.kind, text: e.text, url: e.url, at: e.at }]
+        : e.type === "activity"
+          ? [{ kind: "note", text: e.message, at: e.at }]
+          : [],
+    );
     return {
       started,
+      feed,
+      searches: feed.filter((f) => f.kind === "search").length,
+      reads: feed.filter((f) => f.kind === "read").length,
       startAt: started?.type === "run.started" && started.at ? Date.parse(started.at) : mountedAt,
       activity,
       startOf,
@@ -106,6 +149,14 @@ export function RunView({ runId }: { runId: string }) {
       })(),
     };
   }, [events, mountedAt]);
+
+  // The open feed follows the newest line, unless the reader has scrolled up to look back.
+  const feedLength = view.feed.length;
+  const stick = useRef(true);
+  useEffect(() => {
+    const el = feedRef.current;
+    if (el && stick.current) el.scrollTop = el.scrollHeight;
+  }, [feedLength, feedOpen]);
 
   const finished = !!view.done || !!view.error;
   useEffect(() => {
@@ -128,35 +179,113 @@ export function RunView({ runId }: { runId: string }) {
       .map((s) => view.startOf.get(s.key))
       .find((t) => t !== undefined) ?? (finished ? view.endAt : undefined);
   const latest = view.activity.at(-1)?.message;
+  const last = view.feed.at(-1);
+  const nowLine =
+    current === "selfcheck" && view.toCheck > 0
+      ? `Checking claims against their sources: ${view.checked} of ${view.toCheck}`
+      : last
+        ? last.kind === "note"
+          ? last.text
+          : `${NOW[last.kind]} ${last.text}`
+        : "Starting…";
+  const summary = [
+    view.searches && `searched ${view.searches} ${view.searches === 1 ? "time" : "times"}`,
+    view.reads && `read ${view.reads} ${view.reads === 1 ? "page" : "pages"}`,
+    view.checked && `checked ${view.checked} claims`,
+  ]
+    .filter(Boolean)
+    .join(", ");
   const elapsed = (finished ? (view.endAt ?? now) : now) - view.startAt;
   const query = view.started?.type === "run.started" ? view.started.query : "your app";
 
   return (
     <div className="space-y-8">
-      <header>
-        <p className="text-sm text-muted-foreground">
-          {view.error ? "Stopped" : view.done ? "Done" : connection === "error" ? "Reconnecting…" : "Building a guide"}{" "}
-          · <span className="tabular-nums">{secs(elapsed)}</span>
-          {!finished && " · usually 2 to 4 minutes"}
-        </p>
-        {!finished && elapsed > 120_000 && (
-          <p className="mt-2 rounded-md border bg-muted/50 px-3 py-2 text-sm" role="status">
-            {elapsed > 240_000
-              ? "This is taking longer than usual. It's still working; if it stops, you'll see why here, and the parts it finished are kept."
-              : "Taking longer than 2 minutes: this app has more to read or check than most. Usually done within 4."}
+      <header className="flex items-start gap-4">
+        <Orb state={view.error ? "error" : view.done ? "done" : "working"} size={44} />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm text-muted-foreground">
+            {view.error
+              ? "Stopped"
+              : view.done
+                ? "Done"
+                : connection === "error"
+                  ? "Reconnecting…"
+                  : "Building a guide"}{" "}
+            · <span className="tabular-nums">{secs(elapsed)}</span>
+            {!finished && " · usually 2 to 4 minutes"}
           </p>
-        )}
-        <h1 className="mt-1 text-3xl font-bold tracking-tight">{query}</h1>
-        <p className="sr-only" aria-live="polite">
-          {view.done
-            ? "The guide is ready."
-            : view.error
-              ? view.error.message
-              : current
-                ? STAGES[currentIndex].label
-                : ""}
-        </p>
+          {!finished && elapsed > 120_000 && (
+            <p className="mt-2 rounded-md border bg-muted/50 px-3 py-2 text-sm" role="status">
+              {elapsed > 240_000
+                ? "This is taking longer than usual. It's still working; if it stops, you'll see why here, and the parts it finished are kept."
+                : "Taking longer than 2 minutes: this app has more to read or check than most. Usually done within 4."}
+            </p>
+          )}
+          <h1 className="mt-1 text-3xl font-bold tracking-tight">{query}</h1>
+          <p className="sr-only" aria-live="polite">
+            {view.done
+              ? "The guide is ready."
+              : view.error
+                ? view.error.message
+                : current
+                  ? STAGES[currentIndex].label
+                  : ""}
+          </p>
+        </div>
       </header>
+
+      <section aria-label="What the agent is doing">
+        <button
+          type="button"
+          onClick={() => setFeedOpen((o) => !o)}
+          aria-expanded={feedOpen}
+          aria-controls="run-feed"
+          className="flex w-full items-center gap-2 text-left text-sm"
+        >
+          <span className={`min-w-0 truncate ${finished ? "text-muted-foreground" : "run-shimmer"}`}>
+            {finished ? (summary ? summary[0].toUpperCase() + summary.slice(1) : "Done") : nowLine}
+          </span>
+          {view.feed.length > 0 && (
+            <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{view.feed.length}</span>
+          )}
+          <ChevronDown
+            className={`size-4 shrink-0 text-muted-foreground transition-transform ${feedOpen ? "rotate-180" : ""}`}
+            aria-hidden="true"
+          />
+        </button>
+        {feedOpen && (
+          <ol
+            id="run-feed"
+            ref={feedRef}
+            onScroll={(e) => {
+              const el = e.currentTarget;
+              stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 24;
+            }}
+            className="mt-2 max-h-80 divide-y overflow-auto rounded-lg border text-sm"
+          >
+            {view.feed.map((f, i) => (
+              <li key={i} className="flex gap-2 px-3 py-1.5">
+                {f.kind !== "note" && <span className="shrink-0 text-muted-foreground">{VERB[f.kind]}</span>}
+                {f.url ? (
+                  <a
+                    href={f.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="min-w-0 truncate underline underline-offset-2"
+                    title={f.url}
+                  >
+                    {f.text}
+                  </a>
+                ) : (
+                  <span className={`min-w-0 truncate ${f.kind === "note" ? "text-muted-foreground" : ""}`}>
+                    {f.text}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
 
       <ol className="space-y-3" aria-label="Stages">
         {STAGES.map((s, i) => {

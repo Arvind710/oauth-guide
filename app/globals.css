@@ -128,3 +128,85 @@
     @apply font-sans;
   }
 }
+
+/* Run view (plan 2): the working orb and the shimmering "now" line. Still under reduced motion. */
+.run-orb {
+  position: relative;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 32% 28%, oklch(0.97 0.03 200 / 0.95), transparent 42%),
+    conic-gradient(
+      from 0deg,
+      oklch(0.72 0.15 160),
+      oklch(0.68 0.16 230),
+      oklch(0.7 0.17 300),
+      oklch(0.75 0.15 40),
+      oklch(0.72 0.15 160)
+    );
+  box-shadow:
+    0 0 24px oklch(0.7 0.15 200 / 0.45),
+    inset 0 -6px 14px oklch(0.3 0.08 260 / 0.35);
+}
+.run-orb::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 1px solid oklch(0.7 0.15 200 / 0.35);
+}
+.run-orb[data-state="done"] {
+  background: radial-gradient(circle at 32% 28%, oklch(0.95 0.05 160), oklch(0.6 0.15 160));
+  box-shadow: 0 0 14px oklch(0.6 0.15 160 / 0.4);
+}
+.run-orb[data-state="error"] {
+  background: radial-gradient(circle at 32% 28%, oklch(0.95 0.04 30), oklch(0.6 0.18 30));
+  box-shadow: none;
+}
+.run-shimmer {
+  background: linear-gradient(90deg, var(--muted-foreground) 0%, var(--foreground) 50%, var(--muted-foreground) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .run-orb[data-state="working"] {
+    animation:
+      run-orb-spin 6s linear infinite,
+      run-orb-breathe 2.4s ease-in-out infinite;
+  }
+  .run-orb[data-state="working"]::after {
+    animation: run-orb-ring 2.4s ease-out infinite;
+  }
+  .run-shimmer {
+    animation: run-shimmer 2.2s linear infinite;
+  }
+}
+@keyframes run-orb-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes run-orb-breathe {
+  50% {
+    scale: 1.08;
+  }
+}
+@keyframes run-orb-ring {
+  from {
+    opacity: 0.8;
+    scale: 0.9;
+  }
+  to {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+@keyframes run-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
