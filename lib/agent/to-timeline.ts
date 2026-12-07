@@ -189,6 +189,18 @@ interface Source {
   estTime?: Claim;
 }
 
+/** A readable label from a scope string when no task label was written: "gmail.readonly" → "Gmail readonly". */
+export function scopeLabel(scope: string): string {
+  const tail = scope.replace(/\/+$/, "").split(/[/:]/).filter(Boolean).at(-1) ?? scope;
+  const words = tail
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .split(/[._\-\s]+/)
+    .filter(Boolean)
+    .map((w) => w.toLowerCase());
+  const text = words.join(" ") || scope;
+  return text[0].toUpperCase() + text.slice(1);
+}
+
 export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []): LabGuide | null {
   if (g.pattern === "NOT_OAUTH2") return (void why.push("not an OAuth 2.0 guide"), null);
   const claims = claimIndex(g);
@@ -214,11 +226,25 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
   // Scopes question: the guide's scope list (one placeholder option when it names none).
   const tiers = s.scopes.tiers.filter((t) => !mentionsComposio(t));
   const scoped = tiers.some((t) => /^\S+$/.test(t.scope));
+  const tasks = new Map(
+    (compose?.scopeTasks ?? [])
+      .filter(
+        (x) =>
+          x.task.trim().length > 0 &&
+          x.task.length <= 48 &&
+          !/\d/.test(x.task) &&
+          // No scope string in the label: it's shown underneath already.
+          !new RegExp(`(^|[^\\w])${x.scope.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}($|[^\\w])`).test(x.task),
+      )
+      .map((x) => [x.scope, x.task.trim()]),
+  );
+  // The provider's own page for the scopes, from the first officially sourced scope claim.
+  const scopeDocs = tiers.find((t) => t.claim.tag === "S" && t.claim.sources[0])?.claim.sources[0].url;
   const scopeOptions = tiers.length
     ? tiers.map((t) => ({
         value: t.scope,
-        label: t.scope,
-        ...(t.tier !== "unknown" ? { detail: t.tier } : {}),
+        label: tasks.get(t.scope) ?? scopeLabel(t.scope),
+        detail: t.tier !== "unknown" ? `${t.scope} · ${t.tier}` : t.scope,
         ...(claims.has(t.claim.id) ? { claimId: t.claim.id } : {}),
       }))
     : [{ value: "default", label: "The access this guide describes" }];
@@ -455,7 +481,9 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
       },
       {
         id: "scopes",
-        label: "What access does your agent need?",
+        label: `What does your agent need to do with ${product}?`,
+        hint: "Each choice is an OAuth scope your app asks for. Pick the fewest you need: broader scopes can mean a stricter review.",
+        ...(scopeDocs ? { link: { label: `All ${provider} scopes`, url: scopeDocs } } : {}),
         kind: "multi" as const,
         options: scopeOptions,
         default: [scopeOptions[0].value],

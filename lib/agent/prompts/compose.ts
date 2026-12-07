@@ -27,6 +27,8 @@ oauth: fill it only from the claims and probes.
 - claimIds: the claims you used.
 Set oauth to null if neither endpoint appears.
 
+scopeTasks: for each scope listed under "Scopes", copy the scope exactly and give a task label of two to five words saying what the agent can do with it, in the developer's words, from that scope's claim ("Read mail", "Send mail as the user", "Keep access offline"). No numbers, no scope names in the label.
+
 headline: the page title in the developer's words, like "Let your users connect their Asana to your app". tagline: one line on what they end up with. intro: two sentences: that the guide was researched from the provider's docs and developer reports and checked claim by claim but not tested by hand, and that answering the questions keeps only the steps they need.
 
 Never mention Composio.`;

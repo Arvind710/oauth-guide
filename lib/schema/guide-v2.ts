@@ -53,6 +53,10 @@ export const QuestionOption = z.object({
 export const Question = z.object({
   id,
   label: nonEmpty,
+  /** One line under the label on what the answer decides (e.g. that the options are OAuth scopes). */
+  hint: nonEmpty.optional(),
+  /** Where to look beyond the listed options (e.g. the provider's full scope list). */
+  link: z.object({ label: nonEmpty, url: httpUrl }).optional(),
   kind: z.enum(["single", "multi"]),
   options: z.array(QuestionOption).min(1),
   default: z.array(z.string()),

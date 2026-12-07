@@ -150,6 +150,7 @@ function QuestionControl({
   return (
     <fieldset>
       <legend className="text-sm font-medium">{q.label}</legend>
+      {q.hint && <p className="mt-0.5 text-xs text-muted-foreground">{q.hint}</p>}
       <div className="mt-1.5 space-y-1">
         {q.options.map((o) => {
           const b = badge?.(o);
@@ -173,6 +174,16 @@ function QuestionControl({
           );
         })}
       </div>
+      {q.link && (
+        <a
+          href={q.link.url}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-1.5 inline-block text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+        >
+          {q.link.label}
+        </a>
+      )}
     </fieldset>
   );
 }

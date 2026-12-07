@@ -760,6 +760,8 @@ const guide = {
     {
       id: "scopes",
       label: "What does your agent need?",
+      hint: "Each choice is an OAuth access scope your app asks for. Pick the fewest you need: protected customer data adds a review.",
+      link: { label: "All Shopify access scopes", url: "https://shopify.dev/docs/api/usage/access-scopes" },
       kind: "multi",
       options: [
         ["read_products", "Read products"],
