@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isWithdrawn } from "@/lib/withdrawn";
+import { hasWithdrawn } from "@/lib/withdrawn";
 import { Suspense } from "react";
 import { GuideView } from "@/components/guide/guide-view";
 import { GuideSkeleton } from "@/components/guide/guide-skeleton";
@@ -51,21 +51,22 @@ export async function generateMetadata(props: PageProps<"/guides/[slug]">): Prom
 
 async function Latest({ params }: { params: PageProps<"/guides/[slug]">["params"] }) {
   const { slug } = await params;
-  if (isWithdrawn(slug))
+  const data = await guidePageData(slug);
+  if (!data && hasWithdrawn(slug))
     return (
       <main className="mx-auto w-full max-w-2xl px-4 py-20 sm:px-6">
         <h1 className="text-2xl font-semibold tracking-tight">This guide is being rewritten</h1>
         <p className="mt-3 text-muted-foreground">
-          We found mistakes in it and took it down while we fix them. Check back soon, or browse the tested guides.
+          We found mistakes in it and took it down. Search for the app on the home page to write a new one, or browse
+          the tested guides.
         </p>
         <Link href="/" className="mt-6 inline-block font-medium underline underline-offset-2">
           Go to the home page
         </Link>
       </main>
     );
-  const data = await guidePageData(slug);
   if (!data) notFound();
-  // Generated guides show in the timeline format too (A37); Outlook and non-OAuth 2.0 guides keep the earlier one.
+  // Every generated guide shows in the timeline format (A37, EC-B03); only Outlook keeps the earlier one.
   if (data.kind === "timeline") return <TimelinePage guide={data.timeline} />;
   return <GuideView guide={data.guide} source={data.source} siteUrl={siteUrl()} permalink={false} isLatest />;
 }

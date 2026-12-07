@@ -245,7 +245,7 @@ export function scopeLabel(scope: string): string {
 }
 
 export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []): LabGuide | null {
-  if (g.pattern === "NOT_OAUTH2") return (void why.push("not an OAuth 2.0 guide"), null);
+  if (g.pattern === "NOT_OAUTH2") return noOAuthTimeline(g, why);
   const claims = claimIndex(g);
   const evidence = evidenceText(g, claims);
   const s = g.sections;
@@ -776,8 +776,179 @@ export function ownerRules(t: LabGuide): LabGuide {
 
 /** Why a conversion failed, for logs and tests (null when it succeeds). */
 export function toTimelineProblems(g: Guide, compose?: ComposeOutput): string[] {
-  if (g.pattern === "NOT_OAUTH2") return ["not an OAuth 2.0 guide"];
   const why: string[] = [];
   toTimeline(g, compose, why);
   return why;
+}
+
+const CREDENTIAL: Record<Guide["resolved"]["authType"], string> = {
+  oauth2: "an OAuth token",
+  oauth1: "OAuth 1.0a",
+  api_key: "API keys",
+  basic: "basic authentication",
+  other: "a non-OAuth credential",
+};
+
+/**
+ * The timeline for an app that doesn't offer OAuth 2.0 to third-party apps (EC-B03): the same page
+ * format as every guide, with the steps that replace an OAuth app (get a credential, make a first
+ * call, have each user bring their own) and, when the probe found one, the provider's MCP server.
+ * Guides stored before 2026-12-07 said "which Composio stores…": that clause is dropped.
+ */
+function noOAuthTimeline(g: Guide, why: string[]): LabGuide | null {
+  const product = g.resolved.product;
+  const provider = g.resolved.provider;
+  const date = g.meta.generatedAt.slice(0, 10);
+  const cred = CREDENTIAL[g.resolved.authType];
+  const clean = (c: Claim): Claim => ({
+    ...c,
+    text: c.text.replace(/,? which Composio stores in a connected account/i, "").replace(/\s+\./g, "."),
+  });
+  const all = g.sections.needOwnApp.claims.map(clean).filter((c) => !mentionsComposio(c));
+  const of = (...prefixes: string[]) => all.filter((c) => prefixes.some((p) => c.id.startsWith(p)));
+  const auth = of("auth-method", "auth-type");
+  const other = of("other-oauth");
+  const getCred = of("get-credential");
+  const call = of("first-call");
+  if (auth.length === 0) return (void why.push("no claim on how the app authenticates"), null);
+  const time = (lo: number, hi: number, basis: string) => ({ activeMin: [lo, hi] as [number, number], basis });
+  const step = (
+    x: Omit<LabStep, "short" | "effort" | "media" | "pitfalls" | "artifacts" | "links" | "actions"> & Partial<LabStep>,
+  ): LabStep => ({
+    short: shortOf(x.title),
+    effort: effortOf(x.time.activeMin),
+    media: [],
+    pitfalls: [],
+    artifacts: [],
+    links: [],
+    actions: [],
+    ...x,
+  });
+  const steps: LabStep[] = [
+    step({
+      id: "get-credential",
+      title: `Get ${cred} from your ${product} account to test with`,
+      short: `Get ${cred} to test with`,
+      why: `${product} has no OAuth app to register: each account uses its own credential.`,
+      owner: "you-only",
+      ownerWhy: "It's a secret: create or copy it yourself, never through chat.",
+      time: time(2, 5, "Estimate: one settings page; not measured for this provider."),
+      actions: [
+        {
+          do: "Create or copy the credential where the sources below say, and keep it in your app's environment, never in code or chat.",
+        },
+      ],
+      claims: getCred.length ? getCred : auth.slice(0, 1),
+    }),
+  ];
+  if (call.length)
+    steps.push(
+      step({
+        id: "first-call",
+        title: "Make a first API call with it",
+        short: "First API call",
+        why: "Proves the credential works before you build on it.",
+        owner: "your-agent",
+        ownerWhy: "A coding agent can write and run the request; you supply the credential through your environment.",
+        time: time(5, 15, "Estimate: one test request; not measured for this provider."),
+        actions: [{ do: "Send the request the sources below describe, with the credential from your environment." }],
+        agentTask: withStop(
+          `Write and run one test request to ${product}'s API, reading the credential from my environment (never print it):\n${call.map((c) => `- ${c.text}`).join("\n")}`,
+        ),
+        claims: call,
+      }),
+    );
+  const usersStep = step({
+    id: "users-credentials",
+    title: `Have each user connect with their own ${cred}`,
+    short: "Users bring their own credential",
+    why: "Without OAuth, your agent acts for a user only with the credential that user gives it.",
+    owner: "you-only",
+    ownerWhy: "It's a product decision: how your app asks for, stores and rotates each user's credential.",
+    time: time(30, 120, "Estimate: a settings form and secure storage in your app; not measured."),
+    when: { audience: ["private", "public"] },
+    actions: [
+      {
+        do: "Add a place in your app where each user pastes their credential; store it encrypted and let them revoke it.",
+      },
+    ],
+    claims: [...auth, ...other],
+  });
+  const mcpProbe = g.probes.find((p) => p.mcp);
+  const mcp = mcpProbe?.mcp
+    ? {
+        server: mcpProbe.mcp.server,
+        registrationEndpoint: mcpProbe.mcp.registrationEndpoint,
+        scopes: mcpProbe.mcp.scopes,
+        source: mcpProbe.url,
+        checkedOn: mcpProbe.at.slice(0, 10),
+      }
+    : undefined;
+  const stages = ["testing", "private", "public"] as const;
+  const candidate = {
+    ...(mcp ? { mcp } : {}),
+    schemaVersion: "lab-2" as const,
+    slug: g.slug,
+    product,
+    provider,
+    lastReviewed: date,
+    noOAuthApp: true,
+    headline: `${product}: no OAuth app to register`,
+    tagline: mcp
+      ? `Your agent can connect through ${product}'s MCP server, which handles OAuth itself, or use ${cred} on ${product}'s API.`
+      : `${product} uses ${cred}, so there is no OAuth app to create or get approved.`,
+    intro: `Researched from ${provider}'s documentation on ${date} and checked claim by claim; not tested by hand. ${product} doesn't offer OAuth to third-party apps for its API, so these steps replace the usual OAuth app.`,
+    prerequisites: [
+      {
+        id: "account",
+        need: `A ${product} account`,
+        why: "To get a credential and test a call.",
+        stepId: "get-credential",
+      },
+    ],
+    testedHandsOn: false,
+    questions: [
+      {
+        id: "audience",
+        label: "Who will connect?",
+        kind: "single" as const,
+        options: stages.map((v) => ({ value: v, label: AUDIENCE_LABEL[v].label })),
+        default: ["public"],
+      },
+    ],
+    invalid: [],
+    launch: {
+      noneWhen: { audience: [...stages] },
+      none: { value: "No OAuth app", note: "nothing to register or get approved" },
+      as: { question: "audience", labels: Object.fromEntries(stages.map((v) => [v, AUDIENCE_LABEL[v].launch])) },
+    },
+    fields: [{ id: "appName", label: "App name", default: "Acme Agent", wide: false }],
+    drafts: [],
+    phases: [
+      {
+        id: "setup",
+        kind: "core" as const,
+        title: "Connect without an OAuth app",
+        summary: `What replaces the OAuth app for ${product}.`,
+        steps,
+      },
+      {
+        id: "launch",
+        kind: "launch" as const,
+        title: "Let your users connect",
+        summary: "Other people connect with their own credential; there is nothing to get approved.",
+        steps: [usersStep],
+      },
+    ],
+  };
+  if (mentionsComposio(candidate)) return (void why.push("mentions Composio"), null);
+  const parsed = LabGuide.safeParse(candidate);
+  if (!parsed.success)
+    return (
+      void why.push(`schema: ${parsed.error.issues[0]?.path.join(".")} ${parsed.error.issues[0]?.message}`),
+      null
+    );
+  const problems = labGuideProblems(parsed.data);
+  if (problems.length) return (void why.push(...problems), null);
+  return parsed.data;
 }

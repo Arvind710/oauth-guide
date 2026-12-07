@@ -1,5 +1,5 @@
 import { readdir, readFile } from "node:fs/promises";
-import { isWithdrawn } from "@/lib/withdrawn";
+import { isWithdrawnVersion } from "@/lib/withdrawn";
 import path from "node:path";
 import { errorIndexEntries } from "@/lib/agent/derive";
 import { ownerRules, toTimeline } from "@/lib/agent/to-timeline";
@@ -71,7 +71,7 @@ async function fromStore(s: Store, slug: string, version?: string): Promise<Guid
 
 /** The current guide for a slug, by precedence. */
 export async function loadGuide(slug: string, s: Store = defaultStore()): Promise<LoadedGuide | null> {
-  if (!isSlug(slug) || isWithdrawn(slug)) return null;
+  if (!isSlug(slug)) return null;
   const library = await readFileGuide("library", slug);
   if (library) {
     // A follow-up research version of the library guide supersedes it (A32).
@@ -80,7 +80,8 @@ export async function loadGuide(slug: string, s: Store = defaultStore()): Promis
     return { guide: library, source: "library" };
   }
   const live = await fromStore(s, slug);
-  if (live) return { guide: live, source: "live" };
+  if (live && !isWithdrawnVersion(slug, live.meta.generatedAt)) return { guide: live, source: "live" };
+  if (live) return null;
   const sample = await readFileGuide("samples", slug);
   return sample ? { guide: sample, source: "sample" } : null;
 }
@@ -91,13 +92,13 @@ export async function loadGuideVersion(
   version: string,
   s: Store = defaultStore(),
 ): Promise<LoadedGuide | null> {
-  if (!isSlug(slug) || !isVersion(version) || isWithdrawn(slug)) return null;
+  if (!isSlug(slug) || !isVersion(version)) return null;
   for (const dir of ["library", "samples"] as const) {
     const g = await readFileGuide(dir, slug);
     if (g?.version === version) return { guide: g, source: dir === "library" ? "library" : "sample" };
   }
   const live = await fromStore(s, slug, version);
-  return live ? { guide: live, source: "live" } : null;
+  return live && !isWithdrawnVersion(slug, live.meta.generatedAt) ? { guide: live, source: "live" } : null;
 }
 
 const summary = (g: Guide, source: GuideSource): GuideSummary => ({
@@ -215,7 +216,7 @@ export function testedCards(): TestedCard[] {
 export async function generatedGuides(s: Store = defaultStore()): Promise<GuideSummary[]> {
   const tested = new Set(labSlugs());
   return (await listGuides(s))
-    .filter((g) => !tested.has(g.slug) && g.source !== "library" && !isWithdrawn(g.slug))
+    .filter((g) => !tested.has(g.slug) && g.source !== "library" && !isWithdrawnVersion(g.slug, g.generatedAt))
     .sort((a, b) => b.generatedAt.localeCompare(a.generatedAt));
 }
 

@@ -285,6 +285,11 @@ export const LabGuide = z.object({
   prerequisites: z.array(Prerequisite).min(1),
   /** "Tested in {provider}'s console" when true; otherwise "Checked against {provider}'s docs". */
   testedHandsOn: z.boolean(),
+  /**
+   * The app offers no OAuth 2.0 to third-party apps (EC-B03): the guide replaces the OAuth app with a
+   * credential and a first call, has no scopes question or redirect URL, and the page says so.
+   */
+  noOAuthApp: z.boolean().optional(),
   /** A generated guide whose known problems were sorted into blockers and pitfalls (compose `problems`). */
   problemsSorted: z.boolean().optional(),
   questions: z.array(Question).min(1),
@@ -355,12 +360,13 @@ export function labGuideProblems(g: LabGuide): string[] {
     checkFilter("rating.outside", g.rating.outside?.when);
   }
   const sq = g.scopeQuestion ?? g.rating?.question;
-  if (!sq || qs.get(sq)?.kind !== "multi")
+  if (!g.noOAuthApp && (!sq || qs.get(sq)?.kind !== "multi"))
     out.push("scopeQuestion (or rating.question) must name a multi-choice question");
   for (const r of g.invalid) checkFilter("invalid", r.when);
   checkFilter("launch.noneWhen", g.launch.noneWhen);
   if (!qs.has(g.launch.as.question)) out.push("launch.as.question");
-  for (const f of ["appName", "redirectUri"]) if (!g.fields.some((x) => x.id === f)) out.push(`field ${f} is required`);
+  for (const f of g.noOAuthApp ? ["appName"] : ["appName", "redirectUri"])
+    if (!g.fields.some((x) => x.id === f)) out.push(`field ${f} is required`);
   const drafts = new Set(g.drafts.map((d) => d.key));
   for (const p of g.prerequisites) checkFilter(`prerequisite ${p.id}`, p.when);
   for (const ph of g.phases)

@@ -25,8 +25,12 @@ export async function guidePageData(slug: string): Promise<GuidePageData | null>
   if (bundled) return { kind: "timeline", timeline: bundled };
   const loaded = await loadGuide(slug);
   if (!loaded) return null;
-  const timeline = loaded.source !== "library" ? timelineOf(loaded.guide) : undefined;
-  return timeline ? { kind: "timeline", timeline } : { kind: "earlier", guide: loaded.guide, source: loaded.source };
+  // Every generated guide shows in the timeline format; only the earlier library format (Outlook)
+  // keeps its view. A generated guide that can't convert is not served in an older layout: a test
+  // checks every stored guide converts, and the page treats a failure as not found.
+  if (loaded.source === "library") return { kind: "earlier", guide: loaded.guide, source: loaded.source };
+  const timeline = timelineOf(loaded.guide);
+  return timeline ? { kind: "timeline", timeline } : null;
 }
 
 /** A permalinked version never changes (A5); only "is it still the latest" does, so that comes from guidePageData. */

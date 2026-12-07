@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { GuideView } from "@/components/guide/guide-view";
 import { GuideSkeleton } from "@/components/guide/guide-skeleton";
+import { TimelinePage } from "@/components/lab/timeline-page";
+import { timelineOf } from "@/lib/guides";
 import { guideVersionData } from "@/lib/guide-cache";
 import { loadLabGuide } from "@/lib/lab/load";
 import { shareDescription, shareTitle } from "@/lib/share";
@@ -31,6 +33,17 @@ async function Version({ params }: { params: PageProps<"/guides/[slug]/v/[versio
   const { slug, version } = await params;
   const loaded = await guideVersionData(slug, version);
   if (!loaded) notFound();
+  // Generated guides' versions show in the timeline format like every guide; only the earlier
+  // library format (Outlook) keeps its own view.
+  const timeline = loaded.source !== "library" ? timelineOf(loaded.guide) : undefined;
+  if (timeline)
+    return (
+      <TimelinePage
+        guide={timeline}
+        {...(loaded.isLatest ? {} : { olderVersion: { date: loaded.guide.meta.generatedAt.slice(0, 10) } })}
+      />
+    );
+  if (loaded.source !== "library") notFound();
   return (
     <GuideView
       guide={loaded.guide}

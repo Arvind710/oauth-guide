@@ -112,7 +112,7 @@ export async function runPass(
   const seen = seenUrls(result.responses);
   let out = readNotes(result.responses);
   if (out.notes.length === 0) out = await repair(model, `${key}.repair`, result.responses, seen);
-  return { out, seen, errors: toolErrors(result.responses) };
+  return { out, seen, errors: toolErrors(result.responses), raw: result.responses };
 }
 
 /** Try every JSON candidate in the final text, newest first. */
