@@ -290,6 +290,8 @@ export const LabGuide = z.object({
    * credential and a first call, has no scopes question or redirect URL, and the page says so.
    */
   noOAuthApp: z.boolean().optional(),
+  /** With noOAuthApp: the app registers for OAuth 1.0a (consumer key and secret) instead (EC-B16). */
+  oauthVersion: z.literal("1.0a").optional(),
   /** A generated guide whose known problems were sorted into blockers and pitfalls (compose `problems`). */
   problemsSorted: z.boolean().optional(),
   questions: z.array(Question).min(1),
@@ -365,7 +367,7 @@ export function labGuideProblems(g: LabGuide): string[] {
   for (const r of g.invalid) checkFilter("invalid", r.when);
   checkFilter("launch.noneWhen", g.launch.noneWhen);
   if (!qs.has(g.launch.as.question)) out.push("launch.as.question");
-  for (const f of g.noOAuthApp ? ["appName"] : ["appName", "redirectUri"])
+  for (const f of g.noOAuthApp && !g.oauthVersion ? ["appName"] : ["appName", "redirectUri"])
     if (!g.fields.some((x) => x.id === f)) out.push(`field ${f} is required`);
   const drafts = new Set(g.drafts.map((d) => d.key));
   for (const p of g.prerequisites) checkFilter(`prerequisite ${p.id}`, p.when);

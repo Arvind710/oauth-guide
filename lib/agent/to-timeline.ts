@@ -783,7 +783,7 @@ export function toTimelineProblems(g: Guide, compose?: ComposeOutput): string[] 
 
 const CREDENTIAL: Record<Guide["resolved"]["authType"], string> = {
   oauth2: "an OAuth token",
-  oauth1: "OAuth 1.0a",
+  oauth1: "a consumer key and secret",
   api_key: "API keys",
   basic: "basic authentication",
   other: "a non-OAuth credential",
@@ -810,7 +810,10 @@ function noOAuthTimeline(g: Guide, why: string[]): LabGuide | null {
   const other = of("other-oauth");
   const getCred = of("get-credential");
   const call = of("first-call");
+  const register = of("register-app");
+  const review = of("review");
   if (auth.length === 0) return (void why.push("no claim on how the app authenticates"), null);
+  const oauth1 = g.resolved.authType === "oauth1";
   const time = (lo: number, hi: number, basis: string) => ({ activeMin: [lo, hi] as [number, number], basis });
   const step = (
     x: Omit<LabStep, "short" | "effort" | "media" | "pitfalls" | "artifacts" | "links" | "actions"> & Partial<LabStep>,
@@ -824,6 +827,57 @@ function noOAuthTimeline(g: Guide, why: string[]): LabGuide | null {
     actions: [],
     ...x,
   });
+  const oauth1Steps: LabStep[] = [
+    step({
+      id: "register-app",
+      title: `Register an app in ${provider}'s developer console`,
+      short: "Register your app",
+      why: `${product} uses OAuth 1.0a: your app still needs its own registration, which gives it a consumer key and secret.`,
+      owner: "your-agent",
+      ownerWhy:
+        "A browser agent signed in to your console can fill this form; you sign in, accept any terms and copy the secret yourself.",
+      time: time(5, 15, "Estimate: one registration form; not measured for this provider."),
+      actions: [
+        {
+          do: "Register a new app with the app name and callback URL from Your app's details, where the sources below say.",
+        },
+      ],
+      agentTask: withStop(
+        `In ${provider}'s developer console, register a new app for OAuth 1.0a with the name and callback URL I give you:\n${(register.length ? register : auth.slice(0, 1)).map((c) => `- ${c.text}`).join("\n")}`,
+      ),
+      claims: register.length ? register : auth.slice(0, 1),
+    }),
+    step({
+      id: "copy-keys",
+      title: "Copy the consumer key and secret into your app's environment",
+      short: "Copy the key and secret",
+      why: "Your app signs every OAuth 1.0a request with them.",
+      owner: "you-only",
+      ownerWhy: "It's a secret: copy it yourself, never through chat.",
+      time: time(2, 5, "Estimate: copy two values; not measured for this provider."),
+      actions: [{ do: "Copy both values from the app's page into your app's environment, never into code or chat." }],
+      claims: getCred,
+    }),
+    step({
+      id: "first-call",
+      title: "Run the OAuth 1.0a sign-in once and make a first call",
+      short: "Sign in and first call",
+      why: "Proves the keys and callback URL work before you build on them.",
+      owner: "your-agent",
+      ownerWhy:
+        "A coding agent can write the three-legged flow with a maintained OAuth 1.0a library; you approve it in the browser.",
+      time: time(15, 45, "Estimate: request token, approval, access token, one call; not measured for this provider."),
+      actions: [
+        {
+          do: "Get a request token, send yourself to the approval page, swap the approved token for an access token, then make one signed call.",
+        },
+      ],
+      agentTask: withStop(
+        `Using a maintained OAuth 1.0a library and the consumer key and secret from my environment (never print them), write and run ${product}'s three-legged OAuth 1.0a flow once and make one signed API call. Stop at the approval page and let me approve.${call.length ? `\n${call.map((c) => `- ${c.text}`).join("\n")}` : ""}`,
+      ),
+      claims: call,
+    }),
+  ];
   const steps: LabStep[] = [
     step({
       id: "get-credential",
@@ -858,6 +912,28 @@ function noOAuthTimeline(g: Guide, why: string[]): LabGuide | null {
         claims: call,
       }),
     );
+  const oauth1Users = step({
+    id: "users-approve",
+    title: review.length
+      ? `Check whether ${provider} reviews apps before the public can use them`
+      : `Ask ${provider} whether apps are reviewed before a public launch`,
+    short: review.length ? "Check app review" : "Ask about review",
+    why: review.length
+      ? "Some OAuth 1.0a apps need the provider's approval before other people can authorise them."
+      : "The docs read for this guide say nothing about reviewing OAuth 1.0a apps.",
+    owner: "you-only",
+    ownerWhy: "Submissions and messages to the provider are yours.",
+    time: time(5, 30, "Estimate: read the rules or send one question; not measured."),
+    when: { audience: ["private", "public"] },
+    actions: [
+      {
+        do: review.length
+          ? "Read the review rules in the sources below before inviting other people."
+          : `Before inviting other people, ask ${provider}'s developer support whether your app needs approval.`,
+      },
+    ],
+    claims: [...review, ...auth, ...other],
+  });
   const usersStep = step({
     id: "users-credentials",
     title: `Have each user connect with their own ${cred}`,
@@ -893,17 +969,24 @@ function noOAuthTimeline(g: Guide, why: string[]): LabGuide | null {
     provider,
     lastReviewed: date,
     noOAuthApp: true,
-    headline: `${product}: no OAuth app to register`,
-    tagline: mcp
-      ? `Your agent can connect through ${product}'s MCP server, which handles OAuth itself, or use ${cred} on ${product}'s API.`
-      : `${product} uses ${cred}, so there is no OAuth app to create or get approved.`,
-    intro: `Researched from ${provider}'s documentation on ${date} and checked claim by claim; not tested by hand. ${product} doesn't offer OAuth to third-party apps for its API, so these steps replace the usual OAuth app.`,
+    ...(oauth1 ? { oauthVersion: "1.0a" as const } : {}),
+    headline: oauth1 ? `${product}: register an OAuth 1.0a app` : `${product}: no OAuth app to register`,
+    tagline: oauth1
+      ? `${product} uses OAuth 1.0a, the older version: you register an app for a consumer key and secret, and each user approves it once.`
+      : mcp
+        ? `Your agent can connect through ${product}'s MCP server, which handles OAuth itself, or use ${cred} on ${product}'s API.`
+        : `${product} uses ${cred}, so there is no OAuth app to create or get approved.`,
+    intro: `Researched from ${provider}'s documentation on ${date} and checked claim by claim; not tested by hand. ${
+      oauth1
+        ? `${product} offers OAuth 1.0a, not OAuth 2.0: the steps are like an OAuth 2.0 app's, but requests are signed with a consumer key and secret.`
+        : `${product} doesn't offer OAuth to third-party apps for its API, so these steps replace the usual OAuth app.`
+    }`,
     prerequisites: [
       {
         id: "account",
         need: `A ${product} account`,
         why: "To get a credential and test a call.",
-        stepId: "get-credential",
+        stepId: oauth1 ? "register-app" : "get-credential",
       },
     ],
     testedHandsOn: false,
@@ -919,25 +1002,46 @@ function noOAuthTimeline(g: Guide, why: string[]): LabGuide | null {
     invalid: [],
     launch: {
       noneWhen: { audience: [...stages] },
-      none: { value: "No OAuth app", note: "nothing to register or get approved" },
+      none: oauth1
+        ? {
+            value: "OAuth 1.0a app",
+            note: review.length ? "check the review rules before a public launch" : "no review found in the docs read",
+          }
+        : { value: "No OAuth app", note: "nothing to register or get approved" },
       as: { question: "audience", labels: Object.fromEntries(stages.map((v) => [v, AUDIENCE_LABEL[v].launch])) },
     },
-    fields: [{ id: "appName", label: "App name", default: "Acme Agent", wide: false }],
+    fields: [
+      { id: "appName", label: "App name", default: "Acme Agent", wide: false },
+      ...(oauth1
+        ? [
+            {
+              id: "redirectUri",
+              label: `Callback URL (where ${provider} sends users back to your app)`,
+              default: "http://localhost:8787/oauth/callback",
+              wide: false,
+            },
+          ]
+        : []),
+    ],
     drafts: [],
     phases: [
       {
         id: "setup",
         kind: "core" as const,
-        title: "Connect without an OAuth app",
-        summary: `What replaces the OAuth app for ${product}.`,
-        steps,
+        title: oauth1 ? "Register your OAuth 1.0a app" : "Connect without an OAuth app",
+        summary: oauth1
+          ? `Register, copy the keys and sign one call to ${product}.`
+          : `What replaces the OAuth app for ${product}.`,
+        steps: oauth1 ? oauth1Steps : steps,
       },
       {
         id: "launch",
         kind: "launch" as const,
         title: "Let your users connect",
-        summary: "Other people connect with their own credential; there is nothing to get approved.",
-        steps: [usersStep],
+        summary: oauth1
+          ? "Each user approves your app once on the provider's page."
+          : "Other people connect with their own credential; there is nothing to get approved.",
+        steps: [oauth1 ? oauth1Users : usersStep],
       },
     ],
   };

@@ -605,7 +605,7 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
   async function notOAuth(): Promise<RunOutcome | null> {
     await activity(
       "research",
-      `The first look says ${resolved.product} uses ${AUTH_LABEL[resolved.authType]}, not OAuth. Checking its own docs and endpoints before saying so…`,
+      `The first look says ${resolved.product} uses ${AUTH_LABEL[resolved.authType]}, not OAuth 2.0. Checking its own docs and endpoints before saying so…`,
     );
     const hosts = resolved.officialDomains
       .map((d) => d.replace(/^https?:\/\//, "").replace(/\/.*$/, ""))
@@ -634,6 +634,10 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
       resolved.authType = "oauth2";
       return null;
     }
+    // The docs decide the kind of guide: OAuth 1.0a still means registering an app (EC-B16).
+    if (result?.verdict === "oauth1") resolved.authType = "oauth1";
+    else if (result?.verdict === "no-oauth" && resolved.authType === "oauth1") resolved.authType = "other";
+    base.resolved = { ...base.resolved, authType: resolved.authType };
     result?.seen.forEach((x) => allowed.add(normaliseUrl(x.url)));
     probes.forEach((p) => allowed.add(normaliseUrl(p.url)));
     const claims = noOAuthClaims(result?.notes ?? [], resolved, today);
@@ -642,9 +646,12 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     const mcp = probes.find((p) => p.mcp)?.mcp;
     guide.sections.verdict.doThisNext = {
       byState: {},
-      default: mcp
-        ? `No OAuth app to register: connect your agent through ${resolved.product}'s MCP server, which handles OAuth itself, or use ${AUTH_LABEL[resolved.authType]} on its API.`
-        : `No OAuth app to register: ${resolved.product} uses ${AUTH_LABEL[resolved.authType]}.`,
+      default:
+        resolved.authType === "oauth1"
+          ? `Register an OAuth 1.0a app with ${resolved.product} to get a consumer key and secret; each user then approves it once.`
+          : mcp
+            ? `No OAuth app to register: connect your agent through ${resolved.product}'s MCP server, which handles OAuth itself, or use ${AUTH_LABEL[resolved.authType]} on its API.`
+            : `No OAuth app to register: ${resolved.product} uses ${AUTH_LABEL[resolved.authType]}.`,
     };
     await emit({ type: "section.ready", section: "needOwnApp", data: guide.sections.needOwnApp });
     if (Date.now() < stopAt) {
@@ -811,7 +818,7 @@ export function noOAuthClaims(
   r: Pick<ResolveOutput, "product" | "authType">,
   today: string,
 ): Claim[] {
-  const order = ["auth-method", "other-oauth", "get-credential", "first-call"];
+  const order = ["auth-method", "other-oauth", "register-app", "review", "get-credential", "first-call"];
   const claims: Claim[] = notes
     .filter((n) => order.includes(n.topic))
     .sort((a, b) => order.indexOf(a.topic) - order.indexOf(b.topic))
@@ -827,7 +834,10 @@ export function noOAuthClaims(
   if (!claims.some((c) => c.id.startsWith("auth-method")))
     claims.unshift({
       id: "auth-method-0",
-      text: `${r.product} appears not to offer OAuth 2.0 to third-party apps (it seems to use ${AUTH_LABEL[r.authType]}); no official page read in this run confirmed it.`,
+      text:
+        r.authType === "oauth1"
+          ? `${r.product} appears to offer OAuth 1.0a, not OAuth 2.0, to third-party apps; no official page read in this run confirmed it.`
+          : `${r.product} appears not to offer OAuth 2.0 to third-party apps (it seems to use ${AUTH_LABEL[r.authType]}); no official page read in this run confirmed it.`,
       tag: "?",
       sources: [],
       lastChecked: today,
