@@ -1,7 +1,7 @@
 import { after } from "next/server";
 import { ulid } from "ulid";
 import { z } from "zod";
-import { candidateSlug, inputsHash } from "@/lib/agent/pipeline";
+import { candidateSlug, freshGuide, guideSlug, inputsHash } from "@/lib/agent/pipeline";
 import { startRun } from "@/lib/agent/run";
 import { hasAnthropic } from "@/lib/env";
 import { BudgetExceededError } from "@/lib/ledger";
@@ -50,6 +50,21 @@ export async function beginRun(body: RunRequestBody, headers: Headers, s: Store)
   if (!(await s.setIfAbsent(lockKey, runId, TTL.runLock))) {
     const existing = await s.get<string>(lockKey);
     if (existing && !regenerate) return { ok: true, runId: existing, attached: true };
+  }
+
+  // A guide made for the same app in the last 7 days opens at once and costs nothing: it doesn't
+  // count against the hourly or daily limits (the pipeline's first step finds it the same way).
+  const cached =
+    !regenerate && !!(await freshGuide(s, guideSlug(candidateSlug(query), inputs), new Date()).catch(() => null));
+  if (cached) {
+    await startRun({ runId, query, inputs }).then(
+      ({ done }) => after(() => done.catch(() => undefined).finally(() => s.del(lockKey))),
+      async (e) => {
+        await s.del(lockKey);
+        throw e;
+      },
+    );
+    return { ok: true, runId, attached: false };
   }
 
   const limited = await rateLimiter("gen", s).limit(hashIp(clientIp(headers)));
