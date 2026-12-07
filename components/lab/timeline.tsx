@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { basisKind, stepDocLinks, type TimeBasis } from "@/lib/lab/evidence";
 import { fmtDays, fmtMinutes, stepsFor } from "@/lib/lab/path";
 import { fill } from "@/lib/lab/templates";
+import { quoteLink } from "@/lib/text-fragment";
 import type { LabStep } from "@/lib/schema/guide-v2";
 import { AgentHandoff } from "./agent-handoff";
 import { Artifacts } from "./artifacts";
@@ -301,7 +302,7 @@ function Step({ step }: { step: LabStep }) {
               {docs.map((l) => (
                 <li key={l.url}>
                   <a
-                    href={l.url}
+                    href={quoteLink(l.url, l.quote)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 underline underline-offset-2"

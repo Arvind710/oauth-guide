@@ -1,3 +1,4 @@
+import { quoteLink } from "@/lib/text-fragment";
 import { askProviderDraft, basisKind, contactFor, officialPages, stepDocLinks, TAG_KEY, tagCounts } from "./evidence";
 import { mcpPath } from "./mcp";
 import type { LabGuide } from "@/lib/schema/guide-v2";
@@ -80,7 +81,7 @@ export function renderLabMarkdown(
       if (s.actions.length && !(opts.runbook && s.agentTask)) out.push("");
       const links = [
         ...s.links.map((l) => `[${l.label}](${l.url})`),
-        ...stepDocLinks(s).map((l) => `${g.provider} docs: [${l.title}](${l.url})`),
+        ...stepDocLinks(s).map((l) => `${g.provider} docs: [${l.title}](${quoteLink(l.url, l.quote)})`),
       ];
       if (links.length) out.push(`Links: ${links.join(" · ")}`, "");
       if (s.pitfalls.length) {

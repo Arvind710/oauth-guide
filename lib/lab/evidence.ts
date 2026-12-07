@@ -61,19 +61,20 @@ export function officialPages(g: LabGuide): { url: string; title: string; claims
  * The provider's pages for one step, from the step's own official claims: up
  * to two, skipping any the step already links to.
  */
-export function stepDocLinks(step: LabStep, max = 2): { url: string; title: string }[] {
+export function stepDocLinks(step: LabStep, max = 2): { url: string; title: string; quote: string }[] {
   const have = new Set([
     ...step.links.map((l) => bare(l.url)),
     ...step.actions.flatMap((a) => (a.url ? [bare(a.url)] : [])),
   ]);
-  const out: { url: string; title: string }[] = [];
+  const out: { url: string; title: string; quote: string }[] = [];
   for (const c of step.claims) {
     if (c.tag !== "S") continue;
     for (const s of c.sources) {
       const key = bare(s.url);
       if (have.has(key)) continue;
       have.add(key);
-      out.push({ url: s.url.split("#:~:")[0], title: s.title });
+      // The quote lets the link open at the sentence the step rests on (lib/text-fragment.ts).
+      out.push({ url: s.url.split("#:~:")[0], title: s.title, quote: s.quote });
       if (out.length >= max) return out;
     }
   }

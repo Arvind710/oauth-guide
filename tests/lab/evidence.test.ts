@@ -164,3 +164,18 @@ describe("Not tried by us", () => {
     expect(md).toMatch(/Not tried by us: We never submit Marketplace listings/);
   });
 });
+
+describe("Docs links open at the sentence", () => {
+  it("each step's docs link carries the quote, and the page link highlights it", async () => {
+    const { quoteLink } = await import("@/lib/text-fragment");
+    let n = 0;
+    for (const slug of labSlugs())
+      for (const s of loadLabGuide(slug)!.phases.flatMap((p) => p.steps))
+        for (const d of stepDocLinks(s)) {
+          n++;
+          expect(d.quote.length).toBeGreaterThan(0);
+          if (d.quote.length >= 12) expect(quoteLink(d.url, d.quote)).toContain("#:~:text=");
+        }
+    expect(n).toBeGreaterThan(20);
+  });
+});
