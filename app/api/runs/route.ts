@@ -1,5 +1,6 @@
 import { beginRun, RunRequestBody } from "@/lib/agent/begin-run";
 import { knownGuideFor } from "@/lib/agent/known-guide";
+import { candidateSlug, freshGuide, guideSlug } from "@/lib/agent/pipeline";
 import { replayStream, SSE_HEADERS } from "@/lib/sse";
 import { store } from "@/lib/store";
 
@@ -21,6 +22,13 @@ export async function POST(request: Request) {
   const known = parsed.data.regenerate ? undefined : knownGuideFor(parsed.data.query);
   if (known && wantsJson) return json({ url: `/guides/${known}`, tested: true }, 200);
   const s = store();
+  // So does an app with a guide from the last 7 days: the page opens it at once, without the run
+  // page, its event stream and its "Opening it…" pause (the pipeline would only replay the guide).
+  if (wantsJson && !parsed.data.regenerate) {
+    const slug = guideSlug(candidateSlug(parsed.data.query), parsed.data.inputs);
+    if (!slug.includes("~") && (await freshGuide(s, slug, new Date()).catch(() => null)))
+      return json({ url: `/guides/${slug}`, cached: true }, 200);
+  }
 
   const r = await beginRun(parsed.data, request.headers, s);
   if (!r.ok) return json({ error: r.error }, r.status, r.retryAfterS ? { "Retry-After": String(r.retryAfterS) } : {});

@@ -38,4 +38,26 @@ describe("POST /api/runs", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ url: "/guides/notion", tested: true });
   });
+
+  it("answers an app with a guide from the last 7 days with that guide's address", async () => {
+    const { POST } = await import("@/app/api/runs/route");
+    const { store } = await import("@/lib/store");
+    const { keys } = await import("@/lib/store/keys");
+    const s = store();
+    await s.set(keys.guideLatest("acmecorp"), "v1");
+    await s.set(keys.guideVersion("acmecorp", "v1"), { meta: { generatedAt: new Date().toISOString() } });
+    const post = (body: object) =>
+      POST(
+        new Request("http://x/api/runs", {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: "application/json" },
+          body: JSON.stringify({ inputs: {}, ...body }),
+        }),
+      );
+    const res = await post({ query: "Acmecorp" });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ url: "/guides/acmecorp", cached: true });
+    // Regenerating still starts a run.
+    expect((await (await post({ query: "Acmecorp", regenerate: true })).json()).cached).toBeUndefined();
+  });
 });
