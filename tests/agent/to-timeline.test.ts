@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { pathFromAction, pathGrounded, toTimeline, urlGrounded } from "@/lib/agent/to-timeline";
 import { codeArtifacts } from "@/lib/lab/templates";
-import type { ComposeOutput } from "@/lib/agent/types";
+import { ComposeOutputRecorded, type ComposeOutput } from "@/lib/agent/types";
 import { STOP } from "@/lib/lab/stop";
 import { Guide } from "@/lib/schema/guide";
 import { labGuideProblems } from "@/lib/schema/guide-v2";
@@ -20,7 +20,8 @@ describe("toTimeline: code-only conversion (A37)", () => {
       expect(JSON.stringify(t)).not.toMatch(/composio/i);
       expect(t.testedHandsOn).toBe(false);
       expect(t.oauth).toBeUndefined(); // no compose, so no endpoints for code
-      for (const s of steps(t)) expect(s.time.basis).toMatch(/^Estimate, not measured/);
+      // Without compose nothing is sourced: every time is an estimate (ours, or measured elsewhere and said so).
+      for (const s of steps(t)) expect(s.time.basis).toMatch(/^Estimate(, not measured| from our measured runs)/);
     });
 
   it("maps owners, keeps launch steps for launch audiences, and carries error strings into known problems", () => {
@@ -278,5 +279,44 @@ describe("Blockers and pitfalls in researched guides", () => {
     const t = toTimeline(g, { ...base, problems: [] });
     expect(pitfalls(t).every((p) => p.blocker)).toBe(true);
     expect(t!.problemsSorted).toBeUndefined();
+  });
+});
+
+describe("Measured priors (plan 1b)", () => {
+  it("a generated secret or register step starts from the range our runs measured, and says so", () => {
+    const t = toTimeline(sample("github"))!;
+    const all = steps(t);
+    const withPrior = all.filter((s) => s.time.basis.startsWith("Estimate from our measured runs"));
+    expect(withPrior.length).toBeGreaterThan(0);
+    for (const s of withPrior) {
+      expect(s.time.basis).toMatch(/GitHub|Google|Notion|Shopify/);
+      expect(s.time.activeMin[1]).toBeLessThanOrEqual(6);
+    }
+  });
+
+  it("the page writes the code: a done-for-you step before the first connection, when there is OAuth to write", () => {
+    const g = sample("github");
+    const plain = toTimeline(g)!;
+    expect(steps(plain).some((s) => s.id === "get-code")).toBe(false); // no compose oauth, no code step
+  });
+});
+
+describe("Recorded runs through today's converter", () => {
+  const recorded = (slug: string) => {
+    const r = JSON.parse(readFileSync(`tests/fixtures/runs/${slug}.json`, "utf8"));
+    const text = (r.calls.compose.final.content as { type: string; text?: string }[]).find(
+      (b) => b.type === "text",
+    )!.text!;
+    return { g: Guide.parse(r.guide), c: ComposeOutputRecorded.parse(JSON.parse(text)) as ComposeOutput };
+  };
+
+  it("github: the code step is done for you, sits just before the first connection, and carries the code", () => {
+    const { g, c } = recorded("github");
+    const all = steps(toTimeline(g, c)!);
+    const i = all.findIndex((s) => s.id === "get-code");
+    expect(i).toBeGreaterThan(-1);
+    expect(all[i]).toMatchObject({ owner: "done-for-you", artifacts: ["code"] });
+    expect(all[i].time.activeMin).toEqual([5, 10]);
+    expect(all.filter((s) => s.artifacts.includes("code"))).toHaveLength(1);
   });
 });

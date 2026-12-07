@@ -1,6 +1,7 @@
 import type { Claim, Guide, Step } from "@/lib/schema/guide";
 import { LabGuide, labGuideProblems, type LabOwner, type LabStep, type OAuthSpec } from "@/lib/schema/guide-v2";
 import { withStop } from "@/lib/lab/stop";
+import { priorFor } from "./priors";
 import type { ComposeOutput, ComposeStep } from "./types";
 
 /**
@@ -335,18 +336,33 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
     const c: ComposeStep | undefined = byCompose.get(src.id);
     const id = stepId(src.id);
     // Time: a cited claim that states the numbers, else a labelled estimate.
+    // Time, best first: a cited claim that states it; our measured range for the same kind of step
+    // in another console (plan 1b); compose's labelled estimate; the default for the owner.
     let activeMin = DEFAULT_MIN[src.owner];
     let basis = `Estimate, not measured: no source gives a time, so this is our usual range for a step ${DEFAULT_WHY[src.owner]}.`;
-    if (c && c.minutesLow !== null && c.minutesHigh !== null && c.minutesHigh >= c.minutesLow && c.minutesLow >= 0) {
-      activeMin = [c.minutesLow, c.minutesHigh];
-      const cited = c.minutesClaimId ? claims.get(c.minutesClaimId) : undefined;
-      const stated = cited && [c.minutesLow, c.minutesHigh].every((n) => n === 0 || cited.text.includes(String(n)));
-      basis = stated
-        ? `From the source: ${cited.text}`
-        : `Estimate, not measured: ${c.estimateNote ?? `no source gives a time; judged from the kind of work`}.`.replace(
-            /\.\.$/,
-            ".",
-          );
+    const prior = priorFor(src.title, src.owner);
+    const composed =
+      c && c.minutesLow !== null && c.minutesHigh !== null && c.minutesHigh >= c.minutesLow && c.minutesLow >= 0
+        ? ([c.minutesLow, c.minutesHigh] as [number, number])
+        : undefined;
+    const cited = composed && c?.minutesClaimId ? claims.get(c.minutesClaimId) : undefined;
+    const stated = composed && cited && composed.every((n) => n === 0 || cited.text.includes(String(n)));
+    if (stated) {
+      activeMin = composed;
+      basis = `From the source: ${cited.text}`;
+    } else if (src.id === "get-code") {
+      activeMin = [5, 10];
+      basis = "Estimate, as in our tested guides: copy the code and set two environment variables.";
+    } else if (prior) {
+      activeMin = prior.activeMin;
+      basis = prior.basis;
+    } else if (composed) {
+      activeMin = composed;
+      basis =
+        `Estimate, not measured: ${c?.estimateNote ?? `no source gives a time; judged from the kind of work`}.`.replace(
+          /\.\.$/,
+          ".",
+        );
     }
     const waitDays = waitFor(extra.v1);
     if (waitDays) {
@@ -445,11 +461,26 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
       kind: "core",
       title: "Set up the app and connect your first account",
       summary: `Register the OAuth app with ${provider} and get a first working connection.`,
-      steps: setup.map((st) =>
-        build(fromStep(st), {
-          v1: st,
-          artifacts: st === testStep && oauth ? ["code"] : [],
-        }),
+      // As in the tested guides, the page writes the OAuth code (done for you) just before the
+      // developer connects a first account with it.
+      steps: setup.flatMap((st) =>
+        st === testStep && oauth
+          ? [
+              build(
+                {
+                  id: "get-code",
+                  title: "Get the OAuth code for your stack",
+                  owner: "done-for-you",
+                  claims: known(compose?.oauth?.claimIds ?? []).map((i) => claims.get(i)!),
+                  actions: [
+                    "Pick your stack below and copy the code. It reads the client ID and secret from your environment, sends the user to the consent screen, exchanges the code for tokens and makes a first API call.",
+                  ],
+                },
+                { artifacts: ["code"] },
+              ),
+              build(fromStep(st), { v1: st }),
+            ]
+          : [build(fromStep(st), { v1: st })],
       ),
     });
   if (launch.length)
