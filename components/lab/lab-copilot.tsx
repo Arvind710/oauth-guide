@@ -66,7 +66,7 @@ function starters(phase: string | undefined, step: LabStep | undefined, hasCode:
   const out = ["Where am I?"];
   const owner = step?.owner;
   if (step && /redirect/i.test(JSON.stringify(step.actions))) out.push("Check my redirect URI");
-  if (phase === "core") out.push("I got an error");
+  if (phase === "core") out.push(ERROR_STARTER);
   if (step?.artifacts.includes("code") && hasCode) out.push("Show me the code");
   if (phase === "launch") out.push("What happens while I wait for review?");
   if (phase === "launch" && hasDrafts) out.push("Draft a note for my customer's admin");
@@ -75,6 +75,8 @@ function starters(phase: string | undefined, step: LabStep | undefined, hasCode:
   if (out.length < 3) out.push("Why does this step need me?");
   return out.slice(0, 4);
 }
+
+const ERROR_STARTER = "I got an error";
 
 export function LabCopilotPanel() {
   const lab = useLab();
@@ -354,7 +356,8 @@ export function LabCopilotPanel() {
             <button
               key={s}
               type="button"
-              onClick={() => void send(s)}
+              // "I got an error" has nothing to match until the error is pasted: ask for it, with the step's known problems.
+              onClick={() => (s === ERROR_STARTER ? helpWith(stepId ?? current ?? steps[0].id) : void send(s))}
               className="rounded-full border px-2.5 py-1 text-xs hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
             >
               {s}
