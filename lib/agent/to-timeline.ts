@@ -175,6 +175,19 @@ const YOURS_ONLY =
 /** A step that creates the app or OAuth client in the provider's console. */
 const CREATES_APP = /\b(create|register|new|add)\b.*\b(app|application|client|integration|connection)\b/i;
 
+/**
+ * Console form work a browser agent in the developer's signed-in console can do (the tested
+ * guides' rule): create or register the app or client, add a redirect URL, set app settings, fill
+ * in details or a listing form, enable an API, add test users. Drafts often call these "yours"
+ * when the sources lack the form's labels; read-time rules move them to "your agent".
+ */
+const CONSOLE_FORM =
+  /\b(create|register|set up|add|configure|fill( in| out)?|enable|turn on|activate|update|edit)\b.*\b(app|application|client|integration|connection|redirect|callback|urls?|uris?|settings|details|form|listing|branding|consent screen|test users?|apis?|distribution|webhooks?|event subscriptions?|bot|features?)\b/i;
+
+/** What stays yours however it is worded: terms, secrets, money, identity, review, signing in. */
+const NOT_AGENT =
+  /\b(terms|agree|accept|secret|credentials?|password|keys?|tokens?|pay|payment|billing|price|verify|verification|domain|polic(y|ies)|privacy|submit\w*|review|wait|sign(ing)? (in|up)|log(ging)? in|install\w*|consent|approve|allow|authori[sz]e|legal|contract|identity|tax|bank|test(ing)? (with|on)|own (account|workspace|user)|accounts?|fund\w*|credits?|purchase|buy|subscri\w*|plans?|profiles?|marketplace|app store|organi[sz]ations?|partner|register for|workspaces?|directory listing)\b/i;
+
 /** A step that decides which scopes to request (not one that adds them in a console). */
 const PICK_SCOPES = /\b(choose|pick|select|decide( on)?)\b.*\b(scopes?|permissions?|capabilities)\b/i;
 
@@ -485,6 +498,46 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
           ],
         }
       : undefined;
+  // Every OAuth app needs its redirect URL registered in the console, and it is the step a browser
+  // agent most often does. Drafts used to word it as a Composio step, which generated guides drop.
+  // When no setup step covers it but a claim says where the setting is, add it (never without a source).
+  const hasRedirect = setup.some((st) => /\b(redirect|callback)\b/i.test(st.title));
+  const redirectClaims = [...claims.values()].filter(
+    (c) =>
+      /\b(redirect|callback) (url|uri)s?\b/i.test(c.text) &&
+      /\b(add|enter|register|set|configure|field|section|tab|page|settings|under|list)\b/i.test(c.text) &&
+      !/composio|\berror\b|mismatch|invalid_|\bfail|\bhttps?:\/\/localhost/i.test(c.text) &&
+      !/\b(do(es)? not|don't|doesn't) (describe|say|show|mention)|not (described|stated|documented)|\bunknown\b/i.test(
+        c.text,
+      ),
+  );
+  // When the create step's own sources say the redirect URL goes in that form, it is part of creating
+  // the app (as in GitHub's tested guide), not a step of its own.
+  const inCreateForm = !!creates?.claims.some((c) => /\b(redirect|callback)\b/i.test(c.text));
+  const createIds = new Set(creates?.claims.map((c) => c.id) ?? []);
+  // Nor claims describing the create form itself ("New OAuth App, then fill … the callback URL").
+  // Fixes for known problems stay with the problem.
+  const problemIds = new Set(s.blockers.flatMap((b) => [b.cause, ...b.recovery].map((c) => c.id)));
+  const ownRedirectClaims = redirectClaims.filter(
+    (c) =>
+      !createIds.has(c.id) &&
+      !problemIds.has(c.id) &&
+      !/\b(new|create|register)\b[^.]*\b(app|application|integration|client)\b[^.]*\b(callback|redirect)\b/i.test(
+        c.text,
+      ),
+  );
+  const redirectStep: Source | undefined =
+    !hasRedirect && !inCreateForm && creates && ownRedirectClaims.length
+      ? {
+          id: "add-redirect",
+          title: "Add your redirect URL in the console",
+          owner: "your-agent",
+          claims: ownRedirectClaims.slice(0, 3),
+          actions: [
+            "Add your redirect URL (from your details above) to the app's redirect URLs exactly as your code sends it, then save.",
+          ],
+        }
+      : undefined;
   const phases: LabGuide["phases"] = [];
   const startNow = s.startNow.filter((x) => !mentionsComposio(x));
   if (startNow.length)
@@ -512,12 +565,14 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
       // As in the tested guides, the page writes the OAuth code (done for you) just before the
       // developer connects a first account with it.
       steps: setup.flatMap((st) =>
-        st === creates && copyStep
+        st === creates && (copyStep || redirectStep)
           ? (() => {
-              // Built first so it takes the claims on where the credentials appear (a claim sits on one step).
-              const copy = build(copyStep);
+              // Built first so they take the claims on where the credentials and the redirect setting
+              // appear (a claim sits on one step).
+              const copy = copyStep && build(copyStep);
+              const redirect = redirectStep && build(redirectStep);
               const created = build(fromStep(st), { v1: st });
-              return copy.claims.length ? [created, copy] : [created];
+              return [created, ...[copy, redirect].filter((x): x is LabStep => !!x && x.claims.length > 0)];
             })()
           : st === testStep && oauth
             ? [
@@ -709,6 +764,21 @@ export function ownerRules(t: LabGuide): LabGuide {
                 "Estimate, as in our tested guides: ticking options in this guide; the scope list is written for you.",
             },
             effort: effortOf([1, 2]),
+          };
+        }
+        if (
+          st.owner === "you-only" &&
+          CONSOLE_FORM.test(st.title) &&
+          !NOT_AGENT.test(`${st.title} ${st.actions.map((a) => a.do).join(" ")}`)
+        ) {
+          return {
+            ...st,
+            owner: "your-agent",
+            ownerWhy:
+              "A browser agent signed in to your console can fill this form; you check it and click any button that accepts terms.",
+            agentTask: withStop(
+              `${st.title}.${st.actions.length ? `\n\n${st.actions.map((a, i) => `${i + 1}. ${a.do}`).join("\n")}` : ""}`,
+            ),
           };
         }
         if (st.owner === "your-agent" && YOURS_ONLY.test(st.title)) {

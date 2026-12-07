@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { pathFromAction, pathGrounded, toTimeline, urlGrounded } from "@/lib/agent/to-timeline";
+import { ownerRules, pathFromAction, pathGrounded, toTimeline, urlGrounded } from "@/lib/agent/to-timeline";
 import { codeArtifacts } from "@/lib/lab/templates";
 import { ComposeOutputRecorded, type ComposeOutput } from "@/lib/agent/types";
 import { STOP } from "@/lib/lab/stop";
@@ -38,8 +38,17 @@ describe("toTimeline: code-only conversion (A37)", () => {
     for (const v1 of g.sections.steps) {
       const s = all.find((x) => x.id === v1.id);
       // Picking scopes is the page's (the scopes question), whoever the draft gave it to.
-      if (s) expect(s.owner).toBe(/^Choose scopes/.test(v1.title) ? "done-for-you" : OWNER[v1.owner]);
+      // Console forms are your agent's (read-time rule), whoever the draft gave them to.
+      if (s)
+        expect(s.owner).toBe(
+          /^Choose scopes/.test(v1.title)
+            ? "done-for-you"
+            : s.ownerWhy?.startsWith("A browser agent signed in")
+              ? "your-agent"
+              : OWNER[v1.owner],
+        );
     }
+    expect(all.find((x) => x.title === "Register a new OAuth app")?.owner).toBe("your-agent");
     for (const s of all.filter((x) => x.owner === "your-agent")) expect(s.agentTask).toContain(STOP);
     expect(t.phases.find((p) => p.id === "launch")?.steps.every((s) => s.when?.audience)).toBe(true);
     const errors = g.sections.blockers.flatMap((b) => b.cause.errorStrings);
@@ -393,5 +402,68 @@ describe("copying the client ID and secret", () => {
       all.find((x) => x.id === "copy-credentials")?.claims.map((c) => c.id) ?? [];
     expect(cites(withClaim("Apps are free to register; you get a client ID."))).not.toContain("c-copy");
     expect(cites(withClaim("Production client ID and secret appear after approval."))).not.toContain("c-copy");
+  });
+});
+
+describe("console forms are your agent's (read-time rule)", () => {
+  const withStep = (title: string, actions: string[] = []) => {
+    const t = toTimeline(sample("github"))!;
+    const st = t.phases.flatMap((p) => p.steps)[0];
+    Object.assign(st, { title, owner: "you-only", actions: actions.map((a) => ({ do: a })) });
+    delete (st as { agentTask?: string }).agentTask;
+    return ownerRules(t).phases.flatMap((p) => p.steps)[0];
+  };
+  it("moves creating the app or adding a redirect URL to your agent, with a task that stops at terms", () => {
+    for (const title of ["Create the app in the Developer Console", "Add the redirect URL in OAuth settings"]) {
+      const st = withStep(title);
+      expect(st.owner, title).toBe("your-agent");
+      expect(st.agentTask).toContain(STOP);
+      expect(st.ownerWhy).toMatch(/browser agent/);
+    }
+  });
+  it("leaves accounts, money, profiles, store registrations, secrets and submissions with you", () => {
+    for (const title of [
+      "Create the developer account and fund API credits",
+      "Create a Marketplace profile to publish a listing",
+      "Register for the Shopify App Store",
+      "Create the app and copy the client secret",
+      "Fill in the listing form and submit it for review",
+    ])
+      expect(withStep(title).owner, title).toBe("you-only");
+    expect(withStep("Create the app", ["Accept the developer terms and click Create."]).owner).toBe("you-only");
+  });
+  it("never changes a tested guide", () => {
+    const t = toTimeline(sample("github"))!;
+    const tested = { ...t, testedHandsOn: true } as typeof t;
+    tested.phases[0].steps[0] = { ...tested.phases[0].steps[0], title: "Create the app", owner: "you-only" };
+    expect(ownerRules(tested).phases[0].steps[0].owner).toBe("you-only");
+  });
+});
+
+describe("adding the redirect URL", () => {
+  const variant = (createText: string, otherText: string) => {
+    const g = sample("github");
+    g.sections.steps = g.sections.steps.filter((x) => !/redirect|callback/i.test(x.title));
+    const create = g.sections.steps.find((x) => x.title === "Register a new OAuth app")!;
+    create.claims = [{ ...create.claims[0], id: "c-create", text: createText }];
+    const other = g.sections.steps.find((x) => /device flow/i.test(x.title))!;
+    other.claims = [...other.claims, { ...other.claims[0], id: "c-redir", text: otherText }];
+    return steps(toTimeline(g)!);
+  };
+  it("is a step of its own, your agent's, when a source says where the setting is", () => {
+    const all = variant(
+      "Click New OAuth App and enter a name.",
+      "Add redirect URLs under OAuth settings, in the Redirect URLs field.",
+    );
+    const r = all.find((x) => x.id === "add-redirect");
+    expect(r).toMatchObject({ owner: "your-agent", title: "Add your redirect URL in the console" });
+    expect(r!.claims.map((c) => c.id)).toEqual(["c-redir"]);
+  });
+  it("is part of creating the app when the create form takes it", () => {
+    const all = variant(
+      "Enter a name and the callback URL, then click Register.",
+      "Add redirect URLs under OAuth settings.",
+    );
+    expect(all.some((x) => x.id === "add-redirect")).toBe(false);
   });
 });
