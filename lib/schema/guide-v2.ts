@@ -285,6 +285,8 @@ export const LabGuide = z.object({
   prerequisites: z.array(Prerequisite).min(1),
   /** "Tested in {provider}'s console" when true; otherwise "Checked against {provider}'s docs". */
   testedHandsOn: z.boolean(),
+  /** A generated guide whose known problems were sorted into blockers and pitfalls (compose `problems`). */
+  problemsSorted: z.boolean().optional(),
   questions: z.array(Question).min(1),
   /** The multi-choice question whose options are OAuth scopes (defaults to the rated question). */
   scopeQuestion: id.optional(),

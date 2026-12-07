@@ -1,4 +1,5 @@
 import { beginRun, RunRequestBody } from "@/lib/agent/begin-run";
+import { knownGuideFor } from "@/lib/agent/known-guide";
 import { replayStream, SSE_HEADERS } from "@/lib/sse";
 import { store } from "@/lib/store";
 
@@ -16,6 +17,9 @@ export async function POST(request: Request) {
   const parsed = RunRequestBody.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return json({ error: parsed.error.issues[0]?.message ?? "Invalid request." }, 400);
   const wantsJson = (request.headers.get("accept") ?? "").includes("application/json");
+  // A tested app, by name or by a URL on its sites, opens its tested guide: no run, nothing spent.
+  const known = parsed.data.regenerate ? undefined : knownGuideFor(parsed.data.query);
+  if (known && wantsJson) return json({ url: `/guides/${known}`, tested: true }, 200);
   const s = store();
 
   const r = await beginRun(parsed.data, request.headers, s);

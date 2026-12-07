@@ -28,6 +28,8 @@ oauth: fill it only from the claims and probes.
 - claimIds: the claims you used.
 Set oauth to null if neither endpoint appears.
 
+problems: for each entry under "Known problems", copy its title exactly and set blocker. blocker = true when it stops the developer or their users until someone else acts or time passes: the provider's review or verification, a customer's admin, an account restriction, a user cap, a wait. blocker = false when it is a mistake or error the developer fixes themselves, in their code or console, such as a mismatched redirect URI, a wrong secret or an expired token that a reconnect fixes.
+
 scopeTasks: for each scope listed under "Scopes", copy the scope exactly and give a task label of two to five words saying what the agent can do with it, in the developer's words, from that scope's claim ("Read mail", "Send mail as the user", "Keep access offline"). No numbers, no scope names in the label.
 
 headline: the page title in the developer's words, like "Let your users connect their Asana to your app". tagline: one line on what they end up with. intro: two sentences: that the guide was researched from the provider's docs and developer reports and checked claim by claim but not tested by hand, and that answering the questions keeps only the steps they need.

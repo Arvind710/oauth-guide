@@ -240,10 +240,16 @@ export const ComposeOutput = z.object({
     .nullable(),
   /** Plain task labels for the scope question ("Read mail"); code keeps only labels for listed scopes. */
   scopeTasks: z.array(z.object({ scope: z.string(), task: z.string() })).optional(),
+  /**
+   * Each known problem, by its exact title: a blocker (stops you until someone
+   * else acts or time passes) or a pitfall (an error you fix yourself).
+   */
+  problems: z.array(z.object({ title: z.string(), blocker: z.boolean() })),
 });
 
 /** For parsing: runs recorded before `goTo` existed still replay (it reads as null). */
 export const ComposeOutputRecorded = ComposeOutput.extend({
   steps: z.array(ComposeStep.extend({ goTo: z.string().nullable().default(null) })),
+  problems: z.array(z.object({ title: z.string(), blocker: z.boolean() })).default([]),
 });
 export type ComposeOutput = z.infer<typeof ComposeOutput>;

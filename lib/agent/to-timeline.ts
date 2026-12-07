@@ -316,8 +316,9 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
         ...(b.cause.errorStrings?.[0] ? { error: b.cause.errorStrings[0] } : {}),
         fix: b.recovery.map((r) => r.text).join(" ") || b.cause.text,
         claimIds: ids,
-        // The guide's blockers section lists what stops developers or users until fixed.
-        blocker: true,
+        // Compose says which problems stop you until someone else acts (blockers) and which you fix
+        // yourself (pitfalls). Without its answer, everything in the blockers section counts as a blocker.
+        blocker: compose?.problems?.find((p) => p.title === b.title)?.blocker ?? true,
       },
     ]);
     pitfallClaims.set(at.id, [...(pitfallClaims.get(at.id) ?? []), b.cause, ...b.recovery]);
@@ -521,6 +522,7 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
       },
     ],
     testedHandsOn: false,
+    ...(compose?.problems?.length ? { problemsSorted: true } : {}),
     questions: [
       {
         id: "audience",

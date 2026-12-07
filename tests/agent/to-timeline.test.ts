@@ -63,6 +63,7 @@ describe("toTimeline with compose", () => {
     intro: "Researched from GitHub's docs, checked claim by claim, not tested by hand.",
     steps: [],
     oauth: null,
+    problems: [],
   };
   const kept = new Set(steps(toTimeline(g)!).map((s) => s.id));
   const reg = g.sections.steps.find((s) => s.stage === "testing" && s.claims.length > 0 && kept.has(s.id))!;
@@ -212,6 +213,7 @@ describe("scope question", () => {
       intro: "",
       steps: [],
       oauth: null,
+      problems: [],
       scopeTasks: [
         { scope: first.scope, task: "Read your repositories" },
         ...(second ? [{ scope: second.scope, task: `Use ${second.scope} 24 times` }] : []),
@@ -252,5 +254,29 @@ describe("Console paths and links from compose (grounded only)", () => {
       urlGrounded("https://github.com/settings/applications/new", "Go to https://github.com/settings/developers."),
     ).toBe(false);
     expect(urlGrounded("javascript:alert(1)", "javascript:alert(1)")).toBe(false);
+  });
+});
+
+describe("Blockers and pitfalls in researched guides", () => {
+  const g = Guide.parse(JSON.parse(readFileSync("data/samples/gmail.json", "utf8")));
+  const base = { headline: "h", tagline: "t", intro: "i", steps: [], oauth: null };
+  const pitfalls = (t: ReturnType<typeof toTimeline>) => t!.phases.flatMap((p) => p.steps.flatMap((s) => s.pitfalls));
+
+  it("uses compose's call: a redirect mismatch is a pitfall, a review gate a blocker", () => {
+    const titles = g.sections.blockers.map((b) => b.title);
+    const t = toTimeline(g, {
+      ...base,
+      problems: titles.map((title) => ({ title, blocker: !/redirect|refresh token/i.test(title) })),
+    });
+    const byWhat = new Map(pitfalls(t).map((p) => [p.what, p.blocker]));
+    expect(byWhat.get("Redirect URI mismatch")).toBe(false);
+    expect(byWhat.get("Restricted scope blocked until verification and security assessment")).toBe(true);
+    expect(t!.problemsSorted).toBe(true);
+  });
+
+  it("without compose's call, every known problem stays a blocker", () => {
+    const t = toTimeline(g, { ...base, problems: [] });
+    expect(pitfalls(t).every((p) => p.blocker)).toBe(true);
+    expect(t!.problemsSorted).toBeUndefined();
   });
 });

@@ -150,11 +150,12 @@ export function timelineOf(g: Guide): LabGuide | undefined {
 }
 
 /**
- * A generated guide's known problems all come from its blockers section, so each
- * is a blocker. Guides converted before that was set stored them unmarked.
+ * Generated guides stored before their problems were sorted into blockers and
+ * pitfalls had every one unmarked, though all came from the blockers section:
+ * they read as blockers.
  */
 function markBlockers(t: LabGuide): LabGuide {
-  if (t.testedHandsOn) return t;
+  if (t.testedHandsOn || t.problemsSorted) return t;
   return {
     ...t,
     phases: t.phases.map((p) => ({
