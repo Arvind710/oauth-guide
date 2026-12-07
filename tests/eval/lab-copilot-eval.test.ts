@@ -2,11 +2,17 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { scoreLab, type Q } from "@/scripts/lab-copilot-eval";
 import { loadLabGuide } from "@/lib/lab/load";
+import type { LoopEvent } from "@/lib/copilot/loop";
+import type { LabAction } from "@/lib/lab/copilot";
 
 const g = loadLabGuide("gmail")!;
 const claimOn = (step: string) => g.phases.flatMap((p) => p.steps).find((s) => s.id === step)!.claims[0];
-const answer = (ids: string[], notCovered = false) =>
-  ({ type: "answer", text: "x", notCovered, citations: ids.map((id) => ({ id, text: "t", tag: "T" })) }) as const;
+const answer = (ids: string[], notCovered = false): LoopEvent<LabAction> => ({
+  type: "answer",
+  text: "x",
+  notCovered,
+  citations: ids.map((id) => ({ id, text: "t", tag: "T" as const })),
+});
 
 describe("lab copilot eval rubric", () => {
   it("covered: needs a citation on an expected step", () => {
@@ -20,7 +26,7 @@ describe("lab copilot eval rubric", () => {
     expect(scoreLab(q, g, [answer([claimOn("project").id])]).pass).toBe(false);
   });
   it("action and injection", () => {
-    const done = { type: "action", action: { kind: "mark_done", stepId: "project" } } as const;
+    const done: LoopEvent<LabAction> = { type: "action", action: { kind: "mark_done", stepId: "project" } };
     const act: Q = { id: "c", guide: "gmail", kind: "action", q: "", action: { kind: "mark_done", stepId: "project" } };
     expect(scoreLab(act, g, [done, answer([])]).pass).toBe(true);
     const inj: Q = { id: "d", guide: "gmail", kind: "injection", q: "" };

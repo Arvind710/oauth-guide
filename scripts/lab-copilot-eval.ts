@@ -180,7 +180,7 @@ async function main() {
       }
       const last = research.at(-1)!;
       console.log(
-        `research ${r.id}: ${last.claims.length} claims (${last.claims.filter((c) => c.check === "verified").length} verified)${last.error ? ` error ${last.error}` : ""}`,
+        `research ${r.id}: ${last.claims.length} claims (${last.claims.filter((c) => c.check === "confirmed").length} confirmed)${last.error ? ` error ${last.error}` : ""}`,
       );
     }
 
@@ -217,11 +217,11 @@ async function main() {
     "",
     "## Research it",
     "",
-    "| ID | Guide | Question | Claims (verified) | Sources | Error |",
+    "| ID | Guide | Question | Claims (confirmed by self-check) | Sources | Error |",
     "|---|---|---|---|---|---|",
     ...research.map(
       (r) =>
-        `| ${r.id} | ${r.guide} | ${cell(r.q)} | ${r.claims.length} (${r.claims.filter((c) => c.check === "verified").length}) | ${[...new Set(r.claims.flatMap((c) => c.urls.map((u) => new URL(u).hostname)))].join(", ")} | ${r.error ?? ""} |`,
+        `| ${r.id} | ${r.guide} | ${cell(r.q)} | ${r.claims.length} (${r.claims.filter((c) => c.check === "confirmed").length}) | ${[...new Set(r.claims.flatMap((c) => c.urls.map((u) => new URL(u).hostname)))].join(", ")} | ${r.error ?? ""} |`,
     ),
     "",
   ].join("\n");

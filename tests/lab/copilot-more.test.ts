@@ -96,3 +96,20 @@ describe("other tested guides", () => {
     expect(out.find((e) => e.type === "answer")).toMatchObject({ notCovered: true });
   });
 });
+
+describe("several actions in one turn", () => {
+  it("each tool sees the answers an earlier tool changed", async () => {
+    const claim = g.phases[0].steps[0].claims[0].id;
+    const { model } = scripted(
+      [use("set_answer", { questionId: "account", values: ["workspace"] })],
+      [use("set_answer", { questionId: "audience", values: ["internal"] })],
+      [use("answer", { text: `Done [${claim}].`, notCovered: false, draft: null })],
+    );
+    const out = await collect(model, "Only people in my Workspace will use it.");
+    const acts = out.flatMap((e) => (e.type === "action" ? [e.action] : []));
+    expect(acts).toEqual([
+      { kind: "set_answer", questionId: "account", values: ["workspace"] },
+      { kind: "set_answer", questionId: "audience", values: ["internal"] },
+    ]);
+  });
+});
