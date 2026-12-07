@@ -3,7 +3,7 @@ import { NO_OAUTH_SYSTEM, noOAuthUser } from "./prompts/no-oauth";
 import { acceptNotes, officialDomainsOf, runPass } from "./research";
 import type { EvidenceNote, ResolveOutput } from "./types";
 
-export type NoOAuthVerdict = "no-oauth" | "oauth" | "unclear";
+export type NoOAuthVerdict = "no-oauth" | "oauth1" | "oauth" | "unclear";
 
 export interface NoOAuthResult {
   verdict: NoOAuthVerdict;
@@ -13,7 +13,7 @@ export interface NoOAuthResult {
 
 /** The verdict in the final JSON; "unclear" when it is missing or garbled. */
 export function readVerdict(text: string): NoOAuthVerdict {
-  const m = [...text.matchAll(/"verdict"\s*:\s*"(no-oauth|oauth|unclear)"/g)].at(-1);
+  const m = [...text.matchAll(/"verdict"\s*:\s*"(no-oauth|oauth1|oauth|unclear)"/g)].at(-1);
   return (m?.[1] as NoOAuthVerdict | undefined) ?? "unclear";
 }
 

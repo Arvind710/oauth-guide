@@ -1,5 +1,6 @@
 "use client";
 
+import { guideSaved } from "@/lib/actions/guide-saved";
 import { draftOwner } from "@/lib/agent/owner-rule";
 import { Check, ChevronDown, Clock, X } from "lucide-react";
 import Link from "next/link";
@@ -200,7 +201,11 @@ export function RunView({ runId }: { runId: string }) {
   // where the search started, not to this page, which would open the guide again.
   useEffect(() => {
     if (!view.done) return;
-    const t = setTimeout(() => router.replace(`/guides/${view.done!.slug}`), 2500);
+    const slug = view.done.slug;
+    // Clear the pages the browser kept (home list, an earlier guide page) so Back and the guide
+    // show the new guide without a reload.
+    const saved = guideSaved(slug).catch(() => undefined);
+    const t = setTimeout(() => void saved.then(() => router.replace(`/guides/${slug}`)), 2500);
     return () => clearTimeout(t);
   }, [view.done, router]);
 
