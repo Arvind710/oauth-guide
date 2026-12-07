@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, Loader2, X } from "lucide-react";
+import { Check, ChevronDown, Clock, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -74,14 +74,14 @@ const NOW: Record<FeedItem["kind"], string> = {
   note: "",
 };
 
-export function Orb({ state, size = 40 }: { state: "working" | "done" | "error"; size?: number }) {
+/** Three shaded spheres orbiting a tilted ring: the run is working. */
+export function Spheres() {
   return (
-    <span
-      className="run-orb inline-block shrink-0"
-      data-state={state}
-      style={{ width: size, height: size }}
-      aria-hidden="true"
-    />
+    <span className="run-orbit" aria-hidden="true">
+      <i />
+      <i />
+      <i />
+    </span>
   );
 }
 
@@ -105,6 +105,8 @@ export function RunView({ runId }: { runId: string }) {
       }
     };
     TYPES.forEach((t) => source.addEventListener(t, onEvent));
+    // After a dropped connection the browser reconnects on its own; say so again once it has.
+    source.onopen = () => setConnection((c) => (c === "error" ? "open" : c));
     let received = false;
     TYPES.forEach((t) => source.addEventListener(t, () => (received = true)));
     source.onerror = () => {
@@ -240,38 +242,60 @@ export function RunView({ runId }: { runId: string }) {
     );
   return (
     <div className="space-y-8">
-      <header className="flex items-start gap-4">
-        <Orb state={view.error ? "error" : view.done ? "done" : "working"} size={44} />
-        <div className="min-w-0 flex-1">
-          <p className="text-sm text-muted-foreground">
+      <header>
+        <p className="text-sm text-muted-foreground">
+          {view.error ? "Stopped" : view.done ? "Guide ready" : "Writing a guide"}
+        </p>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight">{query}</h1>
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full py-0.5 pr-2.5 pl-1.5 font-medium ${
+              view.error
+                ? "bg-destructive/10 text-destructive"
+                : view.done
+                  ? "bg-emerald-600/10 text-emerald-700 dark:text-emerald-400"
+                  : "bg-muted text-foreground"
+            }`}
+          >
+            {view.error ? (
+              <X className="size-3.5" aria-hidden="true" />
+            ) : view.done ? (
+              <Check className="size-3.5" aria-hidden="true" />
+            ) : (
+              <Spheres />
+            )}
             {view.error
               ? "Stopped"
               : view.done
                 ? "Done"
-                : connection === "error"
-                  ? "Reconnecting…"
-                  : "Building a guide"}{" "}
-            · <span className="tabular-nums">{secs(elapsed)}</span>
-            {!finished && " · usually 2 to 4 minutes"}
-          </p>
-          {!finished && elapsed > 120_000 && (
-            <p className="mt-2 rounded-md border bg-muted/50 px-3 py-2 text-sm" role="status">
-              {elapsed > 240_000
-                ? "This is taking longer than usual. It's still working; if it stops, you'll see why here, and the parts it finished are kept."
-                : "Taking longer than 2 minutes: this app has more to read or check than most. Usually done within 4."}
-            </p>
+                : currentIndex >= 0
+                  ? `Step ${currentIndex + 1} of ${STAGES.length}`
+                  : "Starting"}
+          </span>
+          <span className="tabular-nums">{secs(elapsed)}</span>
+          {!finished && <span aria-hidden="true">·</span>}
+          {!finished && <span>usually 2 to 4 minutes</span>}
+          {!finished && connection === "error" && (
+            <span className="text-amber-700 dark:text-amber-400">· Reconnecting…</span>
           )}
-          <h1 className="mt-1 text-3xl font-bold tracking-tight">{query}</h1>
-          <p className="sr-only" aria-live="polite">
-            {view.done
-              ? "The guide is ready."
-              : view.error
-                ? view.error.message
-                : current
-                  ? STAGES[currentIndex].label
-                  : ""}
-          </p>
         </div>
+        {!finished && elapsed > 120_000 && (
+          <p className="mt-2 flex items-start gap-1.5 text-sm text-amber-700 dark:text-amber-400" role="status">
+            <Clock className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+            {elapsed > 240_000
+              ? "This is taking longer than usual. It's still working; if it stops, you'll see why here, and the parts it finished are kept."
+              : `Taking longer than usual: ${query} has more to read or check than most apps. Usually done within 4 minutes.`}
+          </p>
+        )}
+        <p className="sr-only" aria-live="polite">
+          {view.done
+            ? "The guide is ready."
+            : view.error
+              ? view.error.message
+              : current
+                ? STAGES[currentIndex].label
+                : ""}
+        </p>
       </header>
 
       {view.error && (
@@ -291,9 +315,9 @@ export function RunView({ runId }: { runId: string }) {
           onClick={() => setFeedOpen((o) => !o)}
           aria-expanded={feedOpen}
           aria-controls="run-feed"
-          className="flex w-full items-center gap-2 text-left text-sm"
+          className="flex w-full items-center gap-2 rounded-lg bg-muted/60 px-3 py-2 text-left text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
         >
-          <span className={`min-w-0 truncate ${finished ? "text-muted-foreground" : "run-shimmer"}`}>
+          <span className={`min-w-0 flex-1 truncate ${finished ? "text-muted-foreground" : "run-shimmer"}`}>
             {finished
               ? view.error
                 ? `Stopped${summary ? ` after it ${summary}` : ""}`
@@ -303,7 +327,9 @@ export function RunView({ runId }: { runId: string }) {
               : nowLine}
           </span>
           {view.feed.length > 0 && (
-            <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{view.feed.length}</span>
+            <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+              {feedOpen ? "Hide" : `All ${view.feed.length}`}
+            </span>
           )}
           <ChevronDown
             className={`size-4 shrink-0 text-muted-foreground transition-transform ${feedOpen ? "rotate-180" : ""}`}
@@ -363,7 +389,7 @@ export function RunView({ runId }: { runId: string }) {
                   state === "done"
                     ? "border-emerald-600 bg-emerald-600 text-white"
                     : state === "active"
-                      ? "border-foreground"
+                      ? "run-step-active border-foreground font-semibold text-foreground"
                       : state === "stopped"
                         ? "border-destructive bg-destructive text-white"
                         : "text-muted-foreground"
@@ -372,8 +398,6 @@ export function RunView({ runId }: { runId: string }) {
               >
                 {state === "done" ? (
                   <Check className="size-3.5" />
-                ) : state === "active" ? (
-                  <Loader2 className="size-3.5 motion-safe:animate-spin" />
                 ) : state === "stopped" ? (
                   <X className="size-3.5" />
                 ) : (
