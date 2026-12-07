@@ -1,6 +1,6 @@
 # Edge cases
 
-> **Status:** Accepted · **Last updated:** 2026-12-05 · **Owner:** project maintainer
+> **Status:** Accepted · **Last updated:** 2026-12-07 · **Owner:** project maintainer
 >
 > **Summary.** This is the catalogue of unusual inputs, failures and provider situations that oauth-guide must handle, with the expected behaviour for each. Every case has an ID (EC-…), how the system detects it, what it does, the exact text the user sees, and the test that proves it. Cases are grouped by where they arise:
 > - input and resolution;
@@ -28,6 +28,7 @@
 - [I. Rate limits and abuse](#i-rate-limits-and-abuse)
 - [J. Copilot](#j-copilot)
 - [K. Sharing, rendering, MCP](#k-sharing-rendering-mcp)
+- [Q. Agent v2: leads, gaps, related products, live feed](#q-agent-v2-leads-gaps-related-products-live-feed)
 - [L. Library and guide data](#l-library-and-guide-data)
 - [P. Provider situations a guide must express](#p-provider-situations-a-guide-must-express)
 - [Coverage of architecture §13](#coverage-of-architecture-13)
@@ -244,6 +245,35 @@ Probe results become `T-probe` claims **only** for: discovery-document contents 
 | EC-L06 | Snapshot refresh finds a library toolkit removed or renamed | Health job | Opens an issue; the guide's slug redirects if Composio renamed it. | — | U |
 
 ---
+
+## Q. Agent v2: leads, gaps, related products, live feed
+
+Added 2026-12-07 with the agent upgrade (A42). Tests carry the case ID in their name.
+
+| ID | Case | Detection | Behaviour | User sees | Test |
+|---|---|---|---|---|---|
+| EC-Q01 | The docs site has an `llms.txt` | `docsMap` reads `https://{docs host}/llms.txt` | Its links are ranked by OAuth terms; `.md` copies are cited as the page itself; the top 10 go to research pass A as starting pages. | Feed: "Read the docs index of {host}" | U (`leads.test.ts`) |
+| EC-Q02 | No `llms.txt`, but a sitemap or sitemap index | 404 on `llms.txt` | Read `sitemap.xml`, and up to two child sitemaps whose names look like docs. | — | U |
+| EC-Q03 | Microsoft Learn (no usable index at the root) | Docs host is `learn.microsoft.com` | Ask Learn's public search API for "{product} OAuth app registration" and "permissions consent". | — | M (checked live 2026-12-07: 4 Entra pages for Teams) |
+| EC-Q04 | The index links other domains, translations, changelogs or blogs | Host not on the official domains; penalty terms | Dropped, or scored below the cut. | — | U |
+| EC-Q05 | Docs index or thread search slow, down, or larger than the cap | 6 s deadline; probe guards (SSRF, 256 KB, 3 redirects) | Returns nothing; research starts from the docs URL as before. Never fails a run. | — | U |
+| EC-Q06 | Stack Exchange replies are gzip-compressed | `content-encoding: gzip` | Decompressed with a 1 MB output cap; a bad stream gives no threads. | — | M (checked live) |
+| EC-Q07 | Threads are about connecting an AI tool through an MCP server, or GitHub issues in unrelated projects | Title contains "MCP"; GitHub issue title doesn't name the product | Dropped; at most 4 GitHub issues kept; Stack Overflow and the provider's forum rank higher. | — | U |
+| EC-Q08 | Old or duplicate threads | Last activity older than 5 years; same URL or title | Dropped. | — | U |
+| EC-Q09 | GitHub's unauthenticated search limit (10 a minute) is hit | 403 from the API | No GitHub issues for that run; the other sources still count. | — | U (non-200 → none) |
+| EC-Q10 | Research already has every fact a guide needs | `missingFacts` returns nothing | No follow-up call (no cost). | — | U (`gaps.test.ts`) |
+| EC-Q11 | Research lacks console labels, what appears after creating the app, the console URL, endpoints, review, waits or errors | `missingFacts` | One follow-up call (≤ 2 searches, 4 fetches) asks for exactly those. Its notes pass the same URL and quote checks; new IDs continue after the others. | Feed: "Still missing: {topics}. Looking for exactly those…" then "Follow-up research added {n} notes." | U, R |
+| EC-Q12 | The follow-up call fails or runs past the stop time | Error or timeout | Ignored; the run continues with the first research. | — | R (replays have no recorded follow-up call) |
+| EC-Q13 | A Google or Microsoft product other than the one we tested (Drive, Calendar, Teams, OneDrive) | `relatedProvider` by provider name or domain | Our provider-wide observations from testing Gmail or Outlook are added as `related` notes. A claim resting only on them is tagged I, never T, and says where it was tested. | "Tested by us on Gmail (same Google console), not on {product}" | U (`related.test.ts`) |
+| EC-Q14 | A related observation mentions Composio | Fact text matches /composio/ | Left out: generated guides don't cover Composio. | — | U |
+| EC-Q15 | No source gives a step's time | No stated time in the cited claim | The step starts from our measured range for the same kind of step (register, secret, consent, scopes, first call…), and says it was measured on other providers. The code step is 5–10 min, as in the tested guides. | "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub 1 min, …)" | U (`to-timeline.test.ts`) |
+| EC-Q16 | Console form work in the developer's signed-in browser | Draft owner rule | Owned by the developer's agent; sign-in, terms, secrets, consent, payment, submission and identity stay with the developer. | Owner chip "Your agent" | V (§12 owner shares) |
+| EC-Q17 | The guide has OAuth endpoints | `oauth` present | A done-for-you "Get the OAuth code for your stack" step sits before the first connection and carries the code; no other step does. | — | U |
+| EC-Q18 | Many feed lines at once (a page of probes, a burst of reads) | Client | The open feed follows the newest line unless the reader has scrolled up. | — | M (checked in Chrome on a replay) |
+| EC-Q19 | The run page is reloaded mid-run | SSE replay from event 0 | Feed lines are stored events, so the feed is rebuilt in order. | — | R (events stored) |
+| EC-Q20 | A streamed block can't be turned into a feed line, or the callback throws | `stepOf` returns null; try/catch in `streamingSend` | Nothing shown for that block; the model call is never affected. Only tool inputs (a query, a URL) are shown, never model text. | — | U (`steps-feed.test.tsx`) |
+| EC-Q21 | Reduced motion | `prefers-reduced-motion` | The orb and the shimmering line stay still. | — | M |
+| EC-Q22 | A replay mode switch reaching production | `AGENT_REPLAY` read only when `NODE_ENV` isn't production | Ignored in production builds. | — | U |
 
 ## P. Provider situations a guide must express
 
