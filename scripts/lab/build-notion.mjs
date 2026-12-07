@@ -3,7 +3,7 @@
 // Composio excluded) and the hands-on run of 2026-12-06 (docs/evidence/hands-on/notion-lab.md,
 // LNO1–LNO12), applied at the end: measured times, screenshots and tested claims ("lab-…").
 // Run: node scripts/lab/build-notion.mjs
-import { builder, media, task } from "./lib.mjs";
+import { builder, media, task, addLinks, markNotTried } from "./lib.mjs";
 
 const D = "2026-12-06";
 const { copy, claim, measured, stepIn, write } = builder("notion", D, {
@@ -82,7 +82,7 @@ const phases = [
         title: "Choose which workspaces can install it",
         why: "You set this when you create the connection and can't change it afterwards.",
         ownerWhy: "A product decision that can't be undone.",
-        time: { activeMin: [2, 5], basis: "Estimate." },
+        time: { activeMin: [2, 5], basis: "Estimate: a decision, no portal work." },
         actions: [
           {
             do: "Any workspace: anyone can connect, and only this kind can be listed on the Marketplace. Right for a product with many customers.",
@@ -108,7 +108,7 @@ const phases = [
         title: "Pick the capabilities your agent needs",
         why: "Notion has no OAuth scopes. The connection's capabilities decide what it can do in the pages users share, and users see them on the consent screen.",
         ownerWhy: "Tick them in the questions at the top; the config below lists them.",
-        time: { activeMin: [1, 2], basis: "Estimate." },
+        time: { activeMin: [1, 2], basis: "Estimate: ticking options in this guide." },
         actions: [{ do: "Your selection: {{scopeNames}}. You set them on the connection's Configuration tab." }],
         claims: [copy("s-capabilities"), copy("s-capability-list")],
       },
@@ -169,7 +169,7 @@ const phases = [
         title: "Click Create, accepting Notion's Developer Terms",
         why: "Creating the connection accepts the Notion Developer Terms, which is yours to agree to.",
         ownerWhy: "Accepting terms is always a person's decision.",
-        time: { activeMin: [1, 2], basis: "Estimate." },
+        time: { activeMin: [1, 2], basis: "Estimate: reading the terms and one click." },
         actions: [{ do: "Read the terms line under the form, then click Create.", expect: "The connection's page." }],
         claims: [copy("s-terms")],
       },
@@ -181,7 +181,7 @@ const phases = [
         title: "Set the capabilities and basic information",
         why: "Capabilities decide what the connection can do; the name and icon are what users see when they connect.",
         ownerWhy: "Checkbox and form work in your signed-in browser.",
-        time: { activeMin: [2, 4], basis: "Estimate." },
+        time: { activeMin: [2, 4], basis: "Estimate: a few checkboxes on the connection page." },
         actions: [
           {
             do: "On the Configuration tab, tick exactly these capabilities: {{scopeNames}}. Save.",
@@ -203,7 +203,7 @@ const phases = [
         title: "Copy the client ID and secret",
         why: "Your server exchanges codes for tokens with them. Anyone with the secret can act as your connection.",
         ownerWhy: "A secret: keep it away from agents that read the page.",
-        time: { activeMin: [1, 3], basis: "Estimate." },
+        time: { activeMin: [1, 3], basis: "Estimate: copying two values into your environment." },
         actions: [
           {
             do: "On the Configuration tab, copy the OAuth client ID and OAuth client secret into your secret store or a local .env file as NOTION_CLIENT_ID and NOTION_CLIENT_SECRET. Never commit them.",
@@ -241,7 +241,7 @@ const phases = [
         title: "Choose a workspace and select pages on Notion's screen",
         why: "This is what your users will see. They choose exactly which pages your agent can reach.",
         ownerWhy: "Consent is always the user's own click.",
-        time: { activeMin: [1, 3], basis: "Estimate." },
+        time: { activeMin: [1, 3], basis: "Estimate: one consent screen and a page picker." },
         actions: [
           {
             do: "Open the URL the code prints. Check the workspace at the top, click Select pages, tick a test page, then Allow access.",
@@ -389,7 +389,10 @@ const phases = [
         title: "Tell users how to share more pages",
         why: "The agent only ever sees pages users shared with it.",
         ownerWhy: "Your product's wording.",
-        time: { activeMin: [10, 20], basis: "Estimate." },
+        time: {
+          activeMin: [10, 20],
+          basis: "Estimate: a short paragraph in your help pages on sharing pages with the connection.",
+        },
         actions: [
           {
             do: "Show the help text from step “Select pages” in your app, and say what the agent can't see when a page isn't shared.",
@@ -848,5 +851,33 @@ DRAFTS[1].body = `**Connecting Notion to {{appName}}**
     ),
   );
 }
+
+// Where each step happens, and where to ask Notion (checked on Notion's pages, 2026-12-07).
+const portal = { label: "Open the Notion developer portal", url: "https://app.notion.com/developers/connections" };
+markNotTried(phases, {
+  listing: "We never submit Marketplace listings, so this comes from Notion's docs.",
+});
+addLinks(phases, {
+  "install-scope": [portal],
+  terms: [portal],
+  configure: [portal],
+  secret: [portal],
+  listing: [{ label: "Open the Marketplace listing dashboard", url: "https://www.notion.so/profile/connections" }],
+});
+guide.contact = {
+  note: "Notion doesn't review OAuth connections, so there's no reviewer to write to unless you list on the Marketplace: then Notion sends feedback on your submission, and you follow it in the listing dashboard.",
+  channels: [
+    {
+      label: "Notion Devs on Slack",
+      url: "https://join.slack.com/t/notiondevs/shared_invite/zt-3u9oid9q8-HLUBmMVWYK~g9HFo4U4raA",
+      use: "Notion's developer community, linked from its developer docs. Ask about the API and connections here.",
+    },
+    {
+      label: "Marketplace listing dashboard",
+      url: "https://www.notion.so/profile/connections",
+      use: "The status of a Marketplace submission and Notion's feedback on it.",
+    },
+  ],
+};
 
 write(guide);

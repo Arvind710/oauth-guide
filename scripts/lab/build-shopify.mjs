@@ -3,7 +3,7 @@
 // Composio excluded) and the hands-on run of 2026-12-06 (docs/evidence/hands-on/shopify-lab.md,
 // LSH1–LSH14): measured times, screenshots and tested claims ("lab-…").
 // Run: node scripts/lab/build-shopify.mjs
-import { builder, media, task } from "./lib.mjs";
+import { builder, media, task, addLinks, markNotTried } from "./lib.mjs";
 
 const D = "2026-12-06";
 const { copy, claim, measured, write } = builder("shopify", D, {
@@ -91,7 +91,7 @@ const phases = [
         title: "Choose which stores will install it",
         why: "It decides the distribution method, which you can't change later, and whether Shopify reviews the app.",
         ownerWhy: "A product decision that can't be undone.",
-        time: { activeMin: [2, 5], basis: "Estimate." },
+        time: { activeMin: [2, 5], basis: "Estimate: a decision, no dashboard work." },
         actions: [
           { do: "Only your dev store: nothing to choose yet. Good for building and testing." },
           {
@@ -118,7 +118,7 @@ const phases = [
         title: "Pick the scopes your agent needs",
         why: "Merchants see them on the Install screen; orders and customers count as protected customer data for public apps.",
         ownerWhy: "Tick them in the questions at the top; the code and form values use them.",
-        time: { activeMin: [1, 2], basis: "Estimate." },
+        time: { activeMin: [1, 2], basis: "Estimate: ticking options in this guide." },
         actions: [
           { do: "Your selection: {{scopeList}}. Write access includes read access, so don't list both." },
           { do: "Merchants can change scopes during install: check the granted scopes before storing a token." },
@@ -528,7 +528,10 @@ const phases = [
         why: "A merchant's store outside your organization can only install the app through a link you generate.",
         ownerWhy: "The distribution method can't be changed: your decision.",
         when: ONE,
-        time: { activeMin: [5, 10], basis: "Estimate." },
+        time: {
+          activeMin: [5, 10],
+          basis: "Estimate: a few fields in the Dev Dashboard (not tested: no merchant store).",
+        },
         actions: [
           {
             do: "On the app's Overview, open Distribution, choose Custom distribution, enter the store's myshopify.com domain and click Generate link.",
@@ -681,7 +684,7 @@ const phases = [
         title: "Handle new scopes and uninstalls",
         why: "New scopes need the merchant's approval again; an uninstall ends access.",
         ownerWhy: "Your product's wording and timing.",
-        time: { activeMin: [15, 30], basis: "Estimate." },
+        time: { activeMin: [15, 30], basis: "Estimate: a webhook handler and a re-authorization prompt in your app." },
         actions: [
           {
             do: "To add scopes, release a version with them and send the merchant through the authorize URL again with the full list.",
@@ -826,6 +829,44 @@ const guide = {
   },
   drafts: DRAFTS,
   phases,
+};
+
+// Where each step happens, and where to ask Shopify (checked on Shopify's pages, 2026-12-07).
+const dash = { label: "Open the Dev Dashboard", url: "https://dev.shopify.com/dashboard" };
+markNotTried(phases, {
+  "custom-link":
+    "Not done in our run: it needs a merchant store outside our Partner organisation. From Shopify's docs.",
+  "app-store": "We never submit apps for review, so this comes from Shopify's docs and developer reports.",
+  pcd: "We never submit apps for review, so this comes from Shopify's docs and developer reports.",
+  review: "We never submit apps for review, so this comes from Shopify's docs and developer reports.",
+});
+addLinks(phases, {
+  store: [dash],
+  create: [dash],
+  secret: [dash],
+  "custom-link": [dash],
+  "app-store": [dash],
+  pcd: [dash],
+});
+guide.contact = {
+  note: "Shopify's app review talks to you by email: you get an email when the app is submitted, paused or reviewed, and when a reviewer needs changes you reply to that email to continue. For anything else:",
+  channels: [
+    {
+      label: "Shopify Developer Community Forums",
+      url: "https://community.shopify.dev",
+      use: "Questions to other app developers; Shopify staff answer there too.",
+    },
+    {
+      label: "About the app review process",
+      url: "https://shopify.dev/docs/apps/launch/app-store-review/review-process",
+      use: "What each review status means and what Shopify emails you at each one.",
+    },
+    {
+      label: "Dev Dashboard",
+      url: "https://dev.shopify.com/dashboard",
+      use: "Where you manage the app and its App Store submission.",
+    },
+  ],
 };
 
 write(guide);

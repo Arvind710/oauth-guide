@@ -61,7 +61,7 @@ function Code({ guide, filled }: { guide: LabGuide; filled: Filled }) {
   );
 }
 
-function Block({ a }: { a: Artifact }) {
+export function Block({ a }: { a: Artifact }) {
   return (
     <div className="rounded-lg border">
       <p className="border-b px-3 py-2 text-sm font-medium">Generated: {a.title}</p>
@@ -82,7 +82,11 @@ function Body({ a }: { a: Artifact }) {
   return (
     <>
       <p className="mb-2 text-xs text-muted-foreground">{a.use}</p>
-      <pre className="max-h-96 overflow-auto rounded-md bg-muted p-3 font-mono text-xs leading-relaxed whitespace-pre">
+      <pre
+        className={`max-h-96 overflow-auto rounded-md bg-muted p-3 font-mono text-xs leading-relaxed ${
+          a.lang === "text" || a.lang === "markdown" ? "whitespace-pre-wrap" : "whitespace-pre"
+        }`}
+      >
         <code>{a.body}</code>
       </pre>
       <div className="mt-2 flex gap-2">

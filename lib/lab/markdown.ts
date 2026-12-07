@@ -1,3 +1,5 @@
+import { quoteLink } from "@/lib/text-fragment";
+import { askProviderDraft, basisKind, contactFor, officialPages, stepDocLinks, TAG_KEY, tagCounts } from "./evidence";
 import { mcpPath } from "./mcp";
 import type { LabGuide } from "@/lib/schema/guide-v2";
 import { describeAnswers, fmtDays, fmtMinutes, stepsFor, summarize, type Answers } from "./path";
@@ -16,6 +18,8 @@ const OWNER_MD: Record<string, string> = {
   provider: "The provider",
   "customer-admin": "Your customer's admin",
 };
+
+const TIME_MD = { measured: "measured in our run", source: "from the source", estimate: "our estimate" } as const;
 
 export function renderLabMarkdown(
   g: LabGuide,
@@ -59,7 +63,14 @@ export function renderLabMarkdown(
         `${OWNER_MD[s.owner]}${opts.runbook && stop ? " · STOP: hand back to the developer" : ""} · ${fmtMinutes(s.time.activeMin)}${s.time.waitDays?.[1] ? ` · wait ${fmtDays(s.time.waitDays)}` : ""}`,
         "",
       );
-      if (!opts.runbook) out.push(s.why, "");
+      if (!opts.runbook)
+        out.push(
+          s.why,
+          "",
+          ...(s.notTried ? [`Not tried by us: ${s.notTried}`, ""] : []),
+          `Time: ${TIME_MD[basisKind(s.time.basis)]}. ${s.time.basis}`,
+          "",
+        );
       if (opts.runbook && s.agentTask) out.push("Task:", "", "```text", f(s.agentTask), "```", "");
       else
         s.actions.forEach((a, i) => {
@@ -68,6 +79,11 @@ export function renderLabMarkdown(
           if (a.expect) out.push(`   - You should see: ${f(a.expect)}`);
         });
       if (s.actions.length && !(opts.runbook && s.agentTask)) out.push("");
+      const links = [
+        ...s.links.map((l) => `[${l.label}](${l.url})`),
+        ...stepDocLinks(s).map((l) => `${g.provider} docs: [${l.title}](${quoteLink(l.url, l.quote)})`),
+      ];
+      if (links.length) out.push(`Links: ${links.join(" · ")}`, "");
       if (s.pitfalls.length) {
         out.push("What can go wrong:");
         for (const pf of s.pitfalls)
@@ -81,6 +97,36 @@ export function renderLabMarkdown(
         for (const c of s.claims) out.push(`- [${c.tag}] ${c.text}${c.sources[0] ? ` (${c.sources[0].url})` : ""}`);
         out.push("");
       }
+    }
+  }
+  if (!opts.runbook) {
+    const contact = contactFor(g);
+    out.push(`## If you need to ask ${g.provider}`, "", contact.note, "");
+    for (const c of contact.channels) out.push(`- [${c.label}](${c.url}): ${c.use}`);
+    const draft = askProviderDraft(g, filled);
+    out.push("", `${draft.title} (${draft.use})`, "", "```text", draft.body, "```", "");
+    const counts = tagCounts(g);
+    out.push(
+      "## How we know this",
+      "",
+      g.testedHandsOn
+        ? `The setup steps were done end to end in ${g.provider}'s console on ${g.lastReviewed}; nothing was submitted for review, so launch and review steps come from ${g.provider}'s documentation and developer reports.`
+        : `Written by a research agent on ${g.lastReviewed} from ${g.provider}'s documentation and developer reports; a second model checked every claim against its quote. Not tried in ${g.provider}'s console.`,
+      "",
+      `Evidence tags (${counts.total} facts):`,
+    );
+    for (const t of TAG_KEY)
+      out.push(`- [${t.tag}] ${t.name}${counts.byTag[t.tag] ? ` (${counts.byTag[t.tag]})` : ""}: ${t.means}`);
+    out.push(
+      "",
+      "Times: each step says whether its time was measured in our run, taken from a source, or estimated, and why.",
+      "",
+    );
+    const pages = officialPages(g);
+    if (pages.length) {
+      out.push(`${g.provider}'s pages this guide uses:`);
+      for (const pg of pages) out.push(`- [${pg.title}](${pg.url})`);
+      out.push("");
     }
   }
   return (

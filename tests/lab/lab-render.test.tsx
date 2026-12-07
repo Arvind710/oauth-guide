@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { LabProvider } from "@/components/lab/lab-context";
@@ -5,7 +6,9 @@ import { LabGuideView } from "@/components/lab/lab-guide";
 import { LabHeader } from "@/components/lab/lab-header";
 import { LabLayout } from "@/components/lab/lab-layout";
 import { LabToc } from "@/components/lab/lab-toc";
+import { toTimeline } from "@/lib/agent/to-timeline";
 import { loadLabGuide } from "@/lib/lab/load";
+import { Guide } from "@/lib/schema/guide";
 import type { LabGuide } from "@/lib/schema/guide-v2";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/lab/gmail", useRouter: () => ({ push: () => undefined }) }));
@@ -144,5 +147,24 @@ describe("the timeline format is the main guide", () => {
     const config = (await import("@/next.config")).default;
     const redirects = await config.redirects!();
     expect(redirects).toContainEqual({ source: "/lab/:slug", destination: "/guides/:slug", permanent: true });
+  });
+});
+
+describe("Researched guides on the page", () => {
+  const t = toTimeline(Guide.parse(JSON.parse(readFileSync("data/samples/gmail.json", "utf8"))))!;
+
+  it("marks known blockers with the warning, says the guide wasn't tried, and lists where to ask", () => {
+    const out = render(t);
+    expect(out).toContain('aria-label="has a known blocker"');
+    expect(out).toContain("Nobody tried these steps");
+    expect(out).toContain("If you need to ask Google");
+    expect(out).toContain("How we know this");
+    expect(out).toContain("Time is our estimate");
+  });
+
+  it("a tested guide says it was done in the console and links to the verification", () => {
+    const out = render(g);
+    expect(out).toContain("The setup steps were done end to end");
+    expect(out).toContain("docs/verification.md");
   });
 });

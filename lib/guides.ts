@@ -145,8 +145,24 @@ export async function listGuides(s: Store = defaultStore()): Promise<GuideSummar
  */
 export function timelineOf(g: Guide): LabGuide | undefined {
   const stored = LabGuide.safeParse(g.timeline);
-  if (stored.success && labGuideProblems(stored.data).length === 0) return stored.data;
+  if (stored.success && labGuideProblems(stored.data).length === 0) return markBlockers(stored.data);
   return toTimeline(g) ?? undefined;
+}
+
+/**
+ * Generated guides stored before their problems were sorted into blockers and
+ * pitfalls had every one unmarked, though all came from the blockers section:
+ * they read as blockers.
+ */
+function markBlockers(t: LabGuide): LabGuide {
+  if (t.testedHandsOn || t.problemsSorted) return t;
+  return {
+    ...t,
+    phases: t.phases.map((p) => ({
+      ...p,
+      steps: p.steps.map((s) => ({ ...s, pitfalls: s.pitfalls.map((x) => ({ ...x, blocker: true })) })),
+    })),
+  };
 }
 
 /**
