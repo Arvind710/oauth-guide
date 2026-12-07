@@ -235,7 +235,7 @@ function Node({ step, n, card, hint }: { step: LabStep; n: number; card: Cards; 
         >
           <span className="flex items-start justify-between gap-1">
             <span className="font-medium">
-              <span className="text-muted-foreground">{n}.</span> {step.short}
+              <span className="text-foreground/70">{n}.</span> {step.short}
             </span>
             {blocker ? (
               <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-rose-600" aria-label="has a known blocker" />
@@ -243,7 +243,7 @@ function Node({ step, n, card, hint }: { step: LabStep; n: number; card: Cards; 
               <Info className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-label="details available" />
             ) : null}
           </span>
-          <span className="flex items-center justify-between text-[11px] text-muted-foreground">
+          <span className="flex items-center justify-between text-[11px] text-foreground/70">
             <span>
               {fmtMinutes(step.time.activeMin)}
               {wait}
@@ -277,7 +277,7 @@ function Node({ step, n, card, hint }: { step: LabStep; n: number; card: Cards; 
 function Effort({ level }: { level: LabStep["effort"] }) {
   const n = EFFORT_DOTS[level];
   return (
-    <span className="inline-flex gap-0.5" aria-label={`effort ${level}`} title={`Effort: ${level}`}>
+    <span className="inline-flex gap-0.5" role="img" aria-label={`effort ${level}`} title={`Effort: ${level}`}>
       {[1, 2, 3].map((i) => (
         <span key={i} className={cn("size-1.5 rounded-full", i <= n ? "bg-foreground/70" : "bg-foreground/15")} />
       ))}

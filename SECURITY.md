@@ -1,14 +1,7 @@
 # Security
 
-## Reporting a vulnerability
+Please report a vulnerability privately through GitHub's **Report a vulnerability** button on the repository's Security tab, not in a public issue. Include the URL or endpoint, the steps, and what an attacker gains.
 
-Please report vulnerabilities privately through GitHub's **Report a vulnerability** button on this repository's Security tab. Do not open a public issue. Expect an acknowledgement within a few days.
+What's in place: security headers and a Content-Security-Policy on every response (`lib/security-headers.ts`); per-IP rate limits and a daily cap on paid endpoints (`lib/ratelimit.ts`); a spend ledger that refuses new runs at the budget; fetched pages and pasted text treated as data, never instructions; and a full-history secrets scan (gitleaks) in CI. The site stores no accounts, OAuth tokens or client secrets.
 
-## How this project handles secrets and data
-
-- **Secrets** (`ANTHROPIC_API_KEY`, Redis tokens) exist only in deployment environment variables, local `.env.local` files (gitignored) and, for the manual evaluation workflow, a GitHub Actions secret. They are never sent to the browser. A secret scan (gitleaks) runs on every push.
-- **No accounts, no personal data.** Rate limiting stores a salted hash of the client IP, never the IP itself. Copilot chat and journey progress stay in the browser.
-- **Web content is untrusted.** Fetched pages and probe responses are treated as data, never as instructions; model output is schema-constrained.
-- **Probes are credential-free.** The agent never signs in to a provider, registers an app or submits anything. Probe requests are HTTPS-only to public addresses, with redirect, timeout and size limits.
-
-Design details: [`docs/architecture.md` §12](docs/architecture.md#12-security-and-privacy).
+Known trade-off: scripts are allowed inline (`'unsafe-inline'`), because a per-request nonce would make every guide page dynamic and drop the prebuilt, cached pages.

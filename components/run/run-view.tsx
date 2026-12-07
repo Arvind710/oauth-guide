@@ -88,7 +88,7 @@ export function Orb({ state, size = 40 }: { state: "working" | "done" | "error";
 export function RunView({ runId }: { runId: string }) {
   const router = useRouter();
   const [events, setEvents] = useState<RunEvent[]>([]);
-  const [connection, setConnection] = useState<"open" | "closed" | "error">("open");
+  const [connection, setConnection] = useState<"open" | "closed" | "error" | "missing">("open");
   const [mountedAt] = useState(() => Date.now());
   const [now, setNow] = useState(() => Date.now());
   const [feedOpen, setFeedOpen] = useState(false);
@@ -105,7 +105,23 @@ export function RunView({ runId }: { runId: string }) {
       }
     };
     TYPES.forEach((t) => source.addEventListener(t, onEvent));
-    source.onerror = () => setConnection((c) => (c === "closed" ? c : "error"));
+    let received = false;
+    TYPES.forEach((t) => source.addEventListener(t, () => (received = true)));
+    source.onerror = () => {
+      setConnection((c) => (c === "closed" ? c : "error"));
+      // EC-R06: with nothing received, ask once whether the run exists at all (headers only, then abort).
+      if (received) return;
+      const ctrl = new AbortController();
+      void fetch(`/api/runs/${runId}/events`, { signal: ctrl.signal })
+        .then((res) => {
+          ctrl.abort();
+          if (res.status === 404) {
+            source.close();
+            setConnection("missing");
+          }
+        })
+        .catch(() => undefined);
+    };
     return () => source.close();
   }, [runId]);
 
@@ -209,6 +225,19 @@ export function RunView({ runId }: { runId: string }) {
   const elapsed = (finished ? (view.endAt ?? now) : now) - view.startAt;
   const query = view.started?.type === "run.started" ? view.started.query : "your app";
 
+  if (connection === "missing")
+    return (
+      <div className="space-y-4">
+        <h1 className="text-2xl font-semibold">We couldn&apos;t find this run</h1>
+        <p className="text-muted-foreground">
+          The link may be mistyped, or the run is older than we keep. Search for the app on the home page: if a guide
+          was written, it is there; if not, you can start a new run.
+        </p>
+        <Link href="/" className="inline-block rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">
+          Go to the home page
+        </Link>
+      </div>
+    );
   return (
     <div className="space-y-8">
       <header className="flex items-start gap-4">

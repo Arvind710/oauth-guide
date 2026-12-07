@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { RunView } from "@/components/run/run-view";
 
-export const metadata = { title: "Live run · oauth-guide", robots: { index: false } };
+export const metadata = { title: "Live run", robots: { index: false } };
 
 async function Run({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
