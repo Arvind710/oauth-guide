@@ -1,10 +1,11 @@
 "use client";
 
-import { Check, ChevronDown, Loader2 } from "lucide-react";
+import { Check, ChevronDown, Loader2, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { RunEvent } from "@/lib/schema/events";
+import { RunRecovery } from "./run-recovery";
 
 /**
  * Live run view (A8): watch the agent build a guide. A stage tracker with the
@@ -34,6 +35,16 @@ const STAGES = [
   { key: "compose", label: "Write the step-by-step guide" },
 ] as const;
 type StageKey = (typeof STAGES)[number]["key"];
+
+/** "The run stopped while {…}". */
+const DOING: Record<string, string> = {
+  resolve: "identifying the app",
+  research: "reading the provider's docs and developer reports",
+  draft: "drafting the guide",
+  selfcheck: "checking the claims against their sources",
+  compose: "writing the step-by-step guide",
+  persist: "saving the guide",
+};
 
 const OWNER: Record<string, string> = {
   agent: "Your agent",
@@ -234,6 +245,17 @@ export function RunView({ runId }: { runId: string }) {
         </div>
       </header>
 
+      {view.error && (
+        <RunRecovery
+          query={view.started?.type === "run.started" ? view.started.query : ""}
+          inputs={view.started?.type === "run.started" ? view.started.inputs : {}}
+          stage={DOING[view.error.stage] ?? "building the guide"}
+          message={view.error.message}
+          suggestions={view.error.suggestions}
+          notFound={view.error.code === "not_found"}
+        />
+      )}
+
       <section aria-label="What the agent is doing">
         <button
           type="button"
@@ -243,7 +265,13 @@ export function RunView({ runId }: { runId: string }) {
           className="flex w-full items-center gap-2 text-left text-sm"
         >
           <span className={`min-w-0 truncate ${finished ? "text-muted-foreground" : "run-shimmer"}`}>
-            {finished ? (summary ? summary[0].toUpperCase() + summary.slice(1) : "Done") : nowLine}
+            {finished
+              ? view.error
+                ? `Stopped${summary ? ` after it ${summary}` : ""}`
+                : summary
+                  ? summary[0].toUpperCase() + summary.slice(1)
+                  : "Done"
+              : nowLine}
           </span>
           {view.feed.length > 0 && (
             <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{view.feed.length}</span>
@@ -290,7 +318,13 @@ export function RunView({ runId }: { runId: string }) {
       <ol className="space-y-3" aria-label="Stages">
         {STAGES.map((s, i) => {
           const state =
-            view.done || i < currentIndex ? "done" : i === currentIndex && !view.error ? "active" : "waiting";
+            view.done || i < currentIndex
+              ? "done"
+              : i === currentIndex
+                ? view.error
+                  ? "stopped"
+                  : "active"
+                : "waiting";
           const begin = view.startOf.get(s.key);
           const end = stageEnd(i);
           return (
@@ -301,7 +335,9 @@ export function RunView({ runId }: { runId: string }) {
                     ? "border-emerald-600 bg-emerald-600 text-white"
                     : state === "active"
                       ? "border-foreground"
-                      : "text-muted-foreground"
+                      : state === "stopped"
+                        ? "border-destructive bg-destructive text-white"
+                        : "text-muted-foreground"
                 }`}
                 aria-hidden="true"
               >
@@ -309,6 +345,8 @@ export function RunView({ runId }: { runId: string }) {
                   <Check className="size-3.5" />
                 ) : state === "active" ? (
                   <Loader2 className="size-3.5 motion-safe:animate-spin" />
+                ) : state === "stopped" ? (
+                  <X className="size-3.5" />
                 ) : (
                   i + 1
                 )}
@@ -382,7 +420,6 @@ export function RunView({ runId }: { runId: string }) {
           </Link>
         </p>
       )}
-      {view.error && <p className="text-sm text-destructive">{view.error.message}</p>}
     </div>
   );
 }

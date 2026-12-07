@@ -43,6 +43,8 @@ export const RunEvent = z.discriminatedUnion("type", [
     code: z.string(),
     message: z.string(),
     recoverable: z.boolean(),
+    /** Other products the query could mean ("Did you mean"), each with the query to run. */
+    suggestions: z.array(z.object({ label: z.string(), query: z.string() })).optional(),
   }),
 ]);
 

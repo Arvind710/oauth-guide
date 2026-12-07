@@ -1,0 +1,179 @@
+{
+ "meta": {
+  "commit": "4a376447c8f5df9b8bc7360e20df6e607b9f60e3",
+  "keyCommit": null,
+  "set": "dev",
+  "label": "v2-a",
+  "rerun": null,
+  "date": "2026-12-07",
+  "complete": true
+ },
+ "aggregate": {
+  "n": 3,
+  "LE3": {
+   "median": 145.2,
+   "max": 156.2,
+   "gate": false
+  },
+  "LE4": {
+   "met": 2,
+   "of": 3
+  },
+  "LE5": {
+   "met": 2,
+   "of": 3
+  },
+  "LE6": {
+   "inventedUrls": 0
+  },
+  "LE2candidates": 0,
+  "LE10": {
+   "median": 85.8
+  },
+  "LE11": {
+   "median": 0.8234,
+   "total": 1.726
+  },
+  "LE12": {
+   "partial": 1
+  }
+ },
+ "apps": [
+  {
+   "app": "Asana",
+   "runId": "01M981K44Q60QV686AVXMEWRQK",
+   "outcome": "done",
+   "slug": "asana",
+   "version": "01M981KDK9WNGDWXBD0E6J1MEN",
+   "pattern": "P1",
+   "resolvedProduct": "Asana",
+   "fullGuideS": 134.2,
+   "firstSectionS": 77.8,
+   "costUsd": 0.8833,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 100,
+    "downgraded": 4,
+    "corrected": 0,
+    "hedgedAfter": 11
+   },
+   "violations": []
+  },
+  {
+   "app": "Box",
+   "runId": "01M981Q757QYCKNG11P8AFVHRT",
+   "outcome": "done",
+   "slug": "box",
+   "version": "01M981QH2DJH6C1ZSBMW1A7R3D",
+   "pattern": "P4",
+   "resolvedProduct": "Box",
+   "fullGuideS": 156.2,
+   "firstSectionS": 93.8,
+   "costUsd": 0.8234,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 1,
+    "candidatesAfter": 0,
+    "claimsJudged": 83,
+    "downgraded": 25,
+    "corrected": 1,
+    "hedgedAfter": 33
+   },
+   "violations": []
+  },
+  {
+   "app": "Calendly",
+   "runId": "01M981VZPY80FPDA3FJFVGN28H",
+   "outcome": "no-guide",
+   "fullGuideS": null,
+   "firstSectionS": null,
+   "costUsd": 0.0193,
+   "officialSource": null,
+   "audienceBranches": null,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 0,
+    "downgraded": 0,
+    "corrected": 0,
+    "hedgedAfter": 0
+   },
+   "violations": []
+  }
+ ],
+ "timelines": [
+  {
+   "app": "Asana",
+   "metrics": {
+    "steps": 20,
+    "owners": {
+     "you-only": 13,
+     "your-agent": 4,
+     "done-for-you": 1,
+     "provider": 2
+    },
+    "agentShare": 20,
+    "doneForYouShare": 5,
+    "detailShare": 59,
+    "timeBasis": {
+     "source": 0,
+     "measured": 3,
+     "estimate": 17
+    },
+    "blockers": 1,
+    "pitfalls": 5,
+    "code": true
+   },
+   "gold": null
+  },
+  {
+   "app": "Box",
+   "metrics": {
+    "steps": 16,
+    "owners": {
+     "customer-admin": 1,
+     "provider": 3,
+     "you-only": 9,
+     "your-agent": 2,
+     "done-for-you": 1
+    },
+    "agentShare": 13,
+    "doneForYouShare": 6,
+    "detailShare": 82,
+    "timeBasis": {
+     "source": 0,
+     "measured": 5,
+     "estimate": 11
+    },
+    "blockers": 3,
+    "pitfalls": 5,
+    "code": true
+   },
+   "gold": null
+  },
+  {
+   "app": "Calendly",
+   "metrics": null,
+   "gold": null
+  }
+ ]
+}

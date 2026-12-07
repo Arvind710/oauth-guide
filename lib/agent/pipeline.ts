@@ -151,8 +151,21 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
   };
   const activity = (stage: string, message: string, detail?: string) =>
     emit({ type: "activity", stage, message, ...(detail ? { detail } : {}) });
-  const fail = async (stage: string, code: string, message: string, recoverable: boolean) => {
-    await emit({ type: "run.error", stage, code, message, recoverable });
+  const fail = async (
+    stage: string,
+    code: string,
+    message: string,
+    recoverable: boolean,
+    suggestions?: { label: string; query: string }[],
+  ) => {
+    await emit({
+      type: "run.error",
+      stage,
+      code,
+      message,
+      recoverable,
+      ...(suggestions?.length ? { suggestions } : {}),
+    });
     await deps.store
       .set(
         keys.runMeta(req.runId),
@@ -244,26 +257,29 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
 
   // P1: resolve
   await activity("resolve", `Identifying "${req.query}"…`);
-  let resolved: ResolveOutput;
-  let resolveResult: ModelResult;
-  try {
-    const r = await timed("resolve", resolve(model, req.query));
-    resolved = r.out;
-    resolveResult = r.result;
-  } catch (e) {
+  // One automatic retry (about $0.02): identifying a real app occasionally fails once (EC-B15).
+  let attempt = await timed("resolve", resolve(model, req.query)).catch((e: unknown) => e);
+  if (attempt instanceof Error || !(attempt as Awaited<ReturnType<typeof resolve>>).out.found) {
+    await activity("resolve", "Couldn't identify it on the first try; trying once more…");
+    const second = await timed("resolve", resolve(model, req.query, "resolve.retry")).catch((e: unknown) => e);
+    if (!(second instanceof Error)) attempt = second;
+  }
+  if (attempt instanceof Error)
     return fail(
       "resolve",
-      e instanceof ModelStopError ? e.code : "resolve_failed",
-      `Couldn't resolve "${req.query}": ${message(e)}`,
+      attempt instanceof ModelStopError ? attempt.code : "resolve_failed",
+      `Couldn't identify "${req.query}" just now: ${message(attempt)}`,
       true,
     );
-  }
+  const resolved: ResolveOutput = (attempt as Awaited<ReturnType<typeof resolve>>).out;
+  const resolveResult: ModelResult = (attempt as Awaited<ReturnType<typeof resolve>>).result;
   if (!resolved.found)
     return fail(
       "resolve",
       "not_found",
-      `Couldn't identify a developer platform for "${req.query}". Try the product name or its developer-docs URL.`,
+      `Couldn't identify a developer platform for "${req.query}". Try the product's full name or its developer-docs URL.`,
       true,
+      resolved.alternatives.slice(0, 3),
     );
 
   const baseSlug = findToolkit(resolved.slug) ?? findToolkit(resolved.product) ?? resolved.slug;

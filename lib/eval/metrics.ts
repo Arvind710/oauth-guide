@@ -86,6 +86,8 @@ export function officialSourceCited(g: Guide): { verdict: boolean; steps: boolea
 }
 
 export interface AppMetrics {
+  /** Why the run stopped, when it did (stage, code and message of run.error). */
+  error?: string;
   app: string;
   runId: string;
   outcome: "done" | "partial" | "no-guide" | "error";

@@ -112,6 +112,8 @@ async function runApp(app: string): Promise<{ metrics: AppMetrics; guide: unknow
     costUsd: cost,
     errored: errored || events.some((x) => x.e.type === "run.error" && !x.e.recoverable),
   });
+  const stop = events.find((x) => x.e.type === "run.error")?.e;
+  if (stop?.type === "run.error") metrics.error = `${stop.stage} · ${stop.code} · ${stop.message}`;
   return { metrics, guide: outcome?.guide ?? null };
 }
 
@@ -204,6 +206,10 @@ function report(apps: AppMetrics[], meta: Record<string, unknown>): string {
       m.numberCandidates.map((c) => `- ${m.app} \`${c.claimId}\` [${c.tag}] “${c.quantity}”: ${c.text} — _grade_`),
     ),
     "",
+    "## Runs that stopped",
+    "",
+    ...apps.filter((m) => m.error).map((m) => `- ${m.app}: ${m.error}`),
+    "",
     "## Rule notes",
     "",
     ...apps.flatMap((m) => m.violations.map((v) => `- ${m.app}: ${v}`)),
@@ -247,6 +253,7 @@ async function main() {
       path.join(OUT, `${name}.json`),
       `${JSON.stringify({ meta: { ...meta, complete: false }, aggregate: aggregate(apps), apps, timelines }, null, 1)}\n`,
     );
+    if (metrics.error) console.log(`  stopped: ${metrics.error}`);
     console.log(
       `  ${metrics.outcome} · ${metrics.pattern ?? "–"} · ${metrics.fullGuideS ?? "–"} s · $${metrics.costUsd.toFixed(2)} · ${metrics.numberCandidates.length} number candidates · ${metrics.inventedUrls} invented URLs`,
     );

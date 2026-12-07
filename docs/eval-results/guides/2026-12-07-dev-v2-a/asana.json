@@ -1,0 +1,4823 @@
+{
+ "schemaVersion": 1,
+ "slug": "asana",
+ "version": "01M981KDK9WNGDWXBD0E6J1MEN",
+ "origin": "live",
+ "resolved": {
+  "product": "Asana",
+  "provider": "Asana",
+  "devDomain": "developers.asana.com",
+  "authType": "oauth2",
+  "alternatives": []
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P1",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-https-redirect"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-testing",
+       "v-review-testing",
+       "v-effort-testing",
+       "v-wait-testing",
+       "v-cost-oneoff-testing",
+       "v-prereq-https-redirect"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-testing",
+      "text": "Creating an app in the developer console puts you in this stage. By default the app is private to its creator.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "first visit the [developer console](https://app.asana.com/0/my-apps) and select **Create new app**"
+       },
+       {
+        "url": "https://developers.asana.com/docs/faq",
+        "title": "FAQ",
+        "retrievedAt": "2026-12-07",
+        "quote": "By default, apps are private to you."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-testing",
+      "text": "No review is needed to get a token. Asana says submitting for review is not required to obtain a token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "title": "Publish your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Submitting your app for review is not required to obtain a token."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-effort-testing",
+      "text": "Create the app with Create new app in the developer console. Supply the app name, redirect URL and permission scopes to get a client ID and client secret, shown on the OAuth tab.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "first visit the [developer console](https://app.asana.com/0/my-apps) and select **Create new app**"
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "You must first register your application with Asana to receive a **client ID** and **client secret**."
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "Once you have created an app, the **OAuth** tab in the sidebar will include a **client ID** (needed to uniquely identify your app to the Asana API) as well as a **client secret**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-testing",
+       "text": "No wait is stated in the sources: the client ID and secret are shown once the app is created.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.asana.com/docs/oauth",
+         "title": "OAuth",
+         "retrievedAt": "2026-12-07",
+         "quote": "Once you have created an app, the **OAuth** tab in the sidebar will include a **client ID** (needed to uniquely identify your app to the Asana API) as well as a **client secret**."
+        },
+        {
+         "url": "https://developers.asana.com/docs/publish-your-app",
+         "title": "Publish your app",
+         "retrievedAt": "2026-12-07",
+         "quote": "Submitting your app for review is not required to obtain a token."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-testing",
+       "text": "No one-off cost for registering an app is stated in the sources.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "recurring": {
+       "id": "v-cost-recurring-testing",
+       "text": "Recurring cost for OAuth app registration is unknown. An unofficial GitHub issue claims free domains have a lower API rate tier and says free-plan API access is only implied; this is unverified.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://github.com/PratyushMishra-2nd/composio-takehome/issues/31",
+         "title": "[Productivity and Project Management] Asana: admin approval before toolkit can ship · Issue #31",
+         "retrievedAt": "2026-12-07",
+         "quote": "Free domains have API rate tier (150 req/min) vs paid 1,500/min. Free plan API access implied by rate-limit table, not stated outright."
+        }
+       ],
+       "basis": "one unofficial GitHub issue",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-https-redirect"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-private",
+       "v-review-private",
+       "v-effort-private",
+       "v-wait-private",
+       "v-cost-oneoff-private",
+       "v-prereq-https-redirect"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-private",
+      "text": "You enter this stage when you share the app with specific workspaces you belong to in Manage distribution. Any member of those workspaces can then authorize it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "This will allow any member of that workspace to authorize the app when given an authorization URL or the user authorization endpoint."
+       },
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select **Specific workspace**. Once saved, select **+ Add workspace**"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-private",
+      "text": "No review is mentioned for the Specific workspace option. It fits testing or an internal app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "This will allow any member of that workspace to authorize the app when given an authorization URL or the user authorization endpoint."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-effort-private",
+      "text": "In the Manage distribution tab select Specific workspace, then + Add workspace, then Add. Users authorize through the authorization URL or endpoint. The app must be available in the user's workspace.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "the application *must* be available in the user's workspace."
+       },
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "This will allow any member of that workspace to authorize the app when given an authorization URL or the user authorization endpoint."
+       },
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select **Specific workspace**. Once saved, select **+ Add workspace**"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-private",
+       "text": "No wait is stated in the sources for sharing with specific workspaces.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-private",
+       "text": "No one-off cost is stated in the sources.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "easy",
+     "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+     "facts": {
+      "reviewRequired": false,
+      "reviewKind": "listing",
+      "securityAssessment": "unknown",
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-public",
+       "v-review-public",
+       "v-effort-public",
+       "v-wait-public",
+       "v-cost-oneoff-public"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-public",
+      "text": "You enter this stage when you set distribution to Any workspace so users from any Asana workspace can authorize with the authorization URL. Publishing in the App Directory is optional and needs Any workspace plus the Submit for Review page.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "This will allow users from *any* Asana workspace to authorize the app if they are given the authorization URL."
+       },
+       {
+        "url": "https://developers.asana.com/docs/overview",
+        "title": "Build an app with Asana",
+        "retrievedAt": "2026-12-07",
+        "quote": "Set your distribution to “any workspace”, then follow the instructions on the Developer Console > Submit for Review page."
+       },
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "All apps submitted for publication to the app directory must be shared to **Any workspace**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-public",
+      "text": "Review applies only to the optional App Directory listing. No review is mentioned for unpublished Any workspace sharing. Whether users see an unreviewed-app warning is not stated in the sources.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "This will allow users from *any* Asana workspace to authorize the app if they are given the authorization URL."
+       },
+       {
+        "url": "https://developers.asana.com/docs/overview",
+        "title": "Build an app with Asana",
+        "retrievedAt": "2026-12-07",
+        "quote": "Set your distribution to “any workspace”, then follow the instructions on the Developer Console > Submit for Review page."
+       },
+       {
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "title": "Publish your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Submitting your app for review is not required to obtain a token."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-effort-public",
+      "text": "Set distribution to Any workspace. For a directory listing, follow the Developer Console > Submit for Review page. A published app cannot be edited directly: duplicate it, edit the copy and resubmit it for review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/overview",
+        "title": "Build an app with Asana",
+        "retrievedAt": "2026-12-07",
+        "quote": "Set your distribution to “any workspace”, then follow the instructions on the Developer Console > Submit for Review page."
+       },
+       {
+        "url": "https://developers.asana.com/docs/update-your-app",
+        "title": "Update your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "if your app is published, we do not permit you to edit the app. To update a published app, we recommend duplicating the app"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-public",
+       "text": "Asana aims to give an initial response to App Directory submissions within one week, and timing varies with complexity. Two forum reports describe waits of about 6 weeks and many months, blamed on a backlog. Updates to a published app typically get a reply in about one week.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.asana.com/docs/publish-your-app",
+         "title": "Publish your app",
+         "retrievedAt": "2026-12-07",
+         "quote": "We aim to provide an initial response on app submissions within one week. However, the review timeline may vary depending on the complexity of the app."
+        },
+        {
+         "url": "https://forum.asana.com/t/app-approval-taking-too-long/900643",
+         "title": "App Approval taking too long - Developers & API - Asana Forum",
+         "retrievedAt": "2026-12-07",
+         "quote": "I have submitted our app about 6 weeks ago. I have not heard anything back and the status is still showing as being reviewed."
+        },
+        {
+         "url": "https://forum.asana.com/t/our-app-submission-is-stuck-in-the-review-process/1039359",
+         "title": "Our app submission is stuck in the review process - Developers & API - Asana Forum",
+         "retrievedAt": "2026-12-07",
+         "quote": "it says we should receive a response within a week, but it's been many months, and we still haven't received one."
+        },
+        {
+         "url": "https://developers.asana.com/docs/update-your-app",
+         "title": "Update your app",
+         "retrievedAt": "2026-12-07",
+         "quote": "You'll typically hear from us within about one week, though timing may vary depending on the scope of the changes."
+        }
+       ],
+       "basis": "Asana's publish and update docs plus two forum reports",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-public",
+       "text": "No fee for the App Directory listing is stated in the sources.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Create a new app in the Asana developer console.",
+     "S1": "Create a new app in the Asana developer console.",
+     "S1a": "Create a new app in the Asana developer console.",
+     "S1b": "Create a new app in the Asana developer console.",
+     "S2": "Create a new app in the Asana developer console.",
+     "S3": "Create a new app in the Asana developer console.",
+     "S4": "Hand to your coding agent: Set app name, icon and description (guide as Markdown: /guides/asana.md).",
+     "S5": "Hand to your coding agent: Choose permission scopes (guide as Markdown: /guides/asana.md).",
+     "S6": "Test the connection with your own account.",
+     "S7": "Prepare the App Directory submission.",
+     "S8": "Submit the app for review and wait.",
+     "S9": "Answer reviewer questions.",
+     "S10": "Confirm approval and go live.",
+     "S11": "Optionally set distribution to Any workspace.",
+     "S12": "Update a published app by duplicating it."
+    },
+    "default": "Create a new app in the Asana developer console."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": true,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio lists Asana under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-composio",
+     "text": "You do not need your own Asana OAuth app to connect users through Composio, because Composio lists Asana under managed OAuth and can provide the app.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-direct",
+     "text": "You need your own registered app if you connect directly or use your own credentials. Registering gives a client ID and client secret.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.asana.com/docs/oauth",
+       "title": "OAuth",
+       "retrievedAt": "2026-12-07",
+       "quote": "You must first register your application with Asana to receive a **client ID** and **client secret**."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-mcp",
+     "text": "The Asana MCP server authorization server lists no client registration endpoint, so connecting through it needs a registered OAuth app.",
+     "tag": "T-probe",
+     "sources": [
+      {
+       "url": "https://app.asana.com/.well-known/oauth-authorization-server",
+       "title": "Probe of app.asana.com",
+       "retrievedAt": "2026-12-07",
+       "quote": "{\"issuer\":\"https://app.asana.com\",\"authorization_endpoint\":\"https://app.asana.com/-/oauth_authorize\",\"token_endpoint\":\"https://app.asana.com/-/oauth_token\",\"registration_endpoint\":null,\"code_challenge_methods_supported\":[\"S256\"]}"
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-need-own-redirect",
+     "text": "If you bring your own app with Composio, register the Composio callback URL as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://composio.dev/auth/asana",
+       "title": "How to connect Asana to Composio with your own OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "If Asana shows forbidden_scopes, check OAuth → Permission scopes in Asana and the scopes requested in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "users:read",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-users-read",
+      "text": "The users:read scope is needed to read extra user fields on related objects. Without it the API returns 403 Forbidden. Asana's sources give no sensitivity tier for it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "This request requires the `users:read` scope. Without it, you’ll receive a `403 Forbidden` error."
+       }
+      ],
+      "errorStrings": [
+       "403 Forbidden"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "attachments:read",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-attachments-read",
+      "text": "Scopes use the format resource:action, with read, write or delete actions that do not imply each other. Asana's sources give no sensitivity tiers for any scope. Requesting a scope that is not registered gives forbidden_scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "`<action>` is one of: `read`, `write`, or `delete` * Note: these do not imply inheritance (e.g., `write` does not grant `read` access)"
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "forbidden_scopes: Your app is not allowed to request user authorization for 'attachments:read' scopes."
+       }
+      ],
+      "errorStrings": [
+       "forbidden_scopes"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Use Composio managed app",
+     "tradeoff": "No registration needed, but you use Composio's app and not your own branding.",
+     "claims": [
+      {
+       "id": "v-opt-managed",
+       "text": "Composio can provide the OAuth app so you do not need to register one or supply a client ID and secret.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.composio.dev/toolkits/managed-auth",
+         "title": "Composio managed-auth directory",
+         "retrievedAt": "2026-12-07",
+         "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Request only needed scopes",
+     "tradeoff": "Fewer permissions, but each needed scope must be registered and requested, and later requests are not additive.",
+     "claims": [
+      {
+       "id": "v-opt-narrow",
+       "text": "You may request a subset of the registered scopes. Apps with registered scopes must send a scope parameter, and requested scopes must be registered under OAuth > Permission scopes.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.asana.com/docs/oauth",
+         "title": "OAuth",
+         "retrievedAt": "2026-12-07",
+         "quote": "If you request a scope that is not in your app's approved (i.e., registered) list, the user will see a `forbidden_scopes` error on the authorization page."
+        },
+        {
+         "url": "https://developers.asana.com/docs/oauth",
+         "title": "OAuth",
+         "retrievedAt": "2026-12-07",
+         "quote": "Apps with registered scopes *must* specify scopes at the authorization endpoint using the `scope` query parameter."
+        }
+       ],
+       "errorStrings": [
+        "forbidden_scopes"
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Keep sharing limited to specific workspaces",
+     "tradeoff": "Avoids any directory review, but only members of the added workspaces can authorize.",
+     "claims": [
+      {
+       "id": "v-opt-specific",
+       "text": "Specific workspace sharing lets any member of those workspaces authorize the app. Changing from Any workspace to Specific workspace blocks new authorizations from outside users.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.asana.com/docs/share-your-app",
+         "title": "Share your app",
+         "retrievedAt": "2026-12-07",
+         "quote": "This will allow any member of that workspace to authorize the app when given an authorization URL or the user authorization endpoint."
+        },
+        {
+         "url": "https://developers.asana.com/docs/share-your-app",
+         "title": "Share your app",
+         "retrievedAt": "2026-12-07",
+         "quote": "changing the sharing settings from **Any workspace** to **Specific workspace** will block any *new* authorizations from users outside the specified workspace"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-https-redirect",
+    "item": "Set up an https callback endpoint",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-https-claim",
+      "text": "Non-native apps must supply an https redirect URL.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "Native or command line applications should use the special redirect URL `urn:ietf:wg:oauth:2.0:oob`. For security reasons, non-native applications *must* supply a \"https\" URL"
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "we enforce the use of `https` redirect endpoints for application registrations."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-directory-submit",
+    "item": "Submit for App Directory review only if you want a listing",
+    "owner": "developer",
+    "leadTime": {
+     "id": "v-start-directory-lead",
+     "text": "Asana aims to respond within one week, but two forum reports describe waits of about 6 weeks and many months.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.asana.com/docs/publish-your-app",
+       "title": "Publish your app",
+       "retrievedAt": "2026-12-07",
+       "quote": "We aim to provide an initial response on app submissions within one week. However, the review timeline may vary depending on the complexity of the app."
+      },
+      {
+       "url": "https://forum.asana.com/t/app-approval-taking-too-long/900643",
+       "title": "App Approval taking too long - Developers & API - Asana Forum",
+       "retrievedAt": "2026-12-07",
+       "quote": "I have submitted our app about 6 weeks ago. I have not heard anything back and the status is still showing as being reviewed."
+      },
+      {
+       "url": "https://forum.asana.com/t/our-app-submission-is-stuck-in-the-review-process/1039359",
+       "title": "Our app submission is stuck in the review process - Developers & API - Asana Forum",
+       "retrievedAt": "2026-12-07",
+       "quote": "it says we should receive a response within a week, but it's been many months, and we still haven't received one."
+      }
+     ],
+     "basis": "Asana's publish docs and two forum reports",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "v-start-directory-optional",
+      "text": "Listing is optional and not required to obtain a token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "title": "Publish your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Submitting your app for review is not required to obtain a token."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-https-redirect",
+    "item": "Serve an https redirect URL",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-https-redirect",
+      "text": "Redirect URLs must use https for non-native apps. For local development the docs suggest stunnel or a self-signed TLS certificate.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "Native or command line applications should use the special redirect URL `urn:ietf:wg:oauth:2.0:oob`. For security reasons, non-native applications *must* supply a \"https\" URL"
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "we enforce the use of `https` redirect endpoints for application registrations."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-create-app",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Create a new app in the Asana developer console",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-create-app-console",
+      "text": "Registration starts in the developer console, where you select Create new app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "first visit the [developer console](https://app.asana.com/0/my-apps) and select **Create new app**"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-details",
+      "text": "Registering gives you a client ID and client secret. You supply an app name, a redirect URL and permission scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "You must first register your application with Asana to receive a **client ID** and **client secret**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-name",
+      "text": "The app name is shown to users on the consent prompt and in their list of authorized apps. You can change it later in the Basic information tab.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "**App name** - The name for your application. Users will see this name when your application requests permission to access their account"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-app-managed",
+      "text": "Composio lists Asana under managed OAuth, so you may not need your own app just to connect users through Composio. Own-app registration is needed for your own branding or for distribution control.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-07",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited Composio quote says nothing about own-app registration being needed for branding or distribution control; that second sentence is stated as fact without a source."
+      }
+     },
+     {
+      "id": "s-create-app-mcp",
+      "text": "The Asana MCP server at https://mcp.asana.com/v2/mcp uses OAuth and its authorization server lists no client registration endpoint, so connecting through it needs a registered OAuth app.",
+      "tag": "T-probe",
+      "sources": [
+       {
+        "url": "https://app.asana.com/.well-known/oauth-authorization-server",
+        "title": "Probe of app.asana.com",
+        "retrievedAt": "2026-12-07",
+        "quote": "{\"issuer\":\"https://app.asana.com\",\"authorization_endpoint\":\"https://app.asana.com/-/oauth_authorize\",\"token_endpoint\":\"https://app.asana.com/-/oauth_token\",\"registration_endpoint\":null,\"code_challenge_methods_supported\":[\"S256\"]}"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.asana.com/docs/oauth"
+   },
+   {
+    "id": "s-branding",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Set app name, icon and description",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-branding-optional",
+      "text": "You can also upload an icon and a description. All registration attributes can be changed later.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "you can also upload an icon, a description, and other basic information about your application. All of these attributes can also be changed later as well."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.asana.com/docs/oauth"
+   },
+   {
+    "id": "s-redirect",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Register the redirect URL",
+    "owner": "agent",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-redirect-https",
+      "text": "Non-native apps must supply an https redirect URL. Native or command line apps use the special URL urn:ietf:wg:oauth:2.0:oob.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "Native or command line applications should use the special redirect URL `urn:ietf:wg:oauth:2.0:oob`. For security reasons, non-native applications *must* supply a \"https\" URL"
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "we enforce the use of `https` redirect endpoints for application registrations."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-redirect-local",
+      "text": "For local development the docs suggest stunnel or a self-signed TLS certificate.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "we enforce the use of `https` redirect endpoints for application registrations."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.asana.com/docs/oauth"
+   },
+   {
+    "id": "s-composio-redirect",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Register the Composio redirect URI in the Asana console",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-composio-redirect-uri",
+      "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-redirect-legacy",
+      "text": "Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-redirect-field",
+      "text": "The Composio setup guide says to add the exact redirect URI under OAuth → Redirect URLs.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://composio.dev/auth/asana",
+        "title": "How to connect Asana to Composio with your own OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "If Asana shows forbidden_scopes, check OAuth → Permission scopes in Asana and the scopes requested in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote is about forbidden_scopes and Permission scopes, not about adding a redirect URI under OAuth → Redirect URLs."
+      }
+     },
+     {
+      "id": "s-composio-redirect-mismatch",
+      "text": "If client_id or redirect_uri do not match, the user sees only a plain-text error.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "If either the `client_id` or `redirect_uri` do not match, the user will simply see a plain-text error."
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "If either the client_id or redirect_uri do not match, the user will simply see a plain-text error."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.asana.com/docs/oauth"
+   },
+   {
+    "id": "s-secret",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Copy the client ID and handle the client secret",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-secret-tab",
+      "text": "After the app is created, the OAuth tab in the sidebar shows the client ID and client secret.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "Once you have created an app, the **OAuth** tab in the sidebar will include a **client ID** (needed to uniquely identify your app to the Asana API) as well as a **client secret**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-secret-reset",
+      "text": "To reset the client secret, select the app, open the OAuth tab, then select Reset next to the secret.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "Navigate to the **OAuth** tab in the sidebar 3. Select **Reset** next to your client secret"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.asana.com/docs/oauth"
+   },
+   {
+    "id": "s-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Choose permission scopes",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-scopes-where",
+      "text": "Scopes are set in the developer console under OAuth > Permission scopes.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you request a scope that is not in your app's approved (i.e., registered) list, the user will see a `forbidden_scopes` error on the authorization page."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote only describes the forbidden_scopes error and does not say where scopes are set in the developer console."
+      }
+     },
+     {
+      "id": "s-scopes-format",
+      "text": "Scopes use the format resource:action. The actions are read, write or delete, and they do not imply each other.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "`<action>` is one of: `read`, `write`, or `delete` * Note: these do not imply inheritance (e.g., `write` does not grant `read` access)"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-full",
+      "text": "Scopes not yet available for every endpoint can be skipped with the Full permissions toggle under OAuth > Permission Scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "you can toggle on **Full permissions** in the Developer Console under **OAuth > Permission Scopes**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-forbidden",
+      "text": "Requesting a scope that is not registered shows the user a forbidden_scopes error on the authorization page.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you request a scope that is not in your app's approved (i.e., registered) list, the user will see a `forbidden_scopes` error on the authorization page."
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "forbidden_scopes: Your app is not allowed to request user authorization for 'attachments:read' scopes."
+       }
+      ],
+      "errorStrings": [
+       "forbidden_scopes"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-param",
+      "text": "Apps with registered scopes must send a scope parameter. You may request a subset of the registered scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "Apps with registered scopes *must* specify scopes at the authorization endpoint using the `scope` query parameter."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-optfields",
+      "text": "Requesting extra fields on related objects with opt_fields needs the matching scope, or the API returns 403.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "This request requires the `users:read` scope. Without it, you’ll receive a `403 Forbidden` error."
+       }
+      ],
+      "errorStrings": [
+       "403 Forbidden"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.asana.com/docs/oauth"
+   },
+   {
+    "id": "s-test-own",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Test the connection with your own account",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-test-private",
+      "text": "By default an app is private to its creator.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/faq",
+        "title": "FAQ",
+        "retrievedAt": "2026-12-07",
+        "quote": "By default, apps are private to you."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-consent",
+      "text": "The user sees a screen to accept or reject the request, then is redirected to the redirect_uri with code and state. The app must check that state matches.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "The user then sees a screen giving them the opportunity to accept or reject the request for authorization."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-endpoints",
+      "text": "The authorize endpoint is GET https://app.asana.com/-/oauth_authorize and the token endpoint is POST https://app.asana.com/-/oauth_token. PKCE with S256 is supported.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "**The API endpoint for user authorization is**: `GET` `https://app.asana.com/-/oauth_authorize`"
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "**The API endpoint for token exchange is**: `POST` `https://app.asana.com/-/oauth_token`"
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "`code_challenge = BASE64URL-ENCODE(SHA256(ASCII(code_verifier)))`"
+       },
+       {
+        "url": "https://app.asana.com/.well-known/oauth-authorization-server",
+        "title": "Probe of app.asana.com",
+        "retrievedAt": "2026-12-07",
+        "quote": "{\"issuer\":\"https://app.asana.com\",\"authorization_endpoint\":\"https://app.asana.com/-/oauth_authorize\",\"token_endpoint\":\"https://app.asana.com/-/oauth_token\",\"revocation_endpoint\":\"https://app.asana.com/-/oauth_revoke\",\"response_types_supported\":[\"code\"],\"grant_types_supported\":[\"a"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-tokens",
+      "text": "Access tokens typically last one hour. A refresh token is returned and is exchanged with grant_type=refresh_token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "The number of seconds that the token is valid, typically `3600` (one hour)"
+       }
+      ],
+      "basis": "Asana OAuth docs, expires_in typically 3600 seconds",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-user",
+      "text": "The token response includes the signed-in user's id, gid, name and email.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "An object encoding a few key fields about the logged-in user. Currently, this is the user's `id`, `gid`, `name`, and `email`"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-waiting",
+      "text": "One developer reported the auth window stuck on 'Waiting for authorization. If nothing is happening, try again.' They fixed it by making the redirect URL at authorize time match the one sent to the token endpoint. They were unsure which of several changes fixed it.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.asana.com/t/asana-oauth-flow-shows-waiting-for-authorization-if-nothing-is-happening-try-again/1068595",
+        "title": "Asana OAuth flow shows \"Waiting for authorization. If nothing is happening, try again.\"",
+        "retrievedAt": "2026-12-07",
+        "quote": "the redirect url that started the flow should match the one passed in the call to the token api"
+       },
+       {
+        "url": "https://community.asana.com/t/asana-oauth-flow-shows-waiting-for-authorization-if-nothing-is-happening-try-again/1068595",
+        "title": "Asana OAuth flow shows \"Waiting for authorization. If nothing is happening, try again.\"",
+        "retrievedAt": "2026-12-07",
+        "quote": "error in my backend should not return the 'deny' html, as this caused some confusion on my side"
+       }
+      ],
+      "errorStrings": [
+       "Waiting for authorization. If nothing is happening, try again."
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.asana.com/docs/oauth"
+   },
+   {
+    "id": "s-private-share",
+    "stage": "private",
+    "journeyState": "S6",
+    "title": "Share the app with specific workspaces",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-private-dist",
+      "text": "Distribution is set in the app's Manage distribution tab. Select Specific workspace, then + Add workspace, then Add.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select **Specific workspace**. Once saved, select **+ Add workspace**"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-private-members",
+      "text": "Any member of those workspaces can authorize the app. This fits testing or an internal app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "This will allow any member of that workspace to authorize the app when given an authorization URL or the user authorization endpoint."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-private-avail",
+      "text": "For a user to authorize the app, it must be available in the user's workspace.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "the application *must* be available in the user's workspace."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-private-peruser",
+      "text": "A token gives access only to the account that authorized it. Other users connect through the same client and each gets their own token.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.asana.com/t/oauth-client-not-publicly-accessible/148127",
+        "title": "OAuth Client not publicly accessible?",
+        "retrievedAt": "2026-12-07",
+        "quote": "when you authenticate to Asana via OAuth, you're authenticating to one particular Asana account."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-private-disabled",
+      "text": "A 401 Not Authorized also occurs when the app calls a workspace that has disabled that app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers-legacy.asana.com/docs/unauthorized",
+        "title": "TypeaheadList",
+        "retrievedAt": "2026-12-07",
+        "quote": "This error also occurs if an app makes a request to a workspace that has disabled that particular app."
+       }
+      ],
+      "errorStrings": [
+       "401 Not Authorized"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.asana.com/docs/share-your-app"
+   },
+   {
+    "id": "s-public-any",
+    "stage": "public",
+    "journeyState": "S11",
+    "title": "Optionally set distribution to Any workspace",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-public-any-unpub",
+      "text": "Any workspace lets users from any Asana workspace authorize the app if they have the authorization URL. No review is mentioned for this unpublished option.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "This will allow users from *any* Asana workspace to authorize the app if they are given the authorization URL."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-public-noreview",
+      "text": "Review is not needed to get a token. You only submit if you want the app available beyond your own workspace, such as in the App Directory.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "title": "Publish your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Submitting your app for review is not required to obtain a token."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.asana.com/docs/share-your-app"
+   },
+   {
+    "id": "s-prepare",
+    "stage": "public",
+    "journeyState": "S7",
+    "title": "Prepare the App Directory submission",
+    "owner": "developer",
+    "checklist": [
+     {
+      "item": "Distribution set to Any workspace",
+      "claim": {
+       "id": "s-prepare-chk-any",
+       "text": "All apps submitted for publication to the app directory must be shared to Any workspace.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.asana.com/docs/share-your-app",
+         "title": "Share your app",
+         "retrievedAt": "2026-12-07",
+         "quote": "All apps submitted for publication to the app directory must be shared to **Any workspace**."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Follow the Submit for Review page in the Developer Console",
+      "claim": {
+       "id": "s-prepare-chk-page",
+       "text": "Publishing requires following the instructions on the Developer Console > Submit for Review page. The notes do not list the required items such as privacy policy, demo video or security assessment.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.asana.com/docs/overview",
+         "title": "Build an app with Asana",
+         "retrievedAt": "2026-12-07",
+         "quote": "Set your distribution to “any workspace”, then follow the instructions on the Developer Console > Submit for Review page."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-prepare-optional",
+      "text": "Publishing in the App Directory is optional.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/overview",
+        "title": "Build an app with Asana",
+        "retrievedAt": "2026-12-07",
+        "quote": "Set your distribution to “any workspace”, then follow the instructions on the Developer Console > Submit for Review page."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.asana.com/docs/overview"
+   },
+   {
+    "id": "s-submit",
+    "stage": "public",
+    "journeyState": "S8",
+    "title": "Submit the app for review and wait",
+    "owner": "provider",
+    "estTime": {
+     "id": "s-submit-time",
+     "text": "Asana aims to give an initial response within one week, and the timeline varies with app complexity. Two forum reports describe waits of about 6 weeks and of many months with a reported backlog.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.asana.com/docs/publish-your-app",
+       "title": "Publish your app",
+       "retrievedAt": "2026-12-07",
+       "quote": "We aim to provide an initial response on app submissions within one week. However, the review timeline may vary depending on the complexity of the app."
+      },
+      {
+       "url": "https://forum.asana.com/t/app-approval-taking-too-long/900643",
+       "title": "App Approval taking too long - Developers & API - Asana Forum",
+       "retrievedAt": "2026-12-07",
+       "quote": "I have submitted our app about 6 weeks ago. I have not heard anything back and the status is still showing as being reviewed."
+      },
+      {
+       "url": "https://forum.asana.com/t/our-app-submission-is-stuck-in-the-review-process/1039359",
+       "title": "Our app submission is stuck in the review process - Developers & API - Asana Forum",
+       "retrievedAt": "2026-12-07",
+       "quote": "it says we should receive a response within a week, but it's been many months, and we still haven't received one."
+      }
+     ],
+     "basis": "Asana's publish docs plus two forum reports",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "s-submit-official",
+      "text": "Asana's docs say it aims to give an initial response to submissions within one week, and that the timeline varies with app complexity.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "title": "Publish your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "We aim to provide an initial response on app submissions within one week. However, the review timeline may vary depending on the complexity of the app."
+       }
+      ],
+      "basis": "Asana's publish your app page",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-submit-reported",
+      "text": "A developer reported a submission showing 'being reviewed' for about 6 weeks, and another reported waiting many months with no response. Replies mentioned a backlog.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://forum.asana.com/t/app-approval-taking-too-long/900643",
+        "title": "App Approval taking too long - Developers & API - Asana Forum",
+        "retrievedAt": "2026-12-07",
+        "quote": "I have submitted our app about 6 weeks ago. I have not heard anything back and the status is still showing as being reviewed."
+       },
+       {
+        "url": "https://forum.asana.com/t/our-app-submission-is-stuck-in-the-review-process/1039359",
+        "title": "Our app submission is stuck in the review process - Developers & API - Asana Forum",
+        "retrievedAt": "2026-12-07",
+        "quote": "it says we should receive a response within a week, but it's been many months, and we still haven't received one."
+       }
+      ],
+      "basis": "two forum reports, undated or roughly 2023 to 2025",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.asana.com/docs/publish-your-app"
+   },
+   {
+    "id": "s-questions",
+    "stage": "public",
+    "journeyState": "S9",
+    "title": "Answer reviewer questions",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-questions-unknown",
+      "text": "The notes do not say what reviewers ask or how questions are delivered. This is unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ]
+   },
+   {
+    "id": "s-approved",
+    "stage": "public",
+    "journeyState": "S10",
+    "title": "Confirm approval and go live",
+    "owner": "provider",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-approved-unknown",
+      "text": "The notes do not describe how approval is communicated or what changes at approval. This is unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ]
+   },
+   {
+    "id": "s-update",
+    "stage": "after_approval",
+    "journeyState": "S12",
+    "title": "Update a published app by duplicating it",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-update-dup",
+      "text": "A published app cannot be edited directly. You duplicate it, edit the copy, and resubmit it for review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/update-your-app",
+        "title": "Update your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "if your app is published, we do not permit you to edit the app. To update a published app, we recommend duplicating the app"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-update-time",
+      "text": "For updates, Asana says you will typically hear back in about one week, and timing varies with the scope of the changes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/update-your-app",
+        "title": "Update your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "You'll typically hear from us within about one week, though timing may vary depending on the scope of the changes."
+       }
+      ],
+      "basis": "Asana's update your app page",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developers.asana.com/docs/update-your-app"
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Resubmit a duplicated copy for review when updating a published app",
+    "recurrence": "Each time the app changes",
+    "claims": [
+     {
+      "id": "s-aa-update",
+      "text": "A published app cannot be edited directly. You duplicate it, edit the copy, and resubmit it for review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/update-your-app",
+        "title": "Update your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "if your app is published, we do not permit you to edit the app. To update a published app, we recommend duplicating the app"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Rotate the client secret when needed",
+    "recurrence": "As needed",
+    "claims": [
+     {
+      "id": "s-aa-secret",
+      "text": "You can reset the client secret from the OAuth tab by selecting Reset next to it. The notes state no required rotation schedule.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "Navigate to the **OAuth** tab in the sidebar 3. Select **Reset** next to your client secret"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Refresh access tokens",
+    "recurrence": "Every access token lifetime",
+    "claims": [
+     {
+      "id": "s-aa-refresh",
+      "text": "Access tokens typically last one hour, so use the refresh token to get a new one.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "The number of seconds that the token is valid, typically `3600` (one hour)"
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "The bearer token has expired. If you have a refresh token, please use it to request a new bearer token, otherwise allow the user to re-authenticate."
+       }
+      ],
+      "basis": "Asana OAuth docs, typically 3600 seconds",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Watch for distribution changes that block new users",
+    "claims": [
+     {
+      "id": "s-aa-dist",
+      "text": "For unpublished apps, changing distribution from Any workspace to Specific workspace blocks new authorizations from users outside the specified workspace.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "changing the sharing settings from **Any workspace** to **Specific workspace** will block any *new* authorizations from users outside the specified workspace"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "s-users-testing",
+       "text": "The user sees a screen to accept or reject the request, and the app name appears on it.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.asana.com/docs/oauth",
+         "title": "OAuth",
+         "retrievedAt": "2026-12-07",
+         "quote": "The user then sees a screen giving them the opportunity to accept or reject the request for authorization."
+        },
+        {
+         "url": "https://developers.asana.com/docs/oauth",
+         "title": "OAuth",
+         "retrievedAt": "2026-12-07",
+         "quote": "**App name** - The name for your application. Users will see this name when your application requests permission to access their account"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-users-testing-err",
+       "text": "If a scope is not registered, the user sees a forbidden_scopes error on the authorization page.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.asana.com/docs/oauth",
+         "title": "OAuth",
+         "retrievedAt": "2026-12-07",
+         "quote": "forbidden_scopes: Your app is not allowed to request user authorization for 'attachments:read' scopes."
+        }
+       ],
+       "errorStrings": [
+        "forbidden_scopes"
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "s-users-private",
+       "text": "Members of the shared workspaces can authorize the app when given an authorization URL.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.asana.com/docs/share-your-app",
+         "title": "Share your app",
+         "retrievedAt": "2026-12-07",
+         "quote": "This will allow any member of that workspace to authorize the app when given an authorization URL or the user authorization endpoint."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-users-private-blocked",
+       "text": "If the app is not available in the user's workspace, the user cannot authorize it.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.asana.com/docs/oauth",
+         "title": "OAuth",
+         "retrievedAt": "2026-12-07",
+         "quote": "the application *must* be available in the user's workspace."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "s-users-public",
+       "text": "Users from any Asana workspace can authorize the app if they have the authorization URL and distribution is Any workspace.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers.asana.com/docs/share-your-app",
+         "title": "Share your app",
+         "retrievedAt": "2026-12-07",
+         "quote": "This will allow users from *any* Asana workspace to authorize the app if they are given the authorization URL."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-users-public-warn",
+       "text": "The notes do not say whether unreviewed or reviewed apps show a warning. This is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "after_approval",
+     "claims": [
+      {
+       "id": "s-users-after",
+       "text": "A workspace that disabled the app can cause a 401 Not Authorized on requests.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developers-legacy.asana.com/docs/unauthorized",
+         "title": "TypeaheadList",
+         "retrievedAt": "2026-12-07",
+         "quote": "This error also occurs if an app makes a request to a workspace that has disabled that particular app."
+        }
+       ],
+       "errorStrings": [
+        "401 Not Authorized"
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "When you connect Asana, you will see a screen from Asana asking you to accept or reject the request. The app name appears there and later in your list of authorized apps. Your Asana workspace must have the app available. If you see an error, tell the developer."
+  },
+  "blockers": [
+   {
+    "title": "Scope not registered on the app",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-forbidden-scopes-cause",
+     "text": "If the authorize request asks for a scope that is not in the app's registered scope list, the user sees a forbidden_scopes error on the authorization page.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.asana.com/docs/oauth",
+       "title": "OAuth",
+       "retrievedAt": "2026-12-07",
+       "quote": "If you request a scope that is not in your app's approved (i.e., registered) list, the user will see a `forbidden_scopes` error on the authorization page."
+      },
+      {
+       "url": "https://developers.asana.com/docs/oauth",
+       "title": "OAuth",
+       "retrievedAt": "2026-12-07",
+       "quote": "forbidden_scopes: Your app is not allowed to request user authorization for 'attachments:read' scopes."
+      }
+     ],
+     "errorStrings": [
+      "forbidden_scopes"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-forbidden-scopes-fix",
+      "text": "Open the developer console, go to OAuth > Permission scopes, and register every scope you request. Alternatively, the Full permissions toggle in the same place can be used for endpoints without scopes yet. Asking only for registered scopes avoids the error.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "If you request a scope that is not in your app's approved (i.e., registered) list, the user will see a `forbidden_scopes` error on the authorization page."
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "you can toggle on **Full permissions** in the Developer Console under **OAuth > Permission Scopes**."
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "Apps with registered scopes *must* specify scopes at the authorization endpoint using the `scope` query parameter."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-forbidden-scopes-composio",
+      "text": "On Composio, also compare the scopes requested in Composio with those in OAuth > Permission scopes in Asana.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://composio.dev/auth/asana",
+        "title": "How to connect Asana to Composio with your own OAuth app",
+        "retrievedAt": "2026-12-07",
+        "quote": "If Asana shows forbidden_scopes, check OAuth → Permission scopes in Asana and the scopes requested in Composio."
+       }
+      ],
+      "errorStrings": [
+       "forbidden_scopes"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Client ID or redirect URI mismatch",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-mismatch-cause",
+     "text": "If client_id or redirect_uri do not match the registered app, the user sees only a plain-text error instead of a redirect. Other errors are sent to the redirect_uri.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.asana.com/docs/oauth",
+       "title": "OAuth",
+       "retrievedAt": "2026-12-07",
+       "quote": "If either the `client_id` or `redirect_uri` do not match, the user will simply see a plain-text error."
+      },
+      {
+       "url": "https://developers.asana.com/docs/oauth",
+       "title": "OAuth",
+       "retrievedAt": "2026-12-07",
+       "quote": "If either the client_id or redirect_uri do not match, the user will simply see a plain-text error."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-mismatch-fix",
+      "text": "Check that the client_id and redirect_uri in the authorize request match the values on the app. Redirect URLs must be https, except native or CLI apps, which use urn:ietf:wg:oauth:2.0:oob.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "Native or command line applications should use the special redirect URL `urn:ietf:wg:oauth:2.0:oob`. For security reasons, non-native applications *must* supply a \"https\" URL"
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "we enforce the use of `https` redirect endpoints for application registrations."
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "If either the `client_id` or `redirect_uri` do not match, the user will simply see a plain-text error."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-mismatch-token",
+      "text": "One developer reported a 'Waiting for authorization. If nothing is happening, try again.' message in the App Components auth window. They got it working after making the redirect URL sent to the token endpoint match the one used at authorize time. They were unsure which of several changes fixed it. They also advised that a backend error should not return the 'deny' HTML.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.asana.com/t/asana-oauth-flow-shows-waiting-for-authorization-if-nothing-is-happening-try-again/1068595",
+        "title": "Asana OAuth flow shows \"Waiting for authorization. If nothing is happening, try again.\"",
+        "retrievedAt": "2026-12-07",
+        "quote": "the redirect url that started the flow should match the one passed in the call to the token api"
+       },
+       {
+        "url": "https://community.asana.com/t/asana-oauth-flow-shows-waiting-for-authorization-if-nothing-is-happening-try-again/1068595",
+        "title": "Asana OAuth flow shows \"Waiting for authorization. If nothing is happening, try again.\"",
+        "retrievedAt": "2026-12-07",
+        "quote": "error in my backend should not return the 'deny' html, as this caused some confusion on my side"
+       }
+      ],
+      "errorStrings": [
+       "Waiting for authorization. If nothing is happening, try again."
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "App not available in the user's workspace",
+    "journeyState": "S6",
+    "cause": {
+     "id": "b-private-cause",
+     "text": "A user can authorize only if the app is available in their workspace through its distribution settings. By default apps are private to their creator.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.asana.com/docs/oauth",
+       "title": "OAuth",
+       "retrievedAt": "2026-12-07",
+       "quote": "the application *must* be available in the user's workspace."
+      },
+      {
+       "url": "https://developers.asana.com/docs/faq",
+       "title": "FAQ",
+       "retrievedAt": "2026-12-07",
+       "quote": "By default, apps are private to you."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-private-fix",
+      "text": "In the app's Manage distribution tab, choose Specific workspace, select + Add workspace, then Add, to let members of workspaces you belong to authorize. Choose Any workspace to let users from any Asana workspace authorize with the authorization URL.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "This will allow any member of that workspace to authorize the app when given an authorization URL or the user authorization endpoint."
+       },
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select **Specific workspace**. Once saved, select **+ Add workspace**"
+       },
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "This will allow users from *any* Asana workspace to authorize the app if they are given the authorization URL."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-private-nopub",
+      "text": "Asana's docs say submitting for review is not required to obtain a token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "title": "Publish your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Submitting your app for review is not required to obtain a token."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Only one account can use the app",
+    "journeyState": "S7",
+    "cause": {
+     "id": "b-oneuser-cause",
+     "text": "A 2022 forum report said an OAuth app worked for one user and others got 'unauthorized'. Helpers said a token gives access only to the account that authorized it. This is old but described as by design. Also, a 401 Not Authorized can occur when a workspace has disabled the app (legacy docs).",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://community.asana.com/t/oauth-client-not-publicly-accessible/148127",
+       "title": "OAuth Client not publicly accessible?",
+       "retrievedAt": "2026-12-07",
+       "quote": "when you authenticate to Asana via OAuth, you're authenticating to one particular Asana account."
+      },
+      {
+       "url": "https://developers-legacy.asana.com/docs/unauthorized",
+       "title": "TypeaheadList",
+       "retrievedAt": "2026-12-07",
+       "quote": "This error also occurs if an app makes a request to a workspace that has disabled that particular app."
+      }
+     ],
+     "errorStrings": [
+      "unauthorized"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-oneuser-fix",
+      "text": "Each user connects through the same client and gets their own token. Check the distribution setting so the app is available in each user's workspace.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://community.asana.com/t/oauth-client-not-publicly-accessible/148127",
+        "title": "OAuth Client not publicly accessible?",
+        "retrievedAt": "2026-12-07",
+        "quote": "when you authenticate to Asana via OAuth, you're authenticating to one particular Asana account."
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "the application *must* be available in the user's workspace."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "App Directory review is slow",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-review-slow",
+     "text": "Asana aims for an initial response to App Directory submissions within one week. Two forum reports describe much longer waits: one about 6 weeks and one of many months, both attributed to a backlog by other users or Asana.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.asana.com/docs/publish-your-app",
+       "title": "Publish your app",
+       "retrievedAt": "2026-12-07",
+       "quote": "We aim to provide an initial response on app submissions within one week. However, the review timeline may vary depending on the complexity of the app."
+      },
+      {
+       "url": "https://forum.asana.com/t/app-approval-taking-too-long/900643",
+       "title": "App Approval taking too long - Developers & API - Asana Forum",
+       "retrievedAt": "2026-12-07",
+       "quote": "I have submitted our app about 6 weeks ago. I have not heard anything back and the status is still showing as being reviewed."
+      },
+      {
+       "url": "https://forum.asana.com/t/our-app-submission-is-stuck-in-the-review-process/1039359",
+       "title": "Our app submission is stuck in the review process - Developers & API - Asana Forum",
+       "retrievedAt": "2026-12-07",
+       "quote": "it says we should receive a response within a week, but it's been many months, and we still haven't received one."
+      }
+     ],
+     "basis": "Asana publish page (one week aim) and two forum reports (about 6 weeks; many months)",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-review-optional",
+      "text": "Publishing in the App Directory is optional. It requires Any workspace distribution and the Submit for Review page in the developer console. An unpublished app set to Any workspace can be used with the authorization URL.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/overview",
+        "title": "Build an app with Asana",
+        "retrievedAt": "2026-12-07",
+        "quote": "Set your distribution to “any workspace”, then follow the instructions on the Developer Console > Submit for Review page."
+       },
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "All apps submitted for publication to the app directory must be shared to **Any workspace**."
+       },
+       {
+        "url": "https://developers.asana.com/docs/share-your-app",
+        "title": "Share your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "This will allow users from *any* Asana workspace to authorize the app if they are given the authorization URL."
+       },
+       {
+        "url": "https://developers.asana.com/docs/publish-your-app",
+        "title": "Publish your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "Submitting your app for review is not required to obtain a token."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Published app cannot be edited",
+    "journeyState": "S12",
+    "cause": {
+     "id": "b-published-edit",
+     "text": "Once an app is published, Asana does not let you edit it directly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.asana.com/docs/update-your-app",
+       "title": "Update your app",
+       "retrievedAt": "2026-12-07",
+       "quote": "if your app is published, we do not permit you to edit the app. To update a published app, we recommend duplicating the app"
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-published-dup",
+      "text": "Duplicate the app, edit the copy and resubmit it for review. Asana says you will typically hear back in about one week, depending on the scope of changes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/update-your-app",
+        "title": "Update your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "if your app is published, we do not permit you to edit the app. To update a published app, we recommend duplicating the app"
+       },
+       {
+        "url": "https://developers.asana.com/docs/update-your-app",
+        "title": "Update your app",
+        "retrievedAt": "2026-12-07",
+        "quote": "You'll typically hear from us within about one week, though timing may vary depending on the scope of the changes."
+       }
+      ],
+      "basis": "Asana update-your-app page",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Access token expired",
+    "journeyState": "S10",
+    "cause": {
+     "id": "b-expired-cause",
+     "text": "Access tokens typically last 3600 seconds (one hour). After that the API returns a message that the bearer token has expired.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.asana.com/docs/oauth",
+       "title": "OAuth",
+       "retrievedAt": "2026-12-07",
+       "quote": "The number of seconds that the token is valid, typically `3600` (one hour)"
+      },
+      {
+       "url": "https://developers.asana.com/docs/oauth",
+       "title": "OAuth",
+       "retrievedAt": "2026-12-07",
+       "quote": "The bearer token has expired. If you have a refresh token, please use it to request a new bearer token, otherwise allow the user to re-authenticate."
+      }
+     ],
+     "basis": "Asana OAuth docs (typically 3600 seconds)",
+     "errorStrings": [
+      "The bearer token has expired."
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-expired-fix",
+      "text": "Use the refresh token with grant_type=refresh_token at the token endpoint. If there is no refresh token, ask the user to re-authenticate.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "The number of seconds that the token is valid, typically `3600` (one hour)"
+       },
+       {
+        "url": "https://developers.asana.com/docs/oauth",
+        "title": "OAuth",
+        "retrievedAt": "2026-12-07",
+        "quote": "The bearer token has expired. If you have a refresh token, please use it to request a new bearer token, otherwise allow the user to re-authenticate."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-workspace",
+     "text": "The app must be available in the user's workspace through its distribution settings before the user can authorize it. The notes do not describe a separate tenant-wide admin consent step.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.asana.com/docs/oauth",
+       "title": "OAuth",
+       "retrievedAt": "2026-12-07",
+       "quote": "the application *must* be available in the user's workspace."
+      },
+      {
+       "url": "https://developers.asana.com/docs/share-your-app",
+       "title": "Share your app",
+       "retrievedAt": "2026-12-07",
+       "quote": "This will allow any member of that workspace to authorize the app when given an authorization URL or the user authorization endpoint."
+      },
+      {
+       "url": "https://developers.asana.com/docs/share-your-app",
+       "title": "Share your app",
+       "retrievedAt": "2026-12-07",
+       "quote": "This will allow users from *any* Asana workspace to authorize the app if they are given the authorization URL."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-admin-disable",
+     "text": "A workspace can disable an app, which gives a 401 Not Authorized on requests to that workspace (legacy docs).",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers-legacy.asana.com/docs/unauthorized",
+       "title": "TypeaheadList",
+       "retrievedAt": "2026-12-07",
+       "quote": "This error also occurs if an app makes a request to a workspace that has disabled that particular app."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "note": "Our app connects to Asana through OAuth. Each user sees a consent screen and can accept or reject. Please make sure the app has not been disabled for your workspace. If the app is set to Specific workspace, the app owner must have added your workspace in the developer console."
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "Composio lists Asana under managed OAuth, so you do not need to register your own app or supply a client ID and secret. The snapshot is 2026-12-05.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "No cited quote or note gives a snapshot date of 2026-12-05."
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "If you use your own app, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. They must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add, so do not rely on a default that differs.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-asana-console",
+     "text": "In Asana, the redirect goes under OAuth → Redirect URLs, per the Composio guide. The client ID and secret are under the OAuth tab of the app.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://composio.dev/auth/asana",
+       "title": "How to connect Asana to Composio with your own OAuth app",
+       "retrievedAt": "2026-12-07",
+       "quote": "If Asana shows forbidden_scopes, check OAuth → Permission scopes in Asana and the scopes requested in Composio."
+      },
+      {
+       "url": "https://developers.asana.com/docs/oauth",
+       "title": "OAuth",
+       "retrievedAt": "2026-12-07",
+       "quote": "Once you have created an app, the **OAuth** tab in the sidebar will include a **client ID** (needed to uniquely identify your app to the Asana API) as well as a **client secret**."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [
+    {
+     "topic": "App review wait: Asana's one-week aim versus forum reports of weeks to months",
+     "claims": [
+      "b-review-slow"
+     ]
+    }
+   ],
+   "corrections": [],
+   "unknowns": [
+    {
+     "topic": "Whether Asana charges for API access or which plan is needed",
+     "howToFindOut": "Check Asana's pricing and API pages, or ask Asana support. The only rate-limit claim found is an unofficial GitHub issue."
+    },
+    {
+     "topic": "Current real-world App Directory review time",
+     "howToFindOut": "Submit and watch the status. Ask on the Asana developer forum or contact Asana developer support."
+    },
+    {
+     "topic": "Whether Any workspace distribution without publishing has limits for outside users",
+     "howToFindOut": "Test with an account in a different workspace using the authorization URL."
+    },
+    {
+     "topic": "What review criteria Asana applies to App Directory submissions",
+     "howToFindOut": "Read the Publish your app page in Asana's developer docs or ask Asana developer support."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "errors",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "tokens",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "prerequisites",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "cost",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "timeline": {
+  "schemaVersion": "lab-2",
+  "slug": "asana",
+  "product": "Asana",
+  "provider": "Asana",
+  "lastReviewed": "2026-12-07",
+  "headline": "Let your users connect their Asana to your app",
+  "tagline": "A registered Asana OAuth app that your users can authorize, with their own tokens, to use Asana in your agent.",
+  "intro": "This guide was researched from Asana's docs and developer reports and checked claim by claim, but not tested by hand. Answer the questions and it keeps only the steps you need.",
+  "prerequisites": [
+   {
+    "id": "account",
+    "need": "A Asana account that can register apps",
+    "why": "You register the OAuth app with it.",
+    "stepId": "s-create-app"
+   }
+  ],
+  "testedHandsOn": false,
+  "problemsSorted": true,
+  "questions": [
+   {
+    "id": "audience",
+    "label": "Who will connect?",
+    "kind": "single",
+    "options": [
+     {
+      "value": "testing",
+      "label": "Just me and a few testers"
+     },
+     {
+      "value": "private",
+      "label": "People in my own organisation"
+     },
+     {
+      "value": "public",
+      "label": "Anyone (a public launch)"
+     }
+    ],
+    "default": [
+     "public"
+    ]
+   },
+   {
+    "id": "scopes",
+    "label": "What does your agent need to do with Asana?",
+    "hint": "Each choice is an OAuth scope your app asks for. Pick the fewest you need: broader scopes can mean a stricter review.",
+    "link": {
+     "label": "All Asana scopes",
+     "url": "https://developers.asana.com/docs/oauth"
+    },
+    "kind": "multi",
+    "options": [
+     {
+      "value": "users:read",
+      "label": "Read extra user fields",
+      "detail": "users:read",
+      "claimId": "v-scope-users-read"
+     },
+     {
+      "value": "attachments:read",
+      "label": "Read attachments",
+      "detail": "attachments:read",
+      "claimId": "v-scope-attachments-read"
+     }
+    ],
+    "default": [
+     "users:read"
+    ]
+   }
+  ],
+  "scopeQuestion": "scopes",
+  "invalid": [],
+  "launch": {
+   "noneWhen": {
+    "audience": [
+     "testing"
+    ]
+   },
+   "none": {
+    "value": "Nothing to launch",
+    "note": "you and your testers can connect once the app works"
+   },
+   "as": {
+    "question": "audience",
+    "labels": {
+     "testing": "to your testers",
+     "private": "to your organisation",
+     "public": "publicly"
+    }
+   }
+  },
+  "fields": [
+   {
+    "id": "appName",
+    "label": "App name",
+    "default": "Acme Agent",
+    "wide": false
+   },
+   {
+    "id": "redirectUri",
+    "label": "Redirect URI",
+    "default": "http://localhost:8787/oauth/callback",
+    "wide": true
+   }
+  ],
+  "oauth": {
+   "authorize": "https://app.asana.com/-/oauth_authorize",
+   "token": "https://app.asana.com/-/oauth_token",
+   "envPrefix": "ASANA",
+   "filename": "asana-oauth",
+   "scopePrefix": "",
+   "scopeSeparator": " ",
+   "scopeParam": true,
+   "scopeNote": "",
+   "pkce": true,
+   "clientAuth": "body",
+   "tokenFormat": "form",
+   "tokenAcceptJson": true,
+   "grantedScope": false,
+   "refresh": true,
+   "expiresIn": false,
+   "accessTokenLife": "the time the token response states",
+   "redirectLabel": "the redirect URI registered with your app",
+   "errorsWith200": false,
+   "authParams": [],
+   "tokenParams": {},
+   "callbackHmac": false,
+   "callbackShop": false
+  },
+  "drafts": [
+   {
+    "key": "admin-note",
+    "title": "Note for your customer's admin",
+    "use": "Send it to the admin who has to approve or allow the app.",
+    "lang": "text",
+    "body": "Our app connects to Asana through OAuth. Each user sees a consent screen and can accept or reject. Please make sure the app has not been disabled for your workspace. If the app is set to Specific workspace, the app owner must have added your workspace in the developer console."
+   }
+  ],
+  "phases": [
+   {
+    "id": "start-now",
+    "kind": "parallel",
+    "title": "Start these now",
+    "summary": "They take calendar time, so start them alongside the setup.",
+    "steps": [
+     {
+      "id": "v-start-https-redirect",
+      "title": "Set up an https callback endpoint",
+      "why": "Asana only accepts https redirect URLs for non-native apps.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "HTTPS callback",
+      "actions": [
+       {
+        "do": "Set up an https callback endpoint for your app."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-https-claim",
+        "text": "Non-native apps must supply an https redirect URL.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "Native or command line applications should use the special redirect URL `urn:ietf:wg:oauth:2.0:oob`. For security reasons, non-native applications *must* supply a \"https\" URL"
+         },
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "we enforce the use of `https` redirect endpoints for application registrations."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "v-start-directory-submit",
+      "title": "Submit for App Directory review only if you want a listing",
+      "why": "Directory review is only needed if you want a listing. It is not needed to get a token.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Optional directory review",
+      "actions": [
+       {
+        "do": "Submit for App Directory review only if you want a listing."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-directory-optional",
+        "text": "Listing is optional and not required to obtain a token.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/publish-your-app",
+          "title": "Publish your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Submitting your app for review is not required to obtain a token."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "v-start-directory-lead",
+        "text": "Asana aims to respond within one week, but two forum reports describe waits of about 6 weeks and many months.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/publish-your-app",
+          "title": "Publish your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "We aim to provide an initial response on app submissions within one week. However, the review timeline may vary depending on the complexity of the app."
+         },
+         {
+          "url": "https://forum.asana.com/t/app-approval-taking-too-long/900643",
+          "title": "App Approval taking too long - Developers & API - Asana Forum",
+          "retrievedAt": "2026-12-07",
+          "quote": "I have submitted our app about 6 weeks ago. I have not heard anything back and the status is still showing as being reviewed."
+         },
+         {
+          "url": "https://forum.asana.com/t/our-app-submission-is-stuck-in-the-review-process/1039359",
+          "title": "Our app submission is stuck in the review process - Developers & API - Asana Forum",
+          "retrievedAt": "2026-12-07",
+          "quote": "it says we should receive a response within a week, but it's been many months, and we still haven't received one."
+         }
+        ],
+        "basis": "Asana's publish docs and two forum reports",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "prereq-v-prereq-https-redirect",
+      "title": "Serve an https redirect URL",
+      "why": "The redirect URL must use https for non-native apps.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Serve https redirect",
+      "actions": [
+       {
+        "do": "Serve an https redirect URL. For local development, use stunnel or a self-signed TLS certificate."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-prereq-https-redirect",
+        "text": "Redirect URLs must use https for non-native apps. For local development the docs suggest stunnel or a self-signed TLS certificate.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "Native or command line applications should use the special redirect URL `urn:ietf:wg:oauth:2.0:oob`. For security reasons, non-native applications *must* supply a \"https\" URL"
+         },
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "we enforce the use of `https` redirect endpoints for application registrations."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "setup",
+    "kind": "core",
+    "title": "Set up the app and connect your first account",
+    "summary": "Register the OAuth app with Asana and get a first working connection.",
+    "steps": [
+     {
+      "id": "s-create-app",
+      "title": "Create a new app in the Asana developer console",
+      "why": "Registering the app gives you the client ID and secret.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–2 min, Notion under a minute, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Create app",
+      "actions": [
+       {
+        "do": "Open the developer console and select \"Create new app\"."
+       },
+       {
+        "do": "Enter an app name, a redirect URL and permission scopes. The name is shown to users on the consent prompt.",
+        "expect": "You get a client ID and client secret."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Asana documentation",
+        "url": "https://developers.asana.com/docs/oauth"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-create-app-console",
+        "text": "Registration starts in the developer console, where you select Create new app.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "first visit the [developer console](https://app.asana.com/0/my-apps) and select **Create new app**"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-create-app-details",
+        "text": "Registering gives you a client ID and client secret. You supply an app name, a redirect URL and permission scopes.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "You must first register your application with Asana to receive a **client ID** and **client secret**."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-create-app-name",
+        "text": "The app name is shown to users on the consent prompt and in their list of authorized apps. You can change it later in the Basic information tab.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "**App name** - The name for your application. Users will see this name when your application requests permission to access their account"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-create-app-mcp",
+        "text": "The Asana MCP server at https://mcp.asana.com/v2/mcp uses OAuth and its authorization server lists no client registration endpoint, so connecting through it needs a registered OAuth app.",
+        "tag": "T-probe",
+        "sources": [
+         {
+          "url": "https://app.asana.com/.well-known/oauth-authorization-server",
+          "title": "Probe of app.asana.com",
+          "retrievedAt": "2026-12-07",
+          "quote": "{\"issuer\":\"https://app.asana.com\",\"authorization_endpoint\":\"https://app.asana.com/-/oauth_authorize\",\"token_endpoint\":\"https://app.asana.com/-/oauth_token\",\"registration_endpoint\":null,\"code_challenge_methods_supported\":[\"S256\"]}"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-branding",
+      "title": "Set app name, icon and description",
+      "why": "Users see the name and icon when they are asked to approve.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        2,
+        5
+       ],
+       "basis": "Estimate, not measured: Optional short form fields."
+      },
+      "effort": "low",
+      "short": "Name and icon",
+      "actions": [
+       {
+        "do": "Upload an icon and add a description. You can change all registration details later."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "agentTask": "Set app name, icon and description.\n\n1. Upload an icon and add a description. You can change all registration details later.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Asana documentation",
+        "url": "https://developers.asana.com/docs/oauth"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-branding-optional",
+        "text": "You can also upload an icon and a description. All registration attributes can be changed later.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "you can also upload an icon, a description, and other basic information about your application. All of these attributes can also be changed later as well."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-redirect",
+      "title": "Register the redirect URL",
+      "why": "Asana checks the redirect URL against the one you registered.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        2,
+        5
+       ],
+       "basis": "Estimate, not measured: One form field."
+      },
+      "effort": "low",
+      "short": "Register redirect URL",
+      "actions": [
+       {
+        "do": "Register an https redirect URL. Native or command line apps use urn:ietf:wg:oauth:2.0:oob."
+       },
+       {
+        "do": "For local development, use stunnel or a self-signed TLS certificate."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "agentTask": "Register the redirect URL.\n\n1. Register an https redirect URL. Native or command line apps use urn:ietf:wg:oauth:2.0:oob.\n2. For local development, use stunnel or a self-signed TLS certificate.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Asana documentation",
+        "url": "https://developers.asana.com/docs/oauth"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-redirect-https",
+        "text": "Non-native apps must supply an https redirect URL. Native or command line apps use the special URL urn:ietf:wg:oauth:2.0:oob.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "Native or command line applications should use the special redirect URL `urn:ietf:wg:oauth:2.0:oob`. For security reasons, non-native applications *must* supply a \"https\" URL"
+         },
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "we enforce the use of `https` redirect endpoints for application registrations."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-redirect-local",
+        "text": "For local development the docs suggest stunnel or a self-signed TLS certificate.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "we enforce the use of `https` redirect endpoints for application registrations."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-secret",
+      "title": "Copy the client ID and handle the client secret",
+      "why": "Your app needs the client ID and secret to talk to Asana.",
+      "owner": "you-only",
+      "ownerWhy": "The secret is for your server only, so you keep it.",
+      "time": {
+       "activeMin": [
+        1,
+        5
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub 2–5 min, Google 1–3 min, Notion 1–3 min, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Copy credentials",
+      "actions": [
+       {
+        "do": "Open the OAuth tab in the sidebar and copy the client ID and client secret.",
+        "where": "OAuth tab",
+        "expect": "The OAuth tab shows the client ID and client secret."
+       },
+       {
+        "do": "To reset the secret, select the app, open the OAuth tab, then select \"Reset\" next to the secret."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Asana documentation",
+        "url": "https://developers.asana.com/docs/oauth"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-secret-tab",
+        "text": "After the app is created, the OAuth tab in the sidebar shows the client ID and client secret.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "Once you have created an app, the **OAuth** tab in the sidebar will include a **client ID** (needed to uniquely identify your app to the Asana API) as well as a **client secret**."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-secret-reset",
+        "text": "To reset the client secret, select the app, open the OAuth tab, then select Reset next to the secret.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "Navigate to the **OAuth** tab in the sidebar 3. Select **Reset** next to your client secret"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-scopes",
+      "title": "Choose permission scopes",
+      "why": "Your app can only request scopes that are registered on it.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        5,
+        10
+       ],
+       "basis": "Estimate, not measured: Pick scopes from a list."
+      },
+      "effort": "low",
+      "short": "Choose scopes",
+      "actions": [
+       {
+        "do": "Choose the permission scopes your agent needs, in the format resource:action.",
+        "where": "OAuth > Permission scopes"
+       },
+       {
+        "do": "Use the \"Full permissions\" toggle for scopes not yet available for every endpoint.",
+        "where": "OAuth > Permission Scopes"
+       },
+       {
+        "do": "Send a scope parameter in the authorize request. You may request a subset of the registered scopes."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Client ID or redirect URI mismatch",
+        "fix": "Check that the client_id and redirect_uri in the authorize request match the values on the app. Redirect URLs must be https, except native or CLI apps, which use urn:ietf:wg:oauth:2.0:oob. One developer reported a 'Waiting for authorization. If nothing is happening, try again.' message in the App Components auth window. They got it working after making the redirect URL sent to the token endpoint match the one used at authorize time. They were unsure which of several changes fixed it. They also advised that a backend error should not return the 'deny' HTML.",
+        "claimIds": [
+         "b-mismatch-cause",
+         "b-mismatch-fix",
+         "b-mismatch-token"
+        ],
+        "blocker": false
+       }
+      ],
+      "agentTask": "Choose permission scopes.\n\n1. Choose the permission scopes your agent needs, in the format resource:action.\n2. Use the \"Full permissions\" toggle for scopes not yet available for every endpoint.\n3. Send a scope parameter in the authorize request. You may request a subset of the registered scopes.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Asana documentation",
+        "url": "https://developers.asana.com/docs/oauth"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-scopes-where",
+        "text": "Scopes are set in the developer console under OAuth > Permission scopes.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "If you request a scope that is not in your app's approved (i.e., registered) list, the user will see a `forbidden_scopes` error on the authorization page."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quote only describes the forbidden_scopes error and does not say where scopes are set in the developer console."
+        }
+       },
+       {
+        "id": "s-scopes-format",
+        "text": "Scopes use the format resource:action. The actions are read, write or delete, and they do not imply each other.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "`<action>` is one of: `read`, `write`, or `delete` * Note: these do not imply inheritance (e.g., `write` does not grant `read` access)"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scopes-full",
+        "text": "Scopes not yet available for every endpoint can be skipped with the Full permissions toggle under OAuth > Permission Scopes.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "you can toggle on **Full permissions** in the Developer Console under **OAuth > Permission Scopes**."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scopes-forbidden",
+        "text": "Requesting a scope that is not registered shows the user a forbidden_scopes error on the authorization page.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "If you request a scope that is not in your app's approved (i.e., registered) list, the user will see a `forbidden_scopes` error on the authorization page."
+         },
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "forbidden_scopes: Your app is not allowed to request user authorization for 'attachments:read' scopes."
+         }
+        ],
+        "errorStrings": [
+         "forbidden_scopes"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scopes-param",
+        "text": "Apps with registered scopes must send a scope parameter. You may request a subset of the registered scopes.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "Apps with registered scopes *must* specify scopes at the authorization endpoint using the `scope` query parameter."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scopes-optfields",
+        "text": "Requesting extra fields on related objects with opt_fields needs the matching scope, or the API returns 403.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "This request requires the `users:read` scope. Without it, you’ll receive a `403 Forbidden` error."
+         }
+        ],
+        "errorStrings": [
+         "403 Forbidden"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-mismatch-cause",
+        "text": "If client_id or redirect_uri do not match the registered app, the user sees only a plain-text error instead of a redirect. Other errors are sent to the redirect_uri.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "If either the `client_id` or `redirect_uri` do not match, the user will simply see a plain-text error."
+         },
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "If either the client_id or redirect_uri do not match, the user will simply see a plain-text error."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-mismatch-fix",
+        "text": "Check that the client_id and redirect_uri in the authorize request match the values on the app. Redirect URLs must be https, except native or CLI apps, which use urn:ietf:wg:oauth:2.0:oob.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "Native or command line applications should use the special redirect URL `urn:ietf:wg:oauth:2.0:oob`. For security reasons, non-native applications *must* supply a \"https\" URL"
+         },
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "we enforce the use of `https` redirect endpoints for application registrations."
+         },
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "If either the `client_id` or `redirect_uri` do not match, the user will simply see a plain-text error."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-mismatch-token",
+        "text": "One developer reported a 'Waiting for authorization. If nothing is happening, try again.' message in the App Components auth window. They got it working after making the redirect URL sent to the token endpoint match the one used at authorize time. They were unsure which of several changes fixed it. They also advised that a backend error should not return the 'deny' HTML.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.asana.com/t/asana-oauth-flow-shows-waiting-for-authorization-if-nothing-is-happening-try-again/1068595",
+          "title": "Asana OAuth flow shows \"Waiting for authorization. If nothing is happening, try again.\"",
+          "retrievedAt": "2026-12-07",
+          "quote": "the redirect url that started the flow should match the one passed in the call to the token api"
+         },
+         {
+          "url": "https://community.asana.com/t/asana-oauth-flow-shows-waiting-for-authorization-if-nothing-is-happening-try-again/1068595",
+          "title": "Asana OAuth flow shows \"Waiting for authorization. If nothing is happening, try again.\"",
+          "retrievedAt": "2026-12-07",
+          "quote": "error in my backend should not return the 'deny' html, as this caused some confusion on my side"
+         }
+        ],
+        "errorStrings": [
+         "Waiting for authorization. If nothing is happening, try again."
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "get-code",
+      "title": "Get the OAuth code for your stack",
+      "why": "The authorize endpoint is GET https://app.",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        5,
+        10
+       ],
+       "basis": "Estimate, as in our tested guides: copy the code and set two environment variables."
+      },
+      "effort": "low",
+      "short": "Get the OAuth code for your stack",
+      "actions": [
+       {
+        "do": "Pick your stack below and copy the code. It reads the client ID and secret from your environment, sends the user to the consent screen, exchanges the code for tokens and makes a first API call."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [
+       "code"
+      ],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-test-endpoints",
+        "text": "The authorize endpoint is GET https://app.asana.com/-/oauth_authorize and the token endpoint is POST https://app.asana.com/-/oauth_token. PKCE with S256 is supported.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "**The API endpoint for user authorization is**: `GET` `https://app.asana.com/-/oauth_authorize`"
+         },
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "**The API endpoint for token exchange is**: `POST` `https://app.asana.com/-/oauth_token`"
+         },
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "`code_challenge = BASE64URL-ENCODE(SHA256(ASCII(code_verifier)))`"
+         },
+         {
+          "url": "https://app.asana.com/.well-known/oauth-authorization-server",
+          "title": "Probe of app.asana.com",
+          "retrievedAt": "2026-12-07",
+          "quote": "{\"issuer\":\"https://app.asana.com\",\"authorization_endpoint\":\"https://app.asana.com/-/oauth_authorize\",\"token_endpoint\":\"https://app.asana.com/-/oauth_token\",\"revocation_endpoint\":\"https://app.asana.com/-/oauth_revoke\",\"response_types_supported\":[\"code\"],\"grant_types_supported\":[\"a"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-tokens",
+        "text": "Access tokens typically last one hour. A refresh token is returned and is exchanged with grant_type=refresh_token.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "The number of seconds that the token is valid, typically `3600` (one hour)"
+         }
+        ],
+        "basis": "Asana OAuth docs, expires_in typically 3600 seconds",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-test-own",
+      "title": "Test the connection with your own account",
+      "why": "Confirm the sign-in flow works before anyone else uses it.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        20,
+        60
+       ],
+       "basis": "Estimate, not measured: Depends on how much of the flow you have already built."
+      },
+      "effort": "medium",
+      "short": "Test yourself",
+      "actions": [
+       {
+        "do": "Send yourself to GET https://app.asana.com/-/oauth_authorize. PKCE with S256 is supported.",
+        "expect": "You see a screen to accept or reject the request."
+       },
+       {
+        "do": "Check that the returned state matches, then POST the code to https://app.asana.com/-/oauth_token.",
+        "expect": "The token response includes your id, gid, name and email."
+       },
+       {
+        "do": "Store the refresh token. Access tokens typically last one hour."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "App not available in the user's workspace",
+        "fix": "In the app's Manage distribution tab, choose Specific workspace, select + Add workspace, then Add, to let members of workspaces you belong to authorize. Choose Any workspace to let users from any Asana workspace authorize with the authorization URL. Asana's docs say submitting for review is not required to obtain a token.",
+        "claimIds": [
+         "b-private-cause",
+         "b-private-fix",
+         "b-private-nopub"
+        ],
+        "blocker": false
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Asana documentation",
+        "url": "https://developers.asana.com/docs/oauth"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-test-private",
+        "text": "By default an app is private to its creator.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/faq",
+          "title": "FAQ",
+          "retrievedAt": "2026-12-07",
+          "quote": "By default, apps are private to you."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-consent",
+        "text": "The user sees a screen to accept or reject the request, then is redirected to the redirect_uri with code and state. The app must check that state matches.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "The user then sees a screen giving them the opportunity to accept or reject the request for authorization."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-user",
+        "text": "The token response includes the signed-in user's id, gid, name and email.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "An object encoding a few key fields about the logged-in user. Currently, this is the user's `id`, `gid`, `name`, and `email`"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-waiting",
+        "text": "One developer reported the auth window stuck on 'Waiting for authorization. If nothing is happening, try again.' They fixed it by making the redirect URL at authorize time match the one sent to the token endpoint. They were unsure which of several changes fixed it.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.asana.com/t/asana-oauth-flow-shows-waiting-for-authorization-if-nothing-is-happening-try-again/1068595",
+          "title": "Asana OAuth flow shows \"Waiting for authorization. If nothing is happening, try again.\"",
+          "retrievedAt": "2026-12-07",
+          "quote": "the redirect url that started the flow should match the one passed in the call to the token api"
+         },
+         {
+          "url": "https://community.asana.com/t/asana-oauth-flow-shows-waiting-for-authorization-if-nothing-is-happening-try-again/1068595",
+          "title": "Asana OAuth flow shows \"Waiting for authorization. If nothing is happening, try again.\"",
+          "retrievedAt": "2026-12-07",
+          "quote": "error in my backend should not return the 'deny' html, as this caused some confusion on my side"
+         }
+        ],
+        "errorStrings": [
+         "Waiting for authorization. If nothing is happening, try again."
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-private-cause",
+        "text": "A user can authorize only if the app is available in their workspace through its distribution settings. By default apps are private to their creator.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "the application *must* be available in the user's workspace."
+         },
+         {
+          "url": "https://developers.asana.com/docs/faq",
+          "title": "FAQ",
+          "retrievedAt": "2026-12-07",
+          "quote": "By default, apps are private to you."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-private-fix",
+        "text": "In the app's Manage distribution tab, choose Specific workspace, select + Add workspace, then Add, to let members of workspaces you belong to authorize. Choose Any workspace to let users from any Asana workspace authorize with the authorization URL.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/share-your-app",
+          "title": "Share your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "This will allow any member of that workspace to authorize the app when given an authorization URL or the user authorization endpoint."
+         },
+         {
+          "url": "https://developers.asana.com/docs/share-your-app",
+          "title": "Share your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Select **Specific workspace**. Once saved, select **+ Add workspace**"
+         },
+         {
+          "url": "https://developers.asana.com/docs/share-your-app",
+          "title": "Share your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "This will allow users from *any* Asana workspace to authorize the app if they are given the authorization URL."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-private-nopub",
+        "text": "Asana's docs say submitting for review is not required to obtain a token.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/publish-your-app",
+          "title": "Publish your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Submitting your app for review is not required to obtain a token."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "launch",
+    "kind": "launch",
+    "title": "Launch",
+    "summary": "What it takes to let people beyond your testers connect.",
+    "steps": [
+     {
+      "id": "s-private-share",
+      "title": "Share the app with specific workspaces",
+      "why": "By default only the creator can use the app. Others must have it available in their workspace.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        3,
+        10
+       ],
+       "basis": "Estimate, not measured: A few clicks in one tab."
+      },
+      "effort": "low",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Share with workspaces",
+      "actions": [
+       {
+        "do": "Select \"Specific workspace\", then \"+ Add workspace\", then \"Add\".",
+        "where": "Manage distribution tab"
+       },
+       {
+        "do": "Make sure the app is available in each user's workspace. Each user connects through the same client and gets their own token."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "agentTask": "Share the app with specific workspaces.\n\n1. Select \"Specific workspace\", then \"+ Add workspace\", then \"Add\".\n2. Make sure the app is available in each user's workspace. Each user connects through the same client and gets their own token.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Asana documentation",
+        "url": "https://developers.asana.com/docs/share-your-app"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-private-dist",
+        "text": "Distribution is set in the app's Manage distribution tab. Select Specific workspace, then + Add workspace, then Add.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/share-your-app",
+          "title": "Share your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Select **Specific workspace**. Once saved, select **+ Add workspace**"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-private-members",
+        "text": "Any member of those workspaces can authorize the app. This fits testing or an internal app.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/share-your-app",
+          "title": "Share your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "This will allow any member of that workspace to authorize the app when given an authorization URL or the user authorization endpoint."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-private-avail",
+        "text": "For a user to authorize the app, it must be available in the user's workspace.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "the application *must* be available in the user's workspace."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-private-peruser",
+        "text": "A token gives access only to the account that authorized it. Other users connect through the same client and each gets their own token.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.asana.com/t/oauth-client-not-publicly-accessible/148127",
+          "title": "OAuth Client not publicly accessible?",
+          "retrievedAt": "2026-12-07",
+          "quote": "when you authenticate to Asana via OAuth, you're authenticating to one particular Asana account."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-private-disabled",
+        "text": "A 401 Not Authorized also occurs when the app calls a workspace that has disabled that app.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers-legacy.asana.com/docs/unauthorized",
+          "title": "TypeaheadList",
+          "retrievedAt": "2026-12-07",
+          "quote": "This error also occurs if an app makes a request to a workspace that has disabled that particular app."
+         }
+        ],
+        "errorStrings": [
+         "401 Not Authorized"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-public-any",
+      "title": "Optionally set distribution to Any workspace",
+      "why": "Lets users from any Asana workspace authorize without a review.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        2,
+        5
+       ],
+       "basis": "Estimate, not measured: One setting."
+      },
+      "effort": "low",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Any workspace",
+      "actions": [
+       {
+        "do": "Set distribution to \"Any workspace\" and give users the authorization URL."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Asana documentation",
+        "url": "https://developers.asana.com/docs/share-your-app"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-public-any-unpub",
+        "text": "Any workspace lets users from any Asana workspace authorize the app if they have the authorization URL. No review is mentioned for this unpublished option.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/share-your-app",
+          "title": "Share your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "This will allow users from *any* Asana workspace to authorize the app if they are given the authorization URL."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-public-noreview",
+        "text": "Review is not needed to get a token. You only submit if you want the app available beyond your own workspace, such as in the App Directory.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/publish-your-app",
+          "title": "Publish your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Submitting your app for review is not required to obtain a token."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-prepare",
+      "title": "Prepare the App Directory submission",
+      "why": "A directory listing has requirements. Publishing is optional.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Prepare listing",
+      "actions": [
+       {
+        "do": "Set distribution to Any workspace."
+       },
+       {
+        "do": "Follow the instructions on the Submit for Review page. The sources do not list the required items.",
+        "where": "Developer Console > Submit for Review"
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Only one account can use the app",
+        "error": "unauthorized",
+        "fix": "Each user connects through the same client and gets their own token. Check the distribution setting so the app is available in each user's workspace.",
+        "claimIds": [
+         "b-oneuser-cause",
+         "b-oneuser-fix"
+        ],
+        "blocker": false
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Asana documentation",
+        "url": "https://developers.asana.com/docs/overview"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-prepare-optional",
+        "text": "Publishing in the App Directory is optional.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/overview",
+          "title": "Build an app with Asana",
+          "retrievedAt": "2026-12-07",
+          "quote": "Set your distribution to “any workspace”, then follow the instructions on the Developer Console > Submit for Review page."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-prepare-chk-any",
+        "text": "All apps submitted for publication to the app directory must be shared to Any workspace.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/share-your-app",
+          "title": "Share your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "All apps submitted for publication to the app directory must be shared to **Any workspace**."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-prepare-chk-page",
+        "text": "Publishing requires following the instructions on the Developer Console > Submit for Review page. The notes do not list the required items such as privacy policy, demo video or security assessment.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/overview",
+          "title": "Build an app with Asana",
+          "retrievedAt": "2026-12-07",
+          "quote": "Set your distribution to “any workspace”, then follow the instructions on the Developer Console > Submit for Review page."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-oneuser-cause",
+        "text": "A 2022 forum report said an OAuth app worked for one user and others got 'unauthorized'. Helpers said a token gives access only to the account that authorized it. This is old but described as by design. Also, a 401 Not Authorized can occur when a workspace has disabled the app (legacy docs).",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://community.asana.com/t/oauth-client-not-publicly-accessible/148127",
+          "title": "OAuth Client not publicly accessible?",
+          "retrievedAt": "2026-12-07",
+          "quote": "when you authenticate to Asana via OAuth, you're authenticating to one particular Asana account."
+         },
+         {
+          "url": "https://developers-legacy.asana.com/docs/unauthorized",
+          "title": "TypeaheadList",
+          "retrievedAt": "2026-12-07",
+          "quote": "This error also occurs if an app makes a request to a workspace that has disabled that particular app."
+         }
+        ],
+        "errorStrings": [
+         "unauthorized"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-oneuser-fix",
+        "text": "Each user connects through the same client and gets their own token. Check the distribution setting so the app is available in each user's workspace.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://community.asana.com/t/oauth-client-not-publicly-accessible/148127",
+          "title": "OAuth Client not publicly accessible?",
+          "retrievedAt": "2026-12-07",
+          "quote": "when you authenticate to Asana via OAuth, you're authenticating to one particular Asana account."
+         },
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "the application *must* be available in the user's workspace."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-submit",
+      "title": "Submit the app for review and wait",
+      "why": "Asana reviews apps before they appear in the App Directory.",
+      "owner": "provider",
+      "ownerWhy": "Only Asana can approve a directory listing.",
+      "time": {
+       "activeMin": [
+        0,
+        0
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step the provider does (its waiting time is shown separately)."
+      },
+      "effort": "none",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Submit and wait",
+      "actions": [
+       {
+        "do": "Submit the app for review and wait. Asana aims to respond within one week, but two forum reports describe about 6 weeks and many months."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "App Directory review is slow",
+        "fix": "Publishing in the App Directory is optional. It requires Any workspace distribution and the Submit for Review page in the developer console. An unpublished app set to Any workspace can be used with the authorization URL.",
+        "claimIds": [
+         "b-review-slow",
+         "b-review-optional"
+        ],
+        "blocker": true
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Asana documentation",
+        "url": "https://developers.asana.com/docs/publish-your-app"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-submit-official",
+        "text": "Asana's docs say it aims to give an initial response to submissions within one week, and that the timeline varies with app complexity.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/publish-your-app",
+          "title": "Publish your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "We aim to provide an initial response on app submissions within one week. However, the review timeline may vary depending on the complexity of the app."
+         }
+        ],
+        "basis": "Asana's publish your app page",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-submit-reported",
+        "text": "A developer reported a submission showing 'being reviewed' for about 6 weeks, and another reported waiting many months with no response. Replies mentioned a backlog.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://forum.asana.com/t/app-approval-taking-too-long/900643",
+          "title": "App Approval taking too long - Developers & API - Asana Forum",
+          "retrievedAt": "2026-12-07",
+          "quote": "I have submitted our app about 6 weeks ago. I have not heard anything back and the status is still showing as being reviewed."
+         },
+         {
+          "url": "https://forum.asana.com/t/our-app-submission-is-stuck-in-the-review-process/1039359",
+          "title": "Our app submission is stuck in the review process - Developers & API - Asana Forum",
+          "retrievedAt": "2026-12-07",
+          "quote": "it says we should receive a response within a week, but it's been many months, and we still haven't received one."
+         }
+        ],
+        "basis": "two forum reports, undated or roughly 2023 to 2025",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-submit-time",
+        "text": "Asana aims to give an initial response within one week, and the timeline varies with app complexity. Two forum reports describe waits of about 6 weeks and of many months with a reported backlog.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/publish-your-app",
+          "title": "Publish your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "We aim to provide an initial response on app submissions within one week. However, the review timeline may vary depending on the complexity of the app."
+         },
+         {
+          "url": "https://forum.asana.com/t/app-approval-taking-too-long/900643",
+          "title": "App Approval taking too long - Developers & API - Asana Forum",
+          "retrievedAt": "2026-12-07",
+          "quote": "I have submitted our app about 6 weeks ago. I have not heard anything back and the status is still showing as being reviewed."
+         },
+         {
+          "url": "https://forum.asana.com/t/our-app-submission-is-stuck-in-the-review-process/1039359",
+          "title": "Our app submission is stuck in the review process - Developers & API - Asana Forum",
+          "retrievedAt": "2026-12-07",
+          "quote": "it says we should receive a response within a week, but it's been many months, and we still haven't received one."
+         }
+        ],
+        "basis": "Asana's publish docs plus two forum reports",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-review-slow",
+        "text": "Asana aims for an initial response to App Directory submissions within one week. Two forum reports describe much longer waits: one about 6 weeks and one of many months, both attributed to a backlog by other users or Asana.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/publish-your-app",
+          "title": "Publish your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "We aim to provide an initial response on app submissions within one week. However, the review timeline may vary depending on the complexity of the app."
+         },
+         {
+          "url": "https://forum.asana.com/t/app-approval-taking-too-long/900643",
+          "title": "App Approval taking too long - Developers & API - Asana Forum",
+          "retrievedAt": "2026-12-07",
+          "quote": "I have submitted our app about 6 weeks ago. I have not heard anything back and the status is still showing as being reviewed."
+         },
+         {
+          "url": "https://forum.asana.com/t/our-app-submission-is-stuck-in-the-review-process/1039359",
+          "title": "Our app submission is stuck in the review process - Developers & API - Asana Forum",
+          "retrievedAt": "2026-12-07",
+          "quote": "it says we should receive a response within a week, but it's been many months, and we still haven't received one."
+         }
+        ],
+        "basis": "Asana publish page (one week aim) and two forum reports (about 6 weeks; many months)",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-review-optional",
+        "text": "Publishing in the App Directory is optional. It requires Any workspace distribution and the Submit for Review page in the developer console. An unpublished app set to Any workspace can be used with the authorization URL.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/overview",
+          "title": "Build an app with Asana",
+          "retrievedAt": "2026-12-07",
+          "quote": "Set your distribution to “any workspace”, then follow the instructions on the Developer Console > Submit for Review page."
+         },
+         {
+          "url": "https://developers.asana.com/docs/share-your-app",
+          "title": "Share your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "All apps submitted for publication to the app directory must be shared to **Any workspace**."
+         },
+         {
+          "url": "https://developers.asana.com/docs/share-your-app",
+          "title": "Share your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "This will allow users from *any* Asana workspace to authorize the app if they are given the authorization URL."
+         },
+         {
+          "url": "https://developers.asana.com/docs/publish-your-app",
+          "title": "Publish your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "Submitting your app for review is not required to obtain a token."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-questions",
+      "title": "Answer reviewer questions",
+      "why": "Reviewers may come back with questions.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Reviewer questions",
+      "actions": [
+       {
+        "do": "Answer any reviewer questions. What they ask and how they reach you is unknown."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-questions-unknown",
+        "text": "The notes do not say what reviewers ask or how questions are delivered. This is unknown.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "unknown"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-approved",
+      "title": "Confirm approval and go live",
+      "why": "Approval makes the listing live.",
+      "owner": "provider",
+      "ownerWhy": "Asana decides on approval.",
+      "time": {
+       "activeMin": [
+        0,
+        0
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step the provider does (its waiting time is shown separately)."
+      },
+      "effort": "none",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Approval",
+      "actions": [
+       {
+        "do": "Check for approval. How it is communicated and what changes is unknown."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Access token expired",
+        "error": "The bearer token has expired.",
+        "fix": "Use the refresh token with grant_type=refresh_token at the token endpoint. If there is no refresh token, ask the user to re-authenticate.",
+        "claimIds": [
+         "b-expired-cause",
+         "b-expired-fix"
+        ],
+        "blocker": false
+       }
+      ],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-approved-unknown",
+        "text": "The notes do not describe how approval is communicated or what changes at approval. This is unknown.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "unknown"
+        }
+       },
+       {
+        "id": "b-expired-cause",
+        "text": "Access tokens typically last 3600 seconds (one hour). After that the API returns a message that the bearer token has expired.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "The number of seconds that the token is valid, typically `3600` (one hour)"
+         },
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "The bearer token has expired. If you have a refresh token, please use it to request a new bearer token, otherwise allow the user to re-authenticate."
+         }
+        ],
+        "basis": "Asana OAuth docs (typically 3600 seconds)",
+        "errorStrings": [
+         "The bearer token has expired."
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-expired-fix",
+        "text": "Use the refresh token with grant_type=refresh_token at the token endpoint. If there is no refresh token, ask the user to re-authenticate.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "The number of seconds that the token is valid, typically `3600` (one hour)"
+         },
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "The bearer token has expired. If you have a refresh token, please use it to request a new bearer token, otherwise allow the user to re-authenticate."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ongoing",
+    "kind": "ongoing",
+    "title": "Run it in production",
+    "summary": "What keeps the app approved and working after launch.",
+    "steps": [
+     {
+      "id": "after-1",
+      "title": "Resubmit a duplicated copy for review when updating a published app",
+      "why": "Changes to a published app go through review again.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Resubmit copy",
+      "actions": [
+       {
+        "do": "Duplicate the published app, edit the copy and resubmit it for review."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-aa-update",
+        "text": "A published app cannot be edited directly. You duplicate it, edit the copy, and resubmit it for review.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/update-your-app",
+          "title": "Update your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "if your app is published, we do not permit you to edit the app. To update a published app, we recommend duplicating the app"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-2",
+      "title": "Rotate the client secret when needed",
+      "why": "Reset the secret if it leaks or you want a new one. No schedule is required.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        1,
+        5
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub 2–5 min, Google 1–3 min, Notion 1–3 min, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Rotate secret",
+      "actions": [
+       {
+        "do": "Select \"Reset\" next to the client secret.",
+        "where": "OAuth tab"
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-aa-secret",
+        "text": "You can reset the client secret from the OAuth tab by selecting Reset next to it. The notes state no required rotation schedule.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "Navigate to the **OAuth** tab in the sidebar 3. Select **Reset** next to your client secret"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-3",
+      "title": "Refresh access tokens",
+      "why": "Access tokens typically last one hour.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Refresh tokens",
+      "actions": [
+       {
+        "do": "Use the refresh token with grant_type=refresh_token to get a new access token."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-aa-refresh",
+        "text": "Access tokens typically last one hour, so use the refresh token to get a new one.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "The number of seconds that the token is valid, typically `3600` (one hour)"
+         },
+         {
+          "url": "https://developers.asana.com/docs/oauth",
+          "title": "OAuth",
+          "retrievedAt": "2026-12-07",
+          "quote": "The bearer token has expired. If you have a refresh token, please use it to request a new bearer token, otherwise allow the user to re-authenticate."
+         }
+        ],
+        "basis": "Asana OAuth docs, typically 3600 seconds",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-4",
+      "title": "Watch for distribution changes that block new users",
+      "why": "Narrowing distribution blocks new users.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Watch distribution",
+      "actions": [
+       {
+        "do": "Avoid changing an unpublished app from \"Any workspace\" to \"Specific workspace\" if users outside those workspaces still need to connect."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-aa-dist",
+        "text": "For unpublished apps, changing distribution from Any workspace to Specific workspace blocks new authorizations from users outside the specified workspace.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developers.asana.com/docs/share-your-app",
+          "title": "Share your app",
+          "retrievedAt": "2026-12-07",
+          "quote": "changing the sharing settings from **Any workspace** to **Specific workspace** will block any *new* authorizations from users outside the specified workspace"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "mcp": {
+   "server": "https://mcp.asana.com/v2/mcp",
+   "registrationEndpoint": null,
+   "scopes": [],
+   "source": "https://app.asana.com/.well-known/oauth-authorization-server",
+   "checkedOn": "2026-12-07"
+  }
+ },
+ "probes": [
+  {
+   "url": "https://app.asana.com/.well-known/openid-configuration",
+   "at": "2026-12-07T10:43:15.593Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://app.asana.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T10:43:15.980Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://app.asana.com/-/oauth_authorize; token endpoint https://app.asana.com/-/oauth_token; PKCE methods: S256; grant types: authorization_code, refresh_token, urn:ietf:params:oauth:grant-type:jwt-bearer."
+  },
+  {
+   "url": "https://developers.asana.com/.well-known/openid-configuration",
+   "at": "2026-12-07T10:43:16.643Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://developers.asana.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T10:43:17.000Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://asana.com/.well-known/openid-configuration",
+   "at": "2026-12-07T10:43:17.355Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://asana.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T10:43:18.792Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://app.asana.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T10:43:20.132Z",
+   "status": 200,
+   "summary": "MCP server https://mcp.asana.com/v2/mcp uses OAuth; its authorization server lists no client registration endpoint, so connecting through it needs a registered OAuth app.",
+   "mcp": {
+    "server": "https://mcp.asana.com/v2/mcp",
+    "registrationEndpoint": null,
+    "pkce": [
+     "S256"
+    ],
+    "scopes": []
+   }
+  },
+  {
+   "url": "https://app.asana.com/-/oauth_authorize?client_id=oauth-guide-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-guide-hub.vercel.app%2Fprobe-callback",
+   "at": "2026-12-07T10:43:22.179Z",
+   "status": 200,
+   "summary": "Probe inconclusive: authorize endpoint returned HTTP 200."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-07T10:44:51.622Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5",
+   "compose": "claude-sonnet-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 9671,
+   "probes": 6872,
+   "research": 42493,
+   "draft": 33550,
+   "selfcheck": 19962,
+   "compose": 24896
+  },
+  "tokens": {
+   "input": 396443,
+   "output": 35184
+  },
+  "sourcesRead": 63,
+  "partial": false
+ }
+}
