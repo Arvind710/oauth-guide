@@ -91,7 +91,8 @@ export async function startRun(
         spent += cost;
         calls += 1;
         total = addUsage(total, usage);
-        if (!ledgerEnabled()) return;
+        // A replay (AGENT_REPLAY) costs nothing: its recorded usage is not spend.
+        if (!ledgerEnabled() || replay) return;
         await recordUsage({
           at: new Date().toISOString(),
           milestone: o.milestone ?? process.env.LEDGER_MILESTONE ?? "dev",
