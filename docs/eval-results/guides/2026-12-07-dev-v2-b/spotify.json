@@ -1,0 +1,4069 @@
+{
+ "schemaVersion": 1,
+ "slug": "spotify",
+ "version": "01M986FZC314EEKF19MZ4S3ZRW",
+ "origin": "live",
+ "resolved": {
+  "product": "Spotify",
+  "provider": "Spotify",
+  "devDomain": "developer.spotify.com",
+  "authType": "oauth2",
+  "assumption": "Assumed the Spotify Web API (user music data and playback), since that is the product third-party apps connect to with OAuth.",
+  "alternatives": []
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P3",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite, a fee applies.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": true,
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-premium"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-testing",
+       "v-review-testing",
+       "v-effort-testing",
+       "v-wait-testing",
+       "v-cost-oneoff-testing",
+       "v-prereq-premium"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-testing",
+      "text": "Registering an app in the Dashboard puts it in Development Mode by default; likely this is the testing stage. The sources do not use that term directly.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "To create an app, go to your Dashboard and click on the *Create an App* button to open the following dialog box"
+       },
+       {
+        "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+        "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+        "retrievedAt": "2026-12-07",
+        "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "Neither quote says a newly registered app starts in Development Mode by default; that is stated as fact without evidence."
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-testing",
+      "text": "No review is described for registering an app. You create it in the Dashboard with the Create an App button.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "To create an app, go to your Dashboard and click on the *Create an App* button to open the following dialog box"
+       },
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enter an *App Name* and *App Description* of your choice (they will be displayed to the user on the grant screen), put a tick in the *Developer Terms of Service* checkbox and finally click on *CREATE*."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-effort-testing",
+      "text": "Create the app with an App Name, App Description and the Developer Terms of Service checkbox. Then open Edit Settings, add the Redirect URIs and click SAVE.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enter an *App Name* and *App Description* of your choice (they will be displayed to the user on the grant screen), put a tick in the *Developer Terms of Service* checkbox and finally click on *CREATE*."
+       },
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "Click on *Edit Settings* to view and update your app settings."
+       },
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "In *Redirect URIs* enter one or more addresses that you want to allowlist with Spotify."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-testing",
+       "text": "No wait is documented for registration. The client ID is generated when you register.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+         "title": "Authorization Code with PKCE Flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "The Client ID generated after registering your application."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-testing",
+       "text": "No fee for app registration was found. Spotify Premium is a recurring cost, not a one-off one.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://www.neowin.net/news/spotify-now-requires-premium-accounts-for-developer-mode-api-access/",
+         "title": "Spotify now requires premium accounts for developer mode API access - Neowin",
+         "retrievedAt": "2026-12-07",
+         "quote": "Developers wishing to use the mode will now need a Spotify Premium account"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "recurring": {
+       "id": "v-cost-recurring-testing",
+       "text": "The Premium subscription needed to own a Development Mode app is a recurring cost. The price was not found in the notes.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://www.neowin.net/news/spotify-now-requires-premium-accounts-for-developer-mode-api-access/",
+         "title": "Spotify now requires premium accounts for developer mode API access - Neowin",
+         "retrievedAt": "2026-12-07",
+         "quote": "Developers wishing to use the mode will now need a Spotify Premium account"
+        },
+        {
+         "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+         "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+         "retrievedAt": "2026-12-07",
+         "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite, a fee applies.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": true,
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-premium"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-private",
+       "v-review-private",
+       "v-effort-private",
+       "v-wait-private",
+       "v-cost-oneoff-private",
+       "v-prereq-premium"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-private",
+      "text": "Staying in Development Mode caps each app at five users as of February 2026, down from 25. Adding more users than that moves you to the public stage.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+        "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+        "retrievedAt": "2026-12-07",
+        "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+       }
+      ],
+      "basis": "TechCrunch report of the February 2026 change",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not say that adding more users moves an app to a public stage, and 'down from 25' is not in the quote."
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-private",
+      "text": "No review is needed while you stay within the Development Mode user limit. The February 2026 migration page was not read, so the full rules are unknown.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Migration: February 2026 Dev Mode Changes"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The only cited quote is a page title, which does not establish that no review is needed within the Development Mode user limit."
+      }
+     },
+     "effort": {
+      "id": "v-effort-private",
+      "text": "Add each user to the app. How the Dashboard does this was not read, so it is unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-private",
+       "text": "No wait is documented for this stage.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-private",
+       "text": "No one-off fee was found.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://www.neowin.net/news/spotify-now-requires-premium-accounts-for-developer-mode-api-access/",
+         "title": "Spotify now requires premium accounts for developer mode API access - Neowin",
+         "retrievedAt": "2026-12-07",
+         "quote": "Developers wishing to use the mode will now need a Spotify Premium account"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "recurring": {
+       "id": "v-cost-recurring-private",
+       "text": "The owner's Premium subscription is a recurring cost.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://www.neowin.net/news/spotify-now-requires-premium-accounts-for-developer-mode-api-access/",
+         "title": "Spotify now requires premium accounts for developer mode API access - Neowin",
+         "retrievedAt": "2026-12-07",
+         "quote": "Developers wishing to use the mode will now need a Spotify Premium account"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "very_hard",
+     "difficultyReason": "Very hard: review required and legal-entity or partner-programme prerequisite.",
+     "facts": {
+      "reviewRequired": true,
+      "reviewKind": "review",
+      "securityAssessment": "unknown",
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "legal_entity",
+        "claimId": "v-prereq-entity"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-public",
+       "v-review-public",
+       "v-effort-public",
+       "v-wait-public",
+       "v-cost-oneoff-public",
+       "v-prereq-entity"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-public",
+      "text": "Going beyond the Development Mode user limit requires an extended quota request.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+        "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+        "retrievedAt": "2026-12-07",
+        "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+       },
+       {
+        "url": "https://community.spotify.com/t5/Spotify-for-Developers/Extended-quota-application-in-review-for-7-weeks/td-p/7429147",
+        "title": "Extended quota application in review for 7+ weeks - The Spotify Community",
+        "retrievedAt": "2026-12-07",
+        "quote": "submitted our application over 7 weeks ago for extended quota review."
+       },
+       {
+        "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+        "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+        "retrievedAt": "2026-12-07",
+        "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "This inference links the five-user cap to extended quota requests, but no quote states that link, and the claim states it as certain rather than likely."
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-public",
+      "text": "Extended quota requests are reviewed. Reported rules require a legally registered organisation, a launched service and at least 250,000 monthly active users.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+        "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+        "retrievedAt": "2026-12-07",
+        "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+       },
+       {
+        "url": "https://community.spotify.com/forum/en/discussion/7384615/extended-quota-mode-request-independent-developer-trackline",
+        "title": "Extended Quota Mode Request — Independent Developer (TrackLine)",
+        "retrievedAt": "2026-12-07",
+        "quote": "Extended Quota Mode currently requires 250,000 monthly active users"
+       }
+      ],
+      "basis": "community forum reports on the post-15 May 2025 policy",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-effort-public",
+      "text": "Reported rejections cite commercial use of the Remote Playback SDK, content that paying users receive, and apps that 'analyze Spotify Content'. Reasons were often unclear.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://community.spotify.com/t5/Spotify-for-Developers/Quota-Extension-Rejected-Need-advice/td-p/6466799",
+        "title": "Quota Extension Rejected - Need advice - Spotify Community",
+        "retrievedAt": "2026-12-07",
+        "quote": "Our quota extension request was recently rejected and we didn't get a clear explanation and we didn't get a response from our replied email."
+       },
+       {
+        "url": "https://community.spotify.com/t5/Spotify-for-Developers/Questions-regarding-quota-extension-rejection-Commercial-SDA/m-p/6641401",
+        "title": "Solved: Questions regarding quota extension rejection: Commercial SDA",
+        "retrievedAt": "2026-12-07",
+        "quote": "The last quota extension got indeed most likely rejected, because you used the Remote Playback SDK in a commercial app"
+       },
+       {
+        "url": "https://community.spotify.com/t5/Spotify-for-Developers/Incorrect-rejection-for-Extension-Quota-from-before-the-May-15th/td-p/7015385",
+        "title": "Incorrect rejection for Extension Quota from before the May 15th deadline",
+        "retrievedAt": "2026-12-07",
+        "quote": "The reason listed was that I “analyze Spotify Content,”"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "Only one report mentions an unclear explanation, so 'reasons were often unclear' overgeneralises the evidence."
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-public",
+       "text": "One organisation reported an application in review for over 7 weeks with no status update. No official wait is published, so it is unknown.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://community.spotify.com/t5/Spotify-for-Developers/Extended-quota-application-in-review-for-7-weeks/td-p/7429147",
+         "title": "Extended quota application in review for 7+ weeks - The Spotify Community",
+         "retrievedAt": "2026-12-07",
+         "quote": "submitted our application over 7 weeks ago for extended quota review."
+        }
+       ],
+       "basis": "one community report with no thread date",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-public",
+       "text": "No fee for the quota review itself was found.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://www.neowin.net/news/spotify-now-requires-premium-accounts-for-developer-mode-api-access/",
+         "title": "Spotify now requires premium accounts for developer mode API access - Neowin",
+         "retrievedAt": "2026-12-07",
+         "quote": "Developers wishing to use the mode will now need a Spotify Premium account"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Start now: Get a Spotify Premium account for the app owner.",
+     "S1": "Start now: Get a Spotify Premium account for the app owner.",
+     "S1a": "Start now: Get a Spotify Premium account for the app owner.",
+     "S1b": "Start now: Get a Spotify Premium account for the app owner.",
+     "S2": "Start now: Get a Spotify Premium account for the app owner.",
+     "S3": "Start now: Get a Spotify Premium account for the app owner.",
+     "S4": "Start now: Get a Spotify Premium account for the app owner.",
+     "S5": "Start now: Get a Spotify Premium account for the app owner.",
+     "S6": "Start now: Get a Spotify Premium account for the app owner.",
+     "S7": "Start now: Get a Spotify Premium account for the app owner.",
+     "S8": "Wait for Spotify's review.",
+     "S9": "Answer reviewer questions and handle rejection.",
+     "S10": "Add credentials to Composio and open to users.",
+     "S11": "Add credentials to Composio and open to users.",
+     "S12": "You've reached the end of the path. See After approval for ongoing obligations."
+    },
+    "default": "Start now: Get a Spotify Premium account for the app owner."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": false,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio has no managed OAuth app for Spotify: you must create your own OAuth app and add its credentials to a Composio auth config.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-app",
+     "text": "Composio has no managed OAuth app for Spotify, so you must create your own and add its credentials to a Composio auth config.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote says Composio can provide managed OAuth apps in general and says nothing about Spotify lacking one."
+     }
+    },
+    {
+     "id": "v-own-app-redirect",
+     "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as a Redirect URI and set the same URL as oauth_redirect_uri in Composio. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+       "title": "Authorization Code with PKCE Flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "must exactly match one of the values you entered when you registered your application, including upper or lowercase, terminating slashes, and such."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-app-limit",
+     "text": "Each developer account can create up to 25 apps.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+       "title": "Apps | Spotify for Developers",
+       "retrievedAt": "2026-12-07",
+       "quote": "You can create up to **25 apps** per developer account."
+      }
+     ],
+     "basis": "Spotify apps guide",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "user-read-private",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-private",
+      "text": "The PKCE guide's example requests user-read-private. Its tier is not stated in the notes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "const scope = 'user-read-private user-read-email';"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "user-read-email",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-email",
+      "text": "The PKCE guide's example requests user-read-email. Its tier is not stated in the notes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "const scope = 'user-read-private user-read-email';"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Request no scopes",
+     "tradeoff": "Access is limited to public information only.",
+     "claims": [
+      {
+       "id": "v-opt-noscope",
+       "text": "If no scopes are specified, authorization is granted only for publicly available information.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+         "title": "Authorization Code with PKCE Flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "If no scopes are specified, authorization will be granted only to access publicly available information"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Use PKCE without a client secret",
+     "tradeoff": "You keep no secret, but you still need your own registered app and an exact redirect URI.",
+     "claims": [
+      {
+       "id": "v-opt-pkce",
+       "text": "PKCE is supported with the S256 method only, and no client secret is needed.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+         "title": "Authorization Code with PKCE Flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "code_challenge_method | Required | Set to `S256`."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-premium",
+    "item": "Get a Spotify Premium account for the app owner",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-premium-claim",
+      "text": "Development Mode reportedly requires the app owner to have Premium as of February 2026.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+        "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+        "retrievedAt": "2026-12-07",
+        "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-entity",
+    "item": "Check extended quota eligibility early",
+    "owner": "developer",
+    "leadTime": {
+     "id": "v-start-entity-lead",
+     "text": "Review waits are not published. One organisation reported over 7 weeks with no update.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://community.spotify.com/t5/Spotify-for-Developers/Extended-quota-application-in-review-for-7-weeks/td-p/7429147",
+       "title": "Extended quota application in review for 7+ weeks - The Spotify Community",
+       "retrievedAt": "2026-12-07",
+       "quote": "submitted our application over 7 weeks ago for extended quota review."
+      }
+     ],
+     "basis": "one community report",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "v-start-entity-claim",
+      "text": "Reported requirements include a legal entity, a launched service and at least 250,000 monthly active users.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+        "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+        "retrievedAt": "2026-12-07",
+        "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+       },
+       {
+        "url": "https://community.spotify.com/forum/en/discussion/7384615/extended-quota-mode-request-independent-developer-trackline",
+        "title": "Extended Quota Mode Request — Independent Developer (TrackLine)",
+        "retrievedAt": "2026-12-07",
+        "quote": "Extended Quota Mode currently requires 250,000 monthly active users"
+       }
+      ],
+      "basis": "community forum reports",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-migration",
+    "item": "Read the February 2026 Dev Mode migration page",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-migration-claim",
+      "text": "Spotify's sidebar lists a page titled 'Migration: February 2026 Dev Mode Changes' that was not read here and likely holds current rules.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Migration: February 2026 Dev Mode Changes"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-premium",
+    "item": "Hold a Spotify Premium subscription",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-premium",
+      "text": "As of February 2026, Development Mode reportedly requires the app owner to have Spotify Premium.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+        "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+        "retrievedAt": "2026-12-07",
+        "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+       },
+       {
+        "url": "https://www.neowin.net/news/spotify-now-requires-premium-accounts-for-developer-mode-api-access/",
+        "title": "Spotify now requires premium accounts for developer mode API access - Neowin",
+        "retrievedAt": "2026-12-07",
+        "quote": "Developers wishing to use the mode will now need a Spotify Premium account"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-entity",
+    "item": "Register a legal business entity",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-entity",
+      "text": "Since 15 May 2025, extended quota requests are reportedly accepted only from legally registered organisations with a launched service and a commercially established business.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+        "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+        "retrievedAt": "2026-12-07",
+        "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-create-account",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Sign in to the Spotify Developer Dashboard",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-premium-owner",
+      "text": "As of February 2026, Development Mode reportedly requires the app owner to have Spotify Premium and limits each app to five users.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+        "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+        "retrievedAt": "2026-12-07",
+        "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+       }
+      ],
+      "basis": "TechCrunch report, February 2026",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-premium-cost",
+      "text": "The Premium subscription is a recurring cost. It is the only cost found. No fee for app registration or review was found.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://www.neowin.net/news/spotify-now-requires-premium-accounts-for-developer-mode-api-access/",
+        "title": "Spotify now requires premium accounts for developer mode API access - Neowin",
+        "retrievedAt": "2026-12-07",
+        "quote": "Developers wishing to use the mode will now need a Spotify Premium account"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-dev-mode-changes",
+      "text": "Spotify's docs list a page titled 'Migration: February 2026 Dev Mode Changes'. It was not read, so the current Development Mode rules should be checked there.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Migration: February 2026 Dev Mode Changes"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.spotify.com/documentation/web-api/concepts/apps"
+   },
+   {
+    "id": "s-create-app",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Create the app in the Dashboard",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-create-dialog",
+      "text": "In the Dashboard, click the Create an App button. The dialog has App Name and App Description fields, a Developer Terms of Service checkbox and a CREATE button.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "To create an app, go to your Dashboard and click on the *Create an App* button to open the following dialog box"
+       },
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enter an *App Name* and *App Description* of your choice (they will be displayed to the user on the grant screen), put a tick in the *Developer Terms of Service* checkbox and finally click on *CREATE*."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-name-shown",
+      "text": "The App Name and App Description are shown to the user on the grant screen.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enter an *App Name* and *App Description* of your choice (they will be displayed to the user on the grant screen), put a tick in the *Developer Terms of Service* checkbox and finally click on *CREATE*."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-app-limit",
+      "text": "Each developer account can create up to 25 apps.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "You can create up to **25 apps** per developer account."
+       }
+      ],
+      "basis": "Spotify apps guide",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-client-id",
+      "text": "The client ID is generated at registration and is available from the developer dashboard.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "The Client ID generated after registering your application."
+       },
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "The client ID for your app, available from the developer dashboard."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.spotify.com/documentation/web-api/concepts/apps"
+   },
+   {
+    "id": "s-register-composio-redirect",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Register the Composio redirect URI",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-no-managed-app",
+      "text": "Composio has no managed OAuth app for Spotify, so you must use your own app's credentials in a Composio auth config.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-07",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says Composio can provide a managed OAuth app and does not mention Spotify, so it does not show that Spotify lacks a managed app."
+      }
+     },
+     {
+      "id": "s-edit-settings",
+      "text": "Open the app, click Edit Settings, enter the address in the Redirect URIs field and click SAVE.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "Click on *Edit Settings* to view and update your app settings."
+       },
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "In *Redirect URIs* enter one or more addresses that you want to allowlist with Spotify."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-uri",
+      "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-exact-match",
+      "text": "Spotify requires the redirect_uri to match a registered value exactly, including case and trailing slashes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "must exactly match one of the values you entered when you registered your application, including upper or lowercase, terminating slashes, and such."
+       },
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "This URI needs to have been entered in the Redirect URI allowlist that you specified when you registered your application"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-invalid-redirect",
+      "text": "A mismatch is reported to give 'INVALID_CLIENT: Invalid redirect URI'. Check for a trailing slash and make sure you clicked save.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.spotify.com/t5/Spotify-for-Developers/INVALID-CLIENT-Invalid-redirect-URI/td-p/5228936",
+        "title": "INVALID_CLIENT: Invalid redirect URI - Spotify Community",
+        "retrievedAt": "2026-12-07",
+        "quote": "This url needs to be exactly what is in your spotify settings for the callback url."
+       },
+       {
+        "url": "https://github.com/spotify/web-api-examples/issues/41",
+        "title": "Error - INVALID_CLIENT: Invalid redirect URI · Issue #41 · spotify/web-api-examples",
+        "retrievedAt": "2026-12-07",
+        "quote": "going into my dashboard, removing the uri, saving and then adding the uri back in and saving."
+       }
+      ],
+      "errorStrings": [
+       "INVALID_CLIENT: Invalid redirect URI"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.spotify.com/documentation/web-api/concepts/apps"
+   },
+   {
+    "id": "s-choose-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Decide which scopes to request",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-scope-list",
+      "text": "Scope is a space-separated list. With no scopes, you only get access to public information.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "If no scopes are specified, authorization will be granted only to access publicly available information"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scope-example",
+      "text": "Spotify's example requests user-read-private and user-read-email.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "const scope = 'user-read-private user-read-email';"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scope-console",
+      "text": "The sources do not show a scope selection screen in the Dashboard. Scopes are sent in the authorize request.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "response_type | Required | Set to `code`."
+       },
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "Click on *Edit Settings* to view and update your app settings."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow"
+   },
+   {
+    "id": "s-test-own-account",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Connect with your own account",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-pkce",
+      "text": "Spotify supports PKCE with the S256 method only. A client secret is not needed for the PKCE flow.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "code_challenge_method | Required | Set to `S256`."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-login-page",
+      "text": "The user is sent to the Spotify login page to grant permissions. Clicking Allow is done by the developer.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "redirects to the Spotify authorization server login page"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only says the user is redirected to the login page; nothing says the developer clicks Allow, and the page does not describe the consent screen."
+      }
+     },
+     {
+      "id": "s-denied",
+      "text": "If the user denies the request, the redirect carries an error parameter such as access_denied.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "error | The reason authorization failed, for example: \"access_denied\""
+       }
+      ],
+      "errorStrings": [
+       "access_denied"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-probe-unregistered",
+      "text": "The authorize endpoint rejected an unregistered client with HTTP 400.",
+      "tag": "T-probe",
+      "sources": [
+       {
+        "url": "https://accounts.spotify.com/oauth2/v2/auth?client_id=oauth-guide-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-guide-hub.vercel.app%2Fprobe-callback",
+        "title": "Probe of accounts.spotify.com",
+        "retrievedAt": "2026-12-07",
+        "quote": "client_id: Invalid"
+       }
+      ],
+      "basis": "HTTP status from a probe request",
+      "errorStrings": [
+       "client_id: Invalid"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow"
+   },
+   {
+    "id": "s-prepare-extended",
+    "stage": "public",
+    "journeyState": "S7",
+    "title": "Check eligibility and prepare the quota extension request",
+    "owner": "developer",
+    "environment": "prod",
+    "checklist": [
+     {
+      "item": "Legally registered organisation",
+      "claim": {
+       "id": "s-chk-org",
+       "text": "Extended quota requests are reportedly accepted only from legally registered organisations with a launched service and a commercially established business.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+         "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+         "retrievedAt": "2026-12-07",
+         "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Monthly active user threshold",
+      "claim": {
+       "id": "s-chk-mau",
+       "text": "Reported requirement: at least 250,000 monthly active users, in force since 15 May 2025.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+         "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+         "retrievedAt": "2026-12-07",
+         "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+        }
+       ],
+       "basis": "Spotify community forum post",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Other submission materials",
+      "claim": {
+       "id": "s-chk-unknown",
+       "text": "The exact submission package (privacy policy, demo video, scope justification) is unknown. No note lists it.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-catch22",
+      "text": "An independent developer described a catch-22: the quota needs a large audience and a business entity, but you cannot reach that audience without the quota.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.spotify.com/forum/en/discussion/7384615/extended-quota-mode-request-independent-developer-trackline",
+        "title": "Extended Quota Mode Request — Independent Developer (TrackLine)",
+        "retrievedAt": "2026-12-07",
+        "quote": "Extended Quota Mode currently requires 250,000 monthly active users"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-small-pilot",
+      "text": "Pilots limited to the Development Mode user cap do not need this step.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+        "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+        "retrievedAt": "2026-12-07",
+        "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "This inference is stated as certain rather than likely, and no source says Development Mode pilots are exempt from the extended quota step."
+      }
+     }
+    ]
+   },
+   {
+    "id": "s-submit-extension",
+    "stage": "public",
+    "journeyState": "S7",
+    "title": "Submit the quota extension request",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-submit-where",
+      "text": "Where in the Dashboard to submit is unknown. No note shows the request form.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ]
+   },
+   {
+    "id": "s-await-review",
+    "stage": "public",
+    "journeyState": "S8",
+    "title": "Wait for Spotify's review",
+    "owner": "provider",
+    "estTime": {
+     "id": "s-wait-time",
+     "text": "One organisation reported a review of over 7 weeks with no status update. Spotify's official wait time is unknown.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://community.spotify.com/t5/Spotify-for-Developers/Extended-quota-application-in-review-for-7-weeks/td-p/7429147",
+       "title": "Extended quota application in review for 7+ weeks - The Spotify Community",
+       "retrievedAt": "2026-12-07",
+       "quote": "submitted our application over 7 weeks ago for extended quota review."
+      }
+     ],
+     "basis": "one community thread, date not shown",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-no-fee-review",
+      "text": "No fee for the review itself was found.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://www.neowin.net/news/spotify-now-requires-premium-accounts-for-developer-mode-api-access/",
+        "title": "Spotify now requires premium accounts for developer mode API access - Neowin",
+        "retrievedAt": "2026-12-07",
+        "quote": "Developers wishing to use the mode will now need a Spotify Premium account"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "s-reviewer-questions",
+    "stage": "public",
+    "journeyState": "S9",
+    "title": "Answer reviewer questions and handle rejection",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-reject-silent",
+      "text": "One developer reported a rejection for commercial use with no clear explanation and no reply to their email.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.spotify.com/t5/Spotify-for-Developers/Quota-Extension-Rejected-Need-advice/td-p/6466799",
+        "title": "Quota Extension Rejected - Need advice - Spotify Community",
+        "retrievedAt": "2026-12-07",
+        "quote": "Our quota extension request was recently rejected and we didn't get a clear explanation and we didn't get a response from our replied email."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-reject-sdk",
+      "text": "A community answer said a rejection was most likely caused by using the Remote Playback SDK in a commercial app.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.spotify.com/t5/Spotify-for-Developers/Questions-regarding-quota-extension-rejection-Commercial-SDA/m-p/6641401",
+        "title": "Solved: Questions regarding quota extension rejection: Commercial SDA",
+        "retrievedAt": "2026-12-07",
+        "quote": "The last quota extension got indeed most likely rejected, because you used the Remote Playback SDK in a commercial app"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-reject-analyze",
+      "text": "One developer was rejected because the app 'analyzes Spotify Content' and disputed it.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.spotify.com/t5/Spotify-for-Developers/Incorrect-rejection-for-Extension-Quota-from-before-the-May-15th/td-p/7015385",
+        "title": "Incorrect rejection for Extension Quota from before the May 15th deadline",
+        "retrievedAt": "2026-12-07",
+        "quote": "The reason listed was that I “analyze Spotify Content,”"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "s-production-users",
+    "stage": "public",
+    "journeyState": "S11",
+    "title": "Add credentials to Composio and open to users",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-composio-creds",
+      "text": "Add the app's credentials to a Composio auth config.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-07",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote says you do not need to supply a client ID and secret when Composio provides the app, so it does not support adding your own credentials."
+      }
+     },
+     {
+      "id": "s-secret-unknown",
+      "text": "Whether Composio needs a client secret for Spotify is unknown. Spotify's PKCE flow does not need one.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "code_challenge_method | Required | Set to `S256`."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Handle refresh tokens correctly",
+    "recurrence": "On every token refresh",
+    "claims": [
+     {
+      "id": "s-refresh-token",
+      "text": "A refresh response may omit a new refresh token. If so, keep using the existing one.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "When refreshing an access token, the response might not include a new refresh token. If it does not, continue using the existing token."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Keep redirect URIs secure",
+    "recurrence": "When Spotify changes its policy",
+    "claims": [
+     {
+      "id": "s-insecure-uri",
+      "text": "Spotify reportedly announced that insecure redirect URIs and the implicit grant would be removed, enforced from November 2025 for existing apps and April for new apps.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/Yooooomi/your_spotify/issues/488",
+        "title": "Spotify OAuth and Insecure Reditect URI update",
+        "retrievedAt": "2026-12-07",
+        "quote": "This will be enforced in November of 2025 for existing applications and April for new applications."
+       }
+      ],
+      "basis": "Spotify email quoted in a March 2025 issue report",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Re-review or annual reassessment",
+    "claims": [
+     {
+      "id": "s-rereview-unknown",
+      "text": "Whether Spotify requires re-verification, annual assessments or re-review is unknown. No note covers it.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "s-users-login",
+       "text": "Users are redirected to the Spotify login page to grant permissions.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+         "title": "Authorization Code with PKCE Flow",
+         "retrievedAt": "2026-12-07",
+         "quote": "redirects to the Spotify authorization server login page"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-users-appname",
+       "text": "The grant screen shows the App Name and App Description you entered.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+         "title": "Apps | Spotify for Developers",
+         "retrievedAt": "2026-12-07",
+         "quote": "Enter an *App Name* and *App Description* of your choice (they will be displayed to the user on the grant screen), put a tick in the *Developer Terms of Service* checkbox and finally click on *CREATE*."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-users-limit",
+       "text": "In Development Mode, each app is reportedly limited to five users.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+         "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+         "retrievedAt": "2026-12-07",
+         "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+        }
+       ],
+       "basis": "TechCrunch report, February 2026",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "s-users-public-unknown",
+       "text": "Whether users see an unverified-app warning or an admin approval prompt is unknown. No note covers it.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "When you connect, you will be sent to a Spotify login page. There you can allow or deny access. The app name and description are shown on that screen. If you deny, you return to the app with an access_denied error. Early pilots may be limited to a small number of invited users."
+  },
+  "blockers": [
+   {
+    "title": "Redirect URI does not match the dashboard entry",
+    "journeyState": "S5",
+    "cause": {
+     "id": "b-invalid-redirect",
+     "text": "The authorize request can fail with 'INVALID_CLIENT: Invalid redirect URI' when the redirect URI in the request does not exactly match the dashboard entry, including a trailing slash. The redirect_uri must match a registered value exactly, including case and terminating slashes.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+       "title": "Authorization Code with PKCE Flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "must exactly match one of the values you entered when you registered your application, including upper or lowercase, terminating slashes, and such."
+      },
+      {
+       "url": "https://github.com/spotify/web-api-examples/issues/41",
+       "title": "Error - INVALID_CLIENT: Invalid redirect URI · Issue #41 · spotify/web-api-examples",
+       "retrievedAt": "2026-12-07",
+       "quote": "going into my dashboard, removing the uri, saving and then adding the uri back in and saving."
+      },
+      {
+       "url": "https://community.spotify.com/t5/Spotify-for-Developers/INVALID-CLIENT-Invalid-redirect-URI/td-p/5228936",
+       "title": "INVALID_CLIENT: Invalid redirect URI - Spotify Community",
+       "retrievedAt": "2026-12-07",
+       "quote": "This url needs to be exactly what is in your spotify settings for the callback url."
+      }
+     ],
+     "errorStrings": [
+      "INVALID_CLIENT: Invalid redirect URI"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-invalid-redirect-fix",
+      "text": "Copy the redirect URI exactly into the Redirect URIs field in Edit Settings and click SAVE. One reported fix that worked was removing the URI, saving, then adding it back and saving again (reported 2021, older than two years).",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "Click on *Edit Settings* to view and update your app settings."
+       },
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+        "title": "Apps | Spotify for Developers",
+        "retrievedAt": "2026-12-07",
+        "quote": "In *Redirect URIs* enter one or more addresses that you want to allowlist with Spotify."
+       },
+       {
+        "url": "https://github.com/spotify/web-api-examples/issues/41",
+        "title": "Error - INVALID_CLIENT: Invalid redirect URI · Issue #41 · spotify/web-api-examples",
+        "retrievedAt": "2026-12-07",
+        "quote": "going into my dashboard, removing the uri, saving and then adding the uri back in and saving."
+       },
+       {
+        "url": "https://community.spotify.com/t5/Spotify-for-Developers/INVALID-CLIENT-Invalid-redirect-URI/td-p/5228936",
+        "title": "INVALID_CLIENT: Invalid redirect URI - Spotify Community",
+        "retrievedAt": "2026-12-07",
+        "quote": "This url needs to be exactly what is in your spotify settings for the callback url."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "States a number without saying where it comes from."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Dashboard rewrites 127.0.0.1 to localhost",
+    "journeyState": "S3",
+    "cause": {
+     "id": "b-loopback-rewrite",
+     "text": "A March 2025 report says the Developer Dashboard rewrites http://127.0.0.1 back to localhost when saved. This blocked developers following Spotify's loopback-IP migration for insecure redirect URIs. Spotify's email, as reported, said insecure redirect URIs would be removed, with enforcement set for November 2025 for existing apps and April for new apps.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://github.com/Yooooomi/your_spotify/issues/488",
+       "title": "Spotify OAuth and Insecure Reditect URI update",
+       "retrievedAt": "2026-12-07",
+       "quote": "The Developer Dashboard website will just transform \"127.0.0.1\" back to \"localhost\" automatically if you save it in the settings"
+      },
+      {
+       "url": "https://github.com/Yooooomi/your_spotify/issues/488",
+       "title": "Spotify OAuth and Insecure Reditect URI update",
+       "retrievedAt": "2026-12-07",
+       "quote": "This will be enforced in November of 2025 for existing applications and April for new applications."
+      }
+     ],
+     "basis": "one GitHub issue report from March 2025",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-loopback-rewrite-fix",
+      "text": "No fix was found in the notes. Use an HTTPS redirect URI where possible. This is likely safer than loopback or localhost, given the reported removal of insecure redirect URIs.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://github.com/Yooooomi/your_spotify/issues/488",
+        "title": "Spotify OAuth and Insecure Reditect URI update",
+        "retrievedAt": "2026-12-07",
+        "quote": "The Developer Dashboard website will just transform \"127.0.0.1\" back to \"localhost\" automatically if you save it in the settings"
+       },
+       {
+        "url": "https://github.com/Yooooomi/your_spotify/issues/488",
+        "title": "Spotify OAuth and Insecure Reditect URI update",
+        "retrievedAt": "2026-12-07",
+        "quote": "This will be enforced in November of 2025 for existing applications and April for new applications."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Development Mode limits users and requires Premium",
+    "journeyState": "S7",
+    "cause": {
+     "id": "b-dev-mode-limits",
+     "text": "As of February 2026, Development Mode reportedly requires the app owner to have Spotify Premium and limits each app to five users (it was 25 before). Spotify has a page titled 'Migration: February 2026 Dev Mode Changes' that was not read.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+       "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+       "retrievedAt": "2026-12-07",
+       "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+      },
+      {
+       "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+       "title": "Authorization Code with PKCE Flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "Migration: February 2026 Dev Mode Changes"
+      }
+     ],
+     "basis": "TechCrunch report from February 2026",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-dev-mode-premium",
+      "text": "The owner needs a Premium subscription, which is a recurring cost. It is the only cost found. No fee for app registration or review was found.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://www.neowin.net/news/spotify-now-requires-premium-accounts-for-developer-mode-api-access/",
+        "title": "Spotify now requires premium accounts for developer mode API access - Neowin",
+        "retrievedAt": "2026-12-07",
+        "quote": "Developers wishing to use the mode will now need a Spotify Premium account"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-dev-mode-read-migration",
+      "text": "Read Spotify's February 2026 Dev Mode migration page for the current rules before relying on the user limit.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "Migration: February 2026 Dev Mode Changes"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Extended quota eligibility is restricted",
+    "journeyState": "S9",
+    "cause": {
+     "id": "b-extended-eligibility",
+     "text": "Since 15 May 2025, extended quota requests are reportedly accepted only from legally registered organisations with a launched service, at least 250,000 monthly active users and a commercially established business. An independent developer described a catch-22: you need the audience to qualify but cannot reach it without the quota.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+       "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+       "retrievedAt": "2026-12-07",
+       "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+      },
+      {
+       "url": "https://community.spotify.com/forum/en/discussion/7384615/extended-quota-mode-request-independent-developer-trackline",
+       "title": "Extended Quota Mode Request — Independent Developer (TrackLine)",
+       "retrievedAt": "2026-12-07",
+       "quote": "Extended Quota Mode currently requires 250,000 monthly active users"
+      }
+     ],
+     "basis": "Spotify community forum threads",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-extended-eligibility-none",
+      "text": "The notes give no route around the requirement. Developers who do not meet it likely stay in Development Mode with its user limit.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+        "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+        "retrievedAt": "2026-12-07",
+        "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+       },
+       {
+        "url": "https://community.spotify.com/forum/en/discussion/7384615/extended-quota-mode-request-independent-developer-trackline",
+        "title": "Extended Quota Mode Request — Independent Developer (TrackLine)",
+        "retrievedAt": "2026-12-07",
+        "quote": "Extended Quota Mode currently requires 250,000 monthly active users"
+       },
+       {
+        "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+        "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+        "retrievedAt": "2026-12-07",
+        "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Extended quota request rejected or stuck in review",
+    "journeyState": "S10",
+    "cause": {
+     "id": "b-extended-rejected",
+     "text": "Developers reported rejections with no clear explanation or reply to email. Reported reasons include commercial use of the Remote Playback SDK and an app said to 'analyze Spotify Content'. One organisation reported a review pending for over 7 weeks with no status update, and the thread date is not shown.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://community.spotify.com/t5/Spotify-for-Developers/Extended-quota-application-in-review-for-7-weeks/td-p/7429147",
+       "title": "Extended quota application in review for 7+ weeks - The Spotify Community",
+       "retrievedAt": "2026-12-07",
+       "quote": "submitted our application over 7 weeks ago for extended quota review."
+      },
+      {
+       "url": "https://community.spotify.com/t5/Spotify-for-Developers/Quota-Extension-Rejected-Need-advice/td-p/6466799",
+       "title": "Quota Extension Rejected - Need advice - Spotify Community",
+       "retrievedAt": "2026-12-07",
+       "quote": "Our quota extension request was recently rejected and we didn't get a clear explanation and we didn't get a response from our replied email."
+      },
+      {
+       "url": "https://community.spotify.com/t5/Spotify-for-Developers/Questions-regarding-quota-extension-rejection-Commercial-SDA/m-p/6641401",
+       "title": "Solved: Questions regarding quota extension rejection: Commercial SDA",
+       "retrievedAt": "2026-12-07",
+       "quote": "The last quota extension got indeed most likely rejected, because you used the Remote Playback SDK in a commercial app"
+      },
+      {
+       "url": "https://community.spotify.com/t5/Spotify-for-Developers/Incorrect-rejection-for-Extension-Quota-from-before-the-May-15th/td-p/7015385",
+       "title": "Incorrect rejection for Extension Quota from before the May 15th deadline",
+       "retrievedAt": "2026-12-07",
+       "quote": "The reason listed was that I “analyze Spotify Content,”"
+      }
+     ],
+     "basis": "community forum reports",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-extended-rejected-fix",
+      "text": "No official recovery path was found in the notes. One developer disputed a rejection that came for a request submitted before the 15 May 2025 cutoff.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.spotify.com/t5/Spotify-for-Developers/Incorrect-rejection-for-Extension-Quota-from-before-the-May-15th/td-p/7015385",
+        "title": "Incorrect rejection for Extension Quota from before the May 15th deadline",
+        "retrievedAt": "2026-12-07",
+        "quote": "The reason listed was that I “analyze Spotify Content,”"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Authorize request rejected for unknown client",
+    "journeyState": "S4",
+    "cause": {
+     "id": "b-invalid-client-id",
+     "text": "The authorize endpoint rejected an unregistered client ID with HTTP 400 and the message 'client_id: Invalid' in a probe.",
+     "tag": "T-probe",
+     "sources": [
+      {
+       "url": "https://accounts.spotify.com/oauth2/v2/auth?client_id=oauth-guide-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-guide-hub.vercel.app%2Fprobe-callback",
+       "title": "Probe of accounts.spotify.com",
+       "retrievedAt": "2026-12-07",
+       "quote": "client_id: Invalid"
+      }
+     ],
+     "errorStrings": [
+      "client_id: Invalid"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-invalid-client-id-fix",
+      "text": "Use the client ID from the developer dashboard for your registered app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "The client ID for your app, available from the developer dashboard."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "User denies access",
+    "journeyState": "S6",
+    "cause": {
+     "id": "b-access-denied",
+     "text": "If the user denies the request or an error occurs, the redirect carries an error parameter, for example access_denied, and the state.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+       "title": "Authorization Code with PKCE Flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "error | The reason authorization failed, for example: \"access_denied\""
+      }
+     ],
+     "errorStrings": [
+      "access_denied"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-access-denied-fix",
+      "text": "Handle the error parameter on the redirect and let the user retry the connection.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+        "title": "Authorization Code with PKCE Flow",
+        "retrievedAt": "2026-12-07",
+        "quote": "error | The reason authorization failed, for example: \"access_denied\""
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-none",
+     "text": "The notes describe no tenant, workspace or organisation admin approval step for Spotify. Individual users grant permissions on the Spotify login page.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+       "title": "Authorization Code with PKCE Flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "redirects to the Spotify authorization server login page"
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "note": ""
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "Composio has no managed OAuth app for Spotify. You must create your own OAuth app and add its credentials to a Composio auth config.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote only says that Composio can provide a managed OAuth app in general; it does not say whether Spotify lacks one."
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as a redirect URI in the Redirect URIs field of your Spotify app settings. Set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+       "title": "Apps | Spotify for Developers",
+       "retrievedAt": "2026-12-07",
+       "quote": "In *Redirect URIs* enter one or more addresses that you want to allowlist with Spotify."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-legacy",
+     "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-creds",
+     "text": "The client ID comes from the Spotify developer dashboard. Spotify's PKCE flow needs no client secret. The notes do not say whether Composio requires one for Spotify.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+       "title": "Authorization Code with PKCE Flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "The client ID for your app, available from the developer dashboard."
+      },
+      {
+       "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+       "title": "Authorization Code with PKCE Flow",
+       "retrievedAt": "2026-12-07",
+       "quote": "code_challenge_method | Required | Set to `S256`."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [
+    {
+     "topic": "Authorization endpoint URL: official guide vs discovery document",
+     "claims": [
+      "b-invalid-client-id"
+     ]
+    },
+    {
+     "topic": "Per-account app limit: 25 apps in apps guide vs third-party report of a Client ID cap rising from 1 to 25",
+     "claims": [
+      "b-dev-mode-limits"
+     ]
+    }
+   ],
+   "corrections": [],
+   "unknowns": [
+    {
+     "topic": "Current Development Mode rules after February 2026",
+     "howToFindOut": "Read Spotify's 'Migration: February 2026 Dev Mode Changes' page on developer.spotify.com."
+    },
+    {
+     "topic": "How long extended quota review takes",
+     "howToFindOut": "Only one report of over 7 weeks was found. Check Spotify's quota extension documentation or ask in the Spotify for Developers community."
+    },
+    {
+     "topic": "Whether a Client ID cap of 25 per account applies, and whether apps share one quota",
+     "howToFindOut": "Check the official apps guide and Dev Mode migration page. Only a third-party summary reports this."
+    },
+    {
+     "topic": "Consent screen content and branding for end users",
+     "howToFindOut": "Create a test app and run the authorize flow with a Development Mode user."
+    },
+    {
+     "topic": "Whether an HTTPS-only redirect rule applies to new apps today",
+     "howToFindOut": "Check the Spotify redirect URI documentation or try saving a URI in the dashboard."
+    },
+    {
+     "topic": "Access token lifetime",
+     "howToFindOut": "The page gives no value. Read expires_in in a real token response."
+    },
+    {
+     "topic": "Which authorization endpoint to use",
+     "howToFindOut": "Test both endpoints with a registered app, and check Spotify's current docs."
+    },
+    {
+     "topic": "registration",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "admin_gate",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "prerequisites",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "after_approval",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "tokens",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "private",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "cost",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "errors",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "timeline": {
+  "schemaVersion": "lab-2",
+  "slug": "spotify",
+  "product": "Spotify",
+  "provider": "Spotify",
+  "lastReviewed": "2026-12-07",
+  "headline": "Let your users connect their Spotify to your app",
+  "tagline": "A Spotify app your agent's users can connect to, starting in Development Mode and growing only if you qualify for extended quota.",
+  "intro": "This guide was researched from Spotify's docs and developer reports and checked claim by claim, but it was not tested by hand. Answer the questions and it keeps only the steps you need.",
+  "prerequisites": [
+   {
+    "id": "account",
+    "need": "A Spotify account that can register apps",
+    "why": "You register the OAuth app with it.",
+    "stepId": "s-create-account"
+   }
+  ],
+  "testedHandsOn": false,
+  "problemsSorted": true,
+  "questions": [
+   {
+    "id": "audience",
+    "label": "Who will connect?",
+    "kind": "single",
+    "options": [
+     {
+      "value": "testing",
+      "label": "Just me and a few testers"
+     },
+     {
+      "value": "private",
+      "label": "People in my own organisation"
+     },
+     {
+      "value": "public",
+      "label": "Anyone (a public launch)"
+     }
+    ],
+    "default": [
+     "public"
+    ]
+   },
+   {
+    "id": "scopes",
+    "label": "What does your agent need to do with Spotify?",
+    "hint": "Each choice is an OAuth scope your app asks for. Pick the fewest you need: broader scopes can mean a stricter review.",
+    "link": {
+     "label": "All Spotify scopes",
+     "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow"
+    },
+    "kind": "multi",
+    "options": [
+     {
+      "value": "user-read-private",
+      "label": "Read the user's private profile",
+      "detail": "user-read-private",
+      "claimId": "v-scope-private"
+     },
+     {
+      "value": "user-read-email",
+      "label": "Read the user's email",
+      "detail": "user-read-email",
+      "claimId": "v-scope-email"
+     }
+    ],
+    "default": [
+     "user-read-private"
+    ]
+   }
+  ],
+  "scopeQuestion": "scopes",
+  "invalid": [],
+  "launch": {
+   "noneWhen": {
+    "audience": [
+     "testing"
+    ]
+   },
+   "none": {
+    "value": "Nothing to launch",
+    "note": "you and your testers can connect once the app works"
+   },
+   "as": {
+    "question": "audience",
+    "labels": {
+     "testing": "to your testers",
+     "private": "to your organisation",
+     "public": "publicly"
+    }
+   }
+  },
+  "fields": [
+   {
+    "id": "appName",
+    "label": "App name",
+    "default": "Acme Agent",
+    "wide": false
+   },
+   {
+    "id": "redirectUri",
+    "label": "Redirect URI",
+    "default": "http://localhost:8787/oauth/callback",
+    "wide": true
+   }
+  ],
+  "oauth": {
+   "authorize": "https://accounts.spotify.com/oauth2/v2/auth",
+   "token": "https://accounts.spotify.com/api/token",
+   "envPrefix": "SPOTIFY",
+   "filename": "spotify-oauth",
+   "scopePrefix": "",
+   "scopeSeparator": " ",
+   "scopeParam": true,
+   "scopeNote": "",
+   "pkce": true,
+   "clientAuth": "body",
+   "tokenFormat": "form",
+   "tokenAcceptJson": true,
+   "grantedScope": false,
+   "refresh": false,
+   "expiresIn": false,
+   "accessTokenLife": "the time the token response states",
+   "redirectLabel": "the redirect URI registered with your app",
+   "errorsWith200": false,
+   "authParams": [],
+   "tokenParams": {},
+   "callbackHmac": false,
+   "callbackShop": false
+  },
+  "drafts": [],
+  "phases": [
+   {
+    "id": "start-now",
+    "kind": "parallel",
+    "title": "Start these now",
+    "summary": "They take calendar time, so start them alongside the setup.",
+    "steps": [
+     {
+      "id": "v-start-premium",
+      "title": "Get a Spotify Premium account for the app owner",
+      "why": "Development Mode reportedly needs the app owner to have Premium.",
+      "owner": "you-only",
+      "ownerWhy": "The Premium subscription has to be on the app owner's account.",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Get Premium",
+      "actions": [
+       {
+        "do": "Get a Spotify Premium subscription for the app owner's account."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-premium-claim",
+        "text": "Development Mode reportedly requires the app owner to have Premium as of February 2026.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+          "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+          "retrievedAt": "2026-12-07",
+          "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "v-start-entity",
+      "title": "Check extended quota eligibility early",
+      "why": "Extended quota has strict reported requirements and unpublished waits, so check early.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Check eligibility",
+      "actions": [
+       {
+        "do": "Check whether you have a legal entity, a launched service and at least 250,000 monthly active users."
+       },
+       {
+        "do": "Plan for a review wait that Spotify does not publish."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-entity-claim",
+        "text": "Reported requirements include a legal entity, a launched service and at least 250,000 monthly active users.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+          "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+          "retrievedAt": "2026-12-07",
+          "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+         },
+         {
+          "url": "https://community.spotify.com/forum/en/discussion/7384615/extended-quota-mode-request-independent-developer-trackline",
+          "title": "Extended Quota Mode Request — Independent Developer (TrackLine)",
+          "retrievedAt": "2026-12-07",
+          "quote": "Extended Quota Mode currently requires 250,000 monthly active users"
+         }
+        ],
+        "basis": "community forum reports",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "v-start-entity-lead",
+        "text": "Review waits are not published. One organisation reported over 7 weeks with no update.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/t5/Spotify-for-Developers/Extended-quota-application-in-review-for-7-weeks/td-p/7429147",
+          "title": "Extended quota application in review for 7+ weeks - The Spotify Community",
+          "retrievedAt": "2026-12-07",
+          "quote": "submitted our application over 7 weeks ago for extended quota review."
+         }
+        ],
+        "basis": "one community report",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "v-start-migration",
+      "title": "Read the February 2026 Dev Mode migration page",
+      "why": "The February 2026 Dev Mode page likely holds the current rules.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        15
+       ],
+       "basis": "Estimate, not measured: Reading one documentation page."
+      },
+      "effort": "low",
+      "short": "Read migration page",
+      "actions": [
+       {
+        "do": "Read the page titled 'Migration: February 2026 Dev Mode Changes' in Spotify's docs sidebar."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-migration-claim",
+        "text": "Spotify's sidebar lists a page titled 'Migration: February 2026 Dev Mode Changes' that was not read here and likely holds current rules.",
+        "tag": "I",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Migration: February 2026 Dev Mode Changes"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "prereq-v-prereq-premium",
+      "title": "Hold a Spotify Premium subscription",
+      "why": "Development Mode reportedly requires the owner to have Premium.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Premium subscription",
+      "actions": [
+       {
+        "do": "Hold a Spotify Premium subscription on the app owner's account."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-prereq-premium",
+        "text": "As of February 2026, Development Mode reportedly requires the app owner to have Spotify Premium.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+          "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+          "retrievedAt": "2026-12-07",
+          "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+         },
+         {
+          "url": "https://www.neowin.net/news/spotify-now-requires-premium-accounts-for-developer-mode-api-access/",
+          "title": "Spotify now requires premium accounts for developer mode API access - Neowin",
+          "retrievedAt": "2026-12-07",
+          "quote": "Developers wishing to use the mode will now need a Spotify Premium account"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "prereq-v-prereq-entity",
+      "title": "Register a legal business entity",
+      "why": "Extended quota requests are reportedly accepted only from registered organisations.",
+      "owner": "you-only",
+      "ownerWhy": "Only a legally registered organisation can ask for extended quota.",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Legal entity",
+      "actions": [
+       {
+        "do": "Register a legal business entity with a launched service and a commercially established business."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-prereq-entity",
+        "text": "Since 15 May 2025, extended quota requests are reportedly accepted only from legally registered organisations with a launched service and a commercially established business.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+          "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+          "retrievedAt": "2026-12-07",
+          "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "setup",
+    "kind": "core",
+    "title": "Set up the app and connect your first account",
+    "summary": "Register the OAuth app with Spotify and get a first working connection.",
+    "steps": [
+     {
+      "id": "s-create-account",
+      "title": "Sign in to the Spotify Developer Dashboard",
+      "why": "You need a Dashboard account to register an app.",
+      "owner": "you-only",
+      "ownerWhy": "The app owner needs Premium, a recurring cost.",
+      "time": {
+       "activeMin": [
+        5,
+        10
+       ],
+       "basis": "Estimate, not measured: Signing in to an existing account."
+      },
+      "effort": "low",
+      "short": "Sign in",
+      "actions": [
+       {
+        "do": "Sign in to the Spotify Developer Dashboard with the app owner's Premium account."
+       },
+       {
+        "do": "Check the February 2026 Dev Mode page for the current rules."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Spotify documentation",
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-premium-owner",
+        "text": "As of February 2026, Development Mode reportedly requires the app owner to have Spotify Premium and limits each app to five users.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+          "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+          "retrievedAt": "2026-12-07",
+          "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+         }
+        ],
+        "basis": "TechCrunch report, February 2026",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-premium-cost",
+        "text": "The Premium subscription is a recurring cost. It is the only cost found. No fee for app registration or review was found.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://www.neowin.net/news/spotify-now-requires-premium-accounts-for-developer-mode-api-access/",
+          "title": "Spotify now requires premium accounts for developer mode API access - Neowin",
+          "retrievedAt": "2026-12-07",
+          "quote": "Developers wishing to use the mode will now need a Spotify Premium account"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-dev-mode-changes",
+        "text": "Spotify's docs list a page titled 'Migration: February 2026 Dev Mode Changes'. It was not read, so the current Development Mode rules should be checked there.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Migration: February 2026 Dev Mode Changes"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-create-app",
+      "title": "Create the app in the Dashboard",
+      "why": "Registering the app gives you a client ID.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–2 min, Notion under a minute, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Create app",
+      "actions": [
+       {
+        "do": "Click the \"Create an App\" button."
+       },
+       {
+        "do": "Fill in \"App Name\" and \"App Description\". Users see both on the grant screen."
+       },
+       {
+        "do": "Tick the Developer Terms of Service checkbox and click \"CREATE\".",
+        "expect": "The client ID is generated at registration and is available from the developer dashboard."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Dashboard rewrites 127.0.0.1 to localhost",
+        "fix": "No fix was found in the notes. Use an HTTPS redirect URI where possible. This is likely safer than loopback or localhost, given the reported removal of insecure redirect URIs.",
+        "claimIds": [
+         "b-loopback-rewrite",
+         "b-loopback-rewrite-fix"
+        ],
+        "blocker": false
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Spotify documentation",
+        "url": "https://developer.spotify.com/documentation/web-api/concepts/apps"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-create-dialog",
+        "text": "In the Dashboard, click the Create an App button. The dialog has App Name and App Description fields, a Developer Terms of Service checkbox and a CREATE button.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+          "title": "Apps | Spotify for Developers",
+          "retrievedAt": "2026-12-07",
+          "quote": "To create an app, go to your Dashboard and click on the *Create an App* button to open the following dialog box"
+         },
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+          "title": "Apps | Spotify for Developers",
+          "retrievedAt": "2026-12-07",
+          "quote": "Enter an *App Name* and *App Description* of your choice (they will be displayed to the user on the grant screen), put a tick in the *Developer Terms of Service* checkbox and finally click on *CREATE*."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-name-shown",
+        "text": "The App Name and App Description are shown to the user on the grant screen.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+          "title": "Apps | Spotify for Developers",
+          "retrievedAt": "2026-12-07",
+          "quote": "Enter an *App Name* and *App Description* of your choice (they will be displayed to the user on the grant screen), put a tick in the *Developer Terms of Service* checkbox and finally click on *CREATE*."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-app-limit",
+        "text": "Each developer account can create up to 25 apps.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+          "title": "Apps | Spotify for Developers",
+          "retrievedAt": "2026-12-07",
+          "quote": "You can create up to **25 apps** per developer account."
+         }
+        ],
+        "basis": "Spotify apps guide",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-client-id",
+        "text": "The client ID is generated at registration and is available from the developer dashboard.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "The Client ID generated after registering your application."
+         },
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "The client ID for your app, available from the developer dashboard."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-loopback-rewrite",
+        "text": "A March 2025 report says the Developer Dashboard rewrites http://127.0.0.1 back to localhost when saved. This blocked developers following Spotify's loopback-IP migration for insecure redirect URIs. Spotify's email, as reported, said insecure redirect URIs would be removed, with enforcement set for November 2025 for existing apps and April for new apps.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://github.com/Yooooomi/your_spotify/issues/488",
+          "title": "Spotify OAuth and Insecure Reditect URI update",
+          "retrievedAt": "2026-12-07",
+          "quote": "The Developer Dashboard website will just transform \"127.0.0.1\" back to \"localhost\" automatically if you save it in the settings"
+         },
+         {
+          "url": "https://github.com/Yooooomi/your_spotify/issues/488",
+          "title": "Spotify OAuth and Insecure Reditect URI update",
+          "retrievedAt": "2026-12-07",
+          "quote": "This will be enforced in November of 2025 for existing applications and April for new applications."
+         }
+        ],
+        "basis": "one GitHub issue report from March 2025",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-loopback-rewrite-fix",
+        "text": "No fix was found in the notes. Use an HTTPS redirect URI where possible. This is likely safer than loopback or localhost, given the reported removal of insecure redirect URIs.",
+        "tag": "I",
+        "sources": [
+         {
+          "url": "https://github.com/Yooooomi/your_spotify/issues/488",
+          "title": "Spotify OAuth and Insecure Reditect URI update",
+          "retrievedAt": "2026-12-07",
+          "quote": "The Developer Dashboard website will just transform \"127.0.0.1\" back to \"localhost\" automatically if you save it in the settings"
+         },
+         {
+          "url": "https://github.com/Yooooomi/your_spotify/issues/488",
+          "title": "Spotify OAuth and Insecure Reditect URI update",
+          "retrievedAt": "2026-12-07",
+          "quote": "This will be enforced in November of 2025 for existing applications and April for new applications."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-choose-scopes",
+      "title": "Decide which scopes to request",
+      "why": "Scopes decide what your app can access. With none you only get public information.",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate, as in our tested guides: ticking options in this guide; the scope list is written for you."
+      },
+      "effort": "low",
+      "short": "Choose scopes",
+      "actions": [
+       {
+        "do": "Pick the scopes you need, as a space-separated list, for example user-read-private and user-read-email."
+       },
+       {
+        "do": "Send the scopes in the authorize request. The Dashboard has no scope selection screen."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Redirect URI does not match the dashboard entry",
+        "error": "INVALID_CLIENT: Invalid redirect URI",
+        "fix": "Copy the redirect URI exactly into the Redirect URIs field in Edit Settings and click SAVE. One reported fix that worked was removing the URI, saving, then adding it back and saving again (reported 2021, older than two years).",
+        "claimIds": [
+         "b-invalid-redirect",
+         "b-invalid-redirect-fix"
+        ],
+        "blocker": false
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Spotify documentation",
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-scope-list",
+        "text": "Scope is a space-separated list. With no scopes, you only get access to public information.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "If no scopes are specified, authorization will be granted only to access publicly available information"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scope-example",
+        "text": "Spotify's example requests user-read-private and user-read-email.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "const scope = 'user-read-private user-read-email';"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scope-console",
+        "text": "The sources do not show a scope selection screen in the Dashboard. Scopes are sent in the authorize request.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "response_type | Required | Set to `code`."
+         },
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+          "title": "Apps | Spotify for Developers",
+          "retrievedAt": "2026-12-07",
+          "quote": "Click on *Edit Settings* to view and update your app settings."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-invalid-redirect",
+        "text": "The authorize request can fail with 'INVALID_CLIENT: Invalid redirect URI' when the redirect URI in the request does not exactly match the dashboard entry, including a trailing slash. The redirect_uri must match a registered value exactly, including case and terminating slashes.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "must exactly match one of the values you entered when you registered your application, including upper or lowercase, terminating slashes, and such."
+         },
+         {
+          "url": "https://github.com/spotify/web-api-examples/issues/41",
+          "title": "Error - INVALID_CLIENT: Invalid redirect URI · Issue #41 · spotify/web-api-examples",
+          "retrievedAt": "2026-12-07",
+          "quote": "going into my dashboard, removing the uri, saving and then adding the uri back in and saving."
+         },
+         {
+          "url": "https://community.spotify.com/t5/Spotify-for-Developers/INVALID-CLIENT-Invalid-redirect-URI/td-p/5228936",
+          "title": "INVALID_CLIENT: Invalid redirect URI - Spotify Community",
+          "retrievedAt": "2026-12-07",
+          "quote": "This url needs to be exactly what is in your spotify settings for the callback url."
+         }
+        ],
+        "errorStrings": [
+         "INVALID_CLIENT: Invalid redirect URI"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-invalid-redirect-fix",
+        "text": "Copy the redirect URI exactly into the Redirect URIs field in Edit Settings and click SAVE. One reported fix that worked was removing the URI, saving, then adding it back and saving again (reported 2021, older than two years).",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+          "title": "Apps | Spotify for Developers",
+          "retrievedAt": "2026-12-07",
+          "quote": "Click on *Edit Settings* to view and update your app settings."
+         },
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+          "title": "Apps | Spotify for Developers",
+          "retrievedAt": "2026-12-07",
+          "quote": "In *Redirect URIs* enter one or more addresses that you want to allowlist with Spotify."
+         },
+         {
+          "url": "https://github.com/spotify/web-api-examples/issues/41",
+          "title": "Error - INVALID_CLIENT: Invalid redirect URI · Issue #41 · spotify/web-api-examples",
+          "retrievedAt": "2026-12-07",
+          "quote": "going into my dashboard, removing the uri, saving and then adding the uri back in and saving."
+         },
+         {
+          "url": "https://community.spotify.com/t5/Spotify-for-Developers/INVALID-CLIENT-Invalid-redirect-URI/td-p/5228936",
+          "title": "INVALID_CLIENT: Invalid redirect URI - Spotify Community",
+          "retrievedAt": "2026-12-07",
+          "quote": "This url needs to be exactly what is in your spotify settings for the callback url."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "States a number without saying where it comes from."
+        }
+       }
+      ],
+      "ownerWhy": "You tick the scopes in this guide's question; the list is written for you."
+     },
+     {
+      "id": "get-code",
+      "title": "Get the OAuth code for your stack",
+      "why": "Spotify supports PKCE with the S256 method only.",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        5,
+        10
+       ],
+       "basis": "Estimate, as in our tested guides: copy the code and set two environment variables."
+      },
+      "effort": "low",
+      "short": "Get the OAuth code for your stack",
+      "actions": [
+       {
+        "do": "Pick your stack below and copy the code. It reads the client ID and secret from your environment, sends the user to the consent screen, exchanges the code for tokens and makes a first API call."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [
+       "code"
+      ],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-pkce",
+        "text": "Spotify supports PKCE with the S256 method only. A client secret is not needed for the PKCE flow.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "code_challenge_method | Required | Set to `S256`."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-refresh-token",
+        "text": "A refresh response may omit a new refresh token. If so, keep using the existing one.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "When refreshing an access token, the response might not include a new refresh token. If it does not, continue using the existing token."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-test-own-account",
+      "title": "Connect with your own account",
+      "why": "Proves the flow works before anyone else uses it.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        15,
+        45
+       ],
+       "basis": "Estimate, not measured: Wiring and running one authorization flow."
+      },
+      "effort": "medium",
+      "short": "Test connect",
+      "actions": [
+       {
+        "do": "Run the PKCE flow with the S256 method. No client secret is needed."
+       },
+       {
+        "do": "On the Spotify login page, click Allow with your own account."
+       },
+       {
+        "do": "If you deny the request, check that the redirect carries an error such as access_denied."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Extended quota request rejected or stuck in review",
+        "fix": "No official recovery path was found in the notes. One developer disputed a rejection that came for a request submitted before the 15 May 2025 cutoff.",
+        "claimIds": [
+         "b-extended-rejected",
+         "b-extended-rejected-fix"
+        ],
+        "blocker": true
+       },
+       {
+        "what": "Authorize request rejected for unknown client",
+        "error": "client_id: Invalid",
+        "fix": "Use the client ID from the developer dashboard for your registered app.",
+        "claimIds": [
+         "b-invalid-client-id",
+         "b-invalid-client-id-fix"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "User denies access",
+        "error": "access_denied",
+        "fix": "Handle the error parameter on the redirect and let the user retry the connection.",
+        "claimIds": [
+         "b-access-denied",
+         "b-access-denied-fix"
+        ],
+        "blocker": false
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Spotify documentation",
+        "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-login-page",
+        "text": "The user is sent to the Spotify login page to grant permissions. Clicking Allow is done by the developer.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "redirects to the Spotify authorization server login page"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote only says the user is redirected to the login page; nothing says the developer clicks Allow, and the page does not describe the consent screen."
+        }
+       },
+       {
+        "id": "s-denied",
+        "text": "If the user denies the request, the redirect carries an error parameter such as access_denied.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "error | The reason authorization failed, for example: \"access_denied\""
+         }
+        ],
+        "errorStrings": [
+         "access_denied"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-probe-unregistered",
+        "text": "The authorize endpoint rejected an unregistered client with HTTP 400.",
+        "tag": "T-probe",
+        "sources": [
+         {
+          "url": "https://accounts.spotify.com/oauth2/v2/auth?client_id=oauth-guide-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-guide-hub.vercel.app%2Fprobe-callback",
+          "title": "Probe of accounts.spotify.com",
+          "retrievedAt": "2026-12-07",
+          "quote": "client_id: Invalid"
+         }
+        ],
+        "basis": "HTTP status from a probe request",
+        "errorStrings": [
+         "client_id: Invalid"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-extended-rejected",
+        "text": "Developers reported rejections with no clear explanation or reply to email. Reported reasons include commercial use of the Remote Playback SDK and an app said to 'analyze Spotify Content'. One organisation reported a review pending for over 7 weeks with no status update, and the thread date is not shown.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/t5/Spotify-for-Developers/Extended-quota-application-in-review-for-7-weeks/td-p/7429147",
+          "title": "Extended quota application in review for 7+ weeks - The Spotify Community",
+          "retrievedAt": "2026-12-07",
+          "quote": "submitted our application over 7 weeks ago for extended quota review."
+         },
+         {
+          "url": "https://community.spotify.com/t5/Spotify-for-Developers/Quota-Extension-Rejected-Need-advice/td-p/6466799",
+          "title": "Quota Extension Rejected - Need advice - Spotify Community",
+          "retrievedAt": "2026-12-07",
+          "quote": "Our quota extension request was recently rejected and we didn't get a clear explanation and we didn't get a response from our replied email."
+         },
+         {
+          "url": "https://community.spotify.com/t5/Spotify-for-Developers/Questions-regarding-quota-extension-rejection-Commercial-SDA/m-p/6641401",
+          "title": "Solved: Questions regarding quota extension rejection: Commercial SDA",
+          "retrievedAt": "2026-12-07",
+          "quote": "The last quota extension got indeed most likely rejected, because you used the Remote Playback SDK in a commercial app"
+         },
+         {
+          "url": "https://community.spotify.com/t5/Spotify-for-Developers/Incorrect-rejection-for-Extension-Quota-from-before-the-May-15th/td-p/7015385",
+          "title": "Incorrect rejection for Extension Quota from before the May 15th deadline",
+          "retrievedAt": "2026-12-07",
+          "quote": "The reason listed was that I “analyze Spotify Content,”"
+         }
+        ],
+        "basis": "community forum reports",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-extended-rejected-fix",
+        "text": "No official recovery path was found in the notes. One developer disputed a rejection that came for a request submitted before the 15 May 2025 cutoff.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/t5/Spotify-for-Developers/Incorrect-rejection-for-Extension-Quota-from-before-the-May-15th/td-p/7015385",
+          "title": "Incorrect rejection for Extension Quota from before the May 15th deadline",
+          "retrievedAt": "2026-12-07",
+          "quote": "The reason listed was that I “analyze Spotify Content,”"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-invalid-client-id",
+        "text": "The authorize endpoint rejected an unregistered client ID with HTTP 400 and the message 'client_id: Invalid' in a probe.",
+        "tag": "T-probe",
+        "sources": [
+         {
+          "url": "https://accounts.spotify.com/oauth2/v2/auth?client_id=oauth-guide-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-guide-hub.vercel.app%2Fprobe-callback",
+          "title": "Probe of accounts.spotify.com",
+          "retrievedAt": "2026-12-07",
+          "quote": "client_id: Invalid"
+         }
+        ],
+        "errorStrings": [
+         "client_id: Invalid"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-invalid-client-id-fix",
+        "text": "Use the client ID from the developer dashboard for your registered app.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "The client ID for your app, available from the developer dashboard."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-access-denied",
+        "text": "If the user denies the request or an error occurs, the redirect carries an error parameter, for example access_denied, and the state.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "error | The reason authorization failed, for example: \"access_denied\""
+         }
+        ],
+        "errorStrings": [
+         "access_denied"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-access-denied-fix",
+        "text": "Handle the error parameter on the redirect and let the user retry the connection.",
+        "tag": "I",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "error | The reason authorization failed, for example: \"access_denied\""
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "launch",
+    "kind": "launch",
+    "title": "Launch",
+    "summary": "What it takes to let people beyond your testers connect.",
+    "steps": [
+     {
+      "id": "s-prepare-extended",
+      "title": "Check eligibility and prepare the quota extension request",
+      "why": "Going past the Development Mode user cap needs an extended quota request.",
+      "owner": "you-only",
+      "ownerWhy": "Only the organisation can show it meets the requirements.",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Prepare extension",
+      "actions": [
+       {
+        "do": "Confirm you are a legally registered organisation with a launched service and a commercially established business."
+       },
+       {
+        "do": "Confirm at least 250,000 monthly active users."
+       },
+       {
+        "do": "Skip this step if your pilot stays within the Development Mode user cap."
+       },
+       {
+        "do": "Note that the exact submission package is unknown."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Development Mode limits users and requires Premium",
+        "fix": "The owner needs a Premium subscription, which is a recurring cost. It is the only cost found. No fee for app registration or review was found. Read Spotify's February 2026 Dev Mode migration page for the current rules before relying on the user limit.",
+        "claimIds": [
+         "b-dev-mode-limits",
+         "b-dev-mode-premium",
+         "b-dev-mode-read-migration"
+        ],
+        "blocker": true
+       }
+      ],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-catch22",
+        "text": "An independent developer described a catch-22: the quota needs a large audience and a business entity, but you cannot reach that audience without the quota.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/forum/en/discussion/7384615/extended-quota-mode-request-independent-developer-trackline",
+          "title": "Extended Quota Mode Request — Independent Developer (TrackLine)",
+          "retrievedAt": "2026-12-07",
+          "quote": "Extended Quota Mode currently requires 250,000 monthly active users"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-small-pilot",
+        "text": "Pilots limited to the Development Mode user cap do not need this step.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+          "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+          "retrievedAt": "2026-12-07",
+          "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "This inference is stated as certain rather than likely, and no source says Development Mode pilots are exempt from the extended quota step."
+        }
+       },
+       {
+        "id": "s-chk-org",
+        "text": "Extended quota requests are reportedly accepted only from legally registered organisations with a launched service and a commercially established business.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+          "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+          "retrievedAt": "2026-12-07",
+          "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-chk-mau",
+        "text": "Reported requirement: at least 250,000 monthly active users, in force since 15 May 2025.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+          "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+          "retrievedAt": "2026-12-07",
+          "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+         }
+        ],
+        "basis": "Spotify community forum post",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-chk-unknown",
+        "text": "The exact submission package (privacy policy, demo video, scope justification) is unknown. No note lists it.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "unknown"
+        }
+       },
+       {
+        "id": "b-dev-mode-limits",
+        "text": "As of February 2026, Development Mode reportedly requires the app owner to have Spotify Premium and limits each app to five users (it was 25 before). Spotify has a page titled 'Migration: February 2026 Dev Mode Changes' that was not read.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+          "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+          "retrievedAt": "2026-12-07",
+          "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+         },
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Migration: February 2026 Dev Mode Changes"
+         }
+        ],
+        "basis": "TechCrunch report from February 2026",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-dev-mode-premium",
+        "text": "The owner needs a Premium subscription, which is a recurring cost. It is the only cost found. No fee for app registration or review was found.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://www.neowin.net/news/spotify-now-requires-premium-accounts-for-developer-mode-api-access/",
+          "title": "Spotify now requires premium accounts for developer mode API access - Neowin",
+          "retrievedAt": "2026-12-07",
+          "quote": "Developers wishing to use the mode will now need a Spotify Premium account"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-dev-mode-read-migration",
+        "text": "Read Spotify's February 2026 Dev Mode migration page for the current rules before relying on the user limit.",
+        "tag": "I",
+        "sources": [
+         {
+          "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow",
+          "title": "Authorization Code with PKCE Flow",
+          "retrievedAt": "2026-12-07",
+          "quote": "Migration: February 2026 Dev Mode Changes"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-submit-extension",
+      "title": "Submit the quota extension request",
+      "why": "Spotify reviews extended quota requests before lifting the cap.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Submit request",
+      "actions": [
+       {
+        "do": "Submit the quota extension request. Where in the Dashboard to do this is unknown."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-submit-where",
+        "text": "Where in the Dashboard to submit is unknown. No note shows the request form.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "unknown"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-await-review",
+      "title": "Wait for Spotify's review",
+      "why": "Spotify decides whether to grant extended quota.",
+      "owner": "provider",
+      "ownerWhy": "Only Spotify can approve the request.",
+      "time": {
+       "activeMin": [
+        0,
+        0
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step the provider does (its waiting time is shown separately)."
+      },
+      "effort": "none",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Await review",
+      "actions": [
+       {
+        "do": "Wait for Spotify's decision. No fee for the review was found."
+       },
+       {
+        "do": "Expect an unknown wait. One organisation reported over 7 weeks with no status update."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-no-fee-review",
+        "text": "No fee for the review itself was found.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://www.neowin.net/news/spotify-now-requires-premium-accounts-for-developer-mode-api-access/",
+          "title": "Spotify now requires premium accounts for developer mode API access - Neowin",
+          "retrievedAt": "2026-12-07",
+          "quote": "Developers wishing to use the mode will now need a Spotify Premium account"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-wait-time",
+        "text": "One organisation reported a review of over 7 weeks with no status update. Spotify's official wait time is unknown.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/t5/Spotify-for-Developers/Extended-quota-application-in-review-for-7-weeks/td-p/7429147",
+          "title": "Extended quota application in review for 7+ weeks - The Spotify Community",
+          "retrievedAt": "2026-12-07",
+          "quote": "submitted our application over 7 weeks ago for extended quota review."
+         }
+        ],
+        "basis": "one community thread, date not shown",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-reviewer-questions",
+      "title": "Answer reviewer questions and handle rejection",
+      "why": "Rejections were reported, often without clear reasons.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Handle rejection",
+      "actions": [
+       {
+        "do": "Check your app against the reported rejection reasons: commercial use of the Remote Playback SDK and an app that 'analyzes Spotify Content'."
+       },
+       {
+        "do": "Be ready for a rejection with no explanation or reply to email."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Extended quota eligibility is restricted",
+        "fix": "The notes give no route around the requirement. Developers who do not meet it likely stay in Development Mode with its user limit.",
+        "claimIds": [
+         "b-extended-eligibility",
+         "b-extended-eligibility-none"
+        ],
+        "blocker": true
+       }
+      ],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-reject-silent",
+        "text": "One developer reported a rejection for commercial use with no clear explanation and no reply to their email.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/t5/Spotify-for-Developers/Quota-Extension-Rejected-Need-advice/td-p/6466799",
+          "title": "Quota Extension Rejected - Need advice - Spotify Community",
+          "retrievedAt": "2026-12-07",
+          "quote": "Our quota extension request was recently rejected and we didn't get a clear explanation and we didn't get a response from our replied email."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-reject-sdk",
+        "text": "A community answer said a rejection was most likely caused by using the Remote Playback SDK in a commercial app.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/t5/Spotify-for-Developers/Questions-regarding-quota-extension-rejection-Commercial-SDA/m-p/6641401",
+          "title": "Solved: Questions regarding quota extension rejection: Commercial SDA",
+          "retrievedAt": "2026-12-07",
+          "quote": "The last quota extension got indeed most likely rejected, because you used the Remote Playback SDK in a commercial app"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-reject-analyze",
+        "text": "One developer was rejected because the app 'analyzes Spotify Content' and disputed it.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/t5/Spotify-for-Developers/Incorrect-rejection-for-Extension-Quota-from-before-the-May-15th/td-p/7015385",
+          "title": "Incorrect rejection for Extension Quota from before the May 15th deadline",
+          "retrievedAt": "2026-12-07",
+          "quote": "The reason listed was that I “analyze Spotify Content,”"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-extended-eligibility",
+        "text": "Since 15 May 2025, extended quota requests are reportedly accepted only from legally registered organisations with a launched service, at least 250,000 monthly active users and a commercially established business. An independent developer described a catch-22: you need the audience to qualify but cannot reach it without the quota.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+          "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+          "retrievedAt": "2026-12-07",
+          "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+         },
+         {
+          "url": "https://community.spotify.com/forum/en/discussion/7384615/extended-quota-mode-request-independent-developer-trackline",
+          "title": "Extended Quota Mode Request — Independent Developer (TrackLine)",
+          "retrievedAt": "2026-12-07",
+          "quote": "Extended Quota Mode currently requires 250,000 monthly active users"
+         }
+        ],
+        "basis": "Spotify community forum threads",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-extended-eligibility-none",
+        "text": "The notes give no route around the requirement. Developers who do not meet it likely stay in Development Mode with its user limit.",
+        "tag": "I",
+        "sources": [
+         {
+          "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+          "title": "Clarification on Extended Quota Mode Eligibility - Spotify Community",
+          "retrievedAt": "2026-12-07",
+          "quote": "quota extension requests are only accepted from organizations that meet requirements such as being a legally registered business, operating a launched service, having at least 250,000 monthly active users"
+         },
+         {
+          "url": "https://community.spotify.com/forum/en/discussion/7384615/extended-quota-mode-request-independent-developer-trackline",
+          "title": "Extended Quota Mode Request — Independent Developer (TrackLine)",
+          "retrievedAt": "2026-12-07",
+          "quote": "Extended Quota Mode currently requires 250,000 monthly active users"
+         },
+         {
+          "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+          "title": "Spotify changes developer mode API to require premium accounts, limits test users",
+          "retrievedAt": "2026-12-07",
+          "quote": "Spotify is now limiting each app to only five users and requires devs to have a Premium subscription."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ongoing",
+    "kind": "ongoing",
+    "title": "Run it in production",
+    "summary": "What keeps the app approved and working after launch.",
+    "steps": [
+     {
+      "id": "after-1",
+      "title": "Handle refresh tokens correctly",
+      "why": "A refresh response may leave out a new refresh token.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Refresh tokens",
+      "actions": [
+       {
+        "do": "If the refresh response has no new refresh token, keep using the existing one."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": []
+     },
+     {
+      "id": "after-2",
+      "title": "Keep redirect URIs secure",
+      "why": "Spotify reportedly removes insecure redirect URIs and the implicit grant.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Secure redirects",
+      "actions": [
+       {
+        "do": "Use secure redirect URIs. Enforcement was reported for November 2025 for existing apps and April for new apps."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-insecure-uri",
+        "text": "Spotify reportedly announced that insecure redirect URIs and the implicit grant would be removed, enforced from November 2025 for existing apps and April for new apps.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://github.com/Yooooomi/your_spotify/issues/488",
+          "title": "Spotify OAuth and Insecure Reditect URI update",
+          "retrievedAt": "2026-12-07",
+          "quote": "This will be enforced in November of 2025 for existing applications and April for new applications."
+         }
+        ],
+        "basis": "Spotify email quoted in a March 2025 issue report",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-3",
+      "title": "Re-review or annual reassessment",
+      "why": "It is not known whether Spotify re-reviews apps.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Re-review unknown",
+      "actions": [
+       {
+        "do": "Note that re-verification, annual assessment and re-review requirements are unknown."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-rereview-unknown",
+        "text": "Whether Spotify requires re-verification, annual assessments or re-review is unknown. No note covers it.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "unknown"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "probes": [
+  {
+   "url": "https://developer.spotify.com/.well-known/openid-configuration",
+   "at": "2026-12-07T12:08:44.133Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://developer.spotify.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T12:08:44.383Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://accounts.spotify.com/.well-known/openid-configuration",
+   "at": "2026-12-07T12:08:44.714Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://accounts.spotify.com/oauth2/v2/auth; token endpoint https://accounts.spotify.com/api/token; 3 scopes listed; PKCE methods: S256; grant types: authorization_code, refresh_token, urn:ietf:params:oauth:grant-type:device_code, urn:ietf:params:oauth:grant-type:jwt-bearer."
+  },
+  {
+   "url": "https://support.spotify.com/.well-known/openid-configuration",
+   "at": "2026-12-07T12:08:44.984Z",
+   "status": 200,
+   "summary": "No discovery document (HTTP 200)."
+  },
+  {
+   "url": "https://support.spotify.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T12:08:45.404Z",
+   "status": 200,
+   "summary": "No discovery document (HTTP 200)."
+  },
+  {
+   "url": "https://accounts.spotify.com/oauth2/v2/auth?client_id=oauth-guide-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-guide-hub.vercel.app%2Fprobe-callback",
+   "at": "2026-12-07T12:08:45.824Z",
+   "status": 400,
+   "summary": "The authorize endpoint rejects an unregistered client with HTTP 400."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-07T12:11:56.115Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5",
+   "compose": "claude-sonnet-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 10855,
+   "probes": 1857,
+   "research": 119482,
+   "research.gap": 8416,
+   "draft": 34804,
+   "selfcheck": 29262,
+   "compose": 20544
+  },
+  "tokens": {
+   "input": 224080,
+   "output": 33350
+  },
+  "sourcesRead": 61,
+  "partial": false
+ }
+}

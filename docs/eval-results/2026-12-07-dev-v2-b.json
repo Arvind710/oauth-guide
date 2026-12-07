@@ -1,0 +1,202 @@
+{
+ "meta": {
+  "commit": "a78b0332ce096f94a3ec3ac48f7d518c2ef66d5d",
+  "keyCommit": null,
+  "set": "dev",
+  "label": "v2-b",
+  "rerun": null,
+  "date": "2026-12-07",
+  "complete": true
+ },
+ "aggregate": {
+  "n": 3,
+  "LE3": {
+   "median": 172.6,
+   "max": 225.4,
+   "gate": false
+  },
+  "LE4": {
+   "met": 3,
+   "of": 3
+  },
+  "LE5": {
+   "met": 3,
+   "of": 3
+  },
+  "LE6": {
+   "inventedUrls": 0
+  },
+  "LE2candidates": 0,
+  "LE10": {
+   "median": 91.3
+  },
+  "LE11": {
+   "median": 0.8238,
+   "total": 2.494
+  },
+  "LE12": {
+   "partial": 0
+  }
+ },
+ "apps": [
+  {
+   "app": "Calendly",
+   "runId": "01M986BSDDWY5DSF4QF0WQZ98E",
+   "outcome": "done",
+   "slug": "calendly",
+   "version": "01M986C0N1AFZSXY7K71SKA5FC",
+   "pattern": "P1",
+   "resolvedProduct": "Calendly",
+   "fullGuideS": 126.3,
+   "firstSectionS": 81.5,
+   "costUsd": 0.8238,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 91,
+    "downgraded": 5,
+    "corrected": 0,
+    "hedgedAfter": 21
+   },
+   "violations": []
+  },
+  {
+   "app": "Spotify",
+   "runId": "01M986FMRSY9VEZQ3PHSZPA076",
+   "outcome": "done",
+   "slug": "spotify",
+   "version": "01M986FZC314EEKF19MZ4S3ZRW",
+   "pattern": "P3",
+   "resolvedProduct": "Spotify",
+   "fullGuideS": 225.4,
+   "firstSectionS": 161.2,
+   "costUsd": 0.693,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 85,
+    "downgraded": 12,
+    "corrected": 0,
+    "hedgedAfter": 24
+   },
+   "violations": []
+  },
+  {
+   "app": "Pipedrive",
+   "runId": "01M986PGXV918340ACC64S6259",
+   "outcome": "done",
+   "slug": "pipedrive",
+   "version": "01M986PPZQ4NZY11FCQF9K66V9",
+   "pattern": "P1",
+   "resolvedProduct": "Pipedrive",
+   "fullGuideS": 172.6,
+   "firstSectionS": 91.3,
+   "costUsd": 0.9769,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 7,
+    "candidatesAfter": 0,
+    "claimsJudged": 114,
+    "downgraded": 12,
+    "corrected": 0,
+    "hedgedAfter": 22
+   },
+   "violations": []
+  }
+ ],
+ "timelines": [
+  {
+   "app": "Calendly",
+   "metrics": {
+    "steps": 14,
+    "owners": {
+     "you-only": 10,
+     "your-agent": 3,
+     "done-for-you": 1
+    },
+    "agentShare": 21,
+    "doneForYouShare": 7,
+    "detailShare": 46,
+    "timeBasis": {
+     "source": 0,
+     "measured": 6,
+     "estimate": 8
+    },
+    "blockers": 1,
+    "pitfalls": 6,
+    "code": true
+   },
+   "gold": null
+  },
+  {
+   "app": "Spotify",
+   "metrics": {
+    "steps": 17,
+    "owners": {
+     "you-only": 14,
+     "done-for-you": 2,
+     "provider": 1
+    },
+    "agentShare": 0,
+    "doneForYouShare": 12,
+    "detailShare": 21,
+    "timeBasis": {
+     "source": 0,
+     "measured": 1,
+     "estimate": 16
+    },
+    "blockers": 3,
+    "pitfalls": 7,
+    "code": true
+   },
+   "gold": null
+  },
+  {
+   "app": "Pipedrive",
+   "metrics": {
+    "steps": 23,
+    "owners": {
+     "you-only": 19,
+     "your-agent": 2,
+     "done-for-you": 1,
+     "provider": 1
+    },
+    "agentShare": 9,
+    "doneForYouShare": 4,
+    "detailShare": 57,
+    "timeBasis": {
+     "source": 0,
+     "measured": 7,
+     "estimate": 16
+    },
+    "blockers": 3,
+    "pitfalls": 10,
+    "code": true
+   },
+   "gold": null
+  }
+ ]
+}
