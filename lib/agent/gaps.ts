@@ -23,6 +23,8 @@ const LABEL = /["“][^"”]{2,40}["”]|›|»| > |\bclick\b|\bselect\b/i;
 const APPEARS = /client id|appears|you(?:'ll| will) see|is (shown|displayed)|copy the|generated/i;
 const CONSOLE_URL =
   /https:\/\/[^\s"')]*(console|dashboard|portal|admin|developer|partners?)[^\s"')]*\/[^\s"')]*(app|setting|credential|client|integration|connection)/i;
+/** Looks like a REST read: an api host or a versioned path, or a "me"/"user" resource. */
+const FIRST_CALL = /\/\/api[.-]|\/v\d+(\.\d+)?\/|\/(me|user|users\/me|userinfo|whoami)\b/i;
 const NUMBER_WAIT = /\b\d+\s*(?:-|–|to)?\s*\d*\s*(business\s+)?(days?|weeks?|months?|hours?)\b/i;
 
 export function missingFacts(notes: Note[]): Missing[] {
@@ -50,6 +52,13 @@ export function missingFacts(notes: Note[]): Missing[] {
     out.push({
       topic: "tokens",
       ask: "the exact authorization and token endpoint URLs, and whether PKCE and refresh tokens are supported",
+    });
+  // A first API call for the generated code: an API URL other than the authorize and token endpoints.
+  const apiUrls = [...text(official).matchAll(/https:\/\/[^\s"'`)<>]+/g)].map((m) => m[0]);
+  if (!apiUrls.some((u) => FIRST_CALL.test(u) && !/oauth|authori[sz]e|token|login|consent/i.test(u)))
+    out.push({
+      topic: "tokens",
+      ask: "one simple authenticated read that proves a new access token works (the HTTP method and full URL, such as the current user's profile endpoint), quoted from the provider's API reference",
     });
   if (!notes.some((n) => n.topic === "review"))
     out.push({

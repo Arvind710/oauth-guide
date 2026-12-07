@@ -21,6 +21,7 @@ const full: Note[] = [
   n({ quote: "Your client ID appears on the app page." }),
   n({ url: "https://developers.acme.com/console/apps/new", quote: "Create an app" }),
   n({ topic: "tokens", quote: "Authorize at /oauth/authorize; exchange at /oauth/token." }),
+  n({ topic: "tokens", quote: "Test the token with GET https://api.acme.example/v1/me." }),
   n({ topic: "review", quote: "Public apps are reviewed within 5 business days." }),
   n({ topic: "errors", kind: "reported", quote: "invalid_grant" }),
   n({ topic: "errors", kind: "reported", quote: "redirect_uri_mismatch" }),
@@ -112,5 +113,10 @@ describe("fillGaps", () => {
     expect(out.result.notes.map((x) => x.id)).toEqual(["n1", "n2"]);
     expect(out.added).toBe(1);
     expect(out.result.dropped).toBe(1);
+  });
+
+  it("asks for a first API call when only the OAuth endpoints are known", () => {
+    const noCall = full.filter((x) => !x.quote.includes("/v1/me"));
+    expect(missingFacts(noCall).some((m) => /authenticated read/.test(m.ask))).toBe(true);
   });
 });

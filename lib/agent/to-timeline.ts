@@ -172,6 +172,9 @@ export function expectGrounded(expect: string, sourceText: string): boolean {
 const YOURS_ONLY =
   /\b(sign(ing)? in|log(ging)? in|consent|authori[sz]e|approve|allow)\b|\byour own (account|user)\b|\btest\b.*\b(account|sign-in|flow)\b/i;
 
+/** A step that creates the app or OAuth client in the provider's console. */
+const CREATES_APP = /\b(create|register|new|add)\b.*\b(app|application|client|integration|connection)\b/i;
+
 /** A step that decides which scopes to request (not one that adds them in a console). */
 const PICK_SCOPES = /\b(choose|pick|select|decide( on)?)\b.*\b(scopes?|permissions?|capabilities)\b/i;
 
@@ -450,6 +453,38 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
 
   // The test step (first-account connection) carries the generated code.
   const testStep = setup.find((st) => st.journeyState === "S6") ?? setup.at(-1);
+
+  // Every tested guide has a step for copying the client ID and secret. When the draft has none
+  // but its claims say where they appear, add it after the step that creates the app or client,
+  // citing those claims (never without a source).
+  const hasCopy = v1Steps.some((st) => /\b(secret|client id|credentials?)\b/i.test(st.title));
+  // Only claims that say where the ID or secret appears or how to get it, not ones that merely name them.
+  const secretClaims = [...claims.values()].filter(
+    (c) =>
+      /\bclient[ _]secret\b|\bclient[ _]id\b/i.test(c.text) &&
+      /\b(copy|copied|shown|show|appears?|displayed|generate[sd]?|reveal|view)\b/i.test(c.text) &&
+      // Not production keys (a launch step) and not error reports (known problems).
+      !/\bproduction\b|\berror\b|invalid_|\bfail/i.test(c.text) &&
+      // Nor a claim that the sources are silent on it.
+      !/\b(do(es)? not|don't|doesn't) (describe|say|show|mention)|not (described|stated|documented)|\bunknown\b/i.test(
+        c.text,
+      ),
+  );
+  const creates = [...setup].reverse().find((st) => CREATES_APP.test(st.title));
+  const copyStep: Source | undefined =
+    !hasCopy && creates && secretClaims.length
+      ? {
+          id: "copy-credentials",
+          title: secretClaims.some((c) => /secret/i.test(c.text))
+            ? "Copy the client ID and secret"
+            : "Copy the client ID",
+          owner: "you-only",
+          claims: secretClaims.slice(0, 3),
+          actions: [
+            "Copy the client ID, and the secret if there is one, into your app's environment (never into code or chat). Some consoles show the secret only once.",
+          ],
+        }
+      : undefined;
   const phases: LabGuide["phases"] = [];
   const startNow = s.startNow.filter((x) => !mentionsComposio(x));
   if (startNow.length)
@@ -477,38 +512,45 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
       // As in the tested guides, the page writes the OAuth code (done for you) just before the
       // developer connects a first account with it.
       steps: setup.flatMap((st) =>
-        st === testStep && oauth
-          ? [
-              build(
-                {
-                  id: "get-code",
-                  title: "Get the OAuth code for your stack",
-                  owner: "done-for-you",
-                  claims: known(compose?.oauth?.claimIds ?? []).map((i) => claims.get(i)!),
-                  actions: [
-                    "Pick your stack below and copy the code. It reads the client ID and secret from your environment, sends the user to the consent screen, exchanges the code for tokens and makes a first API call.",
-                  ],
-                },
-                { artifacts: ["code"] },
-              ),
-              build(fromStep(st), { v1: st }),
-              // The code exchanges the code for tokens and makes the first call once the developer has
-              // signed in: only when that call is grounded in the evidence.
-              ...(oauth.firstCall
-                ? [
-                    build({
-                      id: "first-call",
-                      title: `Exchange the code${oauth.refresh ? ", refresh" : ""} and make the first API call`,
-                      owner: "done-for-you",
-                      claims: [],
-                      actions: [
-                        `The code from the step before swaps the authorization code for tokens${oauth.refresh ? ", refreshes them when they expire" : ""} and calls ${oauth.firstCall.label || oauth.firstCall.url}. Check that it prints a result, not an error.`,
-                      ],
-                    }),
-                  ]
-                : []),
-            ]
-          : [build(fromStep(st), { v1: st })],
+        st === creates && copyStep
+          ? (() => {
+              // Built first so it takes the claims on where the credentials appear (a claim sits on one step).
+              const copy = build(copyStep);
+              const created = build(fromStep(st), { v1: st });
+              return copy.claims.length ? [created, copy] : [created];
+            })()
+          : st === testStep && oauth
+            ? [
+                build(
+                  {
+                    id: "get-code",
+                    title: "Get the OAuth code for your stack",
+                    owner: "done-for-you",
+                    claims: known(compose?.oauth?.claimIds ?? []).map((i) => claims.get(i)!),
+                    actions: [
+                      "Pick your stack below and copy the code. It reads the client ID and secret from your environment, sends the user to the consent screen, exchanges the code for tokens and makes a first API call.",
+                    ],
+                  },
+                  { artifacts: ["code"] },
+                ),
+                build(fromStep(st), { v1: st }),
+                // The code exchanges the code for tokens and makes the first call once the developer has
+                // signed in: only when that call is grounded in the evidence.
+                ...(oauth.firstCall
+                  ? [
+                      build({
+                        id: "first-call",
+                        title: `Exchange the code${oauth.refresh ? ", refresh" : ""} and make the first API call`,
+                        owner: "done-for-you",
+                        claims: [],
+                        actions: [
+                          `The code from the step before swaps the authorization code for tokens${oauth.refresh ? ", refreshes them when they expire" : ""} and calls ${oauth.firstCall.label || oauth.firstCall.url}. Check that it prints a result, not an error.`,
+                        ],
+                      }),
+                    ]
+                  : []),
+              ]
+            : [build(fromStep(st), { v1: st })],
       ),
     });
   if (launch.length)

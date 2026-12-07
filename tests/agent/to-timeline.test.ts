@@ -370,3 +370,28 @@ describe("stored guides get today's owner rules when read", () => {
     expect(read.find((x) => x.id === pick.id)).toMatchObject({ owner: "done-for-you", time: { activeMin: [1, 2] } });
   });
 });
+
+describe("copying the client ID and secret", () => {
+  const withClaim = (text: string) => {
+    const g = sample("github");
+    const st = g.sections.steps.find((x) => x.title === "Register a new OAuth app")!;
+    st.claims = [...st.claims, { ...st.claims[0], id: "c-copy", text }];
+    // No step that already copies credentials.
+    g.sections.steps = g.sections.steps.filter((x) => !/secret|client id|credential/i.test(x.title));
+    return steps(toTimeline(g)!);
+  };
+  it("is added after the step that creates the app when a claim says where the credentials appear", () => {
+    const all = withClaim("The client ID appears on the app page; click Generate a new client secret.");
+    const i = all.findIndex((x) => x.id === "copy-credentials");
+    expect(i).toBeGreaterThan(0);
+    expect(all[i - 1].title).toBe("Register a new OAuth app");
+    expect(all[i]).toMatchObject({ owner: "you-only", title: "Copy the client ID and secret" });
+    expect(all[i].claims.map((c) => c.id)).toContain("c-copy");
+  });
+  it("never rests on a claim that only names them, or on production keys", () => {
+    const cites = (all: ReturnType<typeof withClaim>) =>
+      all.find((x) => x.id === "copy-credentials")?.claims.map((c) => c.id) ?? [];
+    expect(cites(withClaim("Apps are free to register; you get a client ID."))).not.toContain("c-copy");
+    expect(cites(withClaim("Production client ID and secret appear after approval."))).not.toContain("c-copy");
+  });
+});
