@@ -1,0 +1,97 @@
+{
+ "meta": {
+  "commit": "fcda2647ec612d7a76643a18e59fbdf5239ed35b",
+  "keyCommit": "e6ff7103aea25e774b948f799cd19d297edae45a",
+  "set": "heldout",
+  "label": "slack-owners",
+  "rerun": null,
+  "date": "2026-12-07",
+  "complete": true
+ },
+ "aggregate": {
+  "n": 1,
+  "LE3": {
+   "median": 266.6,
+   "max": 266.6,
+   "gate": false
+  },
+  "LE4": {
+   "met": 1,
+   "of": 1
+  },
+  "LE5": {
+   "met": 1,
+   "of": 1
+  },
+  "LE6": {
+   "inventedUrls": 0
+  },
+  "LE2candidates": 0,
+  "LE10": {
+   "median": 193.8
+  },
+  "LE11": {
+   "median": 0.8514,
+   "total": 0.851
+  },
+  "LE12": {
+   "partial": 0
+  }
+ },
+ "apps": [
+  {
+   "app": "Slack",
+   "runId": "01M98N51R1AM51FYSYEGDJCC1Y",
+   "outcome": "done",
+   "slug": "slack",
+   "version": "01M98N5BYT39PAA56J2TJP4JYB",
+   "pattern": "P5",
+   "resolvedProduct": "Slack",
+   "fullGuideS": 266.6,
+   "firstSectionS": 193.8,
+   "costUsd": 0.8514,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 2,
+    "candidatesAfter": 0,
+    "claimsJudged": 93,
+    "downgraded": 28,
+    "corrected": 0,
+    "hedgedAfter": 36
+   },
+   "violations": []
+  }
+ ],
+ "timelines": [
+  {
+   "app": "Slack",
+   "metrics": {
+    "steps": 17,
+    "owners": {
+     "you-only": 13,
+     "your-agent": 2,
+     "done-for-you": 2
+    },
+    "agentShare": 12,
+    "doneForYouShare": 12,
+    "detailShare": 60,
+    "timeBasis": {
+     "source": 0,
+     "measured": 4,
+     "estimate": 13
+    },
+    "blockers": 3,
+    "pitfalls": 7,
+    "code": true
+   },
+   "gold": null
+  }
+ ]
+}
