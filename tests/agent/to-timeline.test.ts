@@ -431,7 +431,10 @@ describe("console forms are your agent's (read-time rule)", () => {
       "Fill in the listing form and submit it for review",
     ])
       expect(withStep(title).owner, title).toBe("you-only");
-    expect(withStep("Create the app", ["Accept the developer terms and click Create."]).owner).toBe("you-only");
+    // Actions don't block it: the agent's task stops before terms, installing and consent.
+    const st = withStep("Create the Slack app in App Management", ["Or use the CLI to create and install an app."]);
+    expect(st.owner).toBe("your-agent");
+    expect(st.agentTask).toContain(STOP);
   });
   it("never changes a tested guide", () => {
     const t = toTimeline(sample("github"))!;
