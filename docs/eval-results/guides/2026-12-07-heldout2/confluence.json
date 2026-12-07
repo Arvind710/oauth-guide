@@ -1,0 +1,4668 @@
+{
+ "schemaVersion": 1,
+ "slug": "confluence",
+ "version": "01M987VCDRFPGGG4VD94J21FG7",
+ "origin": "live",
+ "resolved": {
+  "product": "Confluence",
+  "provider": "Atlassian",
+  "devDomain": "developer.atlassian.com",
+  "authType": "oauth2",
+  "assumption": "Assumed Confluence Cloud (Atlassian), the OAuth 2.0 (3LO) path. Confluence Data Center/Server is self-hosted and uses a different auth setup.",
+  "alternatives": [
+   {
+    "label": "Confluence Data Center (self-hosted, application links / OAuth)",
+    "query": "Confluence Data Center OAuth application link"
+   },
+   {
+    "label": "Jira (Atlassian, same 3LO developer console)",
+    "query": "Jira"
+   }
+  ]
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P2",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "easy",
+     "difficultyReason": "Easy: no review, fee, prerequisite or end-user warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-testing-trigger",
+       "v-testing-review",
+       "v-testing-effort",
+       "v-testing-wait",
+       "v-testing-cost-oneoff"
+      ]
+     },
+     "trigger": {
+      "id": "v-testing-trigger",
+      "text": "A new 3LO app is private by default, so only its creator can install and use it. This covers testing.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-testing-review",
+      "text": "No review is described for a private app that only its creator uses.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote says the app is private by default but says nothing about whether a review applies."
+      }
+     },
+     "effort": {
+      "id": "v-testing-effort",
+      "text": "In the Developer console, choose Create, then OAuth 2.0 integration. Enter an app name and choose the OAuth 2.0 (3LO) grant type. Under Authorization, select Configure next to OAuth 2.0 (3LO), enter the Callback URL and click Save changes. Add the Confluence API under Permissions and pick scopes. Find the Client ID and secret under Settings.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "In the Developer console, select the **Create** dropdown and choose **OAuth 2.0 integration** to create an OAuth 2.0 (3LO) app."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enter an app name and choose the **OAuth 2.0 (3LO) grant type** for your app."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select **Authorization** in the left menu. Next to OAuth 2.0 (3LO), select **Configure**."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enter the **Callback URL**. Set this to any URL that is accessible by the app."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Click **Save changes**."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "`client_id`: (*required*) Set this to the **Client ID** for your app. Find this in **Settings** for your app in the developer console."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select **Permissions** in the left menu. Next to the API you want to add, select **Add**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-testing-wait",
+       "text": "No wait is stated for creating a private app. It is unknown, so test by creating one in the Developer console.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-testing-cost-oneoff",
+       "text": "No one-off cost is stated in the sources. It is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but end users see an unverified-app warning.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [],
+      "endUserWarning": true,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-private-trigger",
+       "v-private-review",
+       "v-private-effort",
+       "v-private-wait",
+       "v-private-cost-oneoff"
+      ]
+     },
+     "trigger": {
+      "id": "v-private-trigger",
+      "text": "To let other users use the app, turn on Enable sharing under Distribution. Then send them the Authorization URL from Authorization > Configure.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-private-review",
+      "text": "Sharing needs no review step in the docs. Users who install an unapproved OAuth 2.0 integration are warned that Atlassian has not reviewed the app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-private-effort",
+      "text": "Turn on the Enable sharing toggle in the Enable sharing section under Distribution. Copy the Authorization URL and send it to users. Enabling sharing does not list the app in the Atlassian Marketplace.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enabling sharing doesn't make your app available on the [Atlassian Marketplace]"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-private-wait",
+       "text": "No wait is stated for enabling sharing. It is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-private-cost-oneoff",
+       "text": "No cost is stated for enabling sharing. It is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "hard",
+     "difficultyReason": "Hard: review required (review assumed: not confirmed) and wait not published, 2 off-console prerequisites.",
+     "facts": {
+      "reviewRequired": "unknown",
+      "reviewKind": "review",
+      "securityAssessment": "unknown",
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-privacy"
+       },
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-testinstance"
+       }
+      ],
+      "endUserWarning": true,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-public-trigger",
+       "v-public-review",
+       "v-public-effort",
+       "v-public-wait",
+       "v-public-cost-oneoff",
+       "v-prereq-privacy",
+       "v-prereq-testinstance"
+      ]
+     },
+     "trigger": {
+      "id": "v-public-trigger",
+      "text": "Users who install an unapproved OAuth 2.0 integration see a warning that Atlassian has not reviewed it. Approval goes through a Marketplace listing, which does not need an informative listing.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-public-review",
+      "text": "For review, use the Publish a new app page and choose 'My app isn't directly installable'. A developer also reported a ticket on ecosystem.atlassian.net with request type 'Distribute apps using Cloud APIs', asking for vendor name, privacy policy URL and whether the app stores personal data.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-07",
+        "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+       },
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-07",
+        "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-public-effort",
+      "text": "The Marketplace form asks for App Key, Version number, Build number, an app file or info URL, Name and Compatible application. The App Key can't be changed once set.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-07",
+        "quote": "App Key - the unique identifier for the Marketplace app. This value can't be altered once you set it."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-public-wait",
+       "text": "No official wait is stated. One developer reported waiting about a week with no acknowledgement on a distribution ticket. A blog says Marketplace review has a preliminary stage of up to 10 business days and a functional stage of up to 10 weeks, but this may not apply to 3LO distribution approval. Both are undated.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+         "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+         "retrievedAt": "2026-12-07",
+         "quote": "I’ve been waiting about a week (created last sunday), to see movement on this ticket."
+        },
+        {
+         "url": "https://workos.com/blog/oauth-app-approval-slack-microsoft-atlassian",
+         "title": "What shipping an OAuth app on Slack, Microsoft, and Atlassian actually takes — WorkOS",
+         "retrievedAt": "2026-12-07",
+         "quote": "The preliminary review takes up to 10 business days to return feedback, and the functional review takes up to 10 weeks for new submissions"
+        }
+       ],
+       "basis": "one community thread and one undated third-party blog",
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-public-cost-oneoff",
+       "text": "No fee for review or listing is stated in the sources. It is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "unknown"
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Start now: Publish a privacy policy on your own domain.",
+     "S1": "Start now: Publish a privacy policy on your own domain.",
+     "S1a": "Start now: Publish a privacy policy on your own domain.",
+     "S1b": "Start now: Publish a privacy policy on your own domain.",
+     "S2": "Start now: Publish a privacy policy on your own domain.",
+     "S3": "Start now: Publish a privacy policy on your own domain.",
+     "S4": "Start now: Publish a privacy policy on your own domain.",
+     "S5": "Start now: Publish a privacy policy on your own domain.",
+     "S6": "Start now: Publish a privacy policy on your own domain.",
+     "S7": "Start now: Publish a privacy policy on your own domain.",
+     "S8": "Wait for Atlassian review.",
+     "S9": "Answer reviewer questions.",
+     "S10": "Release to production users.",
+     "S11": "Release to production users.",
+     "S12": "You've reached the end of the path. See After approval for ongoing obligations."
+    },
+    "default": "Start now: Publish a privacy policy on your own domain."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": true,
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "Composio lists Confluence under managed OAuth, so it can provide the OAuth app your users authorize: you don't need to register your own or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-app-composio",
+     "text": "Composio lists Confluence under managed OAuth, so you do not need to register your own OAuth app to connect users through Composio.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-app-direct",
+     "text": "Without Composio, you need a 3LO app made in the Atlassian Developer console. Atlassian says to build a single distributable 3LO app, and that telling customers to create their own 3LO apps breaks its security requirements.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-07",
+       "quote": "In the Developer console, select the **Create** dropdown and choose **OAuth 2.0 integration** to create an OAuth 2.0 (3LO) app."
+      },
+      {
+       "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-07",
+       "quote": "Build a single, distributable 3LO app for your integration."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-app-mcp",
+     "text": "The Atlassian MCP server lists a client registration endpoint, so an MCP client can likely register itself without a pre-created OAuth app.",
+     "tag": "T-probe",
+     "sources": [
+      {
+       "url": "https://mcp.atlassian.com/.well-known/oauth-authorization-server",
+       "title": "Probe of mcp.atlassian.com",
+       "retrievedAt": "2026-12-07",
+       "quote": "{\"issuer\":\"https://mcp.atlassian.com\",\"authorization_endpoint\":\"https://mcp.atlassian.com/v1/authorize\",\"token_endpoint\":\"https://mcp.atlassian.com/v1/token\",\"registration_endpoint\":\"https://mcp.atlassian.com/v1/register\",\"code_challenge_methods_supported\":[\"plain\",\"S256\"]}"
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-app-composio-redirect",
+     "text": "If you use your own app with Composio, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in Composio.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "read:me",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-read-me",
+      "text": "read:me with the User Identity API is needed to call GET https://api.atlassian.com/me for the signed-in user.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "curl --request GET \\\n  --url https://api.atlassian.com/me \\\n  --header 'Authorization: Bearer ACCESS_TOKEN'"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "offline_access",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-offline",
+      "text": "Add offline_access to the scope parameter to get a refresh token. Rotating refresh tokens expire after 90 days of inactivity.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "To get a refresh token in your initial authorization flow, add `offline_access` to the **scope** parameter of the authorization URL."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Inactivity expiry time | 90 days"
+       }
+      ],
+      "basis": "Atlassian OAuth 2.0 (3LO) docs",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "read:page:confluence",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-read-page",
+      "text": "Reported August 2026: v2 endpoints need granular scopes such as read:page:confluence. Atlassian's docs in the notes do not give a tier for it.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/sooperset/mcp-atlassian/issues/1598",
+        "title": "Confluence Cloud OAuth is broken: Atlassian removed v1 REST endpoints on the api.atlassian.com gateway (410 Gone)",
+        "retrievedAt": "2026-12-07",
+        "quote": "GET /wiki/api/v2/pages etc. | **401 \"scope does not match\"** (v2 requires granular scopes)"
+       }
+      ],
+      "errorStrings": [
+       "401 \"scope does not match\""
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "write:page:confluence",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-write-page",
+      "text": "Reported August 2026: v2 endpoints need granular scopes such as write:page:confluence. No tier is given in the notes.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/sooperset/mcp-atlassian/issues/1598",
+        "title": "Confluence Cloud OAuth is broken: Atlassian removed v1 REST endpoints on the api.atlassian.com gateway (410 Gone)",
+        "retrievedAt": "2026-12-07",
+        "quote": "GET /wiki/api/v2/pages etc. | **401 \"scope does not match\"** (v2 requires granular scopes)"
+       }
+      ],
+      "errorStrings": [
+       "401 \"scope does not match\""
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Use only the scopes each operation needs",
+     "tradeoff": "Fewer scopes are simpler for users to consent to, but changing scopes later forces users to consent again.",
+     "claims": [
+      {
+       "id": "v-opt-narrow-1",
+       "text": "Each operation lists its required scopes under 'OAuth scopes required' in the API docs. Changing scopes means users who consented before must re-consent.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-07",
+         "quote": "If the operation has the statement *Apps can't access this REST resource*, you can't use it with OAuth 2.0 (3LO)."
+        },
+        {
+         "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-07",
+         "quote": "Note that users who previously consented to the scopes will need to re-consent to the new scopes."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "v-opt-narrow-2",
+       "text": "User permissions always limit what the app can do, whatever scopes it has.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-07",
+         "quote": "the permissions held by the user an app is acting for always constrain the app, regardless of the app's scopes."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Use Composio's managed app",
+     "tradeoff": "You skip registering and reviewing your own app, but you depend on Composio's app.",
+     "claims": [
+      {
+       "id": "v-opt-managed",
+       "text": "Composio can provide the OAuth app users authorize, with no client ID or secret from you.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.composio.dev/toolkits/managed-auth",
+         "title": "Composio managed-auth directory",
+         "retrievedAt": "2026-12-07",
+         "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-privacy",
+    "item": "Publish a privacy policy on your own domain",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-privacy-claim",
+      "text": "Staff say new 3LO distribution requests need a privacy policy link on your own domain and your account ID. Lead time is unknown.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-07",
+        "quote": "For new 3LO submissions, the privacy policy and account ID will now be mandatory fields."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-testinstance",
+    "item": "Prepare a test instance of your software for Atlassian",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-testinstance-claim",
+      "text": "Atlassian needs a test instance of your software to test the integration for review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-07",
+        "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-distribution",
+    "item": "Submit the distribution request early",
+    "owner": "developer",
+    "leadTime": {
+     "id": "v-start-distribution-lead",
+     "text": "One developer reported waiting about a week with no acknowledgement on a distribution ticket. The thread is undated, so this is older evidence.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+       "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+       "retrievedAt": "2026-12-07",
+       "quote": "I’ve been waiting about a week (created last sunday), to see movement on this ticket."
+      }
+     ],
+     "basis": "one community thread",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "v-start-distribution-claim",
+      "text": "Use the Publish a new app page and choose 'My app isn't directly installable'.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-07",
+        "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-privacy",
+    "item": "Publish a privacy policy on your own domain",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-privacy",
+      "text": "A staff reply says new 3LO distribution requests now require a privacy policy link on your own domain and your account ID, both as mandatory fields. The reply is undated.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-07",
+        "quote": "For new 3LO submissions, the privacy policy and account ID will now be mandatory fields."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-testinstance",
+    "item": "Provide a test instance of your software",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-testinstance",
+      "text": "For the Marketplace route, Atlassian needs a test instance of your software to run through set-up and configuration.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-07",
+        "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-open-console",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Open the Developer console",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-open-console-path",
+      "text": "On any developer.atlassian.com page, select your profile icon in the top-right corner, then select Developer console from the dropdown.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "select your profile icon in the top-right corner, and from the dropdown, select **Developer console**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-managed",
+      "text": "Composio lists Confluence under managed OAuth, so you do not need to register your own app to connect users through Composio. Register your own only if you want your own branding and app.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/toolkits/managed-auth",
+        "title": "Composio managed-auth directory",
+        "retrievedAt": "2026-12-07",
+        "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote does not say that you should register your own app only for your own branding; that condition is added."
+      }
+     },
+     {
+      "id": "s-no-user-apps",
+      "text": "Atlassian says apps that collect API tokens or tell customers to create their own 3LO apps break its security requirements, and it asks for one distributable 3LO app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Build a single, distributable 3LO app for your integration."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+   },
+   {
+    "id": "s-create-app",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Create an OAuth 2.0 integration",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-create-dropdown",
+      "text": "In the Developer console, select the Create dropdown and choose OAuth 2.0 integration.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "In the Developer console, select the **Create** dropdown and choose **OAuth 2.0 integration** to create an OAuth 2.0 (3LO) app."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-create-name",
+      "text": "Enter an app name and choose the OAuth 2.0 (3LO) grant type.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enter an app name and choose the **OAuth 2.0 (3LO) grant type** for your app."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-grant-types",
+      "text": "There are two grant types, account-level and resource-level. With the resource-level grant, user consent is limited to the specific sites they select on the consent screen.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Resource-level grant: The user’s consent is limited to the specific site(s) they select on the consent screen."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-private-default",
+      "text": "A new 3LO app is private by default, so only its creator can install and use it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+   },
+   {
+    "id": "s-register-composio-redirect",
+    "stage": "testing",
+    "journeyState": "S4",
+    "title": "Register the Composio redirect URI as the callback URL",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-open-authorization",
+      "text": "Select Authorization in the left menu. Next to OAuth 2.0 (3LO), select Configure.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select **Authorization** in the left menu. Next to OAuth 2.0 (3LO), select **Configure**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-callback",
+      "text": "Enter https://backend.composio.dev/api/v3/toolkits/auth/callback as the Callback URL, and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enter the **Callback URL**. Set this to any URL that is accessible by the app."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-composio-legacy",
+      "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Do not rely on a default that differs from what you registered.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+        "title": "Composio: white-labeling authentication",
+        "retrievedAt": "2026-12-07",
+        "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote does not mention the legacy v1 callback URL or any toolkit defaults."
+      }
+     },
+     {
+      "id": "s-save-callback",
+      "text": "Click Save changes after entering the Callback URL.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Click **Save changes**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+   },
+   {
+    "id": "s-choose-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Add the Confluence API and choose scopes",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-add-api",
+      "text": "Select Permissions in the left menu. Next to the API you want, select Add. Then use Configure to edit its scopes.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select **Permissions** in the left menu. Next to the API you want to add, select **Add**."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote covers Permissions and Add, but it does not say Configure is used to edit scopes."
+      }
+     },
+     {
+      "id": "s-scope-subset",
+      "text": "Requested scopes must be ones you already added to the app's APIs. Multiple scopes are space-separated.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Only choose from the scopes that you have already added to the APIs for your app in the developer console."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not say that multiple scopes are space-separated."
+      }
+     },
+     {
+      "id": "s-scope-docs",
+      "text": "Each API operation lists its required scopes under OAuth scopes required. Operations marked Apps can't access this REST resource cannot be used with 3LO.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "If the operation has the statement *Apps can't access this REST resource*, you can't use it with OAuth 2.0 (3LO)."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not say that operations list their scopes under 'OAuth scopes required'."
+      }
+     },
+     {
+      "id": "s-granular",
+      "text": "A report from August 2026 says v2 endpoints return 401 when the token has only classic scopes, and need granular scopes such as read:page:confluence and write:page:confluence.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://github.com/sooperset/mcp-atlassian/issues/1598",
+        "title": "Confluence Cloud OAuth is broken: Atlassian removed v1 REST endpoints on the api.atlassian.com gateway (410 Gone)",
+        "retrievedAt": "2026-12-07",
+        "quote": "GET /wiki/api/v2/pages etc. | **401 \"scope does not match\"** (v2 requires granular scopes)"
+       }
+      ],
+      "basis": "one GitHub issue reported August 2026",
+      "errorStrings": [
+       "401 \"scope does not match\""
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not mention classic-only tokens or the example scopes read:page:confluence and write:page:confluence."
+      }
+     },
+     {
+      "id": "s-v1-gone",
+      "text": "A report from August 2026 says Confluence v1 REST calls through the api.atlassian.com gateway return 410 Gone, and proposes migrating to the v2 API.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://github.com/sooperset/mcp-atlassian/issues/1598",
+        "title": "Confluence Cloud OAuth is broken: Atlassian removed v1 REST endpoints on the api.atlassian.com gateway (410 Gone)",
+        "retrievedAt": "2026-12-07",
+        "quote": "GoneException: This deprecated endpoint has been removed"
+       }
+      ],
+      "basis": "one GitHub issue reported August 2026",
+      "errorStrings": [
+       "410 Gone"
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not mention a 410 status, the api.atlassian.com gateway, or a proposed migration to v2."
+      }
+     },
+     {
+      "id": "s-offline-access",
+      "text": "Add offline_access to the scope parameter to get a refresh token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "To get a refresh token in your initial authorization flow, add `offline_access` to the **scope** parameter of the authorization URL."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-user-perms",
+      "text": "The permissions of the user the app acts for always constrain the app, whatever its scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "the permissions held by the user an app is acting for always constrain the app, regardless of the app's scopes."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scope-reconsent",
+      "text": "If you change scopes, users who already consented must consent again.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Note that users who previously consented to the scopes will need to re-consent to the new scopes."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+   },
+   {
+    "id": "s-test-own",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Test the flow with your own account",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-authorize-url",
+      "text": "The authorize endpoint is https://auth.atlassian.com/authorize. Set audience to api.atlassian.com, prompt to consent, and send a state value.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "https://auth.atlassian.com/authorize?\n  audience=api.atlassian.com&\n  client_id=YOUR_CLIENT_ID&"
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "`prompt`: (*required*) Set to `consent` so that the screen prompting the user to grant access will display."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "Neither cited quote mentions the state parameter."
+      }
+     },
+     {
+      "id": "s-token-exchange",
+      "text": "Exchange the code with a JSON POST to https://auth.atlassian.com/oauth/token using grant_type authorization_code, client_id, client_secret, code and redirect_uri.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "curl --request POST \\\n  --url 'https://auth.atlassian.com/oauth/token' \\\n  --header 'Content-Type: application/json'"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote shows a JSON POST to the token URL but not the body parameters."
+      }
+     },
+     {
+      "id": "s-code-only",
+      "text": "Only the authorization code flow is supported. The implicit grant is not.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "OAuth 2.0 (3LO) currently supports the code grant flow only. It does not support the implicit grant flow."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-cloudid",
+      "text": "Get the cloudid with GET https://api.atlassian.com/oauth/token/accessible-resources and a Bearer token. Confluence calls then go to https://api.atlassian.com/ex/confluence/{cloudid}/{api}.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Confluence apps: `https://api.atlassian.com/ex/confluence/{cloudid}/{api}`"
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Make a GET request to https://api.atlassian.com/oauth/token/accessible-resources passing the access token as a bearer token"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-secret-note",
+      "text": "The Client ID and secret are under Settings for the app. Only the developer should handle the secret.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "`client_id`: (*required*) Set this to the **Client ID** for your app. Find this in **Settings** for your app in the developer console."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only covers where to find the Client ID, not the secret or who should handle it."
+      }
+     },
+     {
+      "id": "s-read-only-check",
+      "text": "A read-only grant still passes read calls but write tools are missing. Check the scopes list in the accessible-resources response.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://github.com/atlassian/atlassian-mcp-server/issues/204",
+        "title": "[Bug]: write_confluence scope missing from OAuth consent screen after reconnection",
+        "retrievedAt": "2026-12-07",
+        "quote": "All read tools work fine."
+       }
+      ],
+      "basis": "one Atlassian MCP server issue report",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote only says read tools work; it does not mention missing write tools or checking accessible-resources scopes."
+      }
+     },
+     {
+      "id": "s-search-private",
+      "text": "One community thread reports a 3LO token found only public-space content in search. Staff said OAuth tokens work with search and to check the token exchange and how the token is sent. No confirmed fix.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/private-space-content-search-via-oauth-2-0-3lo/82853",
+        "title": "Private Space content search via OAuth 2.0 (3LO) - Confluence Cloud",
+        "retrievedAt": "2026-12-07",
+        "quote": "Perhaps something went wrong in your token exchange or in making the request using the token."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not mention public-only results, does not say OAuth tokens work with search, and does not say there is no fix."
+      }
+     },
+     {
+      "id": "s-pkce-unknown",
+      "text": "The developer docs page does not mention PKCE, so whether it is required is unknown from that page. The discovery document lists S256 as a supported method.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "\"expires_in\": <expiry time of access_token in second>,"
+       },
+       {
+        "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+        "title": "Probe of auth.atlassian.com",
+        "retrievedAt": "2026-12-07",
+        "quote": "{\"authorization_endpoint\":\"https://auth.atlassian.com/authorize\",\"claims_supported\":[\"aud\",\"auth_time\",\"created_at\",\"email\",\"email_verified\",\"exp\",\"family_name\",\"given_name\",\"iat\",\"identities\",\"iss\",\"name\",\"nickname\",\"phone_number\",\"picture\",\"sub\"],\"code_challenge_methods_support"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "Neither quote shows that PKCE is absent from the page, and the discovery quote is cut off before any S256 value."
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+   },
+   {
+    "id": "s-share-private",
+    "stage": "private",
+    "journeyState": "S6",
+    "title": "Enable sharing to let other users try the app",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-enable-sharing",
+      "text": "Select Distribution in the left menu and turn on the Enable sharing toggle. Then copy the Authorization URL from Authorization > Configure and send it to your users.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not mention the Distribution menu or copying the Authorization URL to send to users."
+      }
+     },
+     {
+      "id": "s-sharing-not-marketplace",
+      "text": "Enabling sharing does not list the app in the Atlassian Marketplace.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enabling sharing doesn't make your app available on the [Atlassian Marketplace]"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+   },
+   {
+    "id": "s-prepare-submission",
+    "stage": "public",
+    "journeyState": "S7",
+    "title": "Prepare the review submission",
+    "owner": "developer",
+    "environment": "prod",
+    "checklist": [
+     {
+      "item": "Privacy policy link on your own domain",
+      "claim": {
+       "id": "s-chk-privacy",
+       "text": "A Atlassian staff reply says new 3LO distribution requests require a privacy policy link on your own domain as a mandatory field.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+         "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+         "retrievedAt": "2026-12-07",
+         "quote": "For new 3LO submissions, the privacy policy and account ID will now be mandatory fields."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote does not say the privacy policy must be on your own domain."
+       }
+      }
+     },
+     {
+      "item": "Your Atlassian account ID",
+      "claim": {
+       "id": "s-chk-account",
+       "text": "The same staff reply says your account ID is a mandatory field.",
+       "tag": "R",
+       "sources": [
+        {
+         "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+         "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+         "retrievedAt": "2026-12-07",
+         "quote": "For new 3LO submissions, the privacy policy and account ID will now be mandatory fields."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     },
+     {
+      "item": "Vendor name and whether the app stores personal data",
+      "claim": {
+       "id": "s-chk-vendor",
+       "text": "A developer reported the ticket asked for vendor name, privacy policy URL and whether the app stores personal data.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+         "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+         "retrievedAt": "2026-12-07",
+         "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote only names the ticket request type, not the fields the developer filled in."
+       }
+      }
+     },
+     {
+      "item": "Test instance of your software",
+      "claim": {
+       "id": "s-chk-test-instance",
+       "text": "For Marketplace review of an integration, Atlassian needs access to a test instance of your software.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+         "title": "List a third-party integration on the Atlassian Marketplace",
+         "retrievedAt": "2026-12-07",
+         "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    ],
+    "claims": [
+     {
+      "id": "s-approval-route",
+      "text": "Unapproved integrations show users a warning. Approval goes through a Marketplace listing, which does not need an informative listing.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote covers only the warning, not approval through a Marketplace listing or any listing requirement."
+      }
+     },
+     {
+      "id": "s-marketplace-form",
+      "text": "The Marketplace form asks for App Key, Version number, Build number, an app file or info URL, Name and Compatible application. The App Key cannot be changed once set.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-07",
+        "quote": "App Key - the unique identifier for the Marketplace app. This value can't be altered once you set it."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote covers only the App Key, not the other form fields listed."
+      }
+     },
+     {
+      "id": "s-ticket-type",
+      "text": "One developer filed the request at ecosystem.atlassian.net with request type Distribute apps using Cloud APIs.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-07",
+        "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-publish-page",
+      "text": "For Marketplace review, use the Publish a new app page and choose My app isn't directly installable.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-07",
+        "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote is about needing a test instance and does not mention the Publish a new app page or the 'My app isn't directly installable' option."
+      }
+     }
+    ],
+    "officialLink": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/"
+   },
+   {
+    "id": "s-wait-review",
+    "stage": "public",
+    "journeyState": "S8",
+    "title": "Wait for Atlassian review",
+    "owner": "provider",
+    "estTime": {
+     "id": "s-est-wait",
+     "text": "The official sources give no review wait. One developer reported about 1 week with no acknowledgement on a distribution ticket, in an undated thread. A third-party blog says Marketplace review has a preliminary stage of up to 10 business days and a functional stage of up to 10 weeks for new apps; this may not apply to 3LO distribution approval.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+       "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+       "retrievedAt": "2026-12-07",
+       "quote": "I’ve been waiting about a week (created last sunday), to see movement on this ticket."
+      },
+      {
+       "url": "https://workos.com/blog/oauth-app-approval-slack-microsoft-atlassian",
+       "title": "What shipping an OAuth app on Slack, Microsoft, and Atlassian actually takes — WorkOS",
+       "retrievedAt": "2026-12-07",
+       "quote": "The preliminary review takes up to 10 business days to return feedback, and the functional review takes up to 10 weeks for new submissions"
+      }
+     ],
+     "basis": "one undated forum thread and one undated third-party blog",
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "s-staff-backlog",
+      "text": "Atlassian staff said they had cleared a backlog of requests, in an undated reply.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-07",
+        "quote": "For new 3LO submissions, the privacy policy and account ID will now be mandatory fields."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not mention clearing a backlog."
+      }
+     }
+    ]
+   },
+   {
+    "id": "s-answer-reviewer",
+    "stage": "public",
+    "journeyState": "S9",
+    "title": "Answer reviewer questions",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-reviewer-unknown",
+      "text": "What Atlassian reviewers ask for 3LO distribution is unknown beyond the fields listed in the submission step.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ]
+   },
+   {
+    "id": "s-approved-live",
+    "stage": "after_approval",
+    "journeyState": "S11",
+    "title": "Release to production users",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-live-listed",
+      "text": "Listed 3LO apps appear as informational listings only.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enabling sharing doesn't make your app available on the [Atlassian Marketplace]"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not say listed 3LO apps appear as informational listings."
+      }
+     },
+     {
+      "id": "s-live-admin",
+      "text": "Organization admins and site admins can see who authorized the app on the Connected apps page.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "An admin can't revoke a user's access to an app through the Connected Apps user screen."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote is about admins being unable to revoke a user's access, not about seeing who authorized the app."
+      }
+     },
+     {
+      "id": "s-write-reconnect",
+      "text": "A July 2026 report says that after a missing write scope was fixed on the Atlassian MCP consent screen, existing connections had to be disconnected and reconnected with Write selected.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/atlassian/atlassian-mcp-server/issues/204",
+        "title": "[Bug]: write_confluence scope missing from OAuth consent screen after reconnection",
+        "retrievedAt": "2026-12-07",
+        "quote": "Please disconnect and reconnect the Atlassian MCP connection, and make sure Write is selected on the consent screen."
+       }
+      ],
+      "basis": "one GitHub issue reported July 2026",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Keep refresh tokens active and store each rotated token",
+    "recurrence": "Ongoing, with every refresh",
+    "claims": [
+     {
+      "id": "s-refresh-inactivity",
+      "text": "A rotating refresh token expires after 90 days of inactivity by default, and refresh tokens rotate.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "To get a refresh token in your initial authorization flow, add `offline_access` to the **scope** parameter of the authorization URL."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Inactivity expiry time | 90 days"
+       }
+      ],
+      "basis": "Atlassian developer docs, inactivity expiry table",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "The quotes give the 90-day inactivity expiry but do not state that refresh tokens rotate."
+      }
+     },
+     {
+      "id": "s-refresh-fail",
+      "text": "A failed refresh returns 403 invalid_grant. Causes include a changed password, an expired refresh token, or not saving the new rotated refresh token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "`403 Forbidden` with `{\"error\": \"invalid_grant\", \"error_description\": \"Unknown or invalid refresh token.\"`"
+       }
+      ],
+      "errorStrings": [
+       "403 Forbidden",
+       "invalid_grant",
+       "Unknown or invalid refresh token."
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Ask users to consent again when scopes change",
+    "recurrence": "Whenever scopes change",
+    "claims": [
+     {
+      "id": "s-reconsent",
+      "text": "Users who consented to earlier scopes must re-consent to new scopes.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Note that users who previously consented to the scopes will need to re-consent to the new scopes."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-rereview-reported",
+      "text": "A third-party blog says a scope added to a Marketplace app can trigger another functional review of up to 6 weeks. It is unconfirmed for 3LO distribution.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://workos.com/blog/oauth-app-approval-slack-microsoft-atlassian",
+        "title": "What shipping an OAuth app on Slack, Microsoft, and Atlassian actually takes — WorkOS",
+        "retrievedAt": "2026-12-07",
+        "quote": "Every scope added afterward buys another functional review of up to 6 weeks."
+       }
+      ],
+      "basis": "one undated third-party blog",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "s-see-testing",
+       "text": "Only the app creator can install and use a new private 3LO app.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-07",
+         "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "s-see-private",
+       "text": "Users who open the Authorization URL see a consent screen, because prompt is set to consent. With the resource-level grant they choose the sites to allow.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-07",
+         "quote": "`prompt`: (*required*) Set to `consent` so that the screen prompting the user to grant access will display."
+        },
+        {
+         "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-07",
+         "quote": "Resource-level grant: The user’s consent is limited to the specific site(s) they select on the consent screen."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-see-warning",
+       "text": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-07",
+         "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "s-see-admin",
+       "text": "Admins can see who authorized the app on the Connected apps page but cannot revoke one user's access there. They can only uninstall the app.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-07",
+         "quote": "An admin can't revoke a user's access to an app through the Connected Apps user screen."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "after_approval",
+     "claims": [
+      {
+       "id": "s-see-reconsent",
+       "text": "Users are asked to consent again when the app's scopes change.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+         "title": "OAuth 2.0 (3LO) apps",
+         "retrievedAt": "2026-12-07",
+         "quote": "Note that users who previously consented to the scopes will need to re-consent to the new scopes."
+        }
+       ],
+       "lastChecked": "2026-12-07",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "When you connect Confluence, you will be sent to an Atlassian consent screen. Until Atlassian has reviewed the app, you may see a warning that it has not yet been reviewed by Atlassian. You may be asked to pick which sites to allow. What the app can do is still limited by your own Confluence permissions. If the app asks for new permissions later, you will be asked to approve again."
+  },
+  "blockers": [
+   {
+    "title": "App is private, so other users cannot install it",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-private-default",
+     "text": "A new OAuth 2.0 (3LO) app is private by default, so only its creator can install and use it.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-07",
+       "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-enable-sharing",
+      "text": "To let other users use the app, open Distribution in the left menu and turn on the Enable sharing toggle. Then copy the Authorization URL from Authorization > Configure and send it to your users.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-sharing-not-marketplace",
+      "text": "Enabling sharing does not list the app in the Atlassian Marketplace.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Enabling sharing doesn't make your app available on the [Atlassian Marketplace]"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-distribution-ticket",
+      "text": "One developer reported requesting public distribution through a ticket on ecosystem.atlassian.net with request type \"Distribute apps using Cloud APIs\". A staff reply says new 3LO submissions now require a privacy policy link and your account ID as mandatory fields.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-07",
+        "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+       },
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-07",
+        "quote": "For new 3LO submissions, the privacy policy and account ID will now be mandatory fields."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Unreviewed app warning on the consent screen",
+    "journeyState": "S9",
+    "cause": {
+     "id": "b-unapproved-warning",
+     "text": "Users who try to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-07",
+       "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-review-path",
+      "text": "Approval goes through a Marketplace listing, which does not need an informative listing. Use the Publish a new app page and choose 'My app isn't directly installable'. Atlassian needs access to a test instance of your software.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+       },
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-07",
+        "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-review-form",
+      "text": "The Marketplace form asks for App Key, Version number, Build number, an app file or info URL, Name and Compatible application. The App Key can't be changed once set.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+        "title": "List a third-party integration on the Atlassian Marketplace",
+        "retrievedAt": "2026-12-07",
+        "quote": "App Key - the unique identifier for the Marketplace app. This value can't be altered once you set it."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-wait-blog",
+      "text": "A third-party blog says Marketplace review has a preliminary stage of up to 10 business days and a functional stage of up to 10 weeks for new submissions. This is for listed Marketplace apps and not necessarily for 3LO distribution approval.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://workos.com/blog/oauth-app-approval-slack-microsoft-atlassian",
+        "title": "What shipping an OAuth app on Slack, Microsoft, and Atlassian actually takes — WorkOS",
+        "retrievedAt": "2026-12-07",
+        "quote": "The preliminary review takes up to 10 business days to return feedback, and the functional review takes up to 10 weeks for new submissions"
+       }
+      ],
+      "basis": "one undated third-party blog (WorkOS)",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-wait-ticket",
+      "text": "A developer reported waiting about a week with no acknowledgement on a ticket to make a private 3LO app public. The thread is undated, so treat it as older evidence.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+        "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+        "retrievedAt": "2026-12-07",
+        "quote": "I’ve been waiting about a week (created last sunday), to see movement on this ticket."
+       }
+      ],
+      "basis": "one undated community forum thread",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Refresh token fails",
+    "journeyState": "S10",
+    "cause": {
+     "id": "b-invalid-grant",
+     "text": "A failed refresh returns 403 Forbidden with invalid_grant and 'Unknown or invalid refresh token.' Causes include a changed password, an expired refresh token, or not saving the new rotated refresh token.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-07",
+       "quote": "`403 Forbidden` with `{\"error\": \"invalid_grant\", \"error_description\": \"Unknown or invalid refresh token.\"`"
+      }
+     ],
+     "errorStrings": [
+      "403 Forbidden",
+      "invalid_grant",
+      "Unknown or invalid refresh token."
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-offline-access",
+      "text": "Add offline_access to the scope parameter of the authorization URL to get a refresh token.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "To get a refresh token in your initial authorization flow, add `offline_access` to the **scope** parameter of the authorization URL."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-rotate",
+      "text": "Refresh tokens rotate, so store the new refresh token on every refresh. An unused one expires after 90 days of inactivity, with a reuse leeway of 10 minutes.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "To get a refresh token in your initial authorization flow, add `offline_access` to the **scope** parameter of the authorization URL."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Inactivity expiry time | 90 days"
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "`403 Forbidden` with `{\"error\": \"invalid_grant\", \"error_description\": \"Unknown or invalid refresh token.\"`"
+       }
+      ],
+      "basis": "Atlassian OAuth 2.0 (3LO) docs",
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "downgraded",
+       "note": "Its quoted sources don't contain 10 minutes."
+      }
+     },
+     {
+      "id": "b-reauth",
+      "text": "If the refresh token is no longer valid, the user likely has to go through the authorization flow again.",
+      "tag": "I",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "`403 Forbidden` with `{\"error\": \"invalid_grant\", \"error_description\": \"Unknown or invalid refresh token.\"`"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Scope changes force users to consent again",
+    "journeyState": "S7",
+    "cause": {
+     "id": "b-reconsent",
+     "text": "Users who previously consented to the scopes need to re-consent to new scopes.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-07",
+       "quote": "Note that users who previously consented to the scopes will need to re-consent to the new scopes."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-scopes-added-first",
+      "text": "Request only scopes already added to the app's APIs under Permissions in the Developer console. Multiple scopes are space-separated.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Select **Permissions** in the left menu. Next to the API you want to add, select **Add**."
+       },
+       {
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+        "title": "OAuth 2.0 (3LO) apps",
+        "retrievedAt": "2026-12-07",
+        "quote": "Only choose from the scopes that you have already added to the APIs for your app in the developer console."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Confluence v1 REST calls return 410 Gone",
+    "journeyState": "S11",
+    "cause": {
+     "id": "b-v1-gone",
+     "text": "Reported August 2026: with OAuth 3LO, Confluence v1 REST calls through the api.atlassian.com gateway return 410 Gone ('This deprecated endpoint has been removed'). Search and user/current still returned 200.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://github.com/sooperset/mcp-atlassian/issues/1598",
+       "title": "Confluence Cloud OAuth is broken: Atlassian removed v1 REST endpoints on the api.atlassian.com gateway (410 Gone)",
+       "retrievedAt": "2026-12-07",
+       "quote": "GoneException: This deprecated endpoint has been removed"
+      }
+     ],
+     "errorStrings": [
+      "410 Gone",
+      "GoneException: This deprecated endpoint has been removed"
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-migrate-v2",
+      "text": "The reporter's proposed fix is to migrate to the v2 API.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/sooperset/mcp-atlassian/issues/1598",
+        "title": "Confluence Cloud OAuth is broken: Atlassian removed v1 REST endpoints on the api.atlassian.com gateway (410 Gone)",
+        "retrievedAt": "2026-12-07",
+        "quote": "GoneException: This deprecated endpoint has been removed"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "v2 endpoints reject classic scopes",
+    "journeyState": "S11",
+    "cause": {
+     "id": "b-v2-scope",
+     "text": "Reported August 2026: v2 endpoints return 401 \"scope does not match\" when the token has only classic scopes.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://github.com/sooperset/mcp-atlassian/issues/1598",
+       "title": "Confluence Cloud OAuth is broken: Atlassian removed v1 REST endpoints on the api.atlassian.com gateway (410 Gone)",
+       "retrievedAt": "2026-12-07",
+       "quote": "GET /wiki/api/v2/pages etc. | **401 \"scope does not match\"** (v2 requires granular scopes)"
+      }
+     ],
+     "errorStrings": [
+      "401 \"scope does not match\""
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-granular",
+      "text": "Add granular scopes such as read:page:confluence and write:page:confluence to the app and request them.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/sooperset/mcp-atlassian/issues/1598",
+        "title": "Confluence Cloud OAuth is broken: Atlassian removed v1 REST endpoints on the api.atlassian.com gateway (410 Gone)",
+        "retrievedAt": "2026-12-07",
+        "quote": "GET /wiki/api/v2/pages etc. | **401 \"scope does not match\"** (v2 requires granular scopes)"
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Write tools missing after read-only grant",
+    "journeyState": "S11",
+    "cause": {
+     "id": "b-read-only",
+     "text": "Reported July 2026 for the Atlassian MCP server: a connection granted only read scopes passes read calls, but write tools such as createConfluencePage are missing. The write_confluence scope had been missing from that consent screen, and Atlassian fixed it.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://github.com/atlassian/atlassian-mcp-server/issues/204",
+       "title": "[Bug]: write_confluence scope missing from OAuth consent screen after reconnection",
+       "retrievedAt": "2026-12-07",
+       "quote": "Please disconnect and reconnect the Atlassian MCP connection, and make sure Write is selected on the consent screen."
+      },
+      {
+       "url": "https://github.com/atlassian/atlassian-mcp-server/issues/204",
+       "title": "[Bug]: write_confluence scope missing from OAuth consent screen after reconnection",
+       "retrievedAt": "2026-12-07",
+       "quote": "All read tools work fine."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-reconnect",
+      "text": "Disconnect and reconnect, and make sure Write is selected on the consent screen. Check the scopes list in the accessible-resources response.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/atlassian/atlassian-mcp-server/issues/204",
+        "title": "[Bug]: write_confluence scope missing from OAuth consent screen after reconnection",
+        "retrievedAt": "2026-12-07",
+        "quote": "Please disconnect and reconnect the Atlassian MCP connection, and make sure Write is selected on the consent screen."
+       },
+       {
+        "url": "https://github.com/atlassian/atlassian-mcp-server/issues/204",
+        "title": "[Bug]: write_confluence scope missing from OAuth consent screen after reconnection",
+        "retrievedAt": "2026-12-07",
+        "quote": "All read tools work fine."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Search returns only public-space content",
+    "journeyState": "S11",
+    "cause": {
+     "id": "b-search-public",
+     "text": "A community thread reports a 3LO token found only public-space content in search. The thread has no confirmed fix and no date. User permissions always limit what the app can do, whatever its scopes.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://community.developer.atlassian.com/t/private-space-content-search-via-oauth-2-0-3lo/82853",
+       "title": "Private Space content search via OAuth 2.0 (3LO) - Confluence Cloud",
+       "retrievedAt": "2026-12-07",
+       "quote": "Perhaps something went wrong in your token exchange or in making the request using the token."
+      },
+      {
+       "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-07",
+       "quote": "the permissions held by the user an app is acting for always constrain the app, regardless of the app's scopes."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-check-token",
+      "text": "A staff reply says OAuth tokens do work with the search endpoint, so check the token exchange and how the token is sent.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://community.developer.atlassian.com/t/private-space-content-search-via-oauth-2-0-3lo/82853",
+        "title": "Private Space content search via OAuth 2.0 (3LO) - Confluence Cloud",
+        "retrievedAt": "2026-12-07",
+        "quote": "Perhaps something went wrong in your token exchange or in making the request using the token."
+       }
+      ],
+      "lastChecked": "2026-12-07",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-view",
+     "text": "Organization admins and site admins can see who authorized the app on the Connected apps page. An admin can't revoke a single user's access there; they can only uninstall the app.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-07",
+       "quote": "An admin can't revoke a user's access to an app through the Connected Apps user screen."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-admin-no-gate",
+     "text": "The notes describe no required admin approval or allow-list step for a customer to install a shared 3LO app. Whether a customer's admin policy blocks it is unknown.",
+     "tag": "?",
+     "sources": [],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "unknown"
+     }
+    }
+   ],
+   "note": ""
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "Composio lists Confluence under managed OAuth, so it can provide the OAuth app your users authorize. You do not need to register your own app or supply a client ID and secret to connect users.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-07",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "If you use your own app, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the Callback URL in the Atlassian Developer console and set the same URL as oauth_redirect_uri in your Composio auth config. The two must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      },
+      {
+       "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-07",
+       "quote": "Enter the **Callback URL**. Set this to any URL that is accessible by the app."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-legacy",
+     "text": "Some Composio toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add. Don't rely on a default that differs from what you registered.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-07",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-creds",
+     "text": "The Client ID and secret are found under Settings for the app in the Atlassian Developer console. The notes do not say which Composio field takes them.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-07",
+       "quote": "`client_id`: (*required*) Set this to the **Client ID** for your app. Find this in **Settings** for your app in the developer console."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-atlassian-own-app",
+     "text": "Atlassian says apps that collect API tokens or tell customers to create their own 3LO apps break its security requirements, and to build a single distributable 3LO app.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+       "title": "OAuth 2.0 (3LO) apps",
+       "retrievedAt": "2026-12-07",
+       "quote": "Build a single, distributable 3LO app for your integration."
+      }
+     ],
+     "lastChecked": "2026-12-07",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [],
+   "corrections": [],
+   "unknowns": [
+    {
+     "topic": "Review time for 3LO public distribution approval",
+     "howToFindOut": "Submit the distribution ticket and ask Atlassian developer support. The only wait evidence is an undated forum report and a blog about Marketplace review."
+    },
+    {
+     "topic": "Access token lifetime",
+     "howToFindOut": "Read expires_in in the token response. The docs page does not state the value."
+    },
+    {
+     "topic": "Whether PKCE is supported for the 3LO flow",
+     "howToFindOut": "The docs page does not mention PKCE. The discovery document lists S256 as a code challenge method, so test it or ask Atlassian."
+    },
+    {
+     "topic": "Cost of distribution or Marketplace listing",
+     "howToFindOut": "Check the Atlassian Marketplace listing pages or ask Atlassian support. The notes state no cost."
+    },
+    {
+     "topic": "Whether customer admins must approve the app",
+     "howToFindOut": "Test installing the shared app on a site with restricted admin settings, or check Atlassian admin documentation."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "consent_screen",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "tokens",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "errors",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "cost",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "timeline": {
+  "schemaVersion": "lab-2",
+  "slug": "confluence",
+  "product": "Confluence",
+  "provider": "Atlassian",
+  "lastReviewed": "2026-12-07",
+  "headline": "Let your users connect their Confluence to your app",
+  "tagline": "A Confluence OAuth 2.0 (3LO) app your users can authorize, from private testing through Atlassian approval.",
+  "intro": "This guide was researched from Atlassian's docs and developer reports and checked claim by claim, but not tested by hand. Answer the questions and it keeps only the steps you need.",
+  "prerequisites": [
+   {
+    "id": "account",
+    "need": "A Atlassian account that can register apps",
+    "why": "You register the OAuth app with it.",
+    "stepId": "s-open-console"
+   }
+  ],
+  "testedHandsOn": false,
+  "problemsSorted": true,
+  "questions": [
+   {
+    "id": "audience",
+    "label": "Who will connect?",
+    "kind": "single",
+    "options": [
+     {
+      "value": "testing",
+      "label": "Just me and a few testers"
+     },
+     {
+      "value": "private",
+      "label": "People in my own organisation"
+     },
+     {
+      "value": "public",
+      "label": "Anyone (a public launch)"
+     }
+    ],
+    "default": [
+     "public"
+    ]
+   },
+   {
+    "id": "scopes",
+    "label": "What does your agent need to do with Confluence?",
+    "hint": "Each choice is an OAuth scope your app asks for. Pick the fewest you need: broader scopes can mean a stricter review.",
+    "link": {
+     "label": "All Atlassian scopes",
+     "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+    },
+    "kind": "multi",
+    "options": [
+     {
+      "value": "read:me",
+      "label": "Read the signed-in user",
+      "detail": "read:me · basic",
+      "claimId": "v-scope-read-me"
+     },
+     {
+      "value": "offline_access",
+      "label": "Keep access offline",
+      "detail": "offline_access · basic",
+      "claimId": "v-scope-offline"
+     },
+     {
+      "value": "read:page:confluence",
+      "label": "Read Confluence pages",
+      "detail": "read:page:confluence",
+      "claimId": "v-scope-read-page"
+     },
+     {
+      "value": "write:page:confluence",
+      "label": "Write Confluence pages",
+      "detail": "write:page:confluence",
+      "claimId": "v-scope-write-page"
+     }
+    ],
+    "default": [
+     "read:me"
+    ]
+   }
+  ],
+  "scopeQuestion": "scopes",
+  "invalid": [],
+  "launch": {
+   "noneWhen": {
+    "audience": [
+     "testing"
+    ]
+   },
+   "none": {
+    "value": "Nothing to launch",
+    "note": "you and your testers can connect once the app works"
+   },
+   "as": {
+    "question": "audience",
+    "labels": {
+     "testing": "to your testers",
+     "private": "to your organisation",
+     "public": "publicly"
+    }
+   }
+  },
+  "fields": [
+   {
+    "id": "appName",
+    "label": "App name",
+    "default": "Acme Agent",
+    "wide": false
+   },
+   {
+    "id": "redirectUri",
+    "label": "Redirect URI",
+    "default": "http://localhost:8787/oauth/callback",
+    "wide": true
+   }
+  ],
+  "oauth": {
+   "authorize": "https://auth.atlassian.com/authorize",
+   "token": "https://auth.atlassian.com/oauth/token",
+   "envPrefix": "CONFLUENCE",
+   "filename": "confluence-oauth",
+   "scopePrefix": "",
+   "scopeSeparator": " ",
+   "scopeParam": true,
+   "scopeNote": "",
+   "pkce": false,
+   "clientAuth": "body",
+   "tokenFormat": "form",
+   "tokenAcceptJson": true,
+   "grantedScope": false,
+   "refresh": true,
+   "expiresIn": false,
+   "accessTokenLife": "the time the token response states",
+   "redirectLabel": "the redirect URI registered with your app",
+   "errorsWith200": false,
+   "authParams": [],
+   "tokenParams": {},
+   "callbackHmac": false,
+   "callbackShop": false,
+   "firstCall": {
+    "method": "GET",
+    "url": "https://api.atlassian.com/oauth/token/accessible-resources",
+    "label": "List accessible sites",
+    "authHeader": "Authorization",
+    "headers": {},
+    "fields": [
+     "id",
+     "name",
+     "url",
+     "scopes"
+    ]
+   }
+  },
+  "drafts": [],
+  "phases": [
+   {
+    "id": "start-now",
+    "kind": "parallel",
+    "title": "Start these now",
+    "summary": "They take calendar time, so start them alongside the setup.",
+    "steps": [
+     {
+      "id": "v-start-privacy",
+      "title": "Publish a privacy policy on your own domain",
+      "why": "Atlassian staff say new 3LO distribution requests need a privacy policy link on your own domain.",
+      "owner": "you-only",
+      "ownerWhy": "It must be on your own domain and only you can publish it.",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Privacy policy",
+      "actions": [
+       {
+        "do": "Publish a privacy policy on your own domain and keep its link ready."
+       },
+       {
+        "do": "Find your Atlassian account ID for the request."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-privacy-claim",
+        "text": "Staff say new 3LO distribution requests need a privacy policy link on your own domain and your account ID. Lead time is unknown.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+          "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+          "retrievedAt": "2026-12-07",
+          "quote": "For new 3LO submissions, the privacy policy and account ID will now be mandatory fields."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "v-start-testinstance",
+      "title": "Prepare a test instance of your software for Atlassian",
+      "why": "Atlassian needs a test instance of your software to test the integration for review.",
+      "owner": "you-only",
+      "ownerWhy": "Only you can give access to your software.",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Test instance",
+      "actions": [
+       {
+        "do": "Prepare a test instance of your software for Atlassian."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-testinstance-claim",
+        "text": "Atlassian needs a test instance of your software to test the integration for review.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+          "title": "List a third-party integration on the Atlassian Marketplace",
+          "retrievedAt": "2026-12-07",
+          "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "v-start-distribution",
+      "title": "Submit the distribution request early",
+      "why": "Review wait is unknown, so starting early limits delay.",
+      "owner": "you-only",
+      "ownerWhy": "Only you can file the request for your app.",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Submit early",
+      "actions": [
+       {
+        "do": "Open the Publish a new app page and choose 'My app isn't directly installable'."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-distribution-claim",
+        "text": "Use the Publish a new app page and choose 'My app isn't directly installable'.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+          "title": "List a third-party integration on the Atlassian Marketplace",
+          "retrievedAt": "2026-12-07",
+          "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "v-start-distribution-lead",
+        "text": "One developer reported waiting about a week with no acknowledgement on a distribution ticket. The thread is undated, so this is older evidence.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+          "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+          "retrievedAt": "2026-12-07",
+          "quote": "I’ve been waiting about a week (created last sunday), to see movement on this ticket."
+         }
+        ],
+        "basis": "one community thread",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "prereq-v-prereq-privacy",
+      "title": "Publish a privacy policy on your own domain",
+      "why": "New 3LO distribution requests require a privacy policy link and your account ID as mandatory fields.",
+      "owner": "you-only",
+      "ownerWhy": "It must be on your own domain.",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Privacy policy",
+      "actions": [
+       {
+        "do": "Publish a privacy policy on your own domain."
+       },
+       {
+        "do": "Note your account ID."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-prereq-privacy",
+        "text": "A staff reply says new 3LO distribution requests now require a privacy policy link on your own domain and your account ID, both as mandatory fields. The reply is undated.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+          "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+          "retrievedAt": "2026-12-07",
+          "quote": "For new 3LO submissions, the privacy policy and account ID will now be mandatory fields."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "prereq-v-prereq-testinstance",
+      "title": "Provide a test instance of your software",
+      "why": "Atlassian runs through set-up and configuration on a test instance.",
+      "owner": "you-only",
+      "ownerWhy": "Only you can provide your software.",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Test instance",
+      "actions": [
+       {
+        "do": "Provide a test instance of your software."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-prereq-testinstance",
+        "text": "For the Marketplace route, Atlassian needs a test instance of your software to run through set-up and configuration.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+          "title": "List a third-party integration on the Atlassian Marketplace",
+          "retrievedAt": "2026-12-07",
+          "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "setup",
+    "kind": "core",
+    "title": "Set up the app and connect your first account",
+    "summary": "Register the OAuth app with Atlassian and get a first working connection.",
+    "steps": [
+     {
+      "id": "s-open-console",
+      "title": "Open the Developer console",
+      "why": "The Developer console is where you create the app.",
+      "owner": "you-only",
+      "ownerWhy": "It needs your Atlassian login.",
+      "time": {
+       "activeMin": [
+        2,
+        5
+       ],
+       "basis": "Estimate, not measured: Opening a page and signing in."
+      },
+      "effort": "low",
+      "short": "Open console",
+      "actions": [
+       {
+        "do": "On any developer.atlassian.com page, select your profile icon in the top-right corner."
+       },
+       {
+        "do": "Select Developer console from the dropdown."
+       },
+       {
+        "do": "Create one distributable 3LO app. Do not ask customers to create their own 3LO apps or collect API tokens."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Atlassian documentation",
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-open-console-path",
+        "text": "On any developer.atlassian.com page, select your profile icon in the top-right corner, then select Developer console from the dropdown.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "select your profile icon in the top-right corner, and from the dropdown, select **Developer console**."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-no-user-apps",
+        "text": "Atlassian says apps that collect API tokens or tell customers to create their own 3LO apps break its security requirements, and it asks for one distributable 3LO app.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Build a single, distributable 3LO app for your integration."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-create-app",
+      "title": "Create an OAuth 2.0 integration",
+      "why": "The app holds your client ID, secret and scopes.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–2 min, Notion under a minute, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Create app",
+      "actions": [
+       {
+        "do": "Select the Create dropdown and choose OAuth 2.0 integration."
+       },
+       {
+        "do": "Enter an app name and choose the OAuth 2.0 (3LO) grant type."
+       },
+       {
+        "do": "Know that the app is private by default, so only you can install it."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "agentTask": "Create an OAuth 2.0 integration.\n\n1. Select the Create dropdown and choose OAuth 2.0 integration.\n2. Enter an app name and choose the OAuth 2.0 (3LO) grant type.\n3. Know that the app is private by default, so only you can install it.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Atlassian documentation",
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-create-dropdown",
+        "text": "In the Developer console, select the Create dropdown and choose OAuth 2.0 integration.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "In the Developer console, select the **Create** dropdown and choose **OAuth 2.0 integration** to create an OAuth 2.0 (3LO) app."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-create-name",
+        "text": "Enter an app name and choose the OAuth 2.0 (3LO) grant type.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Enter an app name and choose the **OAuth 2.0 (3LO) grant type** for your app."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-grant-types",
+        "text": "There are two grant types, account-level and resource-level. With the resource-level grant, user consent is limited to the specific sites they select on the consent screen.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Resource-level grant: The user’s consent is limited to the specific site(s) they select on the consent screen."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-private-default",
+        "text": "A new 3LO app is private by default, so only its creator can install and use it.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-choose-scopes",
+      "title": "Add the Confluence API and choose scopes",
+      "why": "The app can only request scopes you added to its APIs.",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate, as in our tested guides: ticking options in this guide; the scope list is written for you."
+      },
+      "effort": "low",
+      "short": "Choose scopes",
+      "actions": [
+       {
+        "do": "Select Permissions in the left menu.",
+        "where": "Permissions"
+       },
+       {
+        "do": "Next to the Confluence API, select Add, then use Configure to edit its scopes."
+       },
+       {
+        "do": "Add granular scopes such as read:page:confluence and write:page:confluence if you call v2 endpoints."
+       },
+       {
+        "do": "Add offline_access to the scope parameter to get a refresh token."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Atlassian documentation",
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-add-api",
+        "text": "Select Permissions in the left menu. Next to the API you want, select Add. Then use Configure to edit its scopes.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Select **Permissions** in the left menu. Next to the API you want to add, select **Add**."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote covers Permissions and Add, but it does not say Configure is used to edit scopes."
+        }
+       },
+       {
+        "id": "s-scope-subset",
+        "text": "Requested scopes must be ones you already added to the app's APIs. Multiple scopes are space-separated.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Only choose from the scopes that you have already added to the APIs for your app in the developer console."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote does not say that multiple scopes are space-separated."
+        }
+       },
+       {
+        "id": "s-scope-docs",
+        "text": "Each API operation lists its required scopes under OAuth scopes required. Operations marked Apps can't access this REST resource cannot be used with 3LO.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "If the operation has the statement *Apps can't access this REST resource*, you can't use it with OAuth 2.0 (3LO)."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote does not say that operations list their scopes under 'OAuth scopes required'."
+        }
+       },
+       {
+        "id": "s-granular",
+        "text": "A report from August 2026 says v2 endpoints return 401 when the token has only classic scopes, and need granular scopes such as read:page:confluence and write:page:confluence.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://github.com/sooperset/mcp-atlassian/issues/1598",
+          "title": "Confluence Cloud OAuth is broken: Atlassian removed v1 REST endpoints on the api.atlassian.com gateway (410 Gone)",
+          "retrievedAt": "2026-12-07",
+          "quote": "GET /wiki/api/v2/pages etc. | **401 \"scope does not match\"** (v2 requires granular scopes)"
+         }
+        ],
+        "basis": "one GitHub issue reported August 2026",
+        "errorStrings": [
+         "401 \"scope does not match\""
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote does not mention classic-only tokens or the example scopes read:page:confluence and write:page:confluence."
+        }
+       },
+       {
+        "id": "s-v1-gone",
+        "text": "A report from August 2026 says Confluence v1 REST calls through the api.atlassian.com gateway return 410 Gone, and proposes migrating to the v2 API.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://github.com/sooperset/mcp-atlassian/issues/1598",
+          "title": "Confluence Cloud OAuth is broken: Atlassian removed v1 REST endpoints on the api.atlassian.com gateway (410 Gone)",
+          "retrievedAt": "2026-12-07",
+          "quote": "GoneException: This deprecated endpoint has been removed"
+         }
+        ],
+        "basis": "one GitHub issue reported August 2026",
+        "errorStrings": [
+         "410 Gone"
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote does not mention a 410 status, the api.atlassian.com gateway, or a proposed migration to v2."
+        }
+       },
+       {
+        "id": "s-offline-access",
+        "text": "Add offline_access to the scope parameter to get a refresh token.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "To get a refresh token in your initial authorization flow, add `offline_access` to the **scope** parameter of the authorization URL."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-user-perms",
+        "text": "The permissions of the user the app acts for always constrain the app, whatever its scopes.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "the permissions held by the user an app is acting for always constrain the app, regardless of the app's scopes."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scope-reconsent",
+        "text": "If you change scopes, users who already consented must consent again.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Note that users who previously consented to the scopes will need to re-consent to the new scopes."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ],
+      "ownerWhy": "You tick the scopes in this guide's question; the list is written for you."
+     },
+     {
+      "id": "get-code",
+      "title": "Get the OAuth code for your stack",
+      "why": "The authorize endpoint is https://auth.",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        5,
+        10
+       ],
+       "basis": "Estimate, as in our tested guides: copy the code and set two environment variables."
+      },
+      "effort": "low",
+      "short": "Get the OAuth code for your stack",
+      "actions": [
+       {
+        "do": "Pick your stack below and copy the code. It reads the client ID and secret from your environment, sends the user to the consent screen, exchanges the code for tokens and makes a first API call."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [
+       "code"
+      ],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-authorize-url",
+        "text": "The authorize endpoint is https://auth.atlassian.com/authorize. Set audience to api.atlassian.com, prompt to consent, and send a state value.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "https://auth.atlassian.com/authorize?\n  audience=api.atlassian.com&\n  client_id=YOUR_CLIENT_ID&"
+         },
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "`prompt`: (*required*) Set to `consent` so that the screen prompting the user to grant access will display."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "Neither cited quote mentions the state parameter."
+        }
+       },
+       {
+        "id": "s-token-exchange",
+        "text": "Exchange the code with a JSON POST to https://auth.atlassian.com/oauth/token using grant_type authorization_code, client_id, client_secret, code and redirect_uri.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "curl --request POST \\\n  --url 'https://auth.atlassian.com/oauth/token' \\\n  --header 'Content-Type: application/json'"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote shows a JSON POST to the token URL but not the body parameters."
+        }
+       },
+       {
+        "id": "s-cloudid",
+        "text": "Get the cloudid with GET https://api.atlassian.com/oauth/token/accessible-resources and a Bearer token. Confluence calls then go to https://api.atlassian.com/ex/confluence/{cloudid}/{api}.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Confluence apps: `https://api.atlassian.com/ex/confluence/{cloudid}/{api}`"
+         },
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Make a GET request to https://api.atlassian.com/oauth/token/accessible-resources passing the access token as a bearer token"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-test-own",
+      "title": "Test the flow with your own account",
+      "why": "Proves the flow and token work before others use it.",
+      "owner": "you-only",
+      "ownerWhy": "It uses your own account.",
+      "time": {
+       "activeMin": [
+        20,
+        60
+       ],
+       "basis": "Estimate, not measured: Wiring up a code flow in your own app."
+      },
+      "effort": "medium",
+      "short": "Test yourself",
+      "actions": [
+       {
+        "do": "Send the user to https://auth.atlassian.com/authorize with audience api.atlassian.com, prompt consent and a state value."
+       },
+       {
+        "do": "Exchange the code with a JSON POST to https://auth.atlassian.com/oauth/token."
+       },
+       {
+        "do": "Call GET https://api.atlassian.com/oauth/token/accessible-resources with a Bearer token to get the cloudid."
+       },
+       {
+        "do": "Call Confluence at https://api.atlassian.com/ex/confluence/{cloudid}/{api}."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Refresh token fails",
+        "error": "403 Forbidden",
+        "fix": "Add offline_access to the scope parameter of the authorization URL to get a refresh token. Refresh tokens rotate, so store the new refresh token on every refresh. An unused one expires after 90 days of inactivity, with a reuse leeway of 10 minutes. If the refresh token is no longer valid, the user likely has to go through the authorization flow again.",
+        "claimIds": [
+         "b-invalid-grant",
+         "b-offline-access",
+         "b-rotate",
+         "b-reauth"
+        ],
+        "blocker": false
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Atlassian documentation",
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-code-only",
+        "text": "Only the authorization code flow is supported. The implicit grant is not.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "OAuth 2.0 (3LO) currently supports the code grant flow only. It does not support the implicit grant flow."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-secret-note",
+        "text": "The Client ID and secret are under Settings for the app. Only the developer should handle the secret.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "`client_id`: (*required*) Set this to the **Client ID** for your app. Find this in **Settings** for your app in the developer console."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote only covers where to find the Client ID, not the secret or who should handle it."
+        }
+       },
+       {
+        "id": "s-read-only-check",
+        "text": "A read-only grant still passes read calls but write tools are missing. Check the scopes list in the accessible-resources response.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://github.com/atlassian/atlassian-mcp-server/issues/204",
+          "title": "[Bug]: write_confluence scope missing from OAuth consent screen after reconnection",
+          "retrievedAt": "2026-12-07",
+          "quote": "All read tools work fine."
+         }
+        ],
+        "basis": "one Atlassian MCP server issue report",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote only says read tools work; it does not mention missing write tools or checking accessible-resources scopes."
+        }
+       },
+       {
+        "id": "s-search-private",
+        "text": "One community thread reports a 3LO token found only public-space content in search. Staff said OAuth tokens work with search and to check the token exchange and how the token is sent. No confirmed fix.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://community.developer.atlassian.com/t/private-space-content-search-via-oauth-2-0-3lo/82853",
+          "title": "Private Space content search via OAuth 2.0 (3LO) - Confluence Cloud",
+          "retrievedAt": "2026-12-07",
+          "quote": "Perhaps something went wrong in your token exchange or in making the request using the token."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote does not mention public-only results, does not say OAuth tokens work with search, and does not say there is no fix."
+        }
+       },
+       {
+        "id": "s-pkce-unknown",
+        "text": "The developer docs page does not mention PKCE, so whether it is required is unknown from that page. The discovery document lists S256 as a supported method.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "\"expires_in\": <expiry time of access_token in second>,"
+         },
+         {
+          "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+          "title": "Probe of auth.atlassian.com",
+          "retrievedAt": "2026-12-07",
+          "quote": "{\"authorization_endpoint\":\"https://auth.atlassian.com/authorize\",\"claims_supported\":[\"aud\",\"auth_time\",\"created_at\",\"email\",\"email_verified\",\"exp\",\"family_name\",\"given_name\",\"iat\",\"identities\",\"iss\",\"name\",\"nickname\",\"phone_number\",\"picture\",\"sub\"],\"code_challenge_methods_support"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "Neither quote shows that PKCE is absent from the page, and the discovery quote is cut off before any S256 value."
+        }
+       },
+       {
+        "id": "b-invalid-grant",
+        "text": "A failed refresh returns 403 Forbidden with invalid_grant and 'Unknown or invalid refresh token.' Causes include a changed password, an expired refresh token, or not saving the new rotated refresh token.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "`403 Forbidden` with `{\"error\": \"invalid_grant\", \"error_description\": \"Unknown or invalid refresh token.\"`"
+         }
+        ],
+        "errorStrings": [
+         "403 Forbidden",
+         "invalid_grant",
+         "Unknown or invalid refresh token."
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-offline-access",
+        "text": "Add offline_access to the scope parameter of the authorization URL to get a refresh token.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "To get a refresh token in your initial authorization flow, add `offline_access` to the **scope** parameter of the authorization URL."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-rotate",
+        "text": "Refresh tokens rotate, so store the new refresh token on every refresh. An unused one expires after 90 days of inactivity, with a reuse leeway of 10 minutes.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "To get a refresh token in your initial authorization flow, add `offline_access` to the **scope** parameter of the authorization URL."
+         },
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Inactivity expiry time | 90 days"
+         },
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "`403 Forbidden` with `{\"error\": \"invalid_grant\", \"error_description\": \"Unknown or invalid refresh token.\"`"
+         }
+        ],
+        "basis": "Atlassian OAuth 2.0 (3LO) docs",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "Its quoted sources don't contain 10 minutes."
+        }
+       },
+       {
+        "id": "b-reauth",
+        "text": "If the refresh token is no longer valid, the user likely has to go through the authorization flow again.",
+        "tag": "I",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "`403 Forbidden` with `{\"error\": \"invalid_grant\", \"error_description\": \"Unknown or invalid refresh token.\"`"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "first-call",
+      "title": "Exchange the code, refresh and make the first API call",
+      "why": "Exchange the code, refresh and make the first API call",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        0,
+        1
+       ],
+       "basis": "Estimate, as in our tested guides: the generated code runs in seconds."
+      },
+      "effort": "low",
+      "short": "Exchange the code, refresh and make",
+      "actions": [
+       {
+        "do": "The code from the step before swaps the authorization code for tokens, refreshes them when they expire and calls List accessible sites. Check that it prints a result, not an error."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": []
+     }
+    ]
+   },
+   {
+    "id": "launch",
+    "kind": "launch",
+    "title": "Launch",
+    "summary": "What it takes to let people beyond your testers connect.",
+    "steps": [
+     {
+      "id": "s-share-private",
+      "title": "Enable sharing to let other users try the app",
+      "why": "Lets other users try the app without a Marketplace listing.",
+      "owner": "you-only",
+      "ownerWhy": "Only the app owner can turn on sharing.",
+      "time": {
+       "activeMin": [
+        3,
+        10
+       ],
+       "basis": "Estimate, not measured: A toggle and a copy."
+      },
+      "effort": "low",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Enable sharing",
+      "actions": [
+       {
+        "do": "Select Distribution in the left menu and turn on the Enable sharing toggle.",
+        "where": "Distribution"
+       },
+       {
+        "do": "Copy the Authorization URL from Authorization > Configure and send it to your users.",
+        "where": "Authorization > Configure"
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Atlassian documentation",
+        "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-enable-sharing",
+        "text": "Select Distribution in the left menu and turn on the Enable sharing toggle. Then copy the Authorization URL from Authorization > Configure and send it to your users.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote does not mention the Distribution menu or copying the Authorization URL to send to users."
+        }
+       },
+       {
+        "id": "s-sharing-not-marketplace",
+        "text": "Enabling sharing does not list the app in the Atlassian Marketplace.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Enabling sharing doesn't make your app available on the [Atlassian Marketplace]"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-prepare-submission",
+      "title": "Prepare the review submission",
+      "why": "Unapproved apps show users a warning; approval goes through a Marketplace listing.",
+      "owner": "you-only",
+      "ownerWhy": "Needs details only you hold, such as your account ID.",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Prepare submission",
+      "actions": [
+       {
+        "do": "Open the Publish a new app page and choose My app isn't directly installable."
+       },
+       {
+        "do": "Fill in App Key, Version number, Build number, an app file or info URL, Name and Compatible application. The App Key cannot be changed once set."
+       },
+       {
+        "do": "Have ready your privacy policy link, account ID, vendor name, whether the app stores personal data, and your test instance."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Scope changes force users to consent again",
+        "fix": "Request only scopes already added to the app's APIs under Permissions in the Developer console. Multiple scopes are space-separated.",
+        "claimIds": [
+         "b-reconsent",
+         "b-scopes-added-first"
+        ],
+        "blocker": false
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Atlassian documentation",
+        "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-approval-route",
+        "text": "Unapproved integrations show users a warning. Approval goes through a Marketplace listing, which does not need an informative listing.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote covers only the warning, not approval through a Marketplace listing or any listing requirement."
+        }
+       },
+       {
+        "id": "s-marketplace-form",
+        "text": "The Marketplace form asks for App Key, Version number, Build number, an app file or info URL, Name and Compatible application. The App Key cannot be changed once set.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+          "title": "List a third-party integration on the Atlassian Marketplace",
+          "retrievedAt": "2026-12-07",
+          "quote": "App Key - the unique identifier for the Marketplace app. This value can't be altered once you set it."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote covers only the App Key, not the other form fields listed."
+        }
+       },
+       {
+        "id": "s-ticket-type",
+        "text": "One developer filed the request at ecosystem.atlassian.net with request type Distribute apps using Cloud APIs.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+          "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+          "retrievedAt": "2026-12-07",
+          "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-publish-page",
+        "text": "For Marketplace review, use the Publish a new app page and choose My app isn't directly installable.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+          "title": "List a third-party integration on the Atlassian Marketplace",
+          "retrievedAt": "2026-12-07",
+          "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote is about needing a test instance and does not mention the Publish a new app page or the 'My app isn't directly installable' option."
+        }
+       },
+       {
+        "id": "s-chk-privacy",
+        "text": "A Atlassian staff reply says new 3LO distribution requests require a privacy policy link on your own domain as a mandatory field.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+          "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+          "retrievedAt": "2026-12-07",
+          "quote": "For new 3LO submissions, the privacy policy and account ID will now be mandatory fields."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote does not say the privacy policy must be on your own domain."
+        }
+       },
+       {
+        "id": "s-chk-account",
+        "text": "The same staff reply says your account ID is a mandatory field.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+          "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+          "retrievedAt": "2026-12-07",
+          "quote": "For new 3LO submissions, the privacy policy and account ID will now be mandatory fields."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-chk-vendor",
+        "text": "A developer reported the ticket asked for vendor name, privacy policy URL and whether the app stores personal data.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+          "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+          "retrievedAt": "2026-12-07",
+          "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote only names the ticket request type, not the fields the developer filled in."
+        }
+       },
+       {
+        "id": "s-chk-test-instance",
+        "text": "For Marketplace review of an integration, Atlassian needs access to a test instance of your software.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+          "title": "List a third-party integration on the Atlassian Marketplace",
+          "retrievedAt": "2026-12-07",
+          "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-reconsent",
+        "text": "Users who previously consented to the scopes need to re-consent to new scopes.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Note that users who previously consented to the scopes will need to re-consent to the new scopes."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-scopes-added-first",
+        "text": "Request only scopes already added to the app's APIs under Permissions in the Developer console. Multiple scopes are space-separated.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Select **Permissions** in the left menu. Next to the API you want to add, select **Add**."
+         },
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Only choose from the scopes that you have already added to the APIs for your app in the developer console."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-wait-review",
+      "title": "Wait for Atlassian review",
+      "why": "Atlassian reviews the request before approval.",
+      "owner": "provider",
+      "ownerWhy": "Atlassian does the review.",
+      "time": {
+       "activeMin": [
+        0,
+        0
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step the provider does (its waiting time is shown separately)."
+      },
+      "effort": "none",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Wait for review",
+      "actions": [
+       {
+        "do": "Wait for Atlassian. No official wait is stated; one developer reported about a week with no acknowledgement."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "App is private, so other users cannot install it",
+        "fix": "To let other users use the app, open Distribution in the left menu and turn on the Enable sharing toggle. Then copy the Authorization URL from Authorization > Configure and send it to your users. Enabling sharing does not list the app in the Atlassian Marketplace. One developer reported requesting public distribution through a ticket on ecosystem.atlassian.net with request type \"Distribute apps using Cloud APIs\". A staff reply says new 3LO submissions now require a privacy policy link and your account ID as mandatory fields.",
+        "claimIds": [
+         "b-private-default",
+         "b-enable-sharing",
+         "b-sharing-not-marketplace",
+         "b-distribution-ticket"
+        ],
+        "blocker": true
+       }
+      ],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-staff-backlog",
+        "text": "Atlassian staff said they had cleared a backlog of requests, in an undated reply.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+          "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+          "retrievedAt": "2026-12-07",
+          "quote": "For new 3LO submissions, the privacy policy and account ID will now be mandatory fields."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote does not mention clearing a backlog."
+        }
+       },
+       {
+        "id": "s-est-wait",
+        "text": "The official sources give no review wait. One developer reported about 1 week with no acknowledgement on a distribution ticket, in an undated thread. A third-party blog says Marketplace review has a preliminary stage of up to 10 business days and a functional stage of up to 10 weeks for new apps; this may not apply to 3LO distribution approval.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+          "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+          "retrievedAt": "2026-12-07",
+          "quote": "I’ve been waiting about a week (created last sunday), to see movement on this ticket."
+         },
+         {
+          "url": "https://workos.com/blog/oauth-app-approval-slack-microsoft-atlassian",
+          "title": "What shipping an OAuth app on Slack, Microsoft, and Atlassian actually takes — WorkOS",
+          "retrievedAt": "2026-12-07",
+          "quote": "The preliminary review takes up to 10 business days to return feedback, and the functional review takes up to 10 weeks for new submissions"
+         }
+        ],
+        "basis": "one undated forum thread and one undated third-party blog",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-private-default",
+        "text": "A new OAuth 2.0 (3LO) app is private by default, so only its creator can install and use it.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-enable-sharing",
+        "text": "To let other users use the app, open Distribution in the left menu and turn on the Enable sharing toggle. Then copy the Authorization URL from Authorization > Configure and send it to your users.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-sharing-not-marketplace",
+        "text": "Enabling sharing does not list the app in the Atlassian Marketplace.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Enabling sharing doesn't make your app available on the [Atlassian Marketplace]"
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-distribution-ticket",
+        "text": "One developer reported requesting public distribution through a ticket on ecosystem.atlassian.net with request type \"Distribute apps using Cloud APIs\". A staff reply says new 3LO submissions now require a privacy policy link and your account ID as mandatory fields.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+          "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+          "retrievedAt": "2026-12-07",
+          "quote": "Created ticket at ecosystem.atlassian.net with a request type of “Distribute apps using Cloud APIs”"
+         },
+         {
+          "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+          "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+          "retrievedAt": "2026-12-07",
+          "quote": "For new 3LO submissions, the privacy policy and account ID will now be mandatory fields."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-answer-reviewer",
+      "title": "Answer reviewer questions",
+      "why": "Reviewers may ask follow-up questions.",
+      "owner": "you-only",
+      "ownerWhy": "Only you can answer for your app.",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Answer reviewer",
+      "actions": [
+       {
+        "do": "Reply to any reviewer questions. What they ask beyond the submission fields is unknown."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Unreviewed app warning on the consent screen",
+        "fix": "Approval goes through a Marketplace listing, which does not need an informative listing. Use the Publish a new app page and choose 'My app isn't directly installable'. Atlassian needs access to a test instance of your software. The Marketplace form asks for App Key, Version number, Build number, an app file or info URL, Name and Compatible application. The App Key can't be changed once set. A third-party blog says Marketplace review has a preliminary stage of up to 10 business days and a functional stage of up to 10 weeks for new submissions. This is for listed Marketplace apps and not necessarily for 3LO distribution approval. A developer reported waiting about a week with no acknowledgement on a ticket to make a private 3LO app public. The thread is undated, so treat it as older evidence.",
+        "claimIds": [
+         "b-unapproved-warning",
+         "b-review-path",
+         "b-review-form",
+         "b-wait-blog",
+         "b-wait-ticket"
+        ],
+        "blocker": true
+       }
+      ],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-reviewer-unknown",
+        "text": "What Atlassian reviewers ask for 3LO distribution is unknown beyond the fields listed in the submission step.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "unknown"
+        }
+       },
+       {
+        "id": "b-unapproved-warning",
+        "text": "Users who try to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-review-path",
+        "text": "Approval goes through a Marketplace listing, which does not need an informative listing. Use the Publish a new app page and choose 'My app isn't directly installable'. Atlassian needs access to a test instance of your software.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+         },
+         {
+          "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+          "title": "List a third-party integration on the Atlassian Marketplace",
+          "retrievedAt": "2026-12-07",
+          "quote": "In order to test the integration we will need access to a test instance of your software so we can run through the set up and configuration."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-review-form",
+        "text": "The Marketplace form asks for App Key, Version number, Build number, an app file or info URL, Name and Compatible application. The App Key can't be changed once set.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/platform/marketplace/knowledge-base/listing-a-third-party-integration-on-the-atlassian-marketplace/",
+          "title": "List a third-party integration on the Atlassian Marketplace",
+          "retrievedAt": "2026-12-07",
+          "quote": "App Key - the unique identifier for the Marketplace app. This value can't be altered once you set it."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-wait-blog",
+        "text": "A third-party blog says Marketplace review has a preliminary stage of up to 10 business days and a functional stage of up to 10 weeks for new submissions. This is for listed Marketplace apps and not necessarily for 3LO distribution approval.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://workos.com/blog/oauth-app-approval-slack-microsoft-atlassian",
+          "title": "What shipping an OAuth app on Slack, Microsoft, and Atlassian actually takes — WorkOS",
+          "retrievedAt": "2026-12-07",
+          "quote": "The preliminary review takes up to 10 business days to return feedback, and the functional review takes up to 10 weeks for new submissions"
+         }
+        ],
+        "basis": "one undated third-party blog (WorkOS)",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-wait-ticket",
+        "text": "A developer reported waiting about a week with no acknowledgement on a ticket to make a private 3LO app public. The thread is undated, so treat it as older evidence.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+          "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public?",
+          "retrievedAt": "2026-12-07",
+          "quote": "I’ve been waiting about a week (created last sunday), to see movement on this ticket."
+         }
+        ],
+        "basis": "one undated community forum thread",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ongoing",
+    "kind": "ongoing",
+    "title": "Run it in production",
+    "summary": "What keeps the app approved and working after launch.",
+    "steps": [
+     {
+      "id": "after-1",
+      "title": "Keep refresh tokens active and store each rotated token",
+      "why": "Refresh tokens rotate and expire after inactivity.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Keep tokens fresh",
+      "actions": [
+       {
+        "do": "Store the new rotated refresh token on every refresh."
+       },
+       {
+        "do": "Refresh before 90 days of inactivity pass."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-refresh-inactivity",
+        "text": "A rotating refresh token expires after 90 days of inactivity by default, and refresh tokens rotate.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "To get a refresh token in your initial authorization flow, add `offline_access` to the **scope** parameter of the authorization URL."
+         },
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Inactivity expiry time | 90 days"
+         }
+        ],
+        "basis": "Atlassian developer docs, inactivity expiry table",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "downgraded",
+         "note": "The quotes give the 90-day inactivity expiry but do not state that refresh tokens rotate."
+        }
+       },
+       {
+        "id": "s-refresh-fail",
+        "text": "A failed refresh returns 403 invalid_grant. Causes include a changed password, an expired refresh token, or not saving the new rotated refresh token.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "`403 Forbidden` with `{\"error\": \"invalid_grant\", \"error_description\": \"Unknown or invalid refresh token.\"`"
+         }
+        ],
+        "errorStrings": [
+         "403 Forbidden",
+         "invalid_grant",
+         "Unknown or invalid refresh token."
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-2",
+      "title": "Ask users to consent again when scopes change",
+      "why": "Users must consent again to new scopes.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Re-consent users",
+      "actions": [
+       {
+        "do": "Ask users who consented earlier to consent again after you change scopes."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-reconsent",
+        "text": "Users who consented to earlier scopes must re-consent to new scopes.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "title": "OAuth 2.0 (3LO) apps",
+          "retrievedAt": "2026-12-07",
+          "quote": "Note that users who previously consented to the scopes will need to re-consent to the new scopes."
+         }
+        ],
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-rereview-reported",
+        "text": "A third-party blog says a scope added to a Marketplace app can trigger another functional review of up to 6 weeks. It is unconfirmed for 3LO distribution.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://workos.com/blog/oauth-app-approval-slack-microsoft-atlassian",
+          "title": "What shipping an OAuth app on Slack, Microsoft, and Atlassian actually takes — WorkOS",
+          "retrievedAt": "2026-12-07",
+          "quote": "Every scope added afterward buys another functional review of up to 6 weeks."
+         }
+        ],
+        "basis": "one undated third-party blog",
+        "lastChecked": "2026-12-07",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "mcp": {
+   "server": "https://mcp.atlassian.com",
+   "registrationEndpoint": "https://mcp.atlassian.com/v1/register",
+   "scopes": [],
+   "source": "https://mcp.atlassian.com/.well-known/oauth-authorization-server",
+   "checkedOn": "2026-12-07"
+  }
+ },
+ "probes": [
+  {
+   "url": "https://developer.atlassian.com/.well-known/openid-configuration",
+   "at": "2026-12-07T12:32:25.915Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://developer.atlassian.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T12:32:26.221Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://support.atlassian.com/.well-known/openid-configuration",
+   "at": "2026-12-07T12:32:26.506Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://support.atlassian.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T12:32:28.440Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+   "at": "2026-12-07T12:32:30.216Z",
+   "status": 200,
+   "summary": "Discovery document found: authorization endpoint https://auth.atlassian.com/authorize; token endpoint https://auth.atlassian.com/oauth/token; 14 scopes listed; PKCE methods: S256."
+  },
+  {
+   "url": "https://mcp.atlassian.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-07T12:32:30.654Z",
+   "status": 200,
+   "summary": "MCP server https://mcp.atlassian.com uses OAuth; its authorization server lists a client registration endpoint (https://mcp.atlassian.com/v1/register), so an MCP client can register itself without a pre-created OAuth app.",
+   "mcp": {
+    "server": "https://mcp.atlassian.com",
+    "registrationEndpoint": "https://mcp.atlassian.com/v1/register",
+    "pkce": [
+     "plain",
+     "S256"
+    ],
+    "scopes": []
+   }
+  },
+  {
+   "url": "https://auth.atlassian.com/authorize?client_id=oauth-guide-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-guide-hub.vercel.app%2Fprobe-callback",
+   "at": "2026-12-07T12:32:31.101Z",
+   "status": 202,
+   "summary": "Probe inconclusive: authorize endpoint returned HTTP 202."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-07T12:34:05.786Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5",
+   "compose": "claude-sonnet-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 12424,
+   "probes": 5487,
+   "research": 36085,
+   "draft": 33885,
+   "selfcheck": 29883,
+   "compose": 24468
+  },
+  "tokens": {
+   "input": 291676,
+   "output": 37939
+  },
+  "sourcesRead": 46,
+  "partial": false
+ }
+}
