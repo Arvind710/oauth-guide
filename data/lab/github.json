@@ -3,6 +3,7 @@
   "slug": "github",
   "product": "GitHub",
   "provider": "GitHub",
+  "domain": "github.com",
   "lastReviewed": "2026-12-06",
   "headline": "Let your users connect their GitHub to your app",
   "tagline": "Register your own GitHub OAuth app, make your first API call, and get organisations to approve it.",

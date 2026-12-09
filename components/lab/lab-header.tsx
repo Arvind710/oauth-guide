@@ -7,6 +7,7 @@ import { keyFigures } from "@/lib/lab/path";
 import { AgentSetupMenu } from "./agent-setup-menu";
 import { useLab } from "./lab-context";
 import { LabShare } from "./lab-share";
+import { AppLogo } from "@/components/app-logo";
 
 const shortDate = (iso: string) =>
   new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(
@@ -28,7 +29,8 @@ export function LabHeader() {
   return (
     <header>
       <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
-        <span>
+        <span className="inline-flex items-center gap-2">
+          <AppLogo product={guide.product} domain={guide.domain} size={22} />
           {guide.product} · {guide.provider} {guide.oauthVersion ? "OAuth 1.0a" : guide.noOAuthApp ? "API" : "OAuth"}
         </span>
         <span aria-hidden="true">·</span>

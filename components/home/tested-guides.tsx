@@ -1,6 +1,7 @@
 import { ArrowRight, BadgeCheck } from "lucide-react";
 import Link from "next/link";
 import type { TestedCard } from "@/lib/guides";
+import { AppLogo } from "@/components/app-logo";
 
 /** One tile per tested guide: the app, two figures for the default answers, and that it was tested. */
 export function TestedGuides({ cards }: { cards: TestedCard[] }) {
@@ -14,6 +15,7 @@ export function TestedGuides({ cards }: { cards: TestedCard[] }) {
               href={`/guides/${c.slug}`}
               className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-colors hover:border-foreground/30 focus-visible:outline-2 focus-visible:outline-ring"
             >
+              <AppLogo product={c.product} domain={c.domain} size={40} boxed className="mb-3" />
               <span className="flex items-center justify-between gap-2">
                 <span className="text-xl font-semibold tracking-tight">{c.product.replace(/ Admin API$/, "")}</span>
                 <ArrowRight

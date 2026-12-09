@@ -151,8 +151,8 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     });
     return chain;
   };
-  const activity = (stage: string, message: string, detail?: string) =>
-    emit({ type: "activity", stage, message, ...(detail ? { detail } : {}) });
+  const activity = (stage: string, message: string, detail?: string, app?: { product: string; domain?: string }) =>
+    emit({ type: "activity", stage, message, ...(detail ? { detail } : {}), ...(app ? { app } : {}) });
   const fail = async (
     stage: string,
     code: string,
@@ -290,6 +290,12 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     "resolve",
     `Resolved to ${resolved.product} (${resolved.provider})${resolved.devDocsUrl ? `, ${hostOf(resolved.devDocsUrl)}` : ""}.`,
     resolved.assumption ?? undefined,
+    {
+      product: resolved.product || req.query,
+      ...(hostOf(resolved.devDocsUrl) || resolved.officialDomains[0]
+        ? { domain: hostOf(resolved.devDocsUrl) || resolved.officialDomains[0] }
+        : {}),
+    },
   );
   if (!req.regenerate) {
     const cached = await freshGuide(deps.store, slug, now()).catch(() => null);

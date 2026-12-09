@@ -2,6 +2,7 @@ import Link from "next/link";
 import { generatedGuideList } from "@/lib/guide-cache";
 import type { GuideSummary } from "@/lib/guides";
 import { MoreRows } from "./more-rows";
+import { AppLogo } from "@/components/app-logo";
 
 const SHOWN = 5;
 
@@ -12,9 +13,10 @@ function Row({ g }: { g: GuideSummary }) {
         href={`/guides/${g.slug}`}
         className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 rounded-md px-3 py-2 hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-2 focus-visible:outline-ring"
       >
-        <span>
+        <span className="inline-flex items-center gap-2">
+          <AppLogo product={g.product} domain={g.domain} size={20} />
           <span className="font-medium">{g.product}</span>
-          <span className="text-muted-foreground"> · {g.provider}</span>
+          <span className="text-muted-foreground">· {g.provider}</span>
         </span>
         <span className="text-xs text-muted-foreground">
           {g.source === "sample" ? "Sample" : "Researched"} {g.generatedAt.slice(0, 10)}

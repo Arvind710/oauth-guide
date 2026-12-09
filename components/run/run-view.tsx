@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { RunEvent } from "@/lib/schema/events";
 import { RunRecovery } from "./run-recovery";
+import { AppLogo } from "@/components/app-logo";
 
 /**
  * Live run view (A8): watch the agent build a guide. A stage tracker with the
@@ -159,8 +160,10 @@ export function RunView({ runId }: { runId: string }) {
           ? [{ kind: "note", text: e.message, at: e.at }]
           : [],
     );
+    const app = activity.find((a) => a.app)?.app;
     return {
       started,
+      app,
       feed,
       searches: feed.filter((f) => f.kind === "search").length,
       reads: feed.filter((f) => f.kind === "read").length,
@@ -254,7 +257,10 @@ export function RunView({ runId }: { runId: string }) {
         <p className="text-sm text-muted-foreground">
           {view.error ? "Stopped" : view.done ? "Guide ready" : "Writing a guide"}
         </p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight">{query}</h1>
+        <div className="mt-1 flex items-center gap-3">
+          {view.app && <AppLogo product={view.app.product} domain={view.app.domain} size={44} boxed />}
+          <h1 className="text-3xl font-bold tracking-tight">{query}</h1>
+        </div>
         <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full py-0.5 pr-2.5 pl-1.5 font-medium ${

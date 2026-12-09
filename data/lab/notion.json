@@ -3,6 +3,7 @@
   "slug": "notion",
   "product": "Notion",
   "provider": "Notion",
+  "domain": "notion.so",
   "lastReviewed": "2026-12-06",
   "headline": "Let your users connect their Notion to your app",
   "tagline": "Create your own Notion OAuth connection, make your first API call, and help users share the right pages.",
