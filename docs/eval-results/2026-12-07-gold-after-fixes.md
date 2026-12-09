@@ -47,6 +47,31 @@ Same four apps, same day; automatic gold comparison (not hand-graded). One run e
 
 Copy step 1/4 → 4/4; first call 0/4 → 2/4. "Your agent" share fell for GitHub (12 → 6 %) and Notion (25 → 13 %), within what one run varies; not a goal of these fixes.
 
+## Against the tested guides: graded by hand (2026-12-09)
+
+The automatic matcher below undercounts (it gave 50 / 44 / 46 / 53 % covered), so the same four generated guides were graded by hand against the four tested guides, with the rule of the first hand grade in [2026-12-07-gold.md](2026-12-07-gold.md):
+
+- **Steps covered:** a tested step counts if the generated guide has a step or question doing the same thing, however it is worded.
+- **Owner agrees:** of the covered steps, those where both guides name the same person (you, your coding agent, the guide).
+- **Time inside:** of the covered steps (questions excluded), those whose active-minute ranges overlap.
+- **Gates found:** of the reviews, waits, fees and things-you-need-first in the tested guide, those the generated guide warns about.
+
+| App | Steps covered | Owner agrees | Time inside | Gates found |
+|---|---|---|---|---|
+| GitHub | 8 / 12 | 7 / 8 | 5 / 7 | 1 / 2 (org approval ✓; Marketplace review ✗) |
+| Gmail | 17 / 27 | 11 / 17 | 5 / 16 | 4 / 5 (review ✓, security assessment ✓, re-verification ✓, 100-user cap ✓; domain verification ✗) |
+| Notion | 10 / 13 | 9 / 10 | 6 / 9 | 1 / 1 (Marketplace review ✓) |
+| Shopify | 10 / 17 | 9 / 10 | 6 / 9 | 1 / 3 (App Store review ✓; Partner organisation ✗, protected customer data ✗) |
+| **All four** | **45 / 69 = 65 %** | **36 / 45 = 80 %** | **22 / 41 = 54 %** | **7 / 11** |
+
+Before the two fixes, the first hand grade gave 37 / 69 = 54 % covered and 24 / 37 = 65 % owner agrees. One run each.
+
+**Missed tested steps.** GitHub: confirm the app type, owner account, Marketplace listing, telling users how to disconnect. Gmail: confirm your own app, owner account, verify the domain, add scopes in Data access, add test users, first Gmail call, brief pilot users, launch branding, Workspace admin allowlisting, token storage. Notion: confirm, accept terms, share more pages. Shopify: confirm the grant, Partner organisation, development store, first call, merchant installs, protected customer data, scopes and uninstalls.
+
+**Time.** Steps without a source got the default 5–20 minutes, so long work looked short (tested: Gmail's verification package 2–6 h; security assessment 8–40 h). The generated Gmail guide also says to publish after approval, where the tested guide publishes before submitting.
+
+Not compared: exact button names, error messages and their fixes, whether the code runs, step order, and steps the generated guide adds that the tested one doesn't have.
+
 ## Timeline (agent v2, eval.md §12)
 
 | App | Steps | Your agent | Done for you | Console steps with path, link or expected result | Times: source / measured elsewhere / estimate | Blockers / pitfalls | Code |

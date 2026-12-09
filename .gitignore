@@ -46,3 +46,4 @@ next-env.d.ts
 
 # library drafts awaiting human review
 /data/library/drafts/
+AGENTS.md
