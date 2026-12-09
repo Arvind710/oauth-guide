@@ -16,6 +16,8 @@ export const RunEvent = z.discriminatedUnion("type", [
     stage: z.string(),
     message: z.string(),
     detail: z.string().optional(),
+    /** On the identify activity: the app found, so the run view can show its logo (A44). */
+    app: z.object({ product: z.string(), domain: z.string().optional() }).optional(),
     at: z.string().optional(),
   }),
   /** One small piece of work as it happens (a search, a page read), for the run view's live feed. */

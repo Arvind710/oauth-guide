@@ -28,6 +28,8 @@ export interface GuideSummary {
   slug: string;
   product: string;
   provider: string;
+  /** The app's developer-docs host, for its logo. */
+  domain: string;
   pattern: Guide["pattern"];
   version: string;
   generatedAt: string;
@@ -105,6 +107,7 @@ const summary = (g: Guide, source: GuideSource): GuideSummary => ({
   slug: g.slug,
   product: g.resolved.product,
   provider: g.resolved.provider,
+  domain: g.resolved.devDomain,
   pattern: g.pattern,
   version: g.version,
   generatedAt: g.meta.generatedAt,
@@ -184,6 +187,7 @@ export interface TestedCard {
   slug: string;
   product: string;
   provider: string;
+  domain?: string;
   headline: string;
   lastReviewed: string;
   testedHandsOn: boolean;
@@ -202,6 +206,7 @@ export function testedCards(): TestedCard[] {
         slug: lab.slug,
         product: lab.product,
         provider: lab.provider,
+        domain: lab.domain,
         headline: lab.headline ?? lab.product,
         lastReviewed: lab.lastReviewed,
         testedHandsOn: lab.testedHandsOn,

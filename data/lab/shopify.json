@@ -3,6 +3,7 @@
   "slug": "shopify",
   "product": "Shopify Admin API",
   "provider": "Shopify",
+  "domain": "shopify.com",
   "lastReviewed": "2026-12-06",
   "headline": "Let merchants connect their Shopify store to your app",
   "tagline": "Create a Shopify app, install it on a free dev store, make your first API call, and get it onto merchants' stores.",

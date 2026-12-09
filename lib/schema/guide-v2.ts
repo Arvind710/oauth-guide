@@ -275,6 +275,8 @@ export const LabGuide = z.object({
   slug: z.string().regex(/^[a-z0-9][a-z0-9_-]*(~[0-9a-f]{8,12})?$/),
   product: nonEmpty,
   provider: nonEmpty,
+  /** A host of the app's own (its developer docs or site), for its logo (A44). */
+  domain: z.string().optional(),
   lastReviewed: z.iso.date(),
   /** The page title in the developer's words, e.g. "Let your users connect their Gmail to your app". */
   headline: nonEmpty.optional(),

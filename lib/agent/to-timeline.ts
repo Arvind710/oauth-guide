@@ -639,6 +639,7 @@ export function toTimeline(g: Guide, compose?: ComposeOutput, why: string[] = []
     slug: g.slug,
     product,
     provider,
+    ...(g.resolved.devDomain && g.resolved.devDomain !== "unknown" ? { domain: g.resolved.devDomain } : {}),
     lastReviewed: date,
     headline: compose?.headline || `Let your users connect their ${product} to your app`,
     tagline:

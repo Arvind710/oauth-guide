@@ -4,6 +4,7 @@ import { GeneratedList } from "@/components/home/generated-list";
 import { SearchForm } from "@/components/home/search-form";
 import { TestedGuides } from "@/components/home/tested-guides";
 import { testedCards } from "@/lib/guides";
+import { AppLogo } from "@/components/app-logo";
 
 export default function Home() {
   const cards = testedCards();
@@ -32,6 +33,7 @@ export default function Home() {
                   href={`/guides/${c.slug}`}
                   className="font-medium text-foreground underline-offset-2 hover:underline"
                 >
+                  <AppLogo product={c.product} domain={c.domain} size={16} className="mr-1 align-[-3px]" />
                   {c.product.replace(/ Admin API$/, "")}
                 </Link>
               </span>

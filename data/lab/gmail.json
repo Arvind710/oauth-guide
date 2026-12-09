@@ -3,6 +3,7 @@
   "slug": "gmail",
   "product": "Gmail",
   "provider": "Google",
+  "domain": "mail.google.com",
   "lastReviewed": "2026-12-06",
   "headline": "Let your users connect their Gmail to your app",
   "tagline": "Set up your own Google OAuth app, make your first Gmail API call, and get the app approved if you launch publicly.",

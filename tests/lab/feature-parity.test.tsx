@@ -39,6 +39,7 @@ const F: [string, RegExp][] = [
   ["last checked", /checked/i],
   ["measured tag", /Measured|measured/],
   ["tags", /Tested|Official|Reported/],
+  ["app logo", /data-app-logo/],
 ];
 /**
  * Generated guides use the same page as the tested ones. Every feature a reader
