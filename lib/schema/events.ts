@@ -38,7 +38,14 @@ export const RunEvent = z.discriminatedUnion("type", [
     status: z.enum(["confirmed", "downgraded", "corrected", "unknown"]),
     note: z.string().optional(),
   }),
-  z.object({ type: z.literal("run.done"), slug: z.string(), version: z.string(), partial: z.boolean() }),
+  z.object({
+    type: z.literal("run.done"),
+    slug: z.string(),
+    version: z.string(),
+    partial: z.boolean(),
+    /** When the guide was saved: the run's end. Runs before 2026-12-09 have none. */
+    at: z.string().optional(),
+  }),
   z.object({
     type: z.literal("run.error"),
     stage: z.string(),

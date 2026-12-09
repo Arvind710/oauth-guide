@@ -178,7 +178,12 @@ export function RunView({ runId }: { runId: string }) {
       steps,
       done: events.find((e): e is Extract<RunEvent, { type: "run.done" }> => e.type === "run.done"),
       error: events.find((e): e is Extract<RunEvent, { type: "run.error" }> => e.type === "run.error"),
+      // The end is when the guide was saved, not the last progress line: saving and the last checks
+      // came about a minute later on HubSpot (2 min 41 s shown for a 3 min 30 s run). Older runs have
+      // no time on run.done and keep the last line.
       endAt: (() => {
+        const done = events.find((e) => e.type === "run.done");
+        if (done?.type === "run.done" && done.at) return Date.parse(done.at);
         const last = activity.at(-1);
         return last?.at ? Date.parse(last.at) : undefined;
       })(),

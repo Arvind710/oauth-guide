@@ -247,7 +247,13 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
       "cache",
       `Using the guide generated on ${g.meta.generatedAt.slice(0, 10)} (less than ${FRESH_DAYS} days old).`,
     );
-    await emit({ type: "run.done", slug: g.slug, version: g.version, partial: g.meta.partial });
+    await emit({
+      type: "run.done",
+      slug: g.slug,
+      version: g.version,
+      partial: g.meta.partial,
+      at: new Date().toISOString(),
+    });
     await deps.store
       .set(
         keys.runMeta(req.runId),
@@ -784,7 +790,13 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     } catch {
       await activity("persist", "Storage unavailable: this guide is not persisted.");
     }
-    await emit({ type: "run.done", slug: g.slug, version: g.version, partial: g.meta.partial });
+    await emit({
+      type: "run.done",
+      slug: g.slug,
+      version: g.version,
+      partial: g.meta.partial,
+      at: new Date().toISOString(),
+    });
     await chain;
     return {
       guide: parsed.data,
