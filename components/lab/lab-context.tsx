@@ -17,7 +17,7 @@ import type { StepTiming, Took } from "@/lib/lab/timing";
 const NO_DONE: string[] = [];
 const NOTHING_STORED = null;
 /** Side panels: "On this page" starts open, the copilot closed, so the guide gets the room. */
-const DEFAULT_UI = { toc: true, copilot: false };
+const DEFAULT_UI = { toc: true };
 
 export interface CopilotRequest {
   /** Empty: open the copilot on the step and wait for the developer ("Stuck?"). */
@@ -95,7 +95,10 @@ export function LabProvider({
   const [done, setDone] = usePersistent<string[]>(`lab:${guide.slug}:done`, NO_DONE);
   /** Explicit open/closed per step; otherwise only the current step is open. */
   const [override, setOverride] = useState<Record<string, boolean>>({});
-  const [ui, setUi] = usePersistent("lab:ui", DEFAULT_UI);
+  const [stored, setUi] = usePersistent<{ toc: boolean; copilot?: boolean }>("lab:ui", DEFAULT_UI);
+  // The sidebar choice is remembered; the copilot always starts closed when a guide opens.
+  const [copilotOpen, setCopilotOpen] = useState(false);
+  const ui = { toc: stored.toc !== false };
   /** The mounted copilot panel, and a request waiting for one (the sheet mounts on open). */
   const copilot = useRef<((r: CopilotRequest) => void) | null>(null);
   const pending = useRef<CopilotRequest | null>(null);
@@ -190,11 +193,7 @@ export function LabProvider({
   };
 
   // The site header's "Ask the copilot" opens this page's copilot.
-  const uiRef = useRef(ui);
-  useEffect(() => {
-    uiRef.current = ui;
-  });
-  useEffect(() => registerCopilotOpener(() => setUi({ ...uiRef.current, copilot: true })), [setUi]);
+  useEffect(() => registerCopilotOpener(() => setCopilotOpen(true)), []);
 
   // A progress link (?done=a,b) restores progress once, then the URL is cleaned.
   useEffect(() => {
@@ -232,7 +231,7 @@ export function LabProvider({
   function request(r: CopilotRequest) {
     if (copilot.current) copilot.current(r);
     else pending.current = r;
-    if (!ui.copilot) setUi({ ...ui, copilot: true });
+    setCopilotOpen(true);
   }
 
   const value: LabState = {
@@ -262,10 +261,10 @@ export function LabProvider({
     registerCopilot,
     ask: (text, stepId, direct = false) => request({ text, ...(stepId ? { stepId } : {}), direct }),
     helpWith: (stepId) => request({ text: "", stepId }),
-    copilotOpen: ui.copilot,
-    setCopilotOpen: (copilot) => setUi({ ...ui, copilot }),
+    copilotOpen,
+    setCopilotOpen,
     tocOpen: ui.toc,
-    setTocOpen: (toc) => setUi({ ...ui, toc }),
+    setTocOpen: (toc) => setUi({ toc }),
     shareUrl: () => {
       const url = new URL(window.location.href);
       url.hash = current ? `step-${current}` : "";
