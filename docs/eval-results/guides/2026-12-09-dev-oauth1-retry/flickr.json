@@ -1,0 +1,583 @@
+{
+ "schemaVersion": 1,
+ "slug": "flickr",
+ "version": "01M9DMXT3712WFNS42GVAHFNHG",
+ "origin": "live",
+ "resolved": {
+  "product": "Flickr",
+  "provider": "Flickr (SmugMug)",
+  "devDomain": "www.flickr.com",
+  "authType": "oauth1",
+  "alternatives": []
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "NOT_OAUTH2",
+ "sections": {
+  "verdict": {
+   "byStage": [],
+   "doThisNext": {
+    "byState": {},
+    "default": "Register an OAuth 1.0a app with Flickr to get a consumer key and secret; each user then approves it once."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": "unknown",
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "auth-method-1",
+     "text": "Flickr says users should only be authenticated with OAuth. The page it points to follows OAuth Core 1.0 Revision A, so this is OAuth 1.0a and not OAuth 2.0.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://www.flickr.com/services/api/auth.oauth.html",
+       "title": "Flickr Services – User Authentication",
+       "retrievedAt": "2026-12-09",
+       "quote": "This document supplements the [OAuth Core 1.0 Revision A](http://oauth.net/core/1.0a/) specification and explains how the authorization process works with Flickr."
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote shows the page follows OAuth Core 1.0 Revision A, but it does not say users should only be authenticated with OAuth."
+     }
+    },
+    {
+     "id": "auth-method-2",
+     "text": "Every API request must be signed. Only HMAC-SHA1 signing is supported.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://www.flickr.com/services/api/auth.oauth.html",
+       "title": "Flickr Services – User Authentication",
+       "retrievedAt": "2026-12-09",
+       "quote": "You must sign all requests to the Flickr API. Currently, Flickr only supports HMAC-SHA1 signature encryption."
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "other-oauth-3",
+     "text": "The three OAuth 1.0a endpoints are request_token, authorize and access_token. The page lists no OAuth 2.0 endpoints.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://www.flickr.com/services/api/auth.oauth.html",
+       "title": "Flickr Services – User Authentication",
+       "retrievedAt": "2026-12-09",
+       "quote": "Access Token URL: https://www.flickr.com/services/oauth/access_token"
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote shows only the access_token URL; it does not list the request_token or authorize endpoints, and it cannot show that no OAuth 2.0 endpoints exist."
+     }
+    },
+    {
+     "id": "register-app-4",
+     "text": "Apps are registered by requesting an API key, which gives a consumer key and secret. The fetched pages don't describe the registration form or its labels.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://www.flickr.com/services/apps/create/",
+       "title": "The App Garden on Flickr",
+       "retrievedAt": "2026-12-09",
+       "quote": "Get your API Key"
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote 'Get your API Key' does not say that requesting a key gives a consumer key and secret."
+     }
+    },
+    {
+     "id": "register-app-5",
+     "text": "The callback URL is sent with each request-token call as oauth_callback. The OAuth page also refers to permissions set in the app's authentication flow settings.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://www.flickr.com/services/api/auth.oauth.html",
+       "title": "Flickr Services – User Authentication",
+       "retrievedAt": "2026-12-09",
+       "quote": "The first step to obtaining authorization for a user is to get a Request Token using your Consumer Key."
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote only says the first step is getting a Request Token with the Consumer Key; it mentions neither oauth_callback nor permissions in authentication flow settings."
+     }
+    },
+    {
+     "id": "get-credential-6",
+     "text": "A developer gets a consumer key by requesting an API key through the App Garden's Create an App page. The page doesn't say where the callback URL is set. The OAuth page shows it passed as oauth_callback in the request-token call.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://www.flickr.com/services/apps/create/",
+       "title": "The App Garden on Flickr",
+       "retrievedAt": "2026-12-09",
+       "quote": "Ready to build something? You'll need a key first. Request an API Key"
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote supports requesting an API key, but it does not name the App Garden and does not show the callback URL being passed as oauth_callback."
+     }
+    },
+    {
+     "id": "first-call-7",
+     "text": "An example signed call is flickr.test.login at /services/rest. It sends oauth_consumer_key, oauth_token and oauth_signature as query parameters.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://www.flickr.com/services/api/auth.oauth.html",
+       "title": "Flickr Services – User Authentication",
+       "retrievedAt": "2026-12-09",
+       "quote": "https://www.flickr.com/services/rest ?nojsoncallback=1 &oauth_nonce=84354935 &format=json &oauth_consumer_key=... &oauth_token=... &oauth_signature=... &method=flickr.test.login"
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [],
+   "options": []
+  },
+  "startNow": [],
+  "steps": [],
+  "afterApproval": [],
+  "usersSee": {
+   "byStage": [],
+   "briefingNote": ""
+  },
+  "blockers": [],
+  "adminKit": {
+   "when": [],
+   "note": ""
+  },
+  "composio": {
+   "claims": []
+  },
+  "evidence": {
+   "conflicts": [],
+   "corrections": [],
+   "unknowns": []
+  },
+  "followUps": []
+ },
+ "timeline": {
+  "schemaVersion": "lab-2",
+  "slug": "flickr",
+  "product": "Flickr",
+  "provider": "Flickr (SmugMug)",
+  "lastReviewed": "2026-12-09",
+  "headline": "Flickr: register an OAuth 1.0a app",
+  "tagline": "Flickr uses OAuth 1.0a, the older version: you register an app for a consumer key and secret, and each user approves it once.",
+  "intro": "Researched from Flickr (SmugMug)'s documentation on 2026-12-09 and checked claim by claim; not tested by hand. Flickr offers OAuth 1.0a, not OAuth 2.0: the steps are like an OAuth 2.0 app's, but requests are signed with a consumer key and secret.",
+  "prerequisites": [
+   {
+    "id": "account",
+    "need": "A Flickr account",
+    "why": "To get a credential and test a call.",
+    "stepId": "register-app"
+   }
+  ],
+  "testedHandsOn": false,
+  "noOAuthApp": true,
+  "oauthVersion": "1.0a",
+  "questions": [
+   {
+    "id": "audience",
+    "label": "Who will connect?",
+    "kind": "single",
+    "options": [
+     {
+      "value": "testing",
+      "label": "Just me and a few testers"
+     },
+     {
+      "value": "private",
+      "label": "People in my own organisation"
+     },
+     {
+      "value": "public",
+      "label": "Anyone (a public launch)"
+     }
+    ],
+    "default": [
+     "public"
+    ]
+   }
+  ],
+  "invalid": [],
+  "launch": {
+   "noneWhen": {
+    "audience": [
+     "testing",
+     "private",
+     "public"
+    ]
+   },
+   "none": {
+    "value": "OAuth 1.0a app",
+    "note": "no review found in the docs read"
+   },
+   "as": {
+    "question": "audience",
+    "labels": {
+     "testing": "to your testers",
+     "private": "to your organisation",
+     "public": "publicly"
+    }
+   }
+  },
+  "fields": [
+   {
+    "id": "appName",
+    "label": "App name",
+    "default": "Acme Agent",
+    "wide": false
+   },
+   {
+    "id": "redirectUri",
+    "label": "Callback URL (where Flickr (SmugMug) sends users back to your app)",
+    "default": "http://localhost:8787/oauth/callback",
+    "wide": false
+   }
+  ],
+  "drafts": [],
+  "phases": [
+   {
+    "id": "setup",
+    "kind": "core",
+    "title": "Register your OAuth 1.0a app",
+    "summary": "Register, copy the keys and sign one call to Flickr.",
+    "steps": [
+     {
+      "id": "register-app",
+      "title": "Register an app in Flickr (SmugMug)'s developer console",
+      "why": "Flickr uses OAuth 1.0a: your app still needs its own registration, which gives it a consumer key and secret.",
+      "owner": "your-agent",
+      "ownerWhy": "A browser agent signed in to your console can fill this form; you sign in, accept any terms and copy the secret yourself.",
+      "time": {
+       "activeMin": [
+        5,
+        15
+       ],
+       "basis": "Estimate: one registration form; not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Register your app",
+      "actions": [
+       {
+        "do": "Register a new app with the app name and callback URL from Your app's details, where the sources below say."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "agentTask": "In Flickr (SmugMug)'s developer console, register a new app for OAuth 1.0a with the name and callback URL I give you:\n- Apps are registered by requesting an API key, which gives a consumer key and secret. The fetched pages don't describe the registration form or its labels.\n- The callback URL is sent with each request-token call as oauth_callback. The OAuth page also refers to permissions set in the app's authentication flow settings.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "register-app-4",
+        "text": "Apps are registered by requesting an API key, which gives a consumer key and secret. The fetched pages don't describe the registration form or its labels.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://www.flickr.com/services/apps/create/",
+          "title": "The App Garden on Flickr",
+          "retrievedAt": "2026-12-09",
+          "quote": "Get your API Key"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote 'Get your API Key' does not say that requesting a key gives a consumer key and secret."
+        }
+       },
+       {
+        "id": "register-app-5",
+        "text": "The callback URL is sent with each request-token call as oauth_callback. The OAuth page also refers to permissions set in the app's authentication flow settings.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://www.flickr.com/services/api/auth.oauth.html",
+          "title": "Flickr Services – User Authentication",
+          "retrievedAt": "2026-12-09",
+          "quote": "The first step to obtaining authorization for a user is to get a Request Token using your Consumer Key."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote only says the first step is getting a Request Token with the Consumer Key; it mentions neither oauth_callback nor permissions in authentication flow settings."
+        }
+       }
+      ]
+     },
+     {
+      "id": "copy-keys",
+      "title": "Copy the consumer key and secret into your app's environment",
+      "why": "Your app signs every OAuth 1.0a request with them.",
+      "owner": "you-only",
+      "ownerWhy": "It's a secret: copy it yourself, never through chat.",
+      "time": {
+       "activeMin": [
+        2,
+        5
+       ],
+       "basis": "Estimate: copy two values; not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Copy the key and secret",
+      "actions": [
+       {
+        "do": "Copy both values from the app's page into your app's environment, never into code or chat."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "get-credential-6",
+        "text": "A developer gets a consumer key by requesting an API key through the App Garden's Create an App page. The page doesn't say where the callback URL is set. The OAuth page shows it passed as oauth_callback in the request-token call.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://www.flickr.com/services/apps/create/",
+          "title": "The App Garden on Flickr",
+          "retrievedAt": "2026-12-09",
+          "quote": "Ready to build something? You'll need a key first. Request an API Key"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote supports requesting an API key, but it does not name the App Garden and does not show the callback URL being passed as oauth_callback."
+        }
+       }
+      ]
+     },
+     {
+      "id": "first-call",
+      "title": "Run the OAuth 1.0a sign-in once and make a first call",
+      "why": "Proves the keys and callback URL work before you build on them.",
+      "owner": "your-agent",
+      "ownerWhy": "A coding agent can write the three-legged flow with a maintained OAuth 1.0a library; you approve it in the browser.",
+      "time": {
+       "activeMin": [
+        15,
+        45
+       ],
+       "basis": "Estimate: request token, approval, access token, one call; not measured for this provider."
+      },
+      "effort": "medium",
+      "short": "Sign in and first call",
+      "actions": [
+       {
+        "do": "Get a request token, send yourself to the approval page, swap the approved token for an access token, then make one signed call."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "agentTask": "Using a maintained OAuth 1.0a library and the consumer key and secret from my environment (never print them), write and run Flickr's three-legged OAuth 1.0a flow once and make one signed API call. Stop at the approval page and let me approve.\n- An example signed call is flickr.test.login at /services/rest. It sends oauth_consumer_key, oauth_token and oauth_signature as query parameters.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "first-call-7",
+        "text": "An example signed call is flickr.test.login at /services/rest. It sends oauth_consumer_key, oauth_token and oauth_signature as query parameters.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://www.flickr.com/services/api/auth.oauth.html",
+          "title": "Flickr Services – User Authentication",
+          "retrievedAt": "2026-12-09",
+          "quote": "https://www.flickr.com/services/rest ?nojsoncallback=1 &oauth_nonce=84354935 &format=json &oauth_consumer_key=... &oauth_token=... &oauth_signature=... &method=flickr.test.login"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "launch",
+    "kind": "launch",
+    "title": "Let your users connect",
+    "summary": "Each user approves your app once on the provider's page.",
+    "steps": [
+     {
+      "id": "users-approve",
+      "title": "Ask Flickr (SmugMug) whether apps are reviewed before a public launch",
+      "why": "The docs read for this guide say nothing about reviewing OAuth 1.0a apps.",
+      "owner": "you-only",
+      "ownerWhy": "Submissions and messages to the provider are yours.",
+      "time": {
+       "activeMin": [
+        5,
+        30
+       ],
+       "basis": "Estimate: read the rules or send one question; not measured."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Ask about review",
+      "actions": [
+       {
+        "do": "Before inviting other people, ask Flickr (SmugMug)'s developer support whether your app needs approval."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "auth-method-1",
+        "text": "Flickr says users should only be authenticated with OAuth. The page it points to follows OAuth Core 1.0 Revision A, so this is OAuth 1.0a and not OAuth 2.0.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://www.flickr.com/services/api/auth.oauth.html",
+          "title": "Flickr Services – User Authentication",
+          "retrievedAt": "2026-12-09",
+          "quote": "This document supplements the [OAuth Core 1.0 Revision A](http://oauth.net/core/1.0a/) specification and explains how the authorization process works with Flickr."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote shows the page follows OAuth Core 1.0 Revision A, but it does not say users should only be authenticated with OAuth."
+        }
+       },
+       {
+        "id": "auth-method-2",
+        "text": "Every API request must be signed. Only HMAC-SHA1 signing is supported.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://www.flickr.com/services/api/auth.oauth.html",
+          "title": "Flickr Services – User Authentication",
+          "retrievedAt": "2026-12-09",
+          "quote": "You must sign all requests to the Flickr API. Currently, Flickr only supports HMAC-SHA1 signature encryption."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "other-oauth-3",
+        "text": "The three OAuth 1.0a endpoints are request_token, authorize and access_token. The page lists no OAuth 2.0 endpoints.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://www.flickr.com/services/api/auth.oauth.html",
+          "title": "Flickr Services – User Authentication",
+          "retrievedAt": "2026-12-09",
+          "quote": "Access Token URL: https://www.flickr.com/services/oauth/access_token"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote shows only the access_token URL; it does not list the request_token or authorize endpoints, and it cannot show that no OAuth 2.0 endpoints exist."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "probes": [
+  {
+   "url": "https://www.flickr.com/.well-known/openid-configuration",
+   "at": "2026-12-09T14:57:07.691Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://www.flickr.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-09T14:57:08.108Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://flickr.com/.well-known/openid-configuration",
+   "at": "2026-12-09T14:57:08.368Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://flickr.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-09T14:57:09.468Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://api.flickr.com/.well-known/openid-configuration",
+   "at": "2026-12-09T14:57:10.403Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://api.flickr.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-09T14:57:10.703Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-09T14:57:35.219Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 14495,
+   "probes": 4280,
+   "research": 15141,
+   "selfcheck": 12377
+  },
+  "tokens": {
+   "input": 77637,
+   "output": 3713
+  },
+  "sourcesRead": 31,
+  "partial": false
+ }
+}
