@@ -2,7 +2,7 @@
 
 > **Status:** Accepted · **Last updated:** 2026-12-05 · **Owner:** project maintainer
 >
-> **Summary.** This plan turns [`architecture.md`](architecture.md) into ten milestones (M0–M9). Each milestone ends in a merged pull request, a green CI run and a deployed preview. The order puts the core first: guide data, pipeline, guide page, library. Every milestone leaves the product shippable. The full scope is estimated at about 21 hours over two working days, with an Anthropic budget of $25 tracked by a usage ledger that refuses runs past the limit. Each milestone lists its tasks (with file paths), acceptance criteria that can be checked, tests, cost, human-only actions and risks, and every architecture decision A1–A35 is mapped to the milestone that delivers it.
+> **Summary.** This plan turns [`architecture.md`](architecture.md) into ten milestones (M0–M9). Each milestone ends in a merged pull request, a green CI run and a deployed preview. The order puts the core first: guide data, pipeline, guide page, library. Every milestone leaves the product shippable. The full scope is estimated at about 21 hours over two working days, with an Anthropic budget of $25 tracked by a usage ledger that refuses runs past the limit. Each milestone lists its tasks (with file paths), acceptance criteria that can be checked, tests, cost, human-only actions and risks, and every architecture decision A1–A35 is mapped to the milestone that delivers it (later decisions, A36–A45, are logged in architecture.md).
 
 ---
 
@@ -409,7 +409,14 @@ Deviations:
 - README fits on about two screens.
 - Every link in the README and docs resolves.
 
-**Outcome (in progress, 2026-12-06).** Tasks 1–6 done in the M9 pull request; task 7 and the cold read need the maintainer. No paid runs so far.
+**Outcome (done, 2026-12-09).** Tasks 1–6 were done in the M9 pull request (2026-12-06). Task 7 and the cold read finished on 2026-12-09:
+
+- Cold read of one guide by someone not involved: done.
+- Full-history secret scan (gitleaks in `ci.yml` on `main`): no leaks found.
+- Production check: home, the four tested guides, generated guides (Airtable, HubSpot), Markdown, `llms.txt`, `/api/health` and the demo video (`/demo.mp4`, plays at 1440×900) all return 200; every README and deck link resolves signed out.
+- Repository made public; branch protection on `main`: pull request required, `ci` check required (branch up to date), linear history, no force-push or deletion.
+
+The library ended as four tested guides (A36 onward), not the five planned.
 
 | Check | Result |
 |---|---|
