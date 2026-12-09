@@ -4,6 +4,8 @@
 
 **Live:** [oauth-guide-hub.vercel.app](https://oauth-guide-hub.vercel.app) · **Why it was built this way:** [docs/product-decisions.md](docs/product-decisions.md)
 
+[![Watch the 53-second demo](docs/demo/poster.jpg)](https://oauth-guide-hub.vercel.app/demo.mp4)
+
 ## Who it's for
 
 A developer building an AI agent or SaaS product that connects to other apps (Gmail, GitHub, Slack, HubSpot…). Each provider makes you register your own OAuth app, and the docs show how to create one but not what comes after: whether a review applies, how long it takes, what it costs and what will block you at launch. Developers usually find out at launch. This guide tells them before they build. Their coding agent can read the same guide.
