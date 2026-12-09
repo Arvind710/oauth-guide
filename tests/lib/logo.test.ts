@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { toTimeline } from "@/lib/agent/to-timeline";
+import { timelineOf } from "@/lib/guides";
 import { labSlugs, loadLabGuide } from "@/lib/lab/load";
 import { logoKey, registrableDomain, upstreamFor } from "@/lib/logo";
 import { Guide } from "@/lib/schema/guide";
@@ -50,6 +51,17 @@ describe("logo keys (A44)", () => {
       const g = Guide.parse(JSON.parse(readFileSync(path.join(dir, f), "utf8")));
       expect(logoKey(toTimeline(g)!), f).toBeTruthy();
     }
+  });
+});
+
+describe("stored timelines (saved before A44)", () => {
+  it("get their domain from the research record", () => {
+    const g = Guide.parse(JSON.parse(readFileSync(path.join(process.cwd(), "data", "samples", "github.json"), "utf8")));
+    const old = { ...toTimeline(g)! };
+    delete old.domain;
+    const t = timelineOf({ ...g, timeline: old } as Guide)!;
+    expect(t.domain).toBe(g.resolved.devDomain);
+    expect(logoKey(t)).toBe("github.com");
   });
 });
 
