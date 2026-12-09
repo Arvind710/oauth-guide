@@ -2,7 +2,7 @@
 
 > **Status:** Accepted · **Last updated:** 2026-12-05 · **Owner:** project maintainer
 >
-> **Summary.** This plan turns [`architecture.md`](architecture.md) into ten milestones (M0–M9). Each milestone ends in a merged pull request, a green CI run and a deployed preview. The order puts the judged core first: guide data, pipeline, guide page, library. Every milestone leaves the product shippable. The full scope is estimated at about 21 hours over two working days, with an Anthropic budget of $25 tracked by a usage ledger that refuses runs past the limit. Each milestone lists its tasks (with file paths), acceptance criteria that can be checked, tests, cost, human-only actions and risks, and every architecture decision A1–A35 is mapped to the milestone that delivers it.
+> **Summary.** This plan turns [`architecture.md`](architecture.md) into ten milestones (M0–M9). Each milestone ends in a merged pull request, a green CI run and a deployed preview. The order puts the core first: guide data, pipeline, guide page, library. Every milestone leaves the product shippable. The full scope is estimated at about 21 hours over two working days, with an Anthropic budget of $25 tracked by a usage ledger that refuses runs past the limit. Each milestone lists its tasks (with file paths), acceptance criteria that can be checked, tests, cost, human-only actions and risks, and every architecture decision A1–A35 is mapped to the milestone that delivers it.
 
 ---
 
