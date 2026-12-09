@@ -1057,3 +1057,111 @@ function noOAuthTimeline(g: Guide, why: string[]): LabGuide | null {
   if (problems.length) return (void why.push(...problems), null);
   return parsed.data;
 }
+
+/**
+ * Generated guides can carry the same task twice: the draft lists slow items to start now and,
+ * separately, the steps, and the compose pass rewrites without comparing them (HubSpot had
+ * "Verify your company domain" as steps 1, 3 and 12). Steps whose titles share their words
+ * (overlap coefficient ≥ 0.8, at least two content words; "Prepare for owner approval" and "Get owner approval" stay apart) and that cite the same source page are
+ * one task: the earliest stays, with the others' claims, problems and links added, and it shows
+ * whenever any of them would. Tested guides are left as written.
+ */
+const STOP = new Set(
+  "the a an and or to of for in on with your you if want from into by at it its this that then their them our use using".split(
+    " ",
+  ),
+);
+const titleWords = (s: string) =>
+  new Set(
+    s
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length > 2 && !STOP.has(w)),
+  );
+const pageOf = (u: string) => {
+  try {
+    const x = new URL(u);
+    return (x.host + x.pathname).replace(/(\.md|\/)$/, "").toLowerCase();
+  } catch {
+    return u;
+  }
+};
+const pages = (st: LabStep) =>
+  new Set([...st.claims.flatMap((c) => c.sources.map((s) => pageOf(s.url))), ...st.links.map((l) => pageOf(l.url))]);
+
+function similar(x: string, y: string): boolean {
+  const wa = titleWords(x);
+  const wb = titleWords(y);
+  const small = Math.min(wa.size, wb.size);
+  if (small < 2) return x.trim().toLowerCase() === y.trim().toLowerCase();
+  return [...wa].filter((w) => wb.has(w)).length / small >= 0.8;
+}
+
+export function sameTask(a: LabStep, b: LabStep): boolean {
+  if (!similar(a.title, b.title) || Math.min(titleWords(a.title).size, titleWords(b.title).size) < 2) return false;
+  const pb = pages(b);
+  return [...pages(a)].some((p) => pb.has(p));
+}
+
+/** Shows whenever either would: no filter wins; otherwise the answers allowed per question are joined. */
+function eitherWhen(a: LabStep["when"], b: LabStep["when"]): LabStep["when"] {
+  if (!a || !b) return undefined;
+  const keys = Object.keys(a);
+  if (keys.length !== Object.keys(b).length || keys.some((k) => !b[k])) return undefined;
+  return Object.fromEntries(keys.map((k) => [k, [...new Set([...a[k], ...b[k]])]]));
+}
+
+function absorb(keep: LabStep, dup: LabStep): LabStep {
+  const claimIds = new Set(keep.claims.map((c) => c.id));
+  const claimTexts = new Set(keep.claims.map((c) => c.text));
+  const pitfalls = new Set(keep.pitfalls.map((p) => p.what + "|" + p.fix));
+  const links = new Set(keep.links.map((l) => l.url));
+  const out: LabStep = {
+    ...keep,
+    claims: [...keep.claims, ...dup.claims.filter((c) => !claimIds.has(c.id) && !claimTexts.has(c.text))],
+    pitfalls: [...keep.pitfalls, ...dup.pitfalls.filter((p) => !pitfalls.has(p.what + "|" + p.fix))],
+    links: [...keep.links, ...dup.links.filter((l) => !links.has(l.url))],
+    // The other step's instructions that say something new (e.g. "…and set up OAuth") come along.
+    actions: [...keep.actions, ...dup.actions.filter((a) => !keep.actions.some((k) => similar(k.do, a.do)))],
+  };
+  // The same wait, counted once: the wider of the two when both name one.
+  const w = keep.time.waitDays;
+  const dw = dup.time.waitDays;
+  if (dw && (!w || dw[1] > w[1]))
+    out.time = {
+      ...keep.time,
+      waitDays: w ? [Math.max(w[0], dw[0]), dw[1]] : dw,
+      basis: `${keep.time.basis} Wait: ${dup.time.basis}`,
+    };
+  const when = eitherWhen(keep.when, dup.when);
+  if (when) out.when = when;
+  else delete out.when;
+  return out;
+}
+
+export function mergeDuplicateSteps(t: LabGuide): LabGuide {
+  if (t.testedHandsOn) return t;
+  const kept: LabStep[] = [];
+  const recurring = new Set<string>();
+  const phases = t.phases.map((p) => ({
+    ...p,
+    steps: p.steps.flatMap((st) => {
+      // A recurring step after launch ("Repeat the security assessment") is not the first one.
+      const i = kept.findIndex((k) => recurring.has(k.id) === (p.kind === "ongoing") && sameTask(k, st));
+      if (i < 0) {
+        kept.push(st);
+        if (p.kind === "ongoing") recurring.add(st.id);
+        return [st];
+      }
+      kept[i] = absorb(kept[i], st);
+      return [];
+    }),
+  }));
+  const byId = new Map(kept.map((k) => [k.id, k]));
+  const merged = phases
+    .map((p) => ({ ...p, steps: p.steps.map((st) => byId.get(st.id) ?? st) }))
+    .filter((p) => p.steps.length > 0);
+  return merged.length === t.phases.length && merged.every((p, i) => p.steps.length === t.phases[i].steps.length)
+    ? t
+    : { ...t, phases: merged };
+}

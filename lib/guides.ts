@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { isWithdrawnVersion } from "@/lib/withdrawn";
 import path from "node:path";
 import { errorIndexEntries } from "@/lib/agent/derive";
-import { ownerRules, toTimeline } from "@/lib/agent/to-timeline";
+import { mergeDuplicateSteps, ownerRules, toTimeline } from "@/lib/agent/to-timeline";
 import { labSlugs, loadLabGuide } from "@/lib/lab/load";
 import { LabGuide, labGuideProblems } from "@/lib/schema/guide-v2";
 import { defaultAnswers, type KeyFigure, keyFigures, summarize } from "@/lib/lab/path";
@@ -155,8 +155,9 @@ const withDomain = (t: LabGuide, g: Guide): LabGuide =>
 export function timelineOf(g: Guide): LabGuide | undefined {
   const stored = LabGuide.safeParse(g.timeline);
   if (stored.success && labGuideProblems(stored.data).length === 0)
-    return withDomain(ownerRules(markBlockers(stored.data)), g);
-  return toTimeline(g) ?? undefined;
+    return withDomain(mergeDuplicateSteps(ownerRules(markBlockers(stored.data))), g);
+  const converted = toTimeline(g);
+  return converted ? mergeDuplicateSteps(converted) : undefined;
 }
 
 /**
