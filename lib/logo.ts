@@ -49,6 +49,7 @@ const SITE: Record<string, string> = {
   "microsoft outlook": "outlook.com",
   "outlook calendar": "outlook.com",
   "outlook mail": "outlook.com",
+  snapchat: "snapchat.com",
 };
 
 const HOST = /^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;

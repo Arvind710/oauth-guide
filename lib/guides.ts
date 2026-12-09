@@ -144,13 +144,18 @@ export async function listGuides(s: Store = defaultStore()): Promise<GuideSummar
   return [...bySlug.values()].sort((a, b) => a.product.localeCompare(b.product));
 }
 
+/** Timelines stored before A44 have no domain: take it from the research record, for the logo. */
+const withDomain = (t: LabGuide, g: Guide): LabGuide =>
+  t.domain || !g.resolved.devDomain || g.resolved.devDomain === "unknown" ? t : { ...t, domain: g.resolved.devDomain };
+
 /**
  * A generated guide in the timeline format (A37): the one stored with it, else
  * converted on read from the checked v1 sections (guides made before A37).
  */
 export function timelineOf(g: Guide): LabGuide | undefined {
   const stored = LabGuide.safeParse(g.timeline);
-  if (stored.success && labGuideProblems(stored.data).length === 0) return ownerRules(markBlockers(stored.data));
+  if (stored.success && labGuideProblems(stored.data).length === 0)
+    return withDomain(ownerRules(markBlockers(stored.data)), g);
   return toTimeline(g) ?? undefined;
 }
 
