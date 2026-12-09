@@ -1,6 +1,7 @@
 import { compose } from "./compose";
 import { isWithdrawnVersion } from "@/lib/withdrawn";
 import { toTimeline } from "./to-timeline";
+import { isHostingSite } from "@/lib/logo";
 import type { ComposeOutput } from "./types";
 import type { LabGuide } from "@/lib/schema/guide-v2";
 import { createHash } from "node:crypto";
@@ -292,9 +293,17 @@ export async function runPipeline(req: RunRequest, deps: PipelineDeps): Promise<
     resolved.assumption ?? undefined,
     {
       product: resolved.product || req.query,
-      ...(hostOf(resolved.devDocsUrl) || resolved.officialDomains[0]
-        ? { domain: hostOf(resolved.devDocsUrl) || resolved.officialDomains[0] }
-        : {}),
+      // The logo: the docs host unless it hosts others' docs (github.com), then an official domain.
+      ...(() => {
+        const host = hostOf(resolved.devDocsUrl);
+        const domain =
+          host && !isHostingSite(host)
+            ? host
+            : (resolved.officialDomains
+                .map((d) => d.replace(/^https?:\/\//, "").replace(/\/.*$/, ""))
+                .find((d) => !isHostingSite(d)) ?? host);
+        return domain ? { domain } : {};
+      })(),
     },
   );
   if (!req.regenerate) {

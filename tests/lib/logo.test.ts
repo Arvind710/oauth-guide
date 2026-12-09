@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { toTimeline } from "@/lib/agent/to-timeline";
 import { timelineOf } from "@/lib/guides";
 import { labSlugs, loadLabGuide } from "@/lib/lab/load";
-import { logoKey, registrableDomain, upstreamFor } from "@/lib/logo";
+import { brandDomain, logoKey, registrableDomain, upstreamFor } from "@/lib/logo";
 import { Guide } from "@/lib/schema/guide";
 
 vi.mock("next/server", async (original) => ({
@@ -51,6 +51,22 @@ describe("logo keys (A44)", () => {
       const g = Guide.parse(JSON.parse(readFileSync(path.join(dir, f), "utf8")));
       expect(logoKey(toTimeline(g)!), f).toBeTruthy();
     }
+  });
+});
+
+describe("brand domain (Airtable's docs host was github.com)", () => {
+  it("skips a docs host that is not the app, using the domain the guide cites most", () => {
+    const cited = [
+      "https://airtable.com/a",
+      "https://airtable.com/b",
+      "https://support.airtable.com/c",
+      "https://github.com/Airtable/x",
+    ];
+    expect(brandDomain("Airtable", "github.com", cited)).toBe("airtable.com");
+    expect(brandDomain("GitHub", "docs.github.com", cited)).toBe("docs.github.com");
+    expect(brandDomain("Slack", "api.slack.com", cited)).toBe("api.slack.com");
+    expect(brandDomain("Acme", "github.com", ["https://github.com/acme"])).toBeUndefined();
+    expect(brandDomain("Acme", "unknown", ["https://acme.io/docs"])).toBe("acme.io");
   });
 });
 
