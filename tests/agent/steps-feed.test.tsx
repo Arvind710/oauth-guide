@@ -56,6 +56,12 @@ describe("live feed (plan 2)", () => {
     expect(steps.filter((s) => s.kind === "search").length).toBeGreaterThan(2);
     expect(steps.filter((s) => s.kind === "read").length).toBeGreaterThan(2);
     expect(steps.every((s) => s.at)).toBe(true);
+    // The run page times a finished run to the save, not to the last progress line (HubSpot showed 2 min 41 s).
+    const done = events.at(-1);
+    const lastActivity = events.filter((e) => e.type === "activity").at(-1);
+    expect(done?.type).toBe("run.done");
+    if (done?.type !== "run.done" || lastActivity?.type !== "activity") throw new Error("events");
+    expect(Date.parse(done.at!)).toBeGreaterThanOrEqual(Date.parse(lastActivity.at!));
   });
 
   it("the working spheres are three, and hidden from screen readers", () => {
