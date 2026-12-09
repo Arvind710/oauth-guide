@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { isWithdrawnVersion } from "@/lib/withdrawn";
 import path from "node:path";
 import { errorIndexEntries } from "@/lib/agent/derive";
+import { brandDomain } from "@/lib/logo";
 import { mergeDuplicateSteps, ownerRules, toTimeline } from "@/lib/agent/to-timeline";
 import { labSlugs, loadLabGuide } from "@/lib/lab/load";
 import { LabGuide, labGuideProblems } from "@/lib/schema/guide-v2";
@@ -103,11 +104,15 @@ export async function loadGuideVersion(
   return live && !isWithdrawnVersion(slug, live.meta.generatedAt) ? { guide: live, source: "live" } : null;
 }
 
+/** Every URL the guide cites, to tell the app's own domain from a docs host such as github.com. */
+const citedUrls = (g: Guide) => JSON.stringify(g).match(/https?:\/\/[^\s"')\]]+/g) ?? [];
+export const brandOf = (g: Guide, host = g.resolved.devDomain) => brandDomain(g.resolved.product, host, citedUrls(g));
+
 const summary = (g: Guide, source: GuideSource): GuideSummary => ({
   slug: g.slug,
   product: g.resolved.product,
   provider: g.resolved.provider,
-  domain: g.resolved.devDomain,
+  domain: brandOf(g) ?? "",
   pattern: g.pattern,
   version: g.version,
   generatedAt: g.meta.generatedAt,
@@ -144,9 +149,18 @@ export async function listGuides(s: Store = defaultStore()): Promise<GuideSummar
   return [...bySlug.values()].sort((a, b) => a.product.localeCompare(b.product));
 }
 
-/** Timelines stored before A44 have no domain: take it from the research record, for the logo. */
-const withDomain = (t: LabGuide, g: Guide): LabGuide =>
-  t.domain || !g.resolved.devDomain || g.resolved.devDomain === "unknown" ? t : { ...t, domain: g.resolved.devDomain };
+/**
+ * The logo's domain: timelines stored before A44 have none, and a docs host such as github.com is not
+ * the app's brand (Airtable), so it is worked out again on read.
+ */
+const withDomain = (t: LabGuide, g: Guide): LabGuide => {
+  const domain = brandOf(g, t.domain ?? g.resolved.devDomain);
+  if (domain === t.domain) return t;
+  const out = { ...t };
+  if (domain) out.domain = domain;
+  else delete out.domain;
+  return out;
+};
 
 /**
  * A generated guide in the timeline format (A37): the one stored with it, else
@@ -157,7 +171,7 @@ export function timelineOf(g: Guide): LabGuide | undefined {
   if (stored.success && labGuideProblems(stored.data).length === 0)
     return withDomain(mergeDuplicateSteps(ownerRules(markBlockers(stored.data))), g);
   const converted = toTimeline(g);
-  return converted ? mergeDuplicateSteps(converted) : undefined;
+  return converted ? withDomain(mergeDuplicateSteps(converted), g) : undefined;
 }
 
 /**

@@ -71,6 +71,62 @@ export function registrableDomain(host: string | undefined): string | undefined 
 }
 
 /** The logo key for an app: "g-gmail" for a Google product, else a domain; undefined when there is none. */
+/**
+ * Sites that host other companies' docs or code. When an app's developer docs live on one of these
+ * (Airtable's OAuth example is on github.com), the host is not the app's brand.
+ */
+const HOSTING = new Set([
+  "github.com",
+  "github.io",
+  "gitlab.com",
+  "bitbucket.org",
+  "readme.io",
+  "gitbook.io",
+  "gitbook.com",
+  "medium.com",
+  "stoplight.io",
+  "postman.com",
+  "notion.site",
+  "apiary.io",
+  "swaggerhub.com",
+  "netlify.app",
+  "vercel.app",
+  "stackoverflow.com",
+  "stackexchange.com",
+  "reddit.com",
+  "ycombinator.com",
+  "youtube.com",
+  "dev.to",
+]);
+
+export const isHostingSite = (host: string | undefined) => HOSTING.has(registrableDomain(host) ?? "");
+
+/**
+ * The domain whose icon stands for the app: its docs host, unless that host is a hosting site and the
+ * app is not that site; then the brand domain the guide's own sources cite most (none: the letter).
+ */
+export function brandDomain(
+  product: string,
+  host: string | undefined,
+  citedUrls: readonly string[],
+): string | undefined {
+  const h = host && host !== "unknown" ? host : undefined;
+  const reg = registrableDomain(h);
+  const name = norm(product).replace(/[^a-z0-9]/g, "");
+  if (h && (!isHostingSite(h) || (reg && name.startsWith(reg.split(".")[0])))) return h;
+  const count = new Map<string, number>();
+  for (const u of citedUrls) {
+    let d: string | undefined;
+    try {
+      d = registrableDomain(new URL(u).host);
+    } catch {
+      continue;
+    }
+    if (d && !HOSTING.has(d) && !d.startsWith("oauth-guide")) count.set(d, (count.get(d) ?? 0) + 1);
+  }
+  return [...count].sort((a, b) => b[1] - a[1])[0]?.[0];
+}
+
 export function logoKey(app: { product: string; domain?: string }): string | undefined {
   const p = norm(app.product);
   if (GOOGLE[p]) return `g-${GOOGLE[p]}`;
