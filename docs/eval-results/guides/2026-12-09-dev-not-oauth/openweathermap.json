@@ -1,0 +1,405 @@
+{
+ "schemaVersion": 1,
+ "slug": "openweathermap",
+ "version": "01M9DMFGBB26V5C8MVDWEP3NKQ",
+ "origin": "live",
+ "resolved": {
+  "product": "OpenWeatherMap",
+  "provider": "OpenWeather",
+  "devDomain": "openweathermap.org",
+  "authType": "api_key",
+  "assumption": "OpenWeatherMap uses API keys, not OAuth 2.0. Third-party apps cannot register an OAuth app to act for users. Each developer, or each user, supplies an API key. The search results did not mention any OAuth flow.",
+  "alternatives": []
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "NOT_OAUTH2",
+ "sections": {
+  "verdict": {
+   "byStage": [],
+   "doThisNext": {
+    "byState": {},
+    "default": "No OAuth app to register: OpenWeatherMap uses API keys."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": "unknown",
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "auth-method-1",
+     "text": "Requests to the API are authenticated with a personal API key sent in the appid query parameter.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://openweathermap.org/faq",
+       "title": "OpenWeather FAQ",
+       "retrievedAt": "2026-12-09",
+       "quote": "Include your personal API key in the `appid` parameter of your request."
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "get-credential-2",
+     "text": "After you create and verify an account, the key is in the API keys section of your personal account. It can take up to two hours to activate.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://openweathermap.org/faq",
+       "title": "OpenWeather FAQ",
+       "retrievedAt": "2026-12-09",
+       "quote": "Your API key will be available in the API keys section of your personal account."
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "downgraded",
+      "note": "States a number without saying where it comes from."
+     }
+    },
+    {
+     "id": "first-call-3",
+     "text": "A simple GET request to the current weather endpoint works with the key in appid.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://openweathermap.org/faq",
+       "title": "OpenWeather FAQ",
+       "retrievedAt": "2026-12-09",
+       "quote": "https://api.openweathermap.org/data/2.5/weather?lat=51.5&lon=-0.12&appid=YOUR_API_KEY"
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [],
+   "options": []
+  },
+  "startNow": [],
+  "steps": [],
+  "afterApproval": [],
+  "usersSee": {
+   "byStage": [],
+   "briefingNote": ""
+  },
+  "blockers": [],
+  "adminKit": {
+   "when": [],
+   "note": ""
+  },
+  "composio": {
+   "claims": []
+  },
+  "evidence": {
+   "conflicts": [],
+   "corrections": [],
+   "unknowns": []
+  },
+  "followUps": []
+ },
+ "timeline": {
+  "schemaVersion": "lab-2",
+  "slug": "openweathermap",
+  "product": "OpenWeatherMap",
+  "provider": "OpenWeather",
+  "lastReviewed": "2026-12-09",
+  "headline": "OpenWeatherMap: no OAuth app to register",
+  "tagline": "OpenWeatherMap uses API keys, so there is no OAuth app to create or get approved.",
+  "intro": "Researched from OpenWeather's documentation on 2026-12-09 and checked claim by claim; not tested by hand. OpenWeatherMap doesn't offer OAuth to third-party apps for its API, so these steps replace the usual OAuth app.",
+  "prerequisites": [
+   {
+    "id": "account",
+    "need": "A OpenWeatherMap account",
+    "why": "To get a credential and test a call.",
+    "stepId": "get-credential"
+   }
+  ],
+  "testedHandsOn": false,
+  "noOAuthApp": true,
+  "questions": [
+   {
+    "id": "audience",
+    "label": "Who will connect?",
+    "kind": "single",
+    "options": [
+     {
+      "value": "testing",
+      "label": "Just me and a few testers"
+     },
+     {
+      "value": "private",
+      "label": "People in my own organisation"
+     },
+     {
+      "value": "public",
+      "label": "Anyone (a public launch)"
+     }
+    ],
+    "default": [
+     "public"
+    ]
+   }
+  ],
+  "invalid": [],
+  "launch": {
+   "noneWhen": {
+    "audience": [
+     "testing",
+     "private",
+     "public"
+    ]
+   },
+   "none": {
+    "value": "No OAuth app",
+    "note": "nothing to register or get approved"
+   },
+   "as": {
+    "question": "audience",
+    "labels": {
+     "testing": "to your testers",
+     "private": "to your organisation",
+     "public": "publicly"
+    }
+   }
+  },
+  "fields": [
+   {
+    "id": "appName",
+    "label": "App name",
+    "default": "Acme Agent",
+    "wide": false
+   }
+  ],
+  "drafts": [],
+  "phases": [
+   {
+    "id": "setup",
+    "kind": "core",
+    "title": "Connect without an OAuth app",
+    "summary": "What replaces the OAuth app for OpenWeatherMap.",
+    "steps": [
+     {
+      "id": "get-credential",
+      "title": "Get API keys from your OpenWeatherMap account to test with",
+      "why": "OpenWeatherMap has no OAuth app to register: each account uses its own credential.",
+      "owner": "you-only",
+      "ownerWhy": "It's a secret: create or copy it yourself, never through chat.",
+      "time": {
+       "activeMin": [
+        2,
+        5
+       ],
+       "basis": "Estimate: one settings page; not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Get API keys to test with",
+      "actions": [
+       {
+        "do": "Create or copy the credential where the sources below say, and keep it in your app's environment, never in code or chat."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "get-credential-2",
+        "text": "After you create and verify an account, the key is in the API keys section of your personal account. It can take up to two hours to activate.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://openweathermap.org/faq",
+          "title": "OpenWeather FAQ",
+          "retrievedAt": "2026-12-09",
+          "quote": "Your API key will be available in the API keys section of your personal account."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "States a number without saying where it comes from."
+        }
+       }
+      ]
+     },
+     {
+      "id": "first-call",
+      "title": "Make a first API call with it",
+      "why": "Proves the credential works before you build on it.",
+      "owner": "your-agent",
+      "ownerWhy": "A coding agent can write and run the request; you supply the credential through your environment.",
+      "time": {
+       "activeMin": [
+        5,
+        15
+       ],
+       "basis": "Estimate: one test request; not measured for this provider."
+      },
+      "effort": "low",
+      "short": "First API call",
+      "actions": [
+       {
+        "do": "Send the request the sources below describe, with the credential from your environment."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "agentTask": "Write and run one test request to OpenWeatherMap's API, reading the credential from my environment (never print it):\n- A simple GET request to the current weather endpoint works with the key in appid.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "first-call-3",
+        "text": "A simple GET request to the current weather endpoint works with the key in appid.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://openweathermap.org/faq",
+          "title": "OpenWeather FAQ",
+          "retrievedAt": "2026-12-09",
+          "quote": "https://api.openweathermap.org/data/2.5/weather?lat=51.5&lon=-0.12&appid=YOUR_API_KEY"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "launch",
+    "kind": "launch",
+    "title": "Let your users connect",
+    "summary": "Other people connect with their own credential; there is nothing to get approved.",
+    "steps": [
+     {
+      "id": "users-credentials",
+      "title": "Have each user connect with their own API keys",
+      "why": "Without OAuth, your agent acts for a user only with the credential that user gives it.",
+      "owner": "you-only",
+      "ownerWhy": "It's a product decision: how your app asks for, stores and rotates each user's credential.",
+      "time": {
+       "activeMin": [
+        30,
+        120
+       ],
+       "basis": "Estimate: a settings form and secure storage in your app; not measured."
+      },
+      "effort": "high",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Users bring their own credential",
+      "actions": [
+       {
+        "do": "Add a place in your app where each user pastes their credential; store it encrypted and let them revoke it."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "auth-method-1",
+        "text": "Requests to the API are authenticated with a personal API key sent in the appid query parameter.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://openweathermap.org/faq",
+          "title": "OpenWeather FAQ",
+          "retrievedAt": "2026-12-09",
+          "quote": "Include your personal API key in the `appid` parameter of your request."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "probes": [
+  {
+   "url": "https://openweathermap.org/.well-known/openid-configuration",
+   "at": "2026-12-09T14:49:18.958Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://openweathermap.org/.well-known/oauth-authorization-server",
+   "at": "2026-12-09T14:49:19.560Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://home.openweathermap.org/.well-known/openid-configuration",
+   "at": "2026-12-09T14:49:19.678Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://home.openweathermap.org/.well-known/oauth-authorization-server",
+   "at": "2026-12-09T14:49:20.253Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://api.openweathermap.org/.well-known/openid-configuration",
+   "at": "2026-12-09T14:49:20.416Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://api.openweathermap.org/.well-known/oauth-authorization-server",
+   "at": "2026-12-09T14:49:20.595Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-09T14:49:29.423Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 8255,
+   "probes": 2555,
+   "research": 7862,
+   "selfcheck": 2595
+  },
+  "tokens": {
+   "input": 42447,
+   "output": 1337
+  },
+  "sourcesRead": 24,
+  "partial": false
+ }
+}

@@ -1,0 +1,253 @@
+{
+ "meta": {
+  "commit": "09ed063a33f02b01341d432479be6bada4552234",
+  "keyCommit": null,
+  "set": "dev",
+  "label": "not-oauth",
+  "rerun": null,
+  "date": "2026-12-09",
+  "complete": true
+ },
+ "aggregate": {
+  "n": 4,
+  "LE3": {
+   "median": 99.1,
+   "max": 159.6,
+   "gate": true
+  },
+  "LE4": {
+   "met": 2,
+   "of": 4
+  },
+  "LE5": {
+   "met": 4,
+   "of": 4
+  },
+  "LE6": {
+   "inventedUrls": 0
+  },
+  "LE2candidates": 0,
+  "LE10": {
+   "median": 58.1
+  },
+  "LE11": {
+   "median": 0.5,
+   "total": 2.02
+  },
+  "LE12": {
+   "partial": 0
+  }
+ },
+ "apps": [
+  {
+   "app": "OpenWeatherMap",
+   "runId": "01M9DMF883R51F7YTX4GT08MN2",
+   "outcome": "done",
+   "slug": "openweathermap",
+   "version": "01M9DMFGBB26V5C8MVDWEP3NKQ",
+   "pattern": "NOT_OAUTH2",
+   "resolvedProduct": "OpenWeatherMap",
+   "fullGuideS": 18.9,
+   "firstSectionS": 16.2,
+   "costUsd": 0.0803,
+   "officialSource": {
+    "verdict": false,
+    "steps": false
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 3,
+    "downgraded": 1,
+    "corrected": 0,
+    "hedgedAfter": 1
+   },
+   "violations": []
+  },
+  {
+   "app": "Mixpanel",
+   "runId": "01M9DMFTK9JF1N4HERQWB68KDM",
+   "outcome": "done",
+   "slug": "mixpanel",
+   "version": "01M9DMG2PV1H4R2HZRSBFFZMF4",
+   "pattern": "P1",
+   "resolvedProduct": "Mixpanel",
+   "fullGuideS": 144.2,
+   "firstSectionS": 70.6,
+   "costUsd": 0.8674,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 96,
+    "downgraded": 13,
+    "corrected": 1,
+    "hedgedAfter": 22
+   },
+   "violations": []
+  },
+  {
+   "app": "Amplitude",
+   "runId": "01M9DMM7E3JBF0BS863RYRKV4T",
+   "outcome": "done",
+   "slug": "amplitude",
+   "version": "01M9DMMW7XEZ6K76WWJ1P9PAJG",
+   "pattern": "NOT_OAUTH2",
+   "resolvedProduct": "Amplitude",
+   "fullGuideS": 54.1,
+   "firstSectionS": 45.6,
+   "costUsd": 0.1447,
+   "officialSource": {
+    "verdict": false,
+    "steps": false
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 6,
+    "downgraded": 4,
+    "corrected": 0,
+    "hedgedAfter": 4
+   },
+   "violations": []
+  },
+  {
+   "app": "Webflow",
+   "runId": "01M9DMNW7TFR33REJXGMT23QXV",
+   "outcome": "done",
+   "slug": "webflow",
+   "version": "01M9DMP4FMCQ701BJ83PMR636H",
+   "pattern": "P5",
+   "resolvedProduct": "Webflow",
+   "fullGuideS": 159.6,
+   "firstSectionS": 83.8,
+   "costUsd": 0.928,
+   "officialSource": {
+    "verdict": true,
+    "steps": true
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 1,
+    "candidatesAfter": 0,
+    "claimsJudged": 113,
+    "downgraded": 23,
+    "corrected": 0,
+    "hedgedAfter": 30
+   },
+   "violations": []
+  }
+ ],
+ "timelines": [
+  {
+   "app": "OpenWeatherMap",
+   "metrics": {
+    "steps": 3,
+    "owners": {
+     "you-only": 2,
+     "your-agent": 1
+    },
+    "agentShare": 33,
+    "doneForYouShare": 0,
+    "detailShare": 0,
+    "timeBasis": {
+     "source": 0,
+     "measured": 0,
+     "estimate": 3
+    },
+    "blockers": 0,
+    "pitfalls": 0,
+    "code": false
+   },
+   "gold": null
+  },
+  {
+   "app": "Mixpanel",
+   "metrics": {
+    "steps": 17,
+    "owners": {
+     "customer-admin": 3,
+     "you-only": 10,
+     "your-agent": 2,
+     "done-for-you": 2
+    },
+    "agentShare": 12,
+    "doneForYouShare": 12,
+    "detailShare": 58,
+    "timeBasis": {
+     "source": 0,
+     "measured": 3,
+     "estimate": 14
+    },
+    "blockers": 3,
+    "pitfalls": 8,
+    "code": true
+   },
+   "gold": null
+  },
+  {
+   "app": "Amplitude",
+   "metrics": {
+    "steps": 3,
+    "owners": {
+     "you-only": 2,
+     "your-agent": 1
+    },
+    "agentShare": 33,
+    "doneForYouShare": 0,
+    "detailShare": 0,
+    "timeBasis": {
+     "source": 0,
+     "measured": 0,
+     "estimate": 3
+    },
+    "blockers": 0,
+    "pitfalls": 0,
+    "code": false
+   },
+   "gold": null
+  },
+  {
+   "app": "Webflow",
+   "metrics": {
+    "steps": 20,
+    "owners": {
+     "you-only": 13,
+     "provider": 2,
+     "your-agent": 3,
+     "done-for-you": 2
+    },
+    "agentShare": 15,
+    "doneForYouShare": 10,
+    "detailShare": 56,
+    "timeBasis": {
+     "source": 0,
+     "measured": 3,
+     "estimate": 17
+    },
+    "blockers": 3,
+    "pitfalls": 9,
+    "code": true
+   },
+   "gold": null
+  }
+ ]
+}

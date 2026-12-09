@@ -1,0 +1,73 @@
+{
+ "meta": {
+  "commit": "09ed063a33f02b01341d432479be6bada4552234",
+  "keyCommit": null,
+  "set": "dev",
+  "label": "oauth1",
+  "rerun": null,
+  "date": "2026-12-09",
+  "complete": true
+ },
+ "aggregate": {
+  "n": 1,
+  "LE3": {
+   "median": null,
+   "max": null,
+   "gate": false
+  },
+  "LE4": {
+   "met": 0,
+   "of": 1
+  },
+  "LE5": {
+   "met": 0,
+   "of": 1
+  },
+  "LE6": {
+   "inventedUrls": 0
+  },
+  "LE2candidates": 0,
+  "LE10": {
+   "median": null
+  },
+  "LE11": {
+   "median": 0.0722,
+   "total": 0.072
+  },
+  "LE12": {
+   "partial": 1
+  }
+ },
+ "apps": [
+  {
+   "app": "Flickr",
+   "runId": "01M9DMVRDJ6E7T1594MSV0KG58",
+   "outcome": "no-guide",
+   "fullGuideS": null,
+   "firstSectionS": null,
+   "costUsd": 0.0722,
+   "officialSource": null,
+   "audienceBranches": null,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 0,
+    "downgraded": 0,
+    "corrected": 0,
+    "hedgedAfter": 0
+   },
+   "violations": [],
+   "error": "resolve · resolve_failed · Couldn't identify \"Flickr\" just now: Could not read the resolve result."
+  }
+ ],
+ "timelines": [
+  {
+   "app": "Flickr",
+   "metrics": null,
+   "gold": null
+  }
+ ]
+}

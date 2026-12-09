@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "commit": "09ed063a33f02b01341d432479be6bada4552234",
+  "keyCommit": null,
+  "set": "dev",
+  "label": "oauth1-retry",
+  "rerun": null,
+  "date": "2026-12-09",
+  "complete": true
+ },
+ "aggregate": {
+  "n": 1,
+  "LE3": {
+   "median": 42.1,
+   "max": 42.1,
+   "gate": true
+  },
+  "LE4": {
+   "met": 0,
+   "of": 1
+  },
+  "LE5": {
+   "met": 1,
+   "of": 1
+  },
+  "LE6": {
+   "inventedUrls": 0
+  },
+  "LE2candidates": 0,
+  "LE10": {
+   "median": 29.7
+  },
+  "LE11": {
+   "median": 0.1043,
+   "total": 0.104
+  },
+  "LE12": {
+   "partial": 0
+  }
+ },
+ "apps": [
+  {
+   "app": "Flickr",
+   "runId": "01M9DMXBWQGYFR0MCX09X3XAXX",
+   "outcome": "done",
+   "slug": "flickr",
+   "version": "01M9DMXT3712WFNS42GVAHFNHG",
+   "pattern": "NOT_OAUTH2",
+   "resolvedProduct": "Flickr",
+   "fullGuideS": 42.1,
+   "firstSectionS": 29.7,
+   "costUsd": 0.1043,
+   "officialSource": {
+    "verdict": false,
+    "steps": false
+   },
+   "audienceBranches": true,
+   "inventedUrls": 0,
+   "numberCandidates": [],
+   "partial": false,
+   "selfCheck": {
+    "candidatesBefore": 0,
+    "candidatesAfter": 0,
+    "claimsJudged": 7,
+    "downgraded": 5,
+    "corrected": 0,
+    "hedgedAfter": 5
+   },
+   "violations": []
+  }
+ ],
+ "timelines": [
+  {
+   "app": "Flickr",
+   "metrics": {
+    "steps": 4,
+    "owners": {
+     "your-agent": 2,
+     "you-only": 2
+    },
+    "agentShare": 50,
+    "doneForYouShare": 0,
+    "detailShare": 0,
+    "timeBasis": {
+     "source": 0,
+     "measured": 0,
+     "estimate": 4
+    },
+    "blockers": 0,
+    "pitfalls": 0,
+    "code": false
+   },
+   "gold": null
+  }
+ ]
+}

@@ -1,0 +1,4652 @@
+{
+ "schemaVersion": 1,
+ "slug": "mixpanel",
+ "version": "01M9DMG2PV1H4R2HZRSBFFZMF4",
+ "origin": "live",
+ "resolved": {
+  "product": "Mixpanel",
+  "provider": "Mixpanel",
+  "devDomain": "docs.mixpanel.com",
+  "authType": "oauth2",
+  "assumption": "Assumed Mixpanel's analytics product. The OAuth documentation I found covers only the Mixpanel MCP server. It supports OAuth discovery and dynamic client registration (US: https://mixpanel.com/oauth/mcp/register/). I found no source for a general OAuth app registration console. The standard Mixpanel data APIs use service accounts, not OAuth.",
+  "alternatives": []
+ },
+ "inputs": {
+  "assumedDefaults": [
+   "Audience not stated: all three stages (testing, private, public) are shown.",
+   "Account type not stated: the Blocked rating is not applied.",
+   "Not stated whether restricted data is stored on your servers: security-assessment requirements are shown as conditional."
+  ]
+ },
+ "pattern": "P1",
+ "sections": {
+  "verdict": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-admin-enable"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-testing",
+       "v-review-testing",
+       "v-effort-testing",
+       "v-wait-testing",
+       "v-cost-oneoff-testing",
+       "v-prereq-admin-enable"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-testing",
+      "text": "Any MCP client can start testing by registering itself through Dynamic Client Registration. The docs describe no pre-created OAuth app.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Dynamic Client Registration | Region | Registration Endpoint | US | https://mixpanel.com/oauth/mcp/register/"
+       },
+       {
+        "url": "https://auth.mixpanel.com/.well-known/oauth-authorization-server",
+        "title": "Probe of auth.mixpanel.com",
+        "retrievedAt": "2026-12-09",
+        "quote": "{\"issuer\":\"https://auth.mixpanel.com\",\"authorization_endpoint\":\"https://mixpanel.com/oauth/authorize\",\"token_endpoint\":\"https://mixpanel.com/oauth/token/\",\"registration_endpoint\":\"https://mixpanel.com/oauth/mcp/register/\",\"code_challenge_methods_supported\":[\"S256\"]}"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-testing",
+      "text": "The docs give no OAuth app review step for testing.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-effort-testing",
+      "text": "The client registers at the regional registration endpoint, then runs Authorization Code with PKCE S256 and signs in with Mixpanel credentials in a browser.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Dynamic Client Registration | Region | Registration Endpoint | US | https://mixpanel.com/oauth/mcp/register/"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Mixpanel uses **Authorization Code + PKCE (S256)**: **Authorization endpoint:** `https://{mixpanel_domain}/oauth/authorize`"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Users sign in through a browser with their Mixpanel credentials."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-testing",
+       "text": "No wait is documented. The only stated delay is that org setting changes can take up to 15 minutes to apply.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "Changes can take up to 15 minutes to take effect."
+        }
+       ],
+       "basis": "Mixpanel MCP docs",
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-testing",
+       "text": "The docs state no one-off cost for MCP OAuth.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor."
+        },
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "Free plans can be subject to Query API access limits, please refer to our pricing page for more information."
+        }
+       ],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "recurring": {
+       "id": "v-cost-recurring-testing",
+       "text": "Free plans can be subject to Query API access limits. The docs give no MCP-specific price and refer to the pricing page. Whether any fee applies is unknown.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "Free plans can be subject to Query API access limits, please refer to our pricing page for more information."
+        }
+       ],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "private",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-admin-enable"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-private",
+       "v-review-private",
+       "v-effort-private",
+       "v-wait-private",
+       "v-cost-oneoff-private",
+       "v-prereq-admin-enable"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-private",
+      "text": "Using the connection for your own organisation's users needs MCP enabled at the org level. Users need access to at least one project.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Users authenticate with their own Mixpanel credentials, so all existing project permissions and roles apply"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Ensure your Mixpanel account has access to at least one project and that MCP is enabled at the org level."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-private",
+      "text": "The docs describe no review for any stage. Users sign in with their own credentials and existing project roles apply.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Users authenticate with their own Mixpanel credentials, so all existing project permissions and roles apply"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "effort": {
+      "id": "v-effort-private",
+      "text": "Enable MCP in the org settings and sign in. A headless alternative in beta is a service account, which needs Owner or Admin permissions. Its secret is shown only once.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Authorization: Bearer Basic <base64-encoded-credentials>"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "You need Owner or Admin permissions to do this. ... you won't be able to view the secret again after creation."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-private",
+       "text": "No wait is documented. Setting changes can take up to 15 minutes.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "Changes can take up to 15 minutes to take effect."
+        }
+       ],
+       "basis": "Mixpanel MCP docs",
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-private",
+       "text": "No one-off cost is stated in the docs.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "recurring": {
+       "id": "v-cost-recurring-private",
+       "text": "No MCP-specific recurring cost is stated. The docs say free plans can be subject to Query API access limits.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "Free plans can be subject to Query API access limits, please refer to our pricing page for more information."
+        }
+       ],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    },
+    {
+     "stage": "public",
+     "difficulty": "moderate",
+     "difficultyReason": "Moderate: no review, but 1 off-console prerequisite.",
+     "facts": {
+      "reviewRequired": false,
+      "securityAssessment": false,
+      "anyFee": "unknown",
+      "oneOffCostUsd": null,
+      "prerequisites": [
+       {
+        "kind": "off_console",
+        "claimId": "v-prereq-admin-enable"
+       }
+      ],
+      "endUserWarning": false,
+      "ineligibleAccountTypes": [],
+      "claimIds": [
+       "v-trigger-public",
+       "v-review-public",
+       "v-effort-public",
+       "v-wait-public",
+       "v-cost-oneoff-public",
+       "v-prereq-admin-enable"
+      ]
+     },
+     "trigger": {
+      "id": "v-trigger-public",
+      "text": "Serving other customers' Mixpanel orgs means each customer org must have MCP enabled. The docs describe no separate public tier or review.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "An organization admin must enable MCP in **Settings → Org → AI Settings** before anyone can connect."
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "reviewRequired": {
+      "id": "v-review-public",
+      "text": "The docs give no OAuth app review or listing step. Mixpanel is reported to have revoked third-party OAuth app access in December 2026 after a security incident, and connections had to be re-authorized.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor."
+       },
+       {
+        "url": "https://vijilan.com/blog/mixpanel-security-incident-api-secrets-oauth-revoked",
+        "title": "Mixpanel Security Incident: API Secrets Disabled, OAuth Revoked",
+        "retrievedAt": "2026-12-09",
+        "quote": "It disabled project API secrets and revoked OAuth apps."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote does not say when the revocation happened or mention re-authorization; the note dates only the report (December 2026), not the revocation itself."
+      }
+     },
+     "effort": {
+      "id": "v-effort-public",
+      "text": "Support the regional endpoints. EU and IN customers use different registration, authorize, token and MCP URLs. Claude's directory connector is not usable in EU or IN, so those customers must add a custom connector with their region's MCP URL.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "EU | `https://eu.mixpanel.com/oauth/mcp/register/` | IN | `https://in.mixpanel.com/oauth/mcp/register/`"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "US | `https://mcp.mixpanel.com/mcp` | EU | `https://mcp-eu.mixpanel.com/mcp` | IN | `https://mcp-in.mixpanel.com/mcp`"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "For EU or IN regions, use **Settings → Connectors → Add Custom Connector** instead, and enter your MCP Server URL."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     "wait": {
+      "claim": {
+       "id": "v-wait-public",
+       "text": "No review wait is documented, so it is unknown. Ask Mixpanel support to confirm.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "unknown": true
+     },
+     "cost": {
+      "oneOff": {
+       "id": "v-cost-oneoff-public",
+       "text": "No one-off cost is stated in the docs.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      "recurring": {
+       "id": "v-cost-recurring-public",
+       "text": "No MCP-specific recurring cost is stated. The docs refer to the pricing page.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "Free plans can be subject to Query API access limits, please refer to our pricing page for more information."
+        }
+       ],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     }
+    }
+   ],
+   "doThisNext": {
+    "byState": {
+     "S0": "Sign in to Mixpanel with a user that has project access.",
+     "S1": "Sign in to Mixpanel with a user that has project access.",
+     "S1a": "Sign in to Mixpanel with a user that has project access.",
+     "S1b": "Sign in to Mixpanel with a user that has project access.",
+     "S2": "Sign in to Mixpanel with a user that has project access.",
+     "S3": "Register your client through Dynamic Client Registration.",
+     "S4": "Hand to your coding agent: Choose scopes (guide as Markdown: /guides/mixpanel.md).",
+     "S5": "Hand to your coding agent: Choose scopes (guide as Markdown: /guides/mixpanel.md).",
+     "S6": "Test the connection with your own account.",
+     "S7": "Check whether any review applies.",
+     "S8": "Let pilot users in an enabled org connect.",
+     "S9": "Let pilot users in an enabled org connect.",
+     "S10": "Let pilot users in an enabled org connect.",
+     "S11": "Let pilot users in an enabled org connect.",
+     "S12": "You've reached the end of the path. See After approval for ongoing obligations."
+    },
+    "default": "Sign in to Mixpanel with a user that has project access."
+   }
+  },
+  "needOwnApp": {
+   "managedAvailable": "unknown",
+   "snapshotDate": "2026-12-05",
+   "claims": [
+    {
+     "id": "composio.managed",
+     "text": "This app is not in the snapshot of Composio's managed-auth directory used here (taken 2026-12-05); check the directory before creating your own OAuth app.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-05",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "lastChecked": "2026-12-05",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-app-dcr",
+     "text": "You do not pre-register an OAuth app. MCP clients register themselves through Dynamic Client Registration at the regional endpoint.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "Dynamic Client Registration | Region | Registration Endpoint | US | https://mixpanel.com/oauth/mcp/register/"
+      },
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "EU | `https://eu.mixpanel.com/oauth/mcp/register/` | IN | `https://in.mixpanel.com/oauth/mcp/register/`"
+      },
+      {
+       "url": "https://auth.mixpanel.com/.well-known/oauth-authorization-server",
+       "title": "Probe of auth.mixpanel.com",
+       "retrievedAt": "2026-12-09",
+       "quote": "{\"issuer\":\"https://auth.mixpanel.com\",\"authorization_endpoint\":\"https://mixpanel.com/oauth/authorize\",\"token_endpoint\":\"https://mixpanel.com/oauth/token/\",\"registration_endpoint\":\"https://mixpanel.com/oauth/mcp/register/\",\"code_challenge_methods_supported\":[\"S256\"]}"
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-app-composio",
+     "text": "Composio's managed app for Mixpanel is unknown. It is not in the directory snapshot taken 2026-12-05, so check the directory.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-09",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "basis": "Composio managed-auth directory snapshot dated 2026-12-05",
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-app-conflict",
+     "text": "A third-party vendor says Mixpanel does not expose OAuth 2.0 for third-party applications and points to service accounts. This conflicts with Mixpanel's own docs, which outrank it.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://developers.frontegg.com/agen-for-work/connectors/marketplace/mixpanel",
+       "title": "Mixpanel integration",
+       "retrievedAt": "2026-12-09",
+       "quote": "Mixpanel does not expose OAuth 2.0 for third-party applications."
+      },
+      {
+       "url": "https://developers.frontegg.com/agen-for-work/connectors/marketplace/mixpanel",
+       "title": "Mixpanel integration",
+       "retrievedAt": "2026-12-09",
+       "quote": "A Mixpanel account with **Organization Owner** or **Organization Admin** permissions — required to create a Service Account"
+      },
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor."
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "v-own-app-sa",
+     "text": "If you cannot use OAuth, a beta service account with a static Bearer Basic header is the documented headless alternative.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "Authorization: Bearer Basic <base64-encoded-credentials>"
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ]
+  },
+  "scopes": {
+   "tiers": [
+    {
+     "scope": "projects",
+     "tier": "basic",
+     "claim": {
+      "id": "v-scope-projects",
+      "text": "projects is one of the mandatory scopes. The docs give no sensitivity tier for it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "projects analysis events insights segmentation retention data:read funnels flows data_definitions"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "analysis",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-analysis",
+      "text": "analysis is a mandatory scope. Its tier is not stated.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "projects analysis events insights segmentation retention data:read funnels flows data_definitions"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "events",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-events",
+      "text": "events is a mandatory scope. Its tier is not stated.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "projects analysis events insights segmentation retention data:read funnels flows data_definitions"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "data:read",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-dataread",
+      "text": "data:read is a mandatory scope. Its tier is not stated.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "projects analysis events insights segmentation retention data:read funnels flows data_definitions"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "dashboard_reports",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-dashboard",
+      "text": "dashboard_reports is an optional scope. Its tier is not stated.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "dashboard_reports bookmarks user_details business_context"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    },
+    {
+     "scope": "user_details",
+     "tier": "unknown",
+     "claim": {
+      "id": "v-scope-userdetails",
+      "text": "user_details is an optional scope. Its tier is not stated.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "dashboard_reports bookmarks user_details business_context"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    }
+   ],
+   "options": [
+    {
+     "title": "Request only the scopes you need",
+     "tradeoff": "Narrower requests expose less data, but the mandatory scopes are always included. Omitting scopes requests all of them.",
+     "claims": [
+      {
+       "id": "v-opt-scopes",
+       "text": "The mandatory scopes are projects, analysis, events, insights, segmentation, retention, data:read, funnels, flows and data_definitions. The optional scopes are dashboard_reports, bookmarks, user_details and business_context. If you give no scopes, all available scopes are requested.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "projects analysis events insights segmentation retention data:read funnels flows data_definitions"
+        },
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "dashboard_reports bookmarks user_details business_context"
+        },
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "Otherwise all available scopes are requested automatically."
+        }
+       ],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "v-opt-scope-cache",
+       "text": "After changing scopes, a cached token with an outdated scope list gives a Missing scope error. Delete the .mcp-auth folder and re-authorize.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "\"Missing scope\" error: Your cached auth token was created with an outdated scope list. Delete the `.mcp-auth` folder"
+        },
+        {
+         "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+         "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+         "retrievedAt": "2026-12-09",
+         "quote": "\"Missing scope\" error → Delete the .mcp-auth folder and re-authorize."
+        }
+       ],
+       "errorStrings": [
+        "Missing scope"
+       ],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "title": "Use a service account for headless access",
+     "tradeoff": "No browser sign-in is needed, but the feature is in beta and the secret is static and shown once.",
+     "claims": [
+      {
+       "id": "v-opt-sa",
+       "text": "Service accounts authenticate with the header Authorization: Bearer Basic <base64-encoded-credentials>. Setup needs Owner or Admin permissions.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "Authorization: Bearer Basic <base64-encoded-credentials>"
+        },
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "You need Owner or Admin permissions to do this. ... you won't be able to view the secret again after creation."
+        }
+       ],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "startNow": [
+   {
+    "id": "v-start-admin",
+    "item": "Ask each customer's org admin to enable MCP",
+    "owner": "customer_admin",
+    "leadTime": {
+     "id": "v-start-admin-lead",
+     "text": "Setting changes can take up to 15 minutes to apply. Admin response time is unknown.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "Changes can take up to 15 minutes to take effect."
+      }
+     ],
+     "basis": "Mixpanel MCP docs",
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "v-start-admin-claim",
+      "text": "Without MCP enabled at the org level, users see the error MCP access is not enabled for this project.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "\"MCP access is not enabled for this project\": Ask your org admin to enable MCP in **Settings → Org → Overview**."
+       },
+       {
+        "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+        "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+        "retrievedAt": "2026-12-09",
+        "quote": "\"MCP access is not enabled for this project\" → Ask your org admin to enable it."
+       }
+      ],
+      "errorStrings": [
+       "MCP access is not enabled for this project"
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "v-start-regions",
+    "item": "Plan for regional endpoints",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-start-regions-claim",
+      "text": "US, EU and IN each have their own MCP server URL and registration endpoint.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "EU | `https://eu.mixpanel.com/oauth/mcp/register/` | IN | `https://in.mixpanel.com/oauth/mcp/register/`"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "US | `https://mcp.mixpanel.com/mcp` | EU | `https://mcp-eu.mixpanel.com/mcp` | IN | `https://mcp-in.mixpanel.com/mcp`"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "id": "prereq-v-prereq-admin-enable",
+    "item": "Ask an org admin to enable MCP",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "v-prereq-admin-enable",
+      "text": "On accounts other than new free or growth accounts created after August 1, 2026, an organization admin must enable MCP in Settings → Org → AI Settings before anyone can connect. The docs also name the location Settings → Org → Overview.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "MCP is enabled by default — no admin action required. Organization admins can disable it in **Settings → Org → AI Settings**"
+       }
+      ],
+      "basis": "Mixpanel MCP docs",
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "corrected",
+       "note": "The default-on exception covers only new free and growth accounts created after August 1, 2026, not all new accounts."
+      }
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "id": "s-account-project-access",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Sign in to Mixpanel with a user that has project access",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-project-access",
+      "text": "The Mixpanel user must have access to at least one project, or authorization fails.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Ensure your Mixpanel account has access to at least one project and that MCP is enabled at the org level."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-own-credentials",
+      "text": "Users authenticate with their own Mixpanel credentials, so existing project permissions and roles apply.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Users authenticate with their own Mixpanel credentials, so all existing project permissions and roles apply"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.mixpanel.com/docs/mcp"
+   },
+   {
+    "id": "s-enable-mcp",
+    "stage": "testing",
+    "journeyState": "S2",
+    "title": "Have an org admin enable MCP",
+    "owner": "customer_admin",
+    "estTime": {
+     "id": "s-enable-mcp-time",
+     "text": "Setting changes can take up to 15 minutes to take effect.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "Changes can take up to 15 minutes to take effect."
+      }
+     ],
+     "basis": "Mixpanel MCP docs",
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "claims": [
+     {
+      "id": "s-enable-where",
+      "text": "On accounts other than new free or growth ones, an organization admin must enable MCP in Settings → Org → AI Settings before anyone can connect.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "An organization admin must enable MCP in **Settings → Org → AI Settings** before anyone can connect."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-enable-default",
+      "text": "Accounts created after August 1, 2026 have MCP enabled by default. Org admins can disable it.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "MCP is enabled by default — no admin action required. Organization admins can disable it in **Settings → Org → AI Settings**"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "MCP is enabled by default — no admin action required. Organization admins can disable it in **Settings → Org → Overview** if needed."
+       }
+      ],
+      "basis": "Mixpanel MCP docs date",
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quotes give no date and no account type, and the notes disagree: n14 limits the default to new free and growth accounts, while n27 covers all accounts created after August 1, 2026."
+      }
+     },
+     {
+      "id": "s-enable-label-conflict",
+      "text": "The docs name the setting location inconsistently: AI Settings in some places and Settings → Org → Overview in others. Check both.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "MCP must be enabled by an org admin in **Settings → Org → Overview**"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "\"MCP access is not enabled for this project\": Ask your org admin to enable MCP in **Settings → Org → Overview**."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-enable-error",
+      "text": "If MCP is not enabled, the error is shown; ask the org admin to enable it.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "\"MCP access is not enabled for this project\": Ask your org admin to enable MCP in **Settings → Org → Overview**."
+       },
+       {
+        "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+        "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+        "retrievedAt": "2026-12-09",
+        "quote": "\"MCP access is not enabled for this project\" → Ask your org admin to enable it."
+       }
+      ],
+      "errorStrings": [
+       "MCP access is not enabled for this project"
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.mixpanel.com/docs/mcp"
+   },
+   {
+    "id": "s-register-client",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Register your client through Dynamic Client Registration",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-no-console",
+      "text": "The docs describe no manual app-registration console for third-party OAuth clients. Clients register themselves through Dynamic Client Registration.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Dynamic Client Registration | Region | Registration Endpoint | US | https://mixpanel.com/oauth/mcp/register/"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-reg-us",
+      "text": "The US registration endpoint is https://mixpanel.com/oauth/mcp/register/.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Dynamic Client Registration | Region | Registration Endpoint | US | https://mixpanel.com/oauth/mcp/register/"
+       },
+       {
+        "url": "https://auth.mixpanel.com/.well-known/oauth-authorization-server",
+        "title": "Probe of auth.mixpanel.com",
+        "retrievedAt": "2026-12-09",
+        "quote": "{\"issuer\":\"https://auth.mixpanel.com\",\"authorization_endpoint\":\"https://mixpanel.com/oauth/authorize\",\"token_endpoint\":\"https://mixpanel.com/oauth/token/\",\"registration_endpoint\":\"https://mixpanel.com/oauth/mcp/register/\",\"code_challenge_methods_supported\":[\"S256\"]}"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-reg-regional",
+      "text": "Regional registration endpoints are https://eu.mixpanel.com/oauth/mcp/register/ for EU and https://in.mixpanel.com/oauth/mcp/register/ for IN.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "EU | `https://eu.mixpanel.com/oauth/mcp/register/` | IN | `https://in.mixpanel.com/oauth/mcp/register/`"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-reg-discovery",
+      "text": "Discovery metadata is at https://mcp.mixpanel.com/.well-known/oauth-authorization-server/mcp, and protected-resource metadata is at https://mcp.mixpanel.com/.well-known/oauth-protected-resource/mcp.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "https://mcp.mixpanel.com/.well-known/oauth-authorization-server/mcp"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "https://mcp.mixpanel.com/.well-known/oauth-protected-resource/mcp"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-reg-secondary",
+      "text": "A third-party vendor says Mixpanel does not expose OAuth 2.0 for third-party apps. This conflicts with Mixpanel's own docs, which describe Dynamic Client Registration for the MCP server.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://developers.frontegg.com/agen-for-work/connectors/marketplace/mixpanel",
+        "title": "Mixpanel integration",
+        "retrievedAt": "2026-12-09",
+        "quote": "Mixpanel does not expose OAuth 2.0 for third-party applications."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.mixpanel.com/docs/mcp"
+   },
+   {
+    "id": "s-copy-client-id-secret",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Copy the client ID and secret",
+    "owner": "developer",
+    "claims": [
+     {
+      "id": "s-copy-no-console-display",
+      "text": "No console page that shows an OAuth client ID or secret is documented. A client gets its identifiers from the registration endpoint response.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Dynamic Client Registration | Region | Registration Endpoint | US | https://mixpanel.com/oauth/mcp/register/"
+       },
+       {
+        "url": "https://auth.mixpanel.com/.well-known/oauth-authorization-server",
+        "title": "Probe of auth.mixpanel.com",
+        "retrievedAt": "2026-12-09",
+        "quote": "{\"issuer\":\"https://auth.mixpanel.com\",\"authorization_endpoint\":\"https://mixpanel.com/oauth/authorize\",\"token_endpoint\":\"https://mixpanel.com/oauth/token/\",\"registration_endpoint\":\"https://mixpanel.com/oauth/mcp/register/\",\"code_challenge_methods_supported\":[\"S256\"]}"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "downgraded",
+       "note": "Neither quote describes the registration response, so the claim that clients get their identifiers from it is an inference stated as fact rather than worded as likely."
+      }
+     },
+     {
+      "id": "s-copy-secret-unknown",
+      "text": "Whether a client secret is issued by registration, and whether it is shown only once, is unknown in the notes.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "unknown"
+      }
+     },
+     {
+      "id": "s-copy-sa-secret",
+      "text": "For the beta service account alternative, the secret is shown only once and cannot be viewed again after creation. Creating one needs Owner or Admin permissions.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "You need Owner or Admin permissions to do this. ... you won't be able to view the secret again after creation."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.mixpanel.com/docs/mcp"
+   },
+   {
+    "id": "s-add-redirect",
+    "stage": "testing",
+    "journeyState": "S3",
+    "title": "Add your redirect URL in the console",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-redirect-unknown",
+      "text": "No console page, tab or field for redirect URLs is documented. It is unknown where a redirect URL is set; likely it is sent in the registration request.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "unknown"
+      }
+     }
+    ],
+    "officialLink": "https://docs.mixpanel.com/docs/mcp"
+   },
+   {
+    "id": "s-choose-scopes",
+    "stage": "testing",
+    "journeyState": "S5",
+    "title": "Choose scopes",
+    "owner": "agent",
+    "claims": [
+     {
+      "id": "s-scopes-required",
+      "text": "Mandatory scopes: projects, analysis, events, insights, segmentation, retention, data:read, funnels, flows, data_definitions.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "projects analysis events insights segmentation retention data:read funnels flows data_definitions"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-optional",
+      "text": "Optional scopes: dashboard_reports, bookmarks, user_details, business_context.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "dashboard_reports bookmarks user_details business_context"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-scopes-default",
+      "text": "If you do not specify scopes, all available scopes are requested automatically.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Otherwise all available scopes are requested automatically."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.mixpanel.com/docs/mcp"
+   },
+   {
+    "id": "s-test-own-account",
+    "stage": "testing",
+    "journeyState": "S6",
+    "title": "Test the connection with your own account",
+    "owner": "developer",
+    "environment": "dev",
+    "claims": [
+     {
+      "id": "s-test-flow",
+      "text": "Mixpanel uses Authorization Code with PKCE (S256). The authorization endpoint is https://{mixpanel_domain}/oauth/authorize.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Mixpanel uses **Authorization Code + PKCE (S256)**: **Authorization endpoint:** `https://{mixpanel_domain}/oauth/authorize`"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-token",
+      "text": "The token endpoint is https://{mixpanel_domain}/oauth/token/. Grant types are authorization_code and refresh_token. Client auth methods are none, client_secret_basic and client_secret_post.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "**Token endpoint:** `https://{mixpanel_domain}/oauth/token/` **Grant types:** `authorization_code`, `refresh_token`"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "**Token endpoint auth methods:** `none`, `client_secret_basic`, `client_secret_post`"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-probe",
+      "text": "A probe of the authorization server metadata returned https://mixpanel.com/oauth/authorize and https://mixpanel.com/oauth/token/ for the US region.",
+      "tag": "T-probe",
+      "sources": [
+       {
+        "url": "https://auth.mixpanel.com/.well-known/oauth-authorization-server",
+        "title": "Probe of auth.mixpanel.com",
+        "retrievedAt": "2026-12-09",
+        "quote": "{\"issuer\":\"https://auth.mixpanel.com\",\"authorization_endpoint\":\"https://mixpanel.com/oauth/authorize\",\"token_endpoint\":\"https://mixpanel.com/oauth/token/\",\"registration_endpoint\":\"https://mixpanel.com/oauth/mcp/register/\",\"code_challenge_methods_supported\":[\"S256\"]}"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-resource",
+      "text": "OAuth tokens are used against the regional MCP server: https://mcp.mixpanel.com/mcp (US), https://mcp-eu.mixpanel.com/mcp (EU), https://mcp-in.mixpanel.com/mcp (IN).",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "US | `https://mcp.mixpanel.com/mcp` | EU | `https://mcp-eu.mixpanel.com/mcp` | IN | `https://mcp-in.mixpanel.com/mcp`"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-read",
+      "text": "A simple authenticated read in Mixpanel's docs repo is GET https://mixpanel.com/api/app/me with service account username and secret as Basic auth. It proves service account credentials work, not an OAuth token.",
+      "tag": "R",
+      "sources": [
+       {
+        "url": "https://github.com/mixpanel/docs/blob/main/reference/Mixpanel%20APIs/authentication/service-accounts.md",
+        "title": "docs/reference/Mixpanel APIs/authentication/service-accounts.md at main · mixpanel/docs · GitHub",
+        "retrievedAt": "2026-12-09",
+        "quote": "curl https://mixpanel.com/api/app/me \\\n\t--user \"<serviceaccount_username>:<serviceaccount_secret>\""
+       },
+       {
+        "url": "https://github.com/mixpanel/docs/blob/main/reference/Mixpanel%20APIs/authentication/service-accounts.md",
+        "title": "docs/reference/Mixpanel APIs/authentication/service-accounts.md at main · mixpanel/docs · GitHub",
+        "retrievedAt": "2026-12-09",
+        "quote": "Service Account authentication is performed via HTTP Basic Auth."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-write",
+      "text": "The connection can both read and write to Mixpanel on the user's behalf.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "the AI assistant can both **read and write** to Mixpanel on your behalf."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-test-scope-error",
+      "text": "A Missing scope error means a cached token has an outdated scope list. Delete the .mcp-auth folder and re-authorize.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "\"Missing scope\" error: Your cached auth token was created with an outdated scope list. Delete the `.mcp-auth` folder"
+       },
+       {
+        "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+        "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+        "retrievedAt": "2026-12-09",
+        "quote": "\"Missing scope\" error → Delete the .mcp-auth folder and re-authorize."
+       }
+      ],
+      "errorStrings": [
+       "Missing scope"
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.mixpanel.com/docs/mcp"
+   },
+   {
+    "id": "s-private-pilot",
+    "stage": "private",
+    "journeyState": "S11",
+    "title": "Let pilot users in an enabled org connect",
+    "owner": "customer_admin",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-pilot-any-user",
+      "text": "Any Mixpanel user in the org can connect once MCP is enabled.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Users authenticate with their own Mixpanel credentials, so all existing project permissions and roles apply"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says only that users sign in with their own credentials and existing roles apply; it does not say any user can connect, and n19 requires access to at least one project."
+      }
+     },
+     {
+      "id": "s-pilot-region",
+      "text": "EU and IN data regions cannot use the Claude directory connector. They must add a custom connector with their region's MCP URL.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "For EU or IN regions, use **Settings → Connectors → Add Custom Connector** instead, and enter your MCP Server URL."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-pilot-limit",
+      "text": "The limit is a maximum of 600 MCP requests per hour per user.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "A maximum of 600 MCP requests/hour per user"
+       }
+      ],
+      "basis": "Mixpanel MCP docs",
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.mixpanel.com/docs/mcp"
+   },
+   {
+    "id": "s-no-review",
+    "stage": "public",
+    "journeyState": "S7",
+    "title": "Check whether any review applies",
+    "owner": "developer",
+    "environment": "prod",
+    "claims": [
+     {
+      "id": "s-no-review-doc",
+      "text": "The docs give no separate OAuth app registration or review step.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "s-no-review-wait",
+      "text": "Any review wait, cost or submission package is unknown.",
+      "tag": "?",
+      "sources": [],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "unknown"
+      }
+     },
+     {
+      "id": "s-cost",
+      "text": "The docs give no MCP-specific price. Free plans can be subject to Query API access limits; see the pricing page.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Free plans can be subject to Query API access limits, please refer to our pricing page for more information."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ],
+    "officialLink": "https://docs.mixpanel.com/docs/mcp"
+   }
+  ],
+  "afterApproval": [
+   {
+    "obligation": "Respect the per-user request limit",
+    "recurrence": "Continuous",
+    "claims": [
+     {
+      "id": "s-aa-rate",
+      "text": "A maximum of 600 MCP requests per hour per user applies.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "A maximum of 600 MCP requests/hour per user"
+       }
+      ],
+      "basis": "Mixpanel MCP docs",
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Re-authorize after provider revocation",
+    "recurrence": "After a revocation event",
+    "claims": [
+     {
+      "id": "s-aa-revoke",
+      "text": "Reported in December 2026 after a Mixpanel security incident: Mixpanel revoked OAuth apps, and connections had to be re-authorized.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://vijilan.com/blog/mixpanel-security-incident-api-secrets-oauth-revoked",
+        "title": "Mixpanel Security Incident: API Secrets Disabled, OAuth Revoked",
+        "retrievedAt": "2026-12-09",
+        "quote": "It disabled project API secrets and revoked OAuth apps."
+       }
+      ],
+      "basis": "one third-party report from December 2026",
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says only that Mixpanel disabled API secrets and revoked OAuth apps; it does not say connections had to be re-authorized."
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Refresh cached tokens when scopes change",
+    "recurrence": "When the scope list changes",
+    "claims": [
+     {
+      "id": "s-aa-scope",
+      "text": "A cached token with an outdated scope list gives a Missing scope error. Delete the cache and re-authorize.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "\"Missing scope\" error: Your cached auth token was created with an outdated scope list. Delete the `.mcp-auth` folder"
+       }
+      ],
+      "errorStrings": [
+       "Missing scope"
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "obligation": "Rotate service account secrets if used",
+    "recurrence": "On expiry if one was set",
+    "claims": [
+     {
+      "id": "s-aa-sa-expiry",
+      "text": "Service accounts have no expiration by default. If you set one, requests are not authorized after it passes.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://github.com/mixpanel/docs/blob/main/reference/Mixpanel%20APIs/authentication/service-accounts.md",
+        "title": "docs/reference/Mixpanel APIs/authentication/service-accounts.md at main · mixpanel/docs · GitHub",
+        "retrievedAt": "2026-12-09",
+        "quote": "By default, service accounts have no expiration."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote covers only the default of no expiration; it says nothing about requests failing after a set expiry passes."
+      }
+     }
+    ]
+   }
+  ],
+  "usersSee": {
+   "byStage": [
+    {
+     "stage": "testing",
+     "claims": [
+      {
+       "id": "s-us-test-signin",
+       "text": "Users sign in through a browser with their Mixpanel credentials.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "Users sign in through a browser with their Mixpanel credentials."
+        },
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor."
+        }
+       ],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-us-test-consent",
+       "text": "The docs describe no configurable consent screen or branding.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "Users sign in through a browser with their Mixpanel credentials."
+        }
+       ],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "private",
+     "claims": [
+      {
+       "id": "s-us-priv-error",
+       "text": "If an org admin has not enabled MCP, users see an error and must ask their admin.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "\"MCP access is not enabled for this project\": Ask your org admin to enable MCP in **Settings → Org → Overview**."
+        }
+       ],
+       "errorStrings": [
+        "MCP access is not enabled for this project"
+       ],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "confirmed"
+       }
+      },
+      {
+       "id": "s-us-priv-fail",
+       "text": "Authorization fails if the account has no project access.",
+       "tag": "S",
+       "sources": [
+        {
+         "url": "https://docs.mixpanel.com/docs/mcp",
+         "title": "Mixpanel MCP Server",
+         "retrievedAt": "2026-12-09",
+         "quote": "Ensure your Mixpanel account has access to at least one project and that MCP is enabled at the org level."
+        }
+       ],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "confirmed"
+       }
+      }
+     ]
+    },
+    {
+     "stage": "public",
+     "claims": [
+      {
+       "id": "s-us-pub-unknown",
+       "text": "Any unverified-app warning or admin approval prompt is not described in the notes and is unknown.",
+       "tag": "?",
+       "sources": [],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "unknown"
+       }
+      },
+      {
+       "id": "s-us-pub-claude",
+       "text": "Claude shows a failure message if the OAuth flow starts but does not finish. The reported fix is to remove the connector and add it again.",
+       "tag": "?",
+       "sources": [
+        {
+         "url": "https://www.get-ryze.ai/how-to-connect-claude-to-mixpanel",
+         "title": "How to Connect Claude to Mixpanel (2026)",
+         "retrievedAt": "2026-12-09",
+         "quote": "Authorization with the MCP server failed: Anthropic's message when the OAuth flow started but did not complete."
+        }
+       ],
+       "errorStrings": [
+        "Authorization with the MCP server failed"
+       ],
+       "lastChecked": "2026-12-09",
+       "check": {
+        "status": "downgraded",
+        "note": "The quote names the failure message, but it does not mention the remove-and-re-add fix."
+       }
+      }
+     ]
+    }
+   ],
+   "briefingNote": "You will be asked to sign in to Mixpanel in your browser with your own Mixpanel login. Your existing project permissions apply. The assistant can read and write in Mixpanel for you. Your organization admin must have MCP turned on, and you need access to at least one project. If you see an error that MCP is not enabled, ask your admin."
+  },
+  "blockers": [
+   {
+    "title": "MCP not enabled at the org level",
+    "journeyState": "S2",
+    "cause": {
+     "id": "b-mcp-not-enabled",
+     "text": "Connecting fails with \"MCP access is not enabled for this project\" when MCP is not enabled at the org level. The docs say an org admin must enable it.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "\"MCP access is not enabled for this project\": Ask your org admin to enable MCP in **Settings → Org → Overview**."
+      },
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "An organization admin must enable MCP in **Settings → Org → AI Settings** before anyone can connect."
+      }
+     ],
+     "errorStrings": [
+      "MCP access is not enabled for this project"
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-mcp-enable-admin",
+      "text": "Ask an org admin to enable MCP in Settings → Org → AI Settings. The docs also name the location Settings → Org → Overview, so look in both.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "An organization admin must enable MCP in **Settings → Org → AI Settings** before anyone can connect."
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "\"MCP access is not enabled for this project\": Ask your org admin to enable MCP in **Settings → Org → Overview**."
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "MCP must be enabled by an org admin in **Settings → Org → Overview**"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "b-mcp-enable-delay",
+      "text": "Setting changes can take up to 15 minutes to take effect.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Changes can take up to 15 minutes to take effect."
+       }
+      ],
+      "basis": "Mixpanel MCP docs",
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Cached token has an outdated scope list",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-missing-scope",
+     "text": "A \"Missing scope\" error means the cached auth token was created with an outdated scope list.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "\"Missing scope\" error: Your cached auth token was created with an outdated scope list. Delete the `.mcp-auth` folder"
+      },
+      {
+       "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+       "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+       "retrievedAt": "2026-12-09",
+       "quote": "\"Missing scope\" error → Delete the .mcp-auth folder and re-authorize."
+      }
+     ],
+     "errorStrings": [
+      "Missing scope"
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-missing-scope-fix",
+      "text": "Delete the .mcp-auth folder and re-authorize.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "\"Missing scope\" error: Your cached auth token was created with an outdated scope list. Delete the `.mcp-auth` folder"
+       },
+       {
+        "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+        "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+        "retrievedAt": "2026-12-09",
+        "quote": "\"Missing scope\" error → Delete the .mcp-auth folder and re-authorize."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Authorization fails for a user with no project access",
+    "journeyState": "S7",
+    "cause": {
+     "id": "b-no-project",
+     "text": "Authorization fails if the user's Mixpanel account has no access to at least one project, or if MCP is not enabled at the org level.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "Ensure your Mixpanel account has access to at least one project and that MCP is enabled at the org level."
+      },
+      {
+       "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+       "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+       "retrievedAt": "2026-12-09",
+       "quote": "Authorization fails → Confirm your account has project access and MCP is enabled at the org level."
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-no-project-fix",
+      "text": "Confirm the account has access to at least one project and that MCP is enabled at the org level.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Ensure your Mixpanel account has access to at least one project and that MCP is enabled at the org level."
+       },
+       {
+        "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+        "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+        "retrievedAt": "2026-12-09",
+        "quote": "Authorization fails → Confirm your account has project access and MCP is enabled at the org level."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "OAuth flow starts but does not finish in Claude",
+    "journeyState": "S7",
+    "cause": {
+     "id": "b-claude-auth-failed",
+     "text": "Claude shows \"Authorization with the MCP server failed\" when the OAuth flow starts but does not complete. This comes from a third-party connector page, not Mixpanel.",
+     "tag": "R",
+     "sources": [
+      {
+       "url": "https://www.get-ryze.ai/how-to-connect-claude-to-mixpanel",
+       "title": "How to Connect Claude to Mixpanel (2026)",
+       "retrievedAt": "2026-12-09",
+       "quote": "Authorization with the MCP server failed: Anthropic's message when the OAuth flow started but did not complete."
+      }
+     ],
+     "errorStrings": [
+      "Authorization with the MCP server failed"
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-claude-readd",
+      "text": "The reported fix is to remove the connector and add it again.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://www.get-ryze.ai/how-to-connect-claude-to-mixpanel",
+        "title": "How to Connect Claude to Mixpanel (2026)",
+        "retrievedAt": "2026-12-09",
+        "quote": "Authorization with the MCP server failed: Anthropic's message when the OAuth flow started but did not complete."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote only describes the error message and says nothing about removing and re-adding the connector."
+      }
+     }
+    ]
+   },
+   {
+    "title": "EU or IN region cannot use the Claude directory connector",
+    "journeyState": "S7",
+    "cause": {
+     "id": "b-region-directory",
+     "text": "EU and IN data regions cannot use the directory connector in Claude.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "For EU or IN regions, use **Settings → Connectors → Add Custom Connector** instead, and enter your MCP Server URL."
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-region-custom",
+      "text": "Use Settings → Connectors → Add Custom Connector and enter the region's MCP server URL. The EU URL is https://mcp-eu.mixpanel.com/mcp and the IN URL is https://mcp-in.mixpanel.com/mcp.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "For EU or IN regions, use **Settings → Connectors → Add Custom Connector** instead, and enter your MCP Server URL."
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "US | `https://mcp.mixpanel.com/mcp` | EU | `https://mcp-eu.mixpanel.com/mcp` | IN | `https://mcp-in.mixpanel.com/mcp`"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Service account header is wrong",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-bearer-basic",
+     "text": "With a service account, the header must read Bearer Basic followed by the base64 credentials. A third-party guide says dropping either word causes auth errors.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://www.optizent.com/blog/how-to-connect-mixpanel-to-claude-mcp-setup-guide/",
+       "title": "How to Connect Mixpanel to Claude (MCP Setup Guide)",
+       "retrievedAt": "2026-12-09",
+       "quote": "Note the unusual “Bearer Basic” prefix; I’ve seen people drop one of those words and get stuck on auth errors."
+      },
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "Authorization: Bearer Basic <base64-encoded-credentials>"
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-bearer-basic-fix",
+      "text": "Send Authorization: Bearer Basic <base64-encoded-credentials>. The docs mark service account support as beta.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Authorization: Bearer Basic <base64-encoded-credentials>"
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "downgraded",
+       "note": "The cited quote gives the header format but does not say that service account support is beta."
+      }
+     }
+    ]
+   },
+   {
+    "title": "OAuth app access revoked after the security incident",
+    "journeyState": "S8",
+    "cause": {
+     "id": "b-revoked",
+     "text": "A December 2026 report says Mixpanel revoked OAuth app access after a security incident. This is a single third-party source.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://vijilan.com/blog/mixpanel-security-incident-api-secrets-oauth-revoked",
+       "title": "Mixpanel Security Incident: API Secrets Disabled, OAuth Revoked",
+       "retrievedAt": "2026-12-09",
+       "quote": "It disabled project API secrets and revoked OAuth apps."
+      }
+     ],
+     "basis": "one third-party blog report, December 2026",
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quote does not give the December 2026 date or mention a security incident."
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-revoked-reauth",
+      "text": "The report says connections must be re-authorized.",
+      "tag": "?",
+      "sources": [
+       {
+        "url": "https://vijilan.com/blog/mixpanel-security-incident-api-secrets-oauth-revoked",
+        "title": "Mixpanel Security Incident: API Secrets Disabled, OAuth Revoked",
+        "retrievedAt": "2026-12-09",
+        "quote": "It disabled project API secrets and revoked OAuth apps."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "downgraded",
+       "note": "The quote says OAuth apps were revoked but does not say connections must be re-authorized."
+      }
+     }
+    ]
+   },
+   {
+    "title": "Audit log tool needs org admin or owner",
+    "journeyState": "S9",
+    "cause": {
+     "id": "b-audit-log",
+     "text": "Get-Audit-Log requires organization admin or owner access. Every other role, including project owners who are not org admins, gets a permission error.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "`Get-Audit-Log` requires **organization admin or owner** access"
+      },
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "Every other role, including project owners who are not organization admins, gets a permission error."
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    "recovery": [
+     {
+      "id": "b-audit-log-fix",
+      "text": "Have an organization admin or owner run that tool.",
+      "tag": "S",
+      "sources": [
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "`Get-Audit-Log` requires **organization admin or owner** access"
+       },
+       {
+        "url": "https://docs.mixpanel.com/docs/mcp",
+        "title": "Mixpanel MCP Server",
+        "retrievedAt": "2026-12-09",
+        "quote": "Every other role, including project owners who are not organization admins, gets a permission error."
+       }
+      ],
+      "lastChecked": "2026-12-09",
+      "check": {
+       "status": "confirmed"
+      }
+     }
+    ]
+   }
+  ],
+  "adminKit": {
+   "when": [
+    {
+     "id": "b-admin-enable",
+     "text": "On accounts other than new free or growth ones, an organization admin must enable MCP in Settings → Org → AI Settings before anyone can connect.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "An organization admin must enable MCP in **Settings → Org → AI Settings** before anyone can connect."
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-admin-default",
+     "text": "New accounts created after August 1, 2026 have MCP on by default, and admins can disable it.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "MCP is enabled by default — no admin action required. Organization admins can disable it in **Settings → Org → AI Settings**"
+      },
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "MCP is enabled by default — no admin action required. Organization admins can disable it in **Settings → Org → Overview** if needed."
+      }
+     ],
+     "basis": "Mixpanel MCP docs",
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "downgraded",
+      "note": "The cited quotes say MCP is on by default but do not mention the August 1, 2026 cutoff or which accounts it applies to."
+     }
+    },
+    {
+     "id": "b-admin-user",
+     "text": "Once MCP is enabled, any Mixpanel user in the org can connect. Users sign in with their own credentials and existing project roles apply.",
+     "tag": "?",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "Users authenticate with their own Mixpanel credentials, so all existing project permissions and roles apply"
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "downgraded",
+      "note": "The quote covers own credentials and existing roles but does not say any user in the org can connect once MCP is enabled."
+     }
+    },
+    {
+     "id": "b-admin-rw",
+     "text": "The connection can both read and write to Mixpanel on the user's behalf.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "the AI assistant can both **read and write** to Mixpanel on your behalf."
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "note": "Please enable MCP for our Mixpanel organization in Settings → Org → AI Settings (the docs also call this location Overview). Changes can take up to 15 minutes. After that, users sign in with their own Mixpanel credentials and their existing project roles apply. The AI assistant can read and write to Mixpanel."
+  },
+  "composio": {
+   "claims": [
+    {
+     "id": "b-composio-managed",
+     "text": "This toolkit is not in the snapshot of Composio's managed-auth directory (taken 2026-12-05), so its managed-app status is unknown. Check the directory.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/toolkits/managed-auth",
+       "title": "Composio managed-auth directory",
+       "retrievedAt": "2026-12-09",
+       "quote": "Composio can provide the OAuth app that your users authorize when they connect a toolkit. You do not need to register an OAuth app or supply its client ID and client secret."
+      }
+     ],
+     "basis": "Composio managed-auth snapshot of 2026-12-05",
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-redirect",
+     "text": "If you use your own OAuth app, register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI and set the same URL as oauth_redirect_uri in your Composio auth config. They must match exactly.",
+     "tag": "S",
+     "sources": [
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-09",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    },
+    {
+     "id": "b-composio-noconsole",
+     "text": "Mixpanel's docs show no console for creating an OAuth client ID and secret. Clients register through Dynamic Client Registration, so there is likely no client ID and secret to paste into Composio.",
+     "tag": "I",
+     "sources": [
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "Dynamic Client Registration | Region | Registration Endpoint | US | https://mixpanel.com/oauth/mcp/register/"
+      },
+      {
+       "url": "https://docs.mixpanel.com/docs/mcp",
+       "title": "Mixpanel MCP Server",
+       "retrievedAt": "2026-12-09",
+       "quote": "Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor."
+      },
+      {
+       "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+       "title": "Composio: white-labeling authentication",
+       "retrievedAt": "2026-12-09",
+       "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+      }
+     ],
+     "lastChecked": "2026-12-09",
+     "check": {
+      "status": "confirmed"
+     }
+    }
+   ],
+   "callbackUri": {
+    "id": "composio.redirect-uri",
+    "text": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI in the provider's developer console and set the same URL as oauth_redirect_uri in your Composio auth config; the two must match exactly. Some toolkit defaults use the legacy callback https://backend.composio.dev/api/v1/auth-apps/add; don't rely on a default that differs from what you registered.",
+    "tag": "S",
+    "sources": [
+     {
+      "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication",
+      "title": "Composio: white-labeling authentication",
+      "retrievedAt": "2026-12-05",
+      "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI. Set this same URL explicitly as `oauth_redirect_uri` in Composio."
+     }
+    ],
+    "lastChecked": "2026-12-05",
+    "check": {
+     "status": "confirmed"
+    }
+   }
+  },
+  "evidence": {
+   "conflicts": [
+    {
+     "topic": "Where the org admin MCP setting lives (AI Settings or Overview)",
+     "claims": [
+      "b-admin-enable",
+      "b-mcp-enable-admin"
+     ]
+    },
+    {
+     "topic": "Whether Mixpanel supports OAuth for third-party apps",
+     "claims": [
+      "b-composio-noconsole"
+     ]
+    }
+   ],
+   "corrections": [
+    {
+     "claimId": "v-prereq-admin-enable",
+     "before": "On accounts other than new ones created after August 1, 2026, an organization admin must enable MCP in Settings → Org → AI Settings before anyone can connect. The docs also name the location Settings → Org → Overview.",
+     "after": "On accounts other than new free or growth accounts created after August 1, 2026, an organization admin must enable MCP in Settings → Org → AI Settings before anyone can connect. The docs also name the location Settings → Org → Overview.",
+     "reason": "The default-on exception covers only new free and growth accounts created after August 1, 2026, not all new accounts."
+    }
+   ],
+   "unknowns": [
+    {
+     "topic": "Whether Composio has a managed Mixpanel app",
+     "howToFindOut": "Check Composio's managed-auth directory at https://docs.composio.dev/toolkits/managed-auth or ask Composio support."
+    },
+    {
+     "topic": "Whether Mixpanel offers a manually registered OAuth app with a fixed client ID and secret",
+     "howToFindOut": "Ask Mixpanel support. Test the registration endpoint https://mixpanel.com/oauth/mcp/register/."
+    },
+    {
+     "topic": "Review or approval time for a registered client",
+     "howToFindOut": "The docs describe no review step. Ask Mixpanel support."
+    },
+    {
+     "topic": "MCP-specific cost",
+     "howToFindOut": "The docs only refer to the pricing page for Query API limits on free plans. Check Mixpanel pricing or ask sales."
+    },
+    {
+     "topic": "Whether OAuth clients were affected by the December 2026 incident and how to recover",
+     "howToFindOut": "Check Mixpanel's official incident notice or ask support."
+    },
+    {
+     "topic": "Whether the consent screen can be branded",
+     "howToFindOut": "The docs do not describe it. Run the OAuth flow and inspect the screen, or ask Mixpanel."
+    },
+    {
+     "topic": "review",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "test_mode",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "consent_screen",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "tokens",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "registration",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "cost",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "registration: menu path, button and field labels for an OAuth app",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "registration: what the console shows after the OAuth app is created (client ID, secret)",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "registration: URL of the OAuth app console page",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "tokens: authenticated read using an OAuth access token",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    },
+    {
+     "topic": "wait: review or approval time",
+     "howToFindOut": "Not stated in the sources read; ask the provider's developer support."
+    }
+   ]
+  },
+  "followUps": []
+ },
+ "timeline": {
+  "schemaVersion": "lab-2",
+  "slug": "mixpanel",
+  "product": "Mixpanel",
+  "provider": "Mixpanel",
+  "domain": "docs.mixpanel.com",
+  "lastReviewed": "2026-12-09",
+  "headline": "Let your users connect their Mixpanel to your app",
+  "tagline": "Your agent can read and write Mixpanel data for each user through Mixpanel's MCP server, signed in with their own Mixpanel login.",
+  "intro": "This guide was researched from Mixpanel's docs and developer reports and checked claim by claim, but not tested by hand. Answer the questions and it keeps only the steps you need.",
+  "prerequisites": [
+   {
+    "id": "account",
+    "need": "A Mixpanel account that can register apps",
+    "why": "You register the OAuth app with it.",
+    "stepId": "s-account-project-access"
+   }
+  ],
+  "testedHandsOn": false,
+  "problemsSorted": true,
+  "questions": [
+   {
+    "id": "audience",
+    "label": "Who will connect?",
+    "kind": "single",
+    "options": [
+     {
+      "value": "testing",
+      "label": "Just me and a few testers"
+     },
+     {
+      "value": "private",
+      "label": "People in my own organisation"
+     },
+     {
+      "value": "public",
+      "label": "Anyone (a public launch)"
+     }
+    ],
+    "default": [
+     "public"
+    ]
+   },
+   {
+    "id": "scopes",
+    "label": "What does your agent need to do with Mixpanel?",
+    "hint": "Each choice is an OAuth scope your app asks for. Pick the fewest you need: broader scopes can mean a stricter review.",
+    "link": {
+     "label": "All Mixpanel scopes",
+     "url": "https://docs.mixpanel.com/docs/mcp"
+    },
+    "kind": "multi",
+    "options": [
+     {
+      "value": "projects",
+      "label": "Projects",
+      "detail": "projects · basic",
+      "claimId": "v-scope-projects"
+     },
+     {
+      "value": "analysis",
+      "label": "Analysis",
+      "detail": "analysis",
+      "claimId": "v-scope-analysis"
+     },
+     {
+      "value": "events",
+      "label": "Query event data",
+      "detail": "events",
+      "claimId": "v-scope-events"
+     },
+     {
+      "value": "data:read",
+      "label": "Read Mixpanel data",
+      "detail": "data:read",
+      "claimId": "v-scope-dataread"
+     },
+     {
+      "value": "dashboard_reports",
+      "label": "Use dashboard reports",
+      "detail": "dashboard_reports",
+      "claimId": "v-scope-dashboard"
+     },
+     {
+      "value": "user_details",
+      "label": "Look up user details",
+      "detail": "user_details",
+      "claimId": "v-scope-userdetails"
+     }
+    ],
+    "default": [
+     "projects"
+    ]
+   }
+  ],
+  "scopeQuestion": "scopes",
+  "invalid": [],
+  "launch": {
+   "noneWhen": {
+    "audience": [
+     "testing"
+    ]
+   },
+   "none": {
+    "value": "Nothing to launch",
+    "note": "you and your testers can connect once the app works"
+   },
+   "as": {
+    "question": "audience",
+    "labels": {
+     "testing": "to your testers",
+     "private": "to your organisation",
+     "public": "publicly"
+    }
+   }
+  },
+  "fields": [
+   {
+    "id": "appName",
+    "label": "App name",
+    "default": "Acme Agent",
+    "wide": false
+   },
+   {
+    "id": "redirectUri",
+    "label": "Redirect URI",
+    "default": "http://localhost:8787/oauth/callback",
+    "wide": true
+   }
+  ],
+  "oauth": {
+   "authorize": "https://mixpanel.com/oauth/authorize",
+   "token": "https://mixpanel.com/oauth/token",
+   "envPrefix": "MIXPANEL",
+   "filename": "mixpanel-oauth",
+   "scopePrefix": "",
+   "scopeSeparator": " ",
+   "scopeParam": true,
+   "scopeNote": "",
+   "pkce": true,
+   "clientAuth": "body",
+   "tokenFormat": "form",
+   "tokenAcceptJson": true,
+   "grantedScope": false,
+   "refresh": true,
+   "expiresIn": false,
+   "accessTokenLife": "the time the token response states",
+   "redirectLabel": "the redirect URI registered with your app",
+   "errorsWith200": false,
+   "authParams": [],
+   "tokenParams": {},
+   "callbackHmac": false,
+   "callbackShop": false
+  },
+  "drafts": [
+   {
+    "key": "admin-note",
+    "title": "Note for your customer's admin",
+    "use": "Send it to the admin who has to approve or allow the app.",
+    "lang": "text",
+    "body": "Please enable MCP for our Mixpanel organization in Settings → Org → AI Settings (the docs also call this location Overview). Changes can take up to 15 minutes. After that, users sign in with their own Mixpanel credentials and their existing project roles apply. The AI assistant can read and write to Mixpanel."
+   }
+  ],
+  "phases": [
+   {
+    "id": "start-now",
+    "kind": "parallel",
+    "title": "Start these now",
+    "summary": "They take calendar time, so start them alongside the setup.",
+    "steps": [
+     {
+      "id": "v-start-admin",
+      "title": "Ask each customer's org admin to enable MCP",
+      "why": "MCP must be switched on for each customer's org before their users can connect.",
+      "owner": "customer-admin",
+      "ownerWhy": "Only an org admin can change the org's MCP setting.",
+      "time": {
+       "activeMin": [
+        5,
+        30
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step a customer's admin does, once they act."
+      },
+      "effort": "medium",
+      "short": "Ask customer admin",
+      "actions": [
+       {
+        "do": "Ask each customer's org admin to enable MCP."
+       },
+       {
+        "do": "Allow up to 15 minutes for the change to apply."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-admin-claim",
+        "text": "Without MCP enabled at the org level, users see the error MCP access is not enabled for this project.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"MCP access is not enabled for this project\": Ask your org admin to enable MCP in **Settings → Org → Overview**."
+         },
+         {
+          "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+          "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"MCP access is not enabled for this project\" → Ask your org admin to enable it."
+         }
+        ],
+        "errorStrings": [
+         "MCP access is not enabled for this project"
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "v-start-admin-lead",
+        "text": "Setting changes can take up to 15 minutes to apply. Admin response time is unknown.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Changes can take up to 15 minutes to take effect."
+         }
+        ],
+        "basis": "Mixpanel MCP docs",
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "v-start-regions",
+      "title": "Plan for regional endpoints",
+      "why": "Each data region has its own server and registration URLs.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Plan regions",
+      "actions": [
+       {
+        "do": "Plan to support separate MCP server URLs and registration endpoints for US, EU and IN."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-start-regions-claim",
+        "text": "US, EU and IN each have their own MCP server URL and registration endpoint.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "EU | `https://eu.mixpanel.com/oauth/mcp/register/` | IN | `https://in.mixpanel.com/oauth/mcp/register/`"
+         },
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "US | `https://mcp.mixpanel.com/mcp` | EU | `https://mcp-eu.mixpanel.com/mcp` | IN | `https://mcp-in.mixpanel.com/mcp`"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "prereq-v-prereq-admin-enable",
+      "title": "Ask an org admin to enable MCP",
+      "why": "On most accounts nobody can connect until an org admin turns MCP on.",
+      "owner": "you-only",
+      "ownerWhy": "Needs an organization admin.",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Admin enables MCP",
+      "actions": [
+       {
+        "do": "Ask an org admin to enable MCP.",
+        "where": "Settings → Org → AI Settings"
+       },
+       {
+        "do": "If you can't find it, check the other location the docs name.",
+        "where": "Settings → Org → Overview"
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "v-prereq-admin-enable",
+        "text": "On accounts other than new free or growth accounts created after August 1, 2026, an organization admin must enable MCP in Settings → Org → AI Settings before anyone can connect. The docs also name the location Settings → Org → Overview.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "MCP is enabled by default — no admin action required. Organization admins can disable it in **Settings → Org → AI Settings**"
+         }
+        ],
+        "basis": "Mixpanel MCP docs",
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "corrected",
+         "note": "The default-on exception covers only new free and growth accounts created after August 1, 2026, not all new accounts."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "setup",
+    "kind": "core",
+    "title": "Set up the app and connect your first account",
+    "summary": "Register the OAuth app with Mixpanel and get a first working connection.",
+    "steps": [
+     {
+      "id": "s-account-project-access",
+      "title": "Sign in to Mixpanel with a user that has project access",
+      "why": "Authorization fails if the user has no project.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Use project account",
+      "actions": [
+       {
+        "do": "Sign in with a Mixpanel user that has access to at least one project."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "MCP not enabled at the org level",
+        "error": "MCP access is not enabled for this project",
+        "fix": "Ask an org admin to enable MCP in Settings → Org → AI Settings. The docs also name the location Settings → Org → Overview, so look in both. Setting changes can take up to 15 minutes to take effect.",
+        "claimIds": [
+         "b-mcp-not-enabled",
+         "b-mcp-enable-admin",
+         "b-mcp-enable-delay"
+        ],
+        "blocker": true
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Mixpanel documentation",
+        "url": "https://docs.mixpanel.com/docs/mcp"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-project-access",
+        "text": "The Mixpanel user must have access to at least one project, or authorization fails.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Ensure your Mixpanel account has access to at least one project and that MCP is enabled at the org level."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-own-credentials",
+        "text": "Users authenticate with their own Mixpanel credentials, so existing project permissions and roles apply.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Users authenticate with their own Mixpanel credentials, so all existing project permissions and roles apply"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-mcp-not-enabled",
+        "text": "Connecting fails with \"MCP access is not enabled for this project\" when MCP is not enabled at the org level. The docs say an org admin must enable it.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"MCP access is not enabled for this project\": Ask your org admin to enable MCP in **Settings → Org → Overview**."
+         },
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "An organization admin must enable MCP in **Settings → Org → AI Settings** before anyone can connect."
+         }
+        ],
+        "errorStrings": [
+         "MCP access is not enabled for this project"
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-mcp-enable-admin",
+        "text": "Ask an org admin to enable MCP in Settings → Org → AI Settings. The docs also name the location Settings → Org → Overview, so look in both.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "An organization admin must enable MCP in **Settings → Org → AI Settings** before anyone can connect."
+         },
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"MCP access is not enabled for this project\": Ask your org admin to enable MCP in **Settings → Org → Overview**."
+         },
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "MCP must be enabled by an org admin in **Settings → Org → Overview**"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-mcp-enable-delay",
+        "text": "Setting changes can take up to 15 minutes to take effect.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Changes can take up to 15 minutes to take effect."
+         }
+        ],
+        "basis": "Mixpanel MCP docs",
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-enable-mcp",
+      "title": "Have an org admin enable MCP",
+      "why": "MCP must be on in the org before anyone can connect.",
+      "owner": "customer-admin",
+      "ownerWhy": "Needs an organization admin.",
+      "time": {
+       "activeMin": [
+        5,
+        30
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step a customer's admin does, once they act."
+      },
+      "effort": "medium",
+      "short": "Enable MCP",
+      "actions": [
+       {
+        "do": "Have an org admin enable MCP.",
+        "where": "Settings → Org → AI Settings"
+       },
+       {
+        "do": "Check Settings → Org → Overview too, because the docs name both locations.",
+        "where": "Settings → Org → Overview"
+       },
+       {
+        "do": "Wait up to 15 minutes for the change to take effect."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Mixpanel documentation",
+        "url": "https://docs.mixpanel.com/docs/mcp"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-enable-where",
+        "text": "On accounts other than new free or growth ones, an organization admin must enable MCP in Settings → Org → AI Settings before anyone can connect.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "An organization admin must enable MCP in **Settings → Org → AI Settings** before anyone can connect."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-enable-default",
+        "text": "Accounts created after August 1, 2026 have MCP enabled by default. Org admins can disable it.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "MCP is enabled by default — no admin action required. Organization admins can disable it in **Settings → Org → AI Settings**"
+         },
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "MCP is enabled by default — no admin action required. Organization admins can disable it in **Settings → Org → Overview** if needed."
+         }
+        ],
+        "basis": "Mixpanel MCP docs date",
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quotes give no date and no account type, and the notes disagree: n14 limits the default to new free and growth accounts, while n27 covers all accounts created after August 1, 2026."
+        }
+       },
+       {
+        "id": "s-enable-label-conflict",
+        "text": "The docs name the setting location inconsistently: AI Settings in some places and Settings → Org → Overview in others. Check both.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "MCP must be enabled by an org admin in **Settings → Org → Overview**"
+         },
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"MCP access is not enabled for this project\": Ask your org admin to enable MCP in **Settings → Org → Overview**."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-enable-error",
+        "text": "If MCP is not enabled, the error is shown; ask the org admin to enable it.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"MCP access is not enabled for this project\": Ask your org admin to enable MCP in **Settings → Org → Overview**."
+         },
+         {
+          "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+          "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"MCP access is not enabled for this project\" → Ask your org admin to enable it."
+         }
+        ],
+        "errorStrings": [
+         "MCP access is not enabled for this project"
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-enable-mcp-time",
+        "text": "Setting changes can take up to 15 minutes to take effect.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Changes can take up to 15 minutes to take effect."
+         }
+        ],
+        "basis": "Mixpanel MCP docs",
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-register-client",
+      "title": "Register your client through Dynamic Client Registration",
+      "why": "Mixpanel has no app console; clients register themselves.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–2 min, Notion under a minute, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Register client",
+      "actions": [
+       {
+        "do": "Send a Dynamic Client Registration request to the registration endpoint for your region: https://mixpanel.com/oauth/mcp/register/ (US), https://eu.mixpanel.com/oauth/mcp/register/ (EU), https://in.mixpanel.com/oauth/mcp/register/ (IN)."
+       },
+       {
+        "do": "Optionally read the discovery metadata at https://mcp.mixpanel.com/.well-known/oauth-authorization-server/mcp."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Mixpanel documentation",
+        "url": "https://docs.mixpanel.com/docs/mcp"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-no-console",
+        "text": "The docs describe no manual app-registration console for third-party OAuth clients. Clients register themselves through Dynamic Client Registration.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Dynamic Client Registration | Region | Registration Endpoint | US | https://mixpanel.com/oauth/mcp/register/"
+         },
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-reg-us",
+        "text": "The US registration endpoint is https://mixpanel.com/oauth/mcp/register/.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Dynamic Client Registration | Region | Registration Endpoint | US | https://mixpanel.com/oauth/mcp/register/"
+         },
+         {
+          "url": "https://auth.mixpanel.com/.well-known/oauth-authorization-server",
+          "title": "Probe of auth.mixpanel.com",
+          "retrievedAt": "2026-12-09",
+          "quote": "{\"issuer\":\"https://auth.mixpanel.com\",\"authorization_endpoint\":\"https://mixpanel.com/oauth/authorize\",\"token_endpoint\":\"https://mixpanel.com/oauth/token/\",\"registration_endpoint\":\"https://mixpanel.com/oauth/mcp/register/\",\"code_challenge_methods_supported\":[\"S256\"]}"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-reg-regional",
+        "text": "Regional registration endpoints are https://eu.mixpanel.com/oauth/mcp/register/ for EU and https://in.mixpanel.com/oauth/mcp/register/ for IN.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "EU | `https://eu.mixpanel.com/oauth/mcp/register/` | IN | `https://in.mixpanel.com/oauth/mcp/register/`"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-reg-discovery",
+        "text": "Discovery metadata is at https://mcp.mixpanel.com/.well-known/oauth-authorization-server/mcp, and protected-resource metadata is at https://mcp.mixpanel.com/.well-known/oauth-protected-resource/mcp.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "https://mcp.mixpanel.com/.well-known/oauth-authorization-server/mcp"
+         },
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "https://mcp.mixpanel.com/.well-known/oauth-protected-resource/mcp"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-reg-secondary",
+        "text": "A third-party vendor says Mixpanel does not expose OAuth 2.0 for third-party apps. This conflicts with Mixpanel's own docs, which describe Dynamic Client Registration for the MCP server.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://developers.frontegg.com/agen-for-work/connectors/marketplace/mixpanel",
+          "title": "Mixpanel integration",
+          "retrievedAt": "2026-12-09",
+          "quote": "Mixpanel does not expose OAuth 2.0 for third-party applications."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ],
+      "ownerWhy": "A browser agent signed in to your console can fill this form; you check it and click any button that accepts terms.",
+      "agentTask": "Register your client through Dynamic Client Registration.\n\n1. Send a Dynamic Client Registration request to the registration endpoint for your region: https://mixpanel.com/oauth/mcp/register/ (US), https://eu.mixpanel.com/oauth/mcp/register/ (EU), https://in.mixpanel.com/oauth/mcp/register/ (IN).\n2. Optionally read the discovery metadata at https://mcp.mixpanel.com/.well-known/oauth-authorization-server/mcp.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret."
+     },
+     {
+      "id": "s-copy-client-id-secret",
+      "title": "Copy the client ID and secret",
+      "why": "Your client needs its identifiers to run the OAuth flow.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        1,
+        5
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub 2–5 min, Google 1–3 min, Notion 1–3 min, Shopify 1–2 min); not measured for this provider."
+      },
+      "effort": "low",
+      "short": "Keep client ID",
+      "actions": [
+       {
+        "do": "Read the client identifiers from the registration endpoint response. No console page shows them."
+       },
+       {
+        "do": "If you use the beta service account alternative, copy its secret when it is shown. It cannot be viewed again."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Mixpanel documentation",
+        "url": "https://docs.mixpanel.com/docs/mcp"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-copy-no-console-display",
+        "text": "No console page that shows an OAuth client ID or secret is documented. A client gets its identifiers from the registration endpoint response.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Dynamic Client Registration | Region | Registration Endpoint | US | https://mixpanel.com/oauth/mcp/register/"
+         },
+         {
+          "url": "https://auth.mixpanel.com/.well-known/oauth-authorization-server",
+          "title": "Probe of auth.mixpanel.com",
+          "retrievedAt": "2026-12-09",
+          "quote": "{\"issuer\":\"https://auth.mixpanel.com\",\"authorization_endpoint\":\"https://mixpanel.com/oauth/authorize\",\"token_endpoint\":\"https://mixpanel.com/oauth/token/\",\"registration_endpoint\":\"https://mixpanel.com/oauth/mcp/register/\",\"code_challenge_methods_supported\":[\"S256\"]}"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "Neither quote describes the registration response, so the claim that clients get their identifiers from it is an inference stated as fact rather than worded as likely."
+        }
+       },
+       {
+        "id": "s-copy-secret-unknown",
+        "text": "Whether a client secret is issued by registration, and whether it is shown only once, is unknown in the notes.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "unknown"
+        }
+       },
+       {
+        "id": "s-copy-sa-secret",
+        "text": "For the beta service account alternative, the secret is shown only once and cannot be viewed again after creation. Creating one needs Owner or Admin permissions.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "You need Owner or Admin permissions to do this. ... you won't be able to view the secret again after creation."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-add-redirect",
+      "title": "Add your redirect URL in the console",
+      "why": "The sign-in flow needs to return to your app.",
+      "owner": "your-agent",
+      "time": {
+       "activeMin": [
+        5,
+        15
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step an agent does in a console form."
+      },
+      "effort": "low",
+      "short": "Set redirect URL",
+      "actions": [
+       {
+        "do": "Send your redirect URL in the registration request. The docs don't document a console field, so this is likely but unconfirmed."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "agentTask": "Add your redirect URL in the console.\n\n1. Send your redirect URL in the registration request. The docs don't document a console field, so this is likely but unconfirmed.\n\nStop and ask me before you accept any terms or policy, click Allow or Authorize on a consent screen, publish the app, submit anything for review, or enable billing. Never show, copy or store the client secret.",
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Mixpanel documentation",
+        "url": "https://docs.mixpanel.com/docs/mcp"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-redirect-unknown",
+        "text": "No console page, tab or field for redirect URLs is documented. It is unknown where a redirect URL is set; likely it is sent in the registration request.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "unknown"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-choose-scopes",
+      "title": "Choose scopes",
+      "why": "Scopes decide what your agent can do.",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        1,
+        2
+       ],
+       "basis": "Estimate, as in our tested guides: ticking options in this guide; the scope list is written for you."
+      },
+      "effort": "low",
+      "short": "Choose scopes",
+      "actions": [
+       {
+        "do": "Include the mandatory scopes: projects, analysis, events, insights, segmentation, retention, data:read, funnels, flows, data_definitions."
+       },
+       {
+        "do": "Add optional scopes if needed: dashboard_reports, bookmarks, user_details, business_context."
+       },
+       {
+        "do": "Know that leaving scopes out requests all available scopes."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Mixpanel documentation",
+        "url": "https://docs.mixpanel.com/docs/mcp"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-scopes-required",
+        "text": "Mandatory scopes: projects, analysis, events, insights, segmentation, retention, data:read, funnels, flows, data_definitions.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "projects analysis events insights segmentation retention data:read funnels flows data_definitions"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scopes-optional",
+        "text": "Optional scopes: dashboard_reports, bookmarks, user_details, business_context.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "dashboard_reports bookmarks user_details business_context"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-scopes-default",
+        "text": "If you do not specify scopes, all available scopes are requested automatically.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Otherwise all available scopes are requested automatically."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ],
+      "ownerWhy": "You tick the scopes in this guide's question; the list is written for you."
+     },
+     {
+      "id": "get-code",
+      "title": "Get the OAuth code for your stack",
+      "why": "Mixpanel uses Authorization Code with PKCE (S256).",
+      "owner": "done-for-you",
+      "time": {
+       "activeMin": [
+        5,
+        10
+       ],
+       "basis": "Estimate, as in our tested guides: copy the code and set two environment variables."
+      },
+      "effort": "low",
+      "short": "Get the OAuth code for your stack",
+      "actions": [
+       {
+        "do": "Pick your stack below and copy the code. It reads the client ID and secret from your environment, sends the user to the consent screen, exchanges the code for tokens and makes a first API call."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [
+       "code"
+      ],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-test-flow",
+        "text": "Mixpanel uses Authorization Code with PKCE (S256). The authorization endpoint is https://{mixpanel_domain}/oauth/authorize.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Mixpanel uses **Authorization Code + PKCE (S256)**: **Authorization endpoint:** `https://{mixpanel_domain}/oauth/authorize`"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-token",
+        "text": "The token endpoint is https://{mixpanel_domain}/oauth/token/. Grant types are authorization_code and refresh_token. Client auth methods are none, client_secret_basic and client_secret_post.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "**Token endpoint:** `https://{mixpanel_domain}/oauth/token/` **Grant types:** `authorization_code`, `refresh_token`"
+         },
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "**Token endpoint auth methods:** `none`, `client_secret_basic`, `client_secret_post`"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-probe",
+        "text": "A probe of the authorization server metadata returned https://mixpanel.com/oauth/authorize and https://mixpanel.com/oauth/token/ for the US region.",
+        "tag": "T-probe",
+        "sources": [
+         {
+          "url": "https://auth.mixpanel.com/.well-known/oauth-authorization-server",
+          "title": "Probe of auth.mixpanel.com",
+          "retrievedAt": "2026-12-09",
+          "quote": "{\"issuer\":\"https://auth.mixpanel.com\",\"authorization_endpoint\":\"https://mixpanel.com/oauth/authorize\",\"token_endpoint\":\"https://mixpanel.com/oauth/token/\",\"registration_endpoint\":\"https://mixpanel.com/oauth/mcp/register/\",\"code_challenge_methods_supported\":[\"S256\"]}"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-test-own-account",
+      "title": "Test the connection with your own account",
+      "why": "Proves the whole flow works before real users try it.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "short": "Test connection",
+      "actions": [
+       {
+        "do": "Run Authorization Code with PKCE (S256) against https://{mixpanel_domain}/oauth/authorize."
+       },
+       {
+        "do": "Exchange the code at https://{mixpanel_domain}/oauth/token/."
+       },
+       {
+        "do": "Call the regional MCP server with the token: https://mcp.mixpanel.com/mcp (US), https://mcp-eu.mixpanel.com/mcp (EU), https://mcp-in.mixpanel.com/mcp (IN).",
+        "expect": "The connection can both read and write to Mixpanel on the user's behalf."
+       },
+       {
+        "do": "If you see a Missing scope error, delete the .mcp-auth folder and re-authorize."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Cached token has an outdated scope list",
+        "error": "Missing scope",
+        "fix": "Delete the .mcp-auth folder and re-authorize.",
+        "claimIds": [
+         "b-missing-scope",
+         "b-missing-scope-fix"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "Service account header is wrong",
+        "fix": "Send Authorization: Bearer Basic <base64-encoded-credentials>. The docs mark service account support as beta.",
+        "claimIds": [
+         "b-bearer-basic",
+         "b-bearer-basic-fix"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "OAuth app access revoked after the security incident",
+        "fix": "The report says connections must be re-authorized.",
+        "claimIds": [
+         "b-revoked",
+         "b-revoked-reauth"
+        ],
+        "blocker": true
+       },
+       {
+        "what": "Audit log tool needs org admin or owner",
+        "fix": "Have an organization admin or owner run that tool.",
+        "claimIds": [
+         "b-audit-log",
+         "b-audit-log-fix"
+        ],
+        "blocker": true
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Mixpanel documentation",
+        "url": "https://docs.mixpanel.com/docs/mcp"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-test-resource",
+        "text": "OAuth tokens are used against the regional MCP server: https://mcp.mixpanel.com/mcp (US), https://mcp-eu.mixpanel.com/mcp (EU), https://mcp-in.mixpanel.com/mcp (IN).",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "US | `https://mcp.mixpanel.com/mcp` | EU | `https://mcp-eu.mixpanel.com/mcp` | IN | `https://mcp-in.mixpanel.com/mcp`"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-read",
+        "text": "A simple authenticated read in Mixpanel's docs repo is GET https://mixpanel.com/api/app/me with service account username and secret as Basic auth. It proves service account credentials work, not an OAuth token.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://github.com/mixpanel/docs/blob/main/reference/Mixpanel%20APIs/authentication/service-accounts.md",
+          "title": "docs/reference/Mixpanel APIs/authentication/service-accounts.md at main · mixpanel/docs · GitHub",
+          "retrievedAt": "2026-12-09",
+          "quote": "curl https://mixpanel.com/api/app/me \\\n\t--user \"<serviceaccount_username>:<serviceaccount_secret>\""
+         },
+         {
+          "url": "https://github.com/mixpanel/docs/blob/main/reference/Mixpanel%20APIs/authentication/service-accounts.md",
+          "title": "docs/reference/Mixpanel APIs/authentication/service-accounts.md at main · mixpanel/docs · GitHub",
+          "retrievedAt": "2026-12-09",
+          "quote": "Service Account authentication is performed via HTTP Basic Auth."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-write",
+        "text": "The connection can both read and write to Mixpanel on the user's behalf.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "the AI assistant can both **read and write** to Mixpanel on your behalf."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-test-scope-error",
+        "text": "A Missing scope error means a cached token has an outdated scope list. Delete the .mcp-auth folder and re-authorize.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"Missing scope\" error: Your cached auth token was created with an outdated scope list. Delete the `.mcp-auth` folder"
+         },
+         {
+          "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+          "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"Missing scope\" error → Delete the .mcp-auth folder and re-authorize."
+         }
+        ],
+        "errorStrings": [
+         "Missing scope"
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-missing-scope",
+        "text": "A \"Missing scope\" error means the cached auth token was created with an outdated scope list.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"Missing scope\" error: Your cached auth token was created with an outdated scope list. Delete the `.mcp-auth` folder"
+         },
+         {
+          "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+          "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"Missing scope\" error → Delete the .mcp-auth folder and re-authorize."
+         }
+        ],
+        "errorStrings": [
+         "Missing scope"
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-missing-scope-fix",
+        "text": "Delete the .mcp-auth folder and re-authorize.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"Missing scope\" error: Your cached auth token was created with an outdated scope list. Delete the `.mcp-auth` folder"
+         },
+         {
+          "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+          "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"Missing scope\" error → Delete the .mcp-auth folder and re-authorize."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-bearer-basic",
+        "text": "With a service account, the header must read Bearer Basic followed by the base64 credentials. A third-party guide says dropping either word causes auth errors.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://www.optizent.com/blog/how-to-connect-mixpanel-to-claude-mcp-setup-guide/",
+          "title": "How to Connect Mixpanel to Claude (MCP Setup Guide)",
+          "retrievedAt": "2026-12-09",
+          "quote": "Note the unusual “Bearer Basic” prefix; I’ve seen people drop one of those words and get stuck on auth errors."
+         },
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Authorization: Bearer Basic <base64-encoded-credentials>"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-bearer-basic-fix",
+        "text": "Send Authorization: Bearer Basic <base64-encoded-credentials>. The docs mark service account support as beta.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Authorization: Bearer Basic <base64-encoded-credentials>"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quote gives the header format but does not say that service account support is beta."
+        }
+       },
+       {
+        "id": "b-revoked",
+        "text": "A December 2026 report says Mixpanel revoked OAuth app access after a security incident. This is a single third-party source.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://vijilan.com/blog/mixpanel-security-incident-api-secrets-oauth-revoked",
+          "title": "Mixpanel Security Incident: API Secrets Disabled, OAuth Revoked",
+          "retrievedAt": "2026-12-09",
+          "quote": "It disabled project API secrets and revoked OAuth apps."
+         }
+        ],
+        "basis": "one third-party blog report, December 2026",
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quote does not give the December 2026 date or mention a security incident."
+        }
+       },
+       {
+        "id": "b-revoked-reauth",
+        "text": "The report says connections must be re-authorized.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://vijilan.com/blog/mixpanel-security-incident-api-secrets-oauth-revoked",
+          "title": "Mixpanel Security Incident: API Secrets Disabled, OAuth Revoked",
+          "retrievedAt": "2026-12-09",
+          "quote": "It disabled project API secrets and revoked OAuth apps."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote says OAuth apps were revoked but does not say connections must be re-authorized."
+        }
+       },
+       {
+        "id": "b-audit-log",
+        "text": "Get-Audit-Log requires organization admin or owner access. Every other role, including project owners who are not org admins, gets a permission error.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "`Get-Audit-Log` requires **organization admin or owner** access"
+         },
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Every other role, including project owners who are not organization admins, gets a permission error."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-audit-log-fix",
+        "text": "Have an organization admin or owner run that tool.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "`Get-Audit-Log` requires **organization admin or owner** access"
+         },
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Every other role, including project owners who are not organization admins, gets a permission error."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "launch",
+    "kind": "launch",
+    "title": "Launch",
+    "summary": "What it takes to let people beyond your testers connect.",
+    "steps": [
+     {
+      "id": "s-private-pilot",
+      "title": "Let pilot users in an enabled org connect",
+      "why": "Lets a small group connect before a public launch.",
+      "owner": "customer-admin",
+      "ownerWhy": "The customer's org admin must have MCP enabled.",
+      "time": {
+       "activeMin": [
+        5,
+        30
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step a customer's admin does, once they act."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Pilot users",
+      "actions": [
+       {
+        "do": "Confirm MCP is enabled in the pilot org. Any Mixpanel user in it can then connect."
+       },
+       {
+        "do": "For EU and IN users, have them add a custom connector with their region's MCP URL."
+       },
+       {
+        "do": "Keep within 600 MCP requests per hour per user."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [
+       "admin-note"
+      ],
+      "links": [
+       {
+        "label": "Mixpanel documentation",
+        "url": "https://docs.mixpanel.com/docs/mcp"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-pilot-any-user",
+        "text": "Any Mixpanel user in the org can connect once MCP is enabled.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Users authenticate with their own Mixpanel credentials, so all existing project permissions and roles apply"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote says only that users sign in with their own credentials and existing roles apply; it does not say any user can connect, and n19 requires access to at least one project."
+        }
+       },
+       {
+        "id": "s-pilot-region",
+        "text": "EU and IN data regions cannot use the Claude directory connector. They must add a custom connector with their region's MCP URL.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "For EU or IN regions, use **Settings → Connectors → Add Custom Connector** instead, and enter your MCP Server URL."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-pilot-limit",
+        "text": "The limit is a maximum of 600 MCP requests per hour per user.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "A maximum of 600 MCP requests/hour per user"
+         }
+        ],
+        "basis": "Mixpanel MCP docs",
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s-no-review",
+      "title": "Check whether any review applies",
+      "why": "To learn whether Mixpanel needs to approve your app before public use.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "public"
+       ]
+      },
+      "short": "Check for review",
+      "actions": [
+       {
+        "do": "Know that the docs give no separate OAuth app registration or review step."
+       },
+       {
+        "do": "Ask Mixpanel support about any review wait, cost or submission package, as these are unknown."
+       }
+      ],
+      "media": [],
+      "pitfalls": [
+       {
+        "what": "Authorization fails for a user with no project access",
+        "fix": "Confirm the account has access to at least one project and that MCP is enabled at the org level.",
+        "claimIds": [
+         "b-no-project",
+         "b-no-project-fix"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "OAuth flow starts but does not finish in Claude",
+        "error": "Authorization with the MCP server failed",
+        "fix": "The reported fix is to remove the connector and add it again.",
+        "claimIds": [
+         "b-claude-auth-failed",
+         "b-claude-readd"
+        ],
+        "blocker": false
+       },
+       {
+        "what": "EU or IN region cannot use the Claude directory connector",
+        "fix": "Use Settings → Connectors → Add Custom Connector and enter the region's MCP server URL. The EU URL is https://mcp-eu.mixpanel.com/mcp and the IN URL is https://mcp-in.mixpanel.com/mcp.",
+        "claimIds": [
+         "b-region-directory",
+         "b-region-custom"
+        ],
+        "blocker": false
+       }
+      ],
+      "artifacts": [],
+      "links": [
+       {
+        "label": "Mixpanel documentation",
+        "url": "https://docs.mixpanel.com/docs/mcp"
+       }
+      ],
+      "claims": [
+       {
+        "id": "s-no-review-doc",
+        "text": "The docs give no separate OAuth app registration or review step.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "s-no-review-wait",
+        "text": "Any review wait, cost or submission package is unknown.",
+        "tag": "?",
+        "sources": [],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "unknown"
+        }
+       },
+       {
+        "id": "s-cost",
+        "text": "The docs give no MCP-specific price. Free plans can be subject to Query API access limits; see the pricing page.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Free plans can be subject to Query API access limits, please refer to our pricing page for more information."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-no-project",
+        "text": "Authorization fails if the user's Mixpanel account has no access to at least one project, or if MCP is not enabled at the org level.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Ensure your Mixpanel account has access to at least one project and that MCP is enabled at the org level."
+         },
+         {
+          "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+          "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+          "retrievedAt": "2026-12-09",
+          "quote": "Authorization fails → Confirm your account has project access and MCP is enabled at the org level."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-no-project-fix",
+        "text": "Confirm the account has access to at least one project and that MCP is enabled at the org level.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "Ensure your Mixpanel account has access to at least one project and that MCP is enabled at the org level."
+         },
+         {
+          "url": "https://community.mixpanel.com/x/ask-ai/2qm81ujmxe0a/how-to-connect-claude-enterprise-setup-with-mixpan",
+          "title": "How to Connect Claude Enterprise Setup with Mixpanel MCP: Setup Documentation Request",
+          "retrievedAt": "2026-12-09",
+          "quote": "Authorization fails → Confirm your account has project access and MCP is enabled at the org level."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-claude-auth-failed",
+        "text": "Claude shows \"Authorization with the MCP server failed\" when the OAuth flow starts but does not complete. This comes from a third-party connector page, not Mixpanel.",
+        "tag": "R",
+        "sources": [
+         {
+          "url": "https://www.get-ryze.ai/how-to-connect-claude-to-mixpanel",
+          "title": "How to Connect Claude to Mixpanel (2026)",
+          "retrievedAt": "2026-12-09",
+          "quote": "Authorization with the MCP server failed: Anthropic's message when the OAuth flow started but did not complete."
+         }
+        ],
+        "errorStrings": [
+         "Authorization with the MCP server failed"
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-claude-readd",
+        "text": "The reported fix is to remove the connector and add it again.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://www.get-ryze.ai/how-to-connect-claude-to-mixpanel",
+          "title": "How to Connect Claude to Mixpanel (2026)",
+          "retrievedAt": "2026-12-09",
+          "quote": "Authorization with the MCP server failed: Anthropic's message when the OAuth flow started but did not complete."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "The cited quote only describes the error message and says nothing about removing and re-adding the connector."
+        }
+       },
+       {
+        "id": "b-region-directory",
+        "text": "EU and IN data regions cannot use the directory connector in Claude.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "For EU or IN regions, use **Settings → Connectors → Add Custom Connector** instead, and enter your MCP Server URL."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       },
+       {
+        "id": "b-region-custom",
+        "text": "Use Settings → Connectors → Add Custom Connector and enter the region's MCP server URL. The EU URL is https://mcp-eu.mixpanel.com/mcp and the IN URL is https://mcp-in.mixpanel.com/mcp.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "For EU or IN regions, use **Settings → Connectors → Add Custom Connector** instead, and enter your MCP Server URL."
+         },
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "US | `https://mcp.mixpanel.com/mcp` | EU | `https://mcp-eu.mixpanel.com/mcp` | IN | `https://mcp-in.mixpanel.com/mcp`"
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ongoing",
+    "kind": "ongoing",
+    "title": "Run it in production",
+    "summary": "What keeps the app approved and working after launch.",
+    "steps": [
+     {
+      "id": "after-1",
+      "title": "Respect the per-user request limit",
+      "why": "Requests over the limit will be refused.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Respect rate limit",
+      "actions": [
+       {
+        "do": "Keep each user to a maximum of 600 MCP requests per hour."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-aa-rate",
+        "text": "A maximum of 600 MCP requests per hour per user applies.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "A maximum of 600 MCP requests/hour per user"
+         }
+        ],
+        "basis": "Mixpanel MCP docs",
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-2",
+      "title": "Re-authorize after provider revocation",
+      "why": "A report says Mixpanel revoked OAuth apps after a security incident.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        1,
+        4
+       ],
+       "basis": "Estimate from our measured runs of the same kind of step in other providers' consoles (GitHub under a minute, Google 1–3 min, Shopify 1–4 min); not measured for this provider."
+      },
+      "effort": "low",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Re-authorize",
+      "actions": [
+       {
+        "do": "If connections stop working after a provider revocation, have users re-authorize."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-aa-revoke",
+        "text": "Reported in December 2026 after a Mixpanel security incident: Mixpanel revoked OAuth apps, and connections had to be re-authorized.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://vijilan.com/blog/mixpanel-security-incident-api-secrets-oauth-revoked",
+          "title": "Mixpanel Security Incident: API Secrets Disabled, OAuth Revoked",
+          "retrievedAt": "2026-12-09",
+          "quote": "It disabled project API secrets and revoked OAuth apps."
+         }
+        ],
+        "basis": "one third-party report from December 2026",
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote says only that Mixpanel disabled API secrets and revoked OAuth apps; it does not say connections had to be re-authorized."
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-3",
+      "title": "Refresh cached tokens when scopes change",
+      "why": "Cached tokens keep the old scope list.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Refresh scopes",
+      "actions": [
+       {
+        "do": "Delete the cached token and re-authorize when scopes change."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-aa-scope",
+        "text": "A cached token with an outdated scope list gives a Missing scope error. Delete the cache and re-authorize.",
+        "tag": "S",
+        "sources": [
+         {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "title": "Mixpanel MCP Server",
+          "retrievedAt": "2026-12-09",
+          "quote": "\"Missing scope\" error: Your cached auth token was created with an outdated scope list. Delete the `.mcp-auth` folder"
+         }
+        ],
+        "errorStrings": [
+         "Missing scope"
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "confirmed"
+        }
+       }
+      ]
+     },
+     {
+      "id": "after-4",
+      "title": "Rotate service account secrets if used",
+      "why": "An expired service account secret stops authorizing requests.",
+      "owner": "you-only",
+      "time": {
+       "activeMin": [
+        5,
+        20
+       ],
+       "basis": "Estimate, not measured: no source gives a time, so this is our usual range for a step you do yourself, such as a form, a decision or a click-through."
+      },
+      "effort": "medium",
+      "when": {
+       "audience": [
+        "private",
+        "public"
+       ]
+      },
+      "short": "Rotate secrets",
+      "actions": [
+       {
+        "do": "If you use a service account with an expiration, replace its secret before that date passes."
+       }
+      ],
+      "media": [],
+      "pitfalls": [],
+      "artifacts": [],
+      "links": [],
+      "claims": [
+       {
+        "id": "s-aa-sa-expiry",
+        "text": "Service accounts have no expiration by default. If you set one, requests are not authorized after it passes.",
+        "tag": "?",
+        "sources": [
+         {
+          "url": "https://github.com/mixpanel/docs/blob/main/reference/Mixpanel%20APIs/authentication/service-accounts.md",
+          "title": "docs/reference/Mixpanel APIs/authentication/service-accounts.md at main · mixpanel/docs · GitHub",
+          "retrievedAt": "2026-12-09",
+          "quote": "By default, service accounts have no expiration."
+         }
+        ],
+        "lastChecked": "2026-12-09",
+        "check": {
+         "status": "downgraded",
+         "note": "The quote covers only the default of no expiration; it says nothing about requests failing after a set expiry passes."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "mcp": {
+   "server": "https://mcp.mixpanel.com/mcp",
+   "registrationEndpoint": "https://mixpanel.com/oauth/mcp/register/",
+   "scopes": [
+    "projects",
+    "analysis",
+    "events",
+    "insights",
+    "segmentation",
+    "retention",
+    "data:read",
+    "funnels",
+    "flows",
+    "data_definitions",
+    "dashboard_reports",
+    "experiments"
+   ],
+   "source": "https://auth.mixpanel.com/.well-known/oauth-authorization-server",
+   "checkedOn": "2026-12-09"
+  }
+ },
+ "probes": [
+  {
+   "url": "https://{mixpanel_domain}/.well-known/openid-configuration",
+   "at": "2026-12-09T14:49:39.283Z",
+   "status": "error",
+   "summary": "Probe inconclusive: no response."
+  },
+  {
+   "url": "https://{mixpanel_domain}/.well-known/oauth-authorization-server",
+   "at": "2026-12-09T14:49:39.299Z",
+   "status": "error",
+   "summary": "Probe inconclusive: no response."
+  },
+  {
+   "url": "https://docs.mixpanel.com/.well-known/openid-configuration",
+   "at": "2026-12-09T14:49:39.303Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://docs.mixpanel.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-09T14:49:39.853Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://mixpanel.com/.well-known/openid-configuration",
+   "at": "2026-12-09T14:49:40.346Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://mixpanel.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-09T14:49:40.732Z",
+   "status": 404,
+   "summary": "No discovery document (HTTP 404)."
+  },
+  {
+   "url": "https://auth.mixpanel.com/.well-known/oauth-authorization-server",
+   "at": "2026-12-09T14:49:41.065Z",
+   "status": 200,
+   "summary": "MCP server https://mcp.mixpanel.com/mcp uses OAuth; its authorization server lists a client registration endpoint (https://mixpanel.com/oauth/mcp/register/), so an MCP client can register itself without a pre-created OAuth app.",
+   "mcp": {
+    "server": "https://mcp.mixpanel.com/mcp",
+    "registrationEndpoint": "https://mixpanel.com/oauth/mcp/register/",
+    "pkce": [
+     "S256"
+    ],
+    "scopes": [
+     "projects",
+     "analysis",
+     "events",
+     "insights",
+     "segmentation",
+     "retention",
+     "data:read",
+     "funnels",
+     "flows",
+     "data_definitions",
+     "dashboard_reports",
+     "experiments"
+    ]
+   }
+  },
+  {
+   "url": "https://{mixpanel_domain}/oauth/authorize?client_id=oauth-guide-probe&response_type=code&redirect_uri=https%3A%2F%2Foauth-guide-hub.vercel.app%2Fprobe-callback",
+   "at": "2026-12-09T14:49:41.783Z",
+   "status": "error",
+   "summary": "Probe inconclusive: no response."
+  }
+ ],
+ "meta": {
+  "generatedAt": "2026-12-09T14:51:29.998Z",
+  "models": {
+   "resolve": "claude-sonnet-5-5",
+   "research": "claude-sonnet-5-5",
+   "draft": "claude-sonnet-5-5",
+   "selfcheck": "claude-opus-5-5",
+   "compose": "claude-sonnet-5-5"
+  },
+  "stageTimingsMs": {
+   "resolve": 8301,
+   "probes": 2504,
+   "research": 24816,
+   "research.gap": 16516,
+   "draft": 38146,
+   "selfcheck": 31218,
+   "compose": 23618
+  },
+  "tokens": {
+   "input": 213660,
+   "output": 36999
+  },
+  "sourcesRead": 70,
+  "partial": false
+ }
+}
